@@ -5,7 +5,7 @@ import { captures } from './captures';
 import { itemAt } from '../src/lib/defined';
 import { gotoSettled } from './settle';
 import { codeBlock } from '../src/plugins/code-block.mjs';
-import { builtHtml, DIST_DIR, POST_ROUTES } from './routes';
+import { builtHtml, DIST_DIR, postsWhere } from './routes';
 import { hasCodeBlock } from '../src/lib/code-blocks';
 import { REFLOW_VIEWPORT } from './wcag';
 import { NODE } from './tags';
@@ -23,10 +23,16 @@ import { tableScroll } from '../src/plugins/table-scroll.mjs';
 import { BLOG_CONTENT_DIR } from '../src/lib/paths';
 
 /**
- * `src/plugins/code-block.mjs` and the `.prose code` / `.prose pre` rules. No
- * post has code yet, so the visitor takes a fixture and the CSS is measured on
- * markup injected into a real post's `.prose`.
+ * `src/plugins/code-block.mjs` and the `.prose code` / `.prose pre` rules. The
+ * visitor takes a fixture and the CSS is measured on markup injected into a
+ * real post's `.prose`.
  */
+
+/** A post with no code, so the injected sample and script are the only ones on the page. */
+const HOST_POST = itemAt(
+  postsWhere((source) => !hasCodeBlock(source)),
+  0,
+);
 
 /** The visitor's `ctx`, reduced to what it uses; records the frame that replaces a post block. */
 const visitorContext = () => {
@@ -54,7 +60,6 @@ const preNode = (child: Record<string, unknown>) => ({
 
 const codeChild = { type: 'element', tagName: 'code', children: [] };
 
-/* No post has a code fence, so the config is the only evidence. */
 test('the visitor is registered with the markdown processor', NODE, () => {
   const config = readFileSync('astro.config.mjs', 'utf8');
   const processor = /hastPlugins:\s*\[([^\]]*)\]/.exec(config)?.[1] ?? '';
@@ -186,7 +191,7 @@ test.describe('code in a post, as it renders', () => {
   for (const width of [1280, REFLOW_VIEWPORT.width]) {
     test(`keeps its overflow to itself at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await gotoSettled(page, itemAt(POST_ROUTES, 0));
+      await gotoSettled(page, HOST_POST);
 
       const measured = await page.evaluate((html) => {
         const prose = document.querySelector('.prose');
@@ -228,7 +233,7 @@ test('inline code in a paragraph wraps inside its column at 320px', async ({
   page,
 }) => {
   await page.setViewportSize(REFLOW_VIEWPORT);
-  await gotoSettled(page, itemAt(POST_ROUTES, 0));
+  await gotoSettled(page, HOST_POST);
 
   const pageScrolls = await page.evaluate(() => {
     const prose = document.querySelector('.prose');
@@ -402,7 +407,7 @@ const COPY_SCRIPT = ts.transpileModule(
 
 /** A real post with the framed sample last in its prose and the copy script run on it. */
 const gotoFramed = async (page: Page, { script = true } = {}) => {
-  await gotoSettled(page, itemAt(POST_ROUTES, 0));
+  await gotoSettled(page, HOST_POST);
   await page.evaluate((html) => {
     document.querySelector('.prose')!.insertAdjacentHTML('beforeend', html);
   }, FRAMED);
@@ -553,7 +558,7 @@ test.describe('post code with its label and Copy button', () => {
   test('draws one button per block when post and /brand markup meet', async ({
     page,
   }) => {
-    await gotoSettled(page, itemAt(POST_ROUTES, 0));
+    await gotoSettled(page, HOST_POST);
     await page.evaluate((html) => {
       document
         .querySelector('.prose')!

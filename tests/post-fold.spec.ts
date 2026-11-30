@@ -12,9 +12,19 @@ import { codeBlock } from '../src/plugins/code-block.mjs';
 import { tableScope } from '../src/plugins/table-scope.mjs';
 import { tableStack } from '../src/plugins/table-stack.mjs';
 import { tableScroll } from '../src/plugins/table-scroll.mjs';
-import { MODULE_TOGGLE_LABEL, hasFoldMarkup } from '../src/lib/post-folds';
+import { itemAt } from '../src/lib/defined';
+import {
+  MODULE_TOGGLE_LABEL,
+  hasFoldMarkup,
+  moduleName,
+} from '../src/lib/post-folds';
 import { BLOG_CONTENT_DIR } from '../src/lib/paths';
-import { builtHtml, POST_ROUTES, PUBLISHED_POST_ROUTES } from './routes';
+import {
+  builtHtml,
+  POST_ROUTES,
+  postsWhere,
+  PUBLISHED_POST_ROUTES,
+} from './routes';
 import { NODE } from './tags';
 import { NON_TEXT, PAGE_HELPERS } from './contrast';
 
@@ -187,8 +197,21 @@ const FOLD_SCRIPT = ts.transpileModule(
 
 const PROSE_OPEN = '<div class="prose">';
 
-/** A built post, the host for the fixture: its template, CSS and scripts are the real ones. */
-const FOLD_POST = PUBLISHED_POST_ROUTES[0]!;
+const hasModule = (source: string): boolean =>
+  source
+    .split('\n')
+    .some(
+      (line) =>
+        line.startsWith('## ') && moduleName(line.slice(3)) !== undefined,
+    );
+
+/** A built post with no module of its own, the host for the fixture: its template, CSS and scripts are the real ones. */
+const FOLD_POST = itemAt(
+  postsWhere((source) => !hasModule(source)).filter((route) =>
+    PUBLISHED_POST_ROUTES.includes(route),
+  ),
+  0,
+);
 
 /** Serves `FOLD_POST` with the rendered fixture first in its prose and the fold script after it; `closed` serves the modules closed. */
 const serveFoldPost = async (page: Page, { closed = false } = {}) => {
