@@ -63,8 +63,8 @@ blur, uppercase headings, tilted marks.
   structure there (10.60 or more on both dark grounds), and inside gold every edge
   is ink.
 - 11 closes every page with the site's own name in ink on gold.
-- 12 lets the block rise into the hero, so the field meets one fill, not a
-  third light band; gold on the dark page is 11.99.
+- 12 lets the block rise into the hero, so the field meets one fill;
+  gold on the dark page is 11.99.
 - 4a's lead-in terms and links make a projected slide's key words readable at
   a glance; light mode turns them ink, like bold words.
 - A use with a replacement takes it: a `/career` date is `subtle`; the
@@ -77,15 +77,6 @@ blur, uppercase headings, tilted marks.
   3-column spans of the `/accessibility` fact strip (divided by `border`
   rules), a post's reading column beside its contents rail.
 - No cast-block wall.
-
-### At most two light areas, and never two of a kind
-
-- No two light areas in view at once as areas.
-- No two of the same kind on one page: one gold band (a whole section) and
-  one light block outside a `.card-block` may share a page; two bands may
-  not.
-- Judged per screen, not per document: `/career` has a slab, a block and a
-  band, and at 1280 by 900 no two share a screen as areas.
 
 ### Where brutalism and accessibility pull apart
 
