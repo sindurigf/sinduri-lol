@@ -80,7 +80,7 @@ const coveredTargets = (page: Page) =>
     scrollTo({ top: start, behavior: 'instant' });
     return covered;
   });
-/* What animates on the fallen blocks and the rabbit for longer than an instant; reduced-motion.css cuts transitions to 0.01ms. */
+/* What animates on the fallen blocks and the rabbit for longer than an instant. */
 const moving = (page: Page) =>
   page.evaluate(
     (instant) =>
@@ -438,7 +438,6 @@ test('under reduced motion the blocks and the rabbit move at once, never animate
   await press(page);
   await expect(fallen(page)).not.toHaveCount(0);
   await expect(page.locator('.footer-rabbit')).toHaveAttribute('data-hopped');
-  /* reduced-motion.css leaves a 0.01ms transition, which starts at home. */
   await expect
     .poll(() =>
       page
