@@ -20,6 +20,7 @@
     --dark-code-edge: var(--color-code-edge);
     --dark-code-fill: var(--color-code-fill);
     --dark-hero-stalk: var(--color-hero-stalk);
+    --dark-hero-fill: var(--color-hero-fill);
     --dark-block-gold: var(--color-block-gold);
     --dark-gold-muted: var(--color-gold-muted);
   }
@@ -110,7 +111,7 @@
     --color-code-edge: var(--dark-code-edge);
     --color-code-fill: var(--dark-code-fill);
     --color-hero-stalk: var(--dark-hero-stalk);
-    --color-hero-fill: initial;
+    --color-hero-fill: var(--dark-hero-fill);
     --color-gold: var(--dark-block-gold);
     --color-block-gold: var(--dark-block-gold);
     --color-gold-muted: var(--dark-gold-muted);

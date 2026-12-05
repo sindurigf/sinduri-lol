@@ -200,10 +200,11 @@
   --color-gold-link: #1e0d16;
 
   /*
-   * The homepage canvas's stalks and buds, on the page ground (11.99). Light
-   * mode sets `hero-fill` too: cyan buds with this as their outline.
+   * The homepage canvas: stalks and bud outlines, then the bud fill, on the
+   * page ground (15.28 and 11.99). Light mode sets ink stalks and cyan buds.
    */
-  --color-hero-stalk: var(--color-block-gold);
+  --color-hero-stalk: var(--color-text);
+  --color-hero-fill: var(--color-block-gold);
 
   /*
    * Family name from @fontsource-variable/lexend: one wght axis file, latin
