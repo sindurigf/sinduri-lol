@@ -43,7 +43,6 @@ const ROUNDING_TOLERANCE = 0.01;
 const PLAIN_ZOOM_TOKENS = [
   '--text-h1',
   '--text-reading-h1',
-  '--text-hero-h1',
   '--text-h2',
   '--text-h3',
   '--text-post-title',
@@ -119,6 +118,7 @@ const WEBKIT_SHORTFALL: Record<(typeof WINDOWS)[number]['width'], string[]> = {
   390: ['--text-slide-number'],
   1000: [
     '--text-deck-cover',
+    '--text-hero-h1',
     '--text-quote-mark',
     '--text-slide-title',
     '--text-slide-title-page',
@@ -127,6 +127,7 @@ const WEBKIT_SHORTFALL: Record<(typeof WINDOWS)[number]['width'], string[]> = {
   ],
   1280: [
     '--text-deck-cover',
+    '--text-hero-h1',
     '--text-quote-mark',
     '--text-display',
     '--text-slide-title',
@@ -134,6 +135,7 @@ const WEBKIT_SHORTFALL: Record<(typeof WINDOWS)[number]['width'], string[]> = {
     '--text-menu',
   ],
   1920: [
+    '--text-hero-h1',
     '--text-quote-mark',
     '--text-display',
     '--text-slide',

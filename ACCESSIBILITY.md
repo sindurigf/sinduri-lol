@@ -127,8 +127,8 @@ view (development server only, never published), and forks.
   short window (320x256, 667x375, 683x384) the photo viewer draws each photo
   no smaller than its thumbnail, whole in a window of 20rem or taller, and
   scrolls to its buttons (`tests/photo-viewer.spec.ts`).
-- **Text resize.** Headings other than talk titles reach 2x at 200% zoom
-  (talk titles: [gap 7](#7-known-gaps)); other text reaches 2x by
+- **Text resize.** Headings other than talk titles and the homepage name reach
+  2x at 200% zoom (both: [gap 7](#7-known-gaps)); other text reaches 2x by
   page zoom in Chromium and Firefox ([Text resize](#text-resize-sc-144)).
 - **Text size control.** Drink Me, Eat Me and Just Right step the reading text
   (lead, standfirst, body, label) from 75 to 200 percent. From
@@ -228,7 +228,7 @@ Passing axe is not conformance.
 "it should still be possible to get 200% text enlargement in some way
 compared to the default 100% zoom".
 
-- **Headings:** page, reading, hero, section (h2 and h3), post and card
+- **Headings:** page, reading, section (h2 and h3), post and card
   titles are fixed sizes, so they reach 2x at 200% zoom at every width, in every browser and
   with text-only zoom. `tests/text-resize.spec.ts` asserts it at 390, 1000,
   1280 and 1920px.
@@ -484,12 +484,14 @@ links. Not automated:
    credits (the GIFs need a pause control, the captions do not stand alone,
    and licensing is unverified), and the labels above 27 slide titles that
    restate them.
-7. **Some talk slide text reaches 2x only above 200% zoom.** Met by page
+7. **Some talk slide text and the homepage name reach 2x only above 200% zoom.** Met by page
    zoom ([Text resize](#text-resize-sc-144)). Lowest zoom measured in Chromium:
    - Page-view slide titles: 200% at 1280 and 1920, 250% at 305 and 320, 300%
      at 390, 500% at 1000. They follow the screen so every title word fits a
      305px slide.
    - Cover title: 500% at 1280.
+   - Homepage name: 200% at 390, 500% at 1000, 1280 and 1920. It is 36px to
+     88px with the window; Safari's 300% does not reach 2x from 1000px up.
 
    Worked out from the size tokens, not measured by a spec:
    - Full-screen titles: 500% (1280x720, 1920x1080).

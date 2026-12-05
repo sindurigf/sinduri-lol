@@ -376,7 +376,7 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 
 | Token                     | Min px | Max px | Line height | Weight | Use                                    |
 | ------------------------- | ------ | ------ | ----------- | ------ | -------------------------------------- |
-| `text-hero-h1`            | 36     | 36     | 0.94        | 900    | Homepage name only                     |
+| `text-hero-h1`            | 36     | 88     | 0.94        | 900    | Homepage name only                     |
 | `text-h1`                 | 48     | 48     | 0.94        | 900    | Page title                             |
 | `text-deck-cover`         | 33     | 80     | 0.94        | 900    | Talk cover title                       |
 | `text-reading-h1`         | 40     | 40     | 0.94        | 900    | Privacy, Accessibility title           |
@@ -442,8 +442,10 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 - Headings never skip levels; one `<h1>` per page. No heading is larger than
   the level above it (`tests/headings.spec.ts`); a /brand example, shown at
   another page's size, is exempt.
-- `text-hero-h1` is 36px so the homepage name stays two lines
-  (`tests/hero-fit.spec.ts`), in every layout and at every width.
+- `text-hero-h1` runs from 36px to 88px with the window (`7.5vw`, and
+  `20svh - 2.25rem` on a short one). The homepage name stays two lines
+  (`tests/hero-fit.spec.ts`), in every layout and at every width. It is the one
+  heading that follows the window: 2x comes at 500% zoom.
 - `text-reading-h1` is for the Privacy and Accessibility titles only.
 - The talk cover keeps the fluid `text-deck-cover`; the deck has its own
   rule ([ACCESSIBILITY.md](../ACCESSIBILITY.md) gap 7).
@@ -462,7 +464,7 @@ longest word fits there; `tests/reflow.spec.ts` holds them.
 
 - `text-h1` 48px: `CREDITS` fits 273px.
 - `text-reading-h1` 40px: `ACCES-SIBILITY` breaks at its soft hyphen.
-- `text-hero-h1` 36px: `GUNTUPALLI` fits the name's 241px window.
+- `text-hero-h1` 36px at its floor: `GUNTUPALLI` fits the name's 241px window.
 - `text-h2` 28px: `MAINTAINERS` fits. `text-h3` 22px, 0.8 of it.
 - `text-post-title` 32px: `Communities` fits.
 - A longer word in a heading fails `reflow.spec.ts`'s heading-word fit on
