@@ -60,15 +60,15 @@ const setUp = (host: HTMLElement): void => {
       style.getPropertyValue(token).trim();
     const required = {
       stalk: read('--color-hero-stalk'),
+      fill: read('--color-hero-fill'),
+      outline: read('--color-hero-outline'),
       background: read('--color-background'),
     };
     const missing = Object.entries(required)
       .filter(([, value]) => value.length === 0)
       .map(([name]) => name);
-    const fill = read('--color-hero-fill');
-    /* Ink cannot show on the dark ground, so the shadow follows the light-mode fill. */
-    const shadow = fill ? read('--color-block-ink') : '';
-    if (missing.length === 0) return { ...required, fill, shadow };
+    const shadow = read('--color-hero-shadow');
+    if (missing.length === 0) return { ...required, shadow };
     /* Draw nothing rather than black on black. */
     console.error(`Hero field not drawn: no color for ${missing.join(', ')}.`);
     return null;

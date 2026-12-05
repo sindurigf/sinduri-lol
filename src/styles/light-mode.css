@@ -20,6 +20,8 @@
     --dark-code-edge: var(--color-code-edge);
     --dark-code-fill: var(--color-code-fill);
     --dark-hero-stalk: var(--color-hero-stalk);
+    --dark-hero-fill: var(--color-hero-fill);
+    --dark-hero-outline: var(--color-hero-outline);
     --dark-block-gold: var(--color-block-gold);
     --dark-gold-muted: var(--color-gold-muted);
   }
@@ -40,6 +42,8 @@
     --color-code-fill: var(--color-block-light);
     --color-hero-stalk: var(--color-light-ink);
     --color-hero-fill: var(--color-block-cyan);
+    --color-hero-outline: var(--color-light-ink);
+    --color-hero-shadow: var(--color-block-ink);
     /* The mirror of dark mode's gold: every gold fill turns cyan, ink on it 9.36. */
     --color-gold: var(--color-block-cyan);
     --color-block-gold: var(--color-block-cyan);
@@ -110,7 +114,9 @@
     --color-code-edge: var(--dark-code-edge);
     --color-code-fill: var(--dark-code-fill);
     --color-hero-stalk: var(--dark-hero-stalk);
-    --color-hero-fill: initial;
+    --color-hero-fill: var(--dark-hero-fill);
+    --color-hero-outline: var(--dark-hero-outline);
+    --color-hero-shadow: initial;
     --color-gold: var(--dark-block-gold);
     --color-block-gold: var(--dark-block-gold);
     --color-gold-muted: var(--dark-gold-muted);
