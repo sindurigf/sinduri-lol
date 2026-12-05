@@ -96,8 +96,8 @@ export interface Stem {
  * brushes stems. `NEAR.near` is set in `layout` from the aspect factor.
  */
 export const BANDS = {
-  FAR: { count: 69, near: 4.2, far: 62, height: [0.6, 0.75], spread: 150 },
-  GRASS: { count: 198, near: 9, far: 62, height: [0.2, 0.52], spread: 105 },
+  FAR: { count: 44, near: 4.2, far: 62, height: [0.6, 0.75], spread: 150 },
+  GRASS: { count: 110, near: 9, far: 62, height: [0.2, 0.52], spread: 105 },
   MIDDLE: { count: 45, near: 2.6, far: 4.2, height: [0.58, 0.72], spread: 190 },
   HARE: { count: 63, near: 1.7, far: 2.9, height: [0.34, 0.6], spread: 190 },
   NEAR: { count: 8, near: 0, far: 1.7, height: [0.78, 0.6], spread: 0 },
@@ -281,7 +281,7 @@ export const BUD_START = 0.55;
 export const PHONE_MAX_WIDTH = 640;
 /** On a phone: share of stems sown, and stem height over the desktop's. */
 export const PHONE_FIELD = { sow: 0.62, lift: 1.4 } as const;
-export const BUD_SIZE = { min: 0.36, bySize: 2.3 } as const;
+export const BUD_SIZE = { min: 0.42, bySize: 2.7 } as const;
 
 /* Horizon grass: too small for buds. Reference units. */
 export const BUD_MIN_HEIGHT = 13;
