@@ -13,6 +13,7 @@ import {
   BUD_START,
   BUD_TIERS,
   FILL_OUTLINE,
+  HAIRLINE_OUTLINE,
   CLUMP_COUNT,
   CLUMP_SPREAD,
   HOP_BASE_SECONDS,
@@ -390,12 +391,13 @@ const fillBud = (
   ctx.globalAlpha = 1;
   ctx.fillStyle = palette.background;
   ctx.fill();
-  ctx.globalAlpha = palette.fill === palette.stalk ? 1 : alpha;
+  const ownColor = palette.fill === palette.stalk;
+  ctx.globalAlpha = ownColor ? 1 : alpha;
   ctx.fillStyle = palette.fill;
   ctx.fill();
   ctx.globalAlpha = 1;
   ctx.strokeStyle = palette.outline;
-  ctx.lineWidth = FILL_OUTLINE;
+  ctx.lineWidth = ownColor ? HAIRLINE_OUTLINE : FILL_OUTLINE;
   ctx.stroke();
 };
 

@@ -275,6 +275,8 @@ export const STALK_MIN_DEVICE_PX = 1.5;
 export const STALK_WIDTH_SHARE = 0.5;
 /** Line width in CSS pixels of the outline around a filled bud. */
 export const FILL_OUTLINE = 1;
+/** The same, around a bud in the stalk's color: a hairline, so the fill keeps the bud. */
+export const HAIRLINE_OUTLINE = 0.5;
 export const STEM_ALPHA = { base: 0.09, byScale: 0.5 } as const;
 export const BUD_ALPHA = { lift: 0.16, max: 0.82 } as const;
 /** Where the first bud sits, as a share of the stem from its root. */
