@@ -378,25 +378,20 @@ const strokeStalk = (
   ctx.stroke();
 };
 
-/* Only a light bud's fill fades with distance: the ground goes under it and its outline stays opaque. */
+/* Only a bud's fill fades with distance: the ground goes under it and its outline stays opaque. */
 const fillBud = (
   ctx: CanvasRenderingContext2D,
   palette: HeroPalette,
   alpha: number,
 ): void => {
   ctx.globalAlpha = 1;
-  if (!palette.fill) {
-    ctx.fillStyle = palette.stalk;
-    ctx.fill();
-    return;
-  }
   ctx.fillStyle = palette.background;
   ctx.fill();
   ctx.globalAlpha = alpha;
   ctx.fillStyle = palette.fill;
   ctx.fill();
   ctx.globalAlpha = 1;
-  ctx.strokeStyle = palette.stalk;
+  ctx.strokeStyle = palette.outline;
   ctx.lineWidth = FILL_OUTLINE;
   ctx.stroke();
 };

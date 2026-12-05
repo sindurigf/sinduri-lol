@@ -6,13 +6,15 @@
 
 /** Read from `--color-*` at runtime: check-tokens.mjs forbids raw hex here. */
 export interface HeroPalette {
-  /** `--color-hero-stalk`: the stalks and buds, or their outline over a fill. */
+  /** `--color-hero-stalk`. */
   readonly stalk: string;
-  /** `--color-hero-fill`, or empty. Set, the buds fill with it inside a stalk-colored outline. */
+  /** `--color-hero-fill`: the buds, inside an outline. */
   readonly fill: string;
+  /** `--color-hero-outline`. */
+  readonly outline: string;
   /** `--color-background`: under a bud's fill, so a faded bud hides the stalks behind it. */
   readonly background: string;
-  /** `--color-block-ink` with a hero fill, else empty: the rabbit's ground shadow. */
+  /** `--color-hero-shadow`, or empty: the rabbit's ground shadow. */
   readonly shadow: string;
 }
 

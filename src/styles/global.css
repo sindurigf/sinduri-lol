@@ -200,11 +200,13 @@
   --color-gold-link: #1e0d16;
 
   /*
-   * The homepage canvas: stalks and bud outlines, then the bud fill, on the
-   * page ground (15.28 and 11.99). Light mode sets ink stalks and cyan buds.
+   * The homepage canvas on the page ground: stalks and bud fill (11.99), bud
+   * outline (15.28). Light mode sets ink stalks and outlines, cyan buds and
+   * `hero-shadow`, the rabbit's ground shadow, which ink cannot show here.
    */
-  --color-hero-stalk: var(--color-text);
+  --color-hero-stalk: var(--color-block-gold);
   --color-hero-fill: var(--color-block-gold);
+  --color-hero-outline: var(--color-text);
 
   /*
    * Family name from @fontsource-variable/lexend: one wght axis file, latin

@@ -110,7 +110,7 @@ blur, uppercase headings, tilted marks.
 | `block-cyan`  | `#1FC8F0`    | Light-mode header slab; ink on it is 9.36         |
 | `button-text` | `ButtonText` | Forced colors only: bars on the button face       |
 | `cat-*`       | 2 fills      | About cat props; decoration, never a boundary     |
-| `hero-*`      | 2 values     | Homepage canvas stalk and bud fill; decoration    |
+| `hero-*`      | 4 values     | Homepage canvas stalk, bud and shadow; decoration |
 
 The gold-ground set is in [Gold surface](#gold-surface), light values in
 [Light mode](#light-mode).
@@ -221,7 +221,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `surface` #1A1A1A         | `background` #0B0B0B   | decoration | A surface; its edge sets it apart                         | n/a   | 1.13  | decoration |
 | `surface` #1A1A1A         | `gold` #FFC000         | non-text   | Chip fill on the hero slab                                | 3.0   | 10.60 | pass       |
 | `gold-btn-label` #FFFFFF  | `gold-text` #131313    | text       | Label on the dark button on gold                          | 7.0   | 18.58 | pass       |
-| `gold` #FFC000            | `background` #0B0B0B   | decoration | Object shadow; the canvas buds                            | n/a   | 11.99 | decoration |
+| `gold` #FFC000            | `background` #0B0B0B   | decoration | Object shadow; the canvas stalks                          | n/a   | 11.99 | decoration |
 | `cyan` #00DCFD            | `background` #0B0B0B   | decoration | Hovered card shadow                                       | n/a   | 11.86 | decoration |
 | `light-ground` #FFFFFF    | `background` #0B0B0B   | non-text   | About cat outline, baked into the drawings: its white rim | 3.0   | 19.68 | pass       |
 | `light-ground` #FFFFFF    | `surface` #1A1A1A      | non-text   | About cat outline on a card: its white rim                | 3.0   | 17.40 | pass       |
@@ -345,9 +345,9 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
   (9.36); `gold-muted` is `#131313`. The homepage hero stands on the page:
   both modes draw every stalk at full strength and half width, no thinner than
   0.55px or 1.5 device pixels (thinner antialiases under 7:1 on a 1x screen).
-  Dark mode draws `text` stalks (15.28) with gold buds (11.99); light mode
-  ink stalks (18.58) with cyan buds. The rabbit's ground shadow is ink, so
-  it shows in light mode only.
+  Dark mode draws gold stalks and buds (11.99) with a `text` bud outline
+  (15.28); light mode ink stalks and outlines (18.58) with cyan buds. The
+  rabbit's ground shadow is ink, so it shows in light mode only.
 - Hover on a cyan fill is `#131313` under `#E5E2E1`.
 - Gold text turns ink; a `.label.text-gold` and a slide label gain a cyan
   square before the word (`--label-mark`).
