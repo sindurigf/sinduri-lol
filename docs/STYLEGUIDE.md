@@ -838,12 +838,13 @@ how important the page is.
 
 | Tier  | `slab`   | Routes                                                                                                                                            | Ground     | Title                                                                                      | Aside             | Padding              |
 | ----- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------ | ----------------- | -------------------- |
-| Full  | `"full"` | `/about`, `/career`, `/contact`, `/blog`, `/credits`, `/brand`, `/talks`, `/accessibility`, `/privacy`, `/404`; `/contact/send`, `/blog/page/<n>` | gold       | `text-h1`; `text-reading-h1` on `/accessibility` and `/privacy`; `text-h2` on the last two | `.standfirst`     | `py-section`         |
+| Full  | `"full"` | `/about`, `/career`, `/contact`, `/blog`, `/credits`, `/brand`, `/talks`, `/accessibility`, `/privacy`, `/404`; `/contact/send`, `/blog/page/<n>` | gold       | `text-h1`; `text-reading-h1` on `/accessibility` and `/privacy`; `text-h2` on the last two | `.standfirst`     | `pt-head pb-section` |
 | Thin  | `"thin"` | `/contact/sent` and a post's own `.post-slab`                                                                                                     | gold       | `text-post-title`                                                                          | `text-standfirst` | `pt-head pb-section` |
 | Plain | `"none"` | category and tag listings                                                                                                                         | gold block | `text-h2`                                                                                  | `text-standfirst` | `pt-head pb-section` |
 
 - **Full:** the opening is a statement and the other half of the composition
   has content.
+- A full slab with a photo keeps `py-section`: the photo is centered in it.
 - **Thin:** one short line and no section headings after it. A 32px thin title
   over 28px panel headings is not a 0.8 step, so a page with panels is never
   thin. `/blog` is not thin: its featured title is `text-h2`.
