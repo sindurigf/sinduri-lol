@@ -378,7 +378,10 @@ const strokeStalk = (
   ctx.stroke();
 };
 
-/* Only a bud's fill fades with distance: the ground goes under it and its outline stays opaque. */
+/*
+ * A bud's fill fades with distance over the ground; its outline stays opaque.
+ * A bud in the stalk's color keeps full strength, as its stalk does.
+ */
 const fillBud = (
   ctx: CanvasRenderingContext2D,
   palette: HeroPalette,
@@ -387,7 +390,7 @@ const fillBud = (
   ctx.globalAlpha = 1;
   ctx.fillStyle = palette.background;
   ctx.fill();
-  ctx.globalAlpha = alpha;
+  ctx.globalAlpha = palette.fill === palette.stalk ? 1 : alpha;
   ctx.fillStyle = palette.fill;
   ctx.fill();
   ctx.globalAlpha = 1;
