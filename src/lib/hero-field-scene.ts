@@ -6,13 +6,15 @@
 
 /** Read from `--color-*` at runtime: check-tokens.mjs forbids raw hex here. */
 export interface HeroPalette {
-  /** `--color-hero-stalk`: the stalks and buds, or their outline over a fill. */
+  /** `--color-hero-stalk`. */
   readonly stalk: string;
-  /** `--color-hero-fill`, or empty. Set, the buds fill with it inside a stalk-colored outline. */
+  /** `--color-hero-fill`: the buds, inside an outline. */
   readonly fill: string;
+  /** `--color-hero-outline`. */
+  readonly outline: string;
   /** `--color-background`: under a bud's fill, so a faded bud hides the stalks behind it. */
   readonly background: string;
-  /** `--color-block-ink` with a hero fill, else empty: the rabbit's ground shadow. */
+  /** `--color-hero-shadow`, or empty: the rabbit's ground shadow. */
   readonly shadow: string;
 }
 
@@ -41,7 +43,7 @@ const WIDEST_DESKTOP_ASPECT = 3;
  */
 export const DENSITY_CAP = WIDEST_DESKTOP_ASPECT / REFERENCE_ASPECT;
 
-const HORIZON_RATIO = 250 / REFERENCE_HEIGHT;
+const HORIZON_RATIO = 340 / REFERENCE_HEIGHT;
 
 const GROUND_RATIO = 930 / REFERENCE_HEIGHT;
 
@@ -96,17 +98,17 @@ export interface Stem {
  * brushes stems. `NEAR.near` is set in `layout` from the aspect factor.
  */
 export const BANDS = {
-  FAR: { count: 69, near: 4.2, far: 62, height: [0.6, 0.75], spread: 150 },
-  GRASS: { count: 198, near: 9, far: 62, height: [0.2, 0.52], spread: 105 },
+  FAR: { count: 44, near: 4.2, far: 62, height: [0.6, 0.75], spread: 150 },
+  GRASS: { count: 110, near: 9, far: 62, height: [0.2, 0.52], spread: 105 },
   MIDDLE: { count: 45, near: 2.6, far: 4.2, height: [0.58, 0.72], spread: 190 },
   HARE: { count: 63, near: 1.7, far: 2.9, height: [0.34, 0.6], spread: 190 },
   NEAR: { count: 8, near: 0, far: 1.7, height: [0.78, 0.6], spread: 0 },
 } as const;
 
 /** Clump centers at the reference width. */
-export const CLUMP_COUNT = 16;
+export const CLUMP_COUNT = 24;
 /** Share of stems placed anywhere, not in a clump. */
-export const STRAY_ODDS = 0.4;
+export const STRAY_ODDS = 0.26;
 /** Reference units. */
 export const CLUMP_SPREAD = 140;
 /** The near band covers the left of the field only; reference units. */
@@ -266,11 +268,11 @@ export const BUD_TIERS = [
   { above: 42, count: 2, spacing: 0.19 },
 ] as const;
 
-export const STALK_WIDTH = { min: 0.55, bySize: 1.7 } as const;
+export const STALK_WIDTH = { min: 0.55, bySize: 3.1 } as const;
 /** Device pixels: thinner, a stalk antialiases under 7:1 on a 1x screen (measured). */
 export const STALK_MIN_DEVICE_PX = 1.5;
 /** Share of its traced width a stalk is drawn at, never under either minimum. */
-export const STALK_WIDTH_SHARE = 0.34;
+export const STALK_WIDTH_SHARE = 0.5;
 /** Line width in CSS pixels of the outline around a filled bud. */
 export const FILL_OUTLINE = 1;
 export const STEM_ALPHA = { base: 0.09, byScale: 0.5 } as const;
@@ -281,7 +283,7 @@ export const BUD_START = 0.55;
 export const PHONE_MAX_WIDTH = 640;
 /** On a phone: share of stems sown, and stem height over the desktop's. */
 export const PHONE_FIELD = { sow: 0.62, lift: 1.4 } as const;
-export const BUD_SIZE = { min: 0.34, bySize: 1.9 } as const;
+export const BUD_SIZE = { min: 0.55, bySize: 3.3 } as const;
 
 /* Horizon grass: too small for buds. Reference units. */
 export const BUD_MIN_HEIGHT = 13;

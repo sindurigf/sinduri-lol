@@ -110,7 +110,7 @@ blur, uppercase headings, tilted marks.
 | `block-cyan`  | `#1FC8F0`    | Light-mode header slab; ink on it is 9.36         |
 | `button-text` | `ButtonText` | Forced colors only: bars on the button face       |
 | `cat-*`       | 2 fills      | About cat props; decoration, never a boundary     |
-| `hero-*`      | 2 values     | Homepage canvas stalk and bud fill; decoration    |
+| `hero-*`      | 4 values     | Homepage canvas stalk, bud and shadow; decoration |
 
 The gold-ground set is in [Gold surface](#gold-surface), light values in
 [Light mode](#light-mode).
@@ -345,9 +345,9 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
   (9.36); `gold-muted` is `#131313`. The homepage hero stands on the page:
   both modes draw every stalk at full strength and half width, no thinner than
   0.55px or 1.5 device pixels (thinner antialiases under 7:1 on a 1x screen).
-  Gold stalks and buds in dark mode (11.99); in light mode
-  (`hero-fill`) ink stalks (18.58) with cyan buds, and the rabbit's ground
-  shadow, which ink cannot show on the dark ground.
+  Dark mode draws gold stalks and buds (11.99), the buds without an
+  outline; light mode ink stalks and outlines (18.58) with cyan buds. The
+  rabbit's ground shadow is ink, so it shows in light mode only.
 - Hover on a cyan fill is `#131313` under `#E5E2E1`.
 - Gold text turns ink; a `.label.text-gold` and a slide label gain a cyan
   square before the word (`--label-mark`).
