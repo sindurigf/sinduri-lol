@@ -345,8 +345,8 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
   (9.36); `gold-muted` is `#131313`. The homepage hero stands on the page:
   both modes draw every stalk at full strength and half width, no thinner than
   0.55px or 1.5 device pixels (thinner antialiases under 7:1 on a 1x screen).
-  Dark mode draws gold stalks and buds (11.99) with a `text` bud outline
-  (15.28); light mode ink stalks and outlines (18.58) with cyan buds. The
+  Dark mode draws gold stalks and buds (11.99), the buds without an
+  outline; light mode ink stalks and outlines (18.58) with cyan buds. The
   rabbit's ground shadow is ink, so it shows in light mode only.
 - Hover on a cyan fill is `#131313` under `#E5E2E1`.
 - Gold text turns ink; a `.label.text-gold` and a slide label gain a cyan

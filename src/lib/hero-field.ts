@@ -13,7 +13,6 @@ import {
   BUD_START,
   BUD_TIERS,
   FILL_OUTLINE,
-  HAIRLINE_OUTLINE,
   CLUMP_COUNT,
   CLUMP_SPREAD,
   HOP_BASE_SECONDS,
@@ -381,7 +380,8 @@ const strokeStalk = (
 
 /*
  * A bud's fill fades with distance over the ground; its outline stays opaque.
- * A bud in the stalk's color keeps full strength, as its stalk does.
+ * A bud in the stalk's color keeps full strength, as its stalk does. An outline
+ * in the fill's color is not drawn.
  */
 const fillBud = (
   ctx: CanvasRenderingContext2D,
@@ -396,8 +396,9 @@ const fillBud = (
   ctx.fillStyle = palette.fill;
   ctx.fill();
   ctx.globalAlpha = 1;
+  if (palette.outline === palette.fill) return;
   ctx.strokeStyle = palette.outline;
-  ctx.lineWidth = ownColor ? HAIRLINE_OUTLINE : FILL_OUTLINE;
+  ctx.lineWidth = FILL_OUTLINE;
   ctx.stroke();
 };
 

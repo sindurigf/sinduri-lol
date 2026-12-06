@@ -275,8 +275,6 @@ export const STALK_MIN_DEVICE_PX = 1.5;
 export const STALK_WIDTH_SHARE = 0.5;
 /** Line width in CSS pixels of the outline around a filled bud. */
 export const FILL_OUTLINE = 1;
-/** The same, around a bud in the stalk's color: a hairline, so the fill keeps the bud. */
-export const HAIRLINE_OUTLINE = 0.5;
 export const STEM_ALPHA = { base: 0.09, byScale: 0.5 } as const;
 export const BUD_ALPHA = { lift: 0.16, max: 0.82 } as const;
 /** Where the first bud sits, as a share of the stem from its root. */
@@ -285,7 +283,7 @@ export const BUD_START = 0.55;
 export const PHONE_MAX_WIDTH = 640;
 /** On a phone: share of stems sown, and stem height over the desktop's. */
 export const PHONE_FIELD = { sow: 0.62, lift: 1.4 } as const;
-export const BUD_SIZE = { min: 0.42, bySize: 2.7 } as const;
+export const BUD_SIZE = { min: 0.55, bySize: 3.3 } as const;
 
 /* Horizon grass: too small for buds. Reference units. */
 export const BUD_MIN_HEIGHT = 13;
