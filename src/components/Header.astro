@@ -13,6 +13,7 @@ import NavList from './NavList.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import TextSizeButton from './TextSizeButton.astro';
 import { isDeckPath } from '../lib/paths';
+import hareLaughs from '../scripts/hare-laughs.ts?worker&url';
 
 /* The rabbit's drawn height in px: `--logo-rabbit-height`, as scripts/make-logo.mjs prints it. */
 const RABBIT_HEIGHT = 64;
@@ -23,6 +24,9 @@ const currentPath = Astro.url.pathname;
 const sizeControls = !isDeckPath(currentPath);
 
 const current = (href: string) => ariaCurrent(currentPath, href);
+
+/* The hare laughs only on `/`, where home-logo.ts keeps a press from reloading. */
+const onHome = currentPath === HOME_HREF;
 ---
 
 {/* Before the header and outside it, so it scrolls away while the header sticks. Second in tab order, after the skip link. */}
@@ -58,6 +62,7 @@ const current = (href: string) => ariaCurrent(currentPath, href);
       href={HOME_HREF}
       aria-label={SITE_NAME}
       aria-current={current(HOME_HREF)}
+      data-on-demand={onHome ? hareLaughs : undefined}
       class="logo-link flex min-w-0 items-center gap-4 max-xs:gap-2 lg:justify-self-start"
     >
       <span class="logo-tile relative flex h-12 w-12 rotate-3 items-center justify-center rounded-nav bg-block-gold">
@@ -194,5 +199,4 @@ const current = (href: string) => ariaCurrent(currentPath, href);
 <script>
   import '../scripts/mobile-menu';
   import '../scripts/header-compact';
-  import '../scripts/hare-laughs';
 </script>
