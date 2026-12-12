@@ -14,3 +14,5 @@ link?.addEventListener('click', (event) => {
   event.preventDefault();
   scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'auto' });
 });
+
+export {};
