@@ -55,6 +55,8 @@ import {
   ROUTE_SEED,
   SPEED_LIMIT_RATIO,
   SIT,
+  SPOT_HOP,
+  SPOT_RING,
   SPRING,
   STALK_MIN_DEVICE_PX,
   STALK_WIDTH,
@@ -108,6 +110,19 @@ interface FieldState {
   /* Blurred hare shadows by air step, for the scene and pixel ratio they were drawn at. */
   shadows: Map<number, ShadowSprite>;
   shadowRatio: number;
+  /* A hop to a pressed spot; once landed the rabbit stays there instead of following the route. */
+  spot: SpotHop | null;
+}
+
+interface SpotHop {
+  readonly x0: number;
+  readonly x1: number;
+  readonly start: number;
+  readonly duration: number;
+  readonly hop: number;
+  readonly facing: 1 | -1;
+  /** Start of the ring's fade; `-Infinity` draws none. */
+  readonly ring: number;
 }
 
 interface ShadowSprite {
@@ -118,6 +133,21 @@ interface ShadowSprite {
 }
 
 const STILL: RoutePoint = { x: 0, cycle: 0, sit: 0, hop: 0 };
+
+/* Fully sat, so the parked rabbit sits and glances up as on a rest. */
+const PARKED_SIT = 1;
+
+const spotPoint = (spot: SpotHop, seconds: number): RoutePoint => {
+  const f = (seconds - spot.start) / spot.duration;
+  if (!(f < 1)) return { x: spot.x1, cycle: 0, sit: PARKED_SIT, hop: 0 };
+  const cycle = Math.max(0, f);
+  return {
+    x: spot.x0 + (spot.x1 - spot.x0) * cycle,
+    cycle,
+    sit: 0,
+    hop: spot.hop,
+  };
+};
 
 const groundAt = (scene: Scene, z: number): number =>
   scene.horizon + scene.projection / z;
@@ -605,12 +635,69 @@ const drawHareShadow = (
   ctx.globalAlpha = 1;
 };
 
+const pointAt = (state: FieldState, seconds: number): RoutePoint =>
+  state.spot
+    ? spotPoint(state.spot, seconds)
+    : routePoint(state.route, seconds);
+
 const routeAt = (state: FieldState, seconds: number): RoutePoint => {
   if (seconds !== state.cachedAt) {
     state.cachedAt = seconds;
-    state.cached = routePoint(state.route, seconds);
+    state.cached = pointAt(state, seconds);
   }
   return state.cached;
+};
+
+const hopTo = (
+  state: FieldState,
+  x: number,
+  seconds: number,
+  animate: boolean,
+): void => {
+  const from = routeAt(state, seconds).x;
+  const { world } = state.scene;
+  const distance = Math.abs(x - from);
+  const previous = state.spot?.facing ?? 1;
+  state.spot = {
+    x0: animate ? from : x,
+    x1: x,
+    start: animate ? seconds : -Infinity,
+    duration: SPOT_HOP.seconds,
+    hop: Math.min(
+      SPOT_HOP.maxHeight * world,
+      Math.max(SPOT_HOP.minHeight * world, distance * SPOT_HOP.heightShare),
+    ),
+    facing: x === from ? previous : x > from ? 1 : -1,
+    ring: animate ? seconds : -Infinity,
+  };
+  state.cachedAt = Number.NaN;
+};
+
+const drawSpotRing = (
+  ctx: CanvasRenderingContext2D,
+  palette: HeroPalette,
+  { spot, scene }: FieldState,
+  seconds: number,
+): void => {
+  if (!spot) return;
+  const f = (seconds - spot.ring) / SPOT_RING.seconds;
+  if (!(f >= 0 && f < 1)) return;
+  const grow = 1 + f * SPOT_RING.grow;
+  ctx.globalAlpha = 1 - f;
+  ctx.strokeStyle = palette.stalk;
+  ctx.lineWidth = SPOT_RING.width;
+  ctx.beginPath();
+  ctx.ellipse(
+    spot.x1,
+    scene.hareRoot,
+    SPOT_RING.rx * scene.hareScale * grow,
+    SPOT_RING.ry * scene.hareScale * grow,
+    0,
+    0,
+    Math.PI * 2,
+  );
+  ctx.stroke();
+  ctx.globalAlpha = 1;
 };
 
 const paintWhere = (
@@ -646,11 +733,11 @@ const stepSprings = (
   seconds: number,
   delta: number,
 ): void => {
-  const { scene, stems, route } = state;
+  const { scene, stems } = state;
   const here = routeAt(state, seconds);
   /* By difference, so a rest reads as zero; the guard drops the edge wrap. */
   let speed =
-    (here.x - routePoint(route, seconds - SPEED_SAMPLE_SECONDS).x) /
+    (here.x - pointAt(state, seconds - SPEED_SAMPLE_SECONDS).x) /
     SPEED_SAMPLE_SECONDS;
   if (Math.abs(speed) > SPEED_LIMIT_RATIO * scene.projection) speed = 0;
   const limit = LEAN_LIMIT_RATIO * scene.projection;
@@ -714,6 +801,8 @@ const drawMid = (
   const air = rabbitAir(here);
   const { hareRoot, hareScale } = state.scene;
 
+  drawSpotRing(ctx, palette, state, seconds);
+
   if (atlas) {
     if (palette.shadow) drawHareShadow(ctx, palette, state, here.x, air);
     const sheet = atlasAt(atlas, atlasDensity(hareScale, ctx.getTransform().a));
@@ -726,6 +815,7 @@ const drawMid = (
       rabbitPose(here, seconds),
       air * here.hop,
       sheet.density,
+      state.spot?.facing ?? 1,
     );
   }
 
@@ -752,10 +842,15 @@ export const createHeroField = (
     cached: STILL,
     shadows: new Map(),
     shadowRatio: 0,
+    spot: null,
   };
 
   return {
     layout(width: number, height: number): void {
+      const stretch = Math.max(1, width) / state.scene.boxWidth;
+      const { spot } = state;
+      if (spot)
+        state.spot = { ...spot, x0: spot.x0 * stretch, x1: spot.x1 * stretch };
       state.scene = sceneFor(width, height);
       state.stems = buildStems(state.scene);
       state.route = buildRoute(state.scene);
@@ -765,6 +860,7 @@ export const createHeroField = (
     step: (seconds, delta) => stepSprings(state, seconds, delta),
     back: (ctx, seconds) => drawBack(ctx, palette, state, seconds),
     mid: (ctx, seconds) => drawMid(ctx, palette, atlas, state, seconds),
+    hopTo: (x, seconds, animate) => hopTo(state, x, seconds, animate),
     nearBlur: () => NEAR_BLUR * state.scene.world,
     near: (ctx, seconds) =>
       paintWhere(ctx, palette, state, seconds, (z) => z < FRONT_DEPTH),
