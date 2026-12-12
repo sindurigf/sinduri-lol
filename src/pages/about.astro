@@ -25,7 +25,6 @@ import johannCeremony from '../assets/photos/johann-ceremony.jpg';
 import ceremonyHands from '../assets/photos/ceremony-hands.jpg';
 import johannLights from '../assets/photos/johann-lights.jpg';
 import keralaSand from '../assets/photos/kerala-sand.jpg';
-import starTrek from '../assets/photos/sinduri-star-trek.jpg';
 import minerva from '../assets/photos/minerva.jpg';
 import hela from '../assets/photos/hela.jpg';
 import rudra from '../assets/photos/rudra.jpg';
@@ -51,16 +50,13 @@ import {
   photographerHref,
   type Photographer,
 } from '../lib/credits';
-import { DENSITIES, WIDTHS } from '../lib/image-densities';
+import { WIDTHS } from '../lib/image-densities';
 import { JOURNEY_POST_HREF } from '../lib/paths';
 
 /*
  * Editorial copy: add no line the maintainer has not approved, and write out
  * contractions ("I am", "it is"). Jump links repeat the headings verbatim.
  */
-
-/* Matches `size-14`. */
-const THUMB_SIZE = 56;
 
 /* Both `edge-block` edges of `PHOTO`. */
 const PHOTO_BORDERS = '8px';
@@ -430,20 +426,10 @@ const catInfo: CatInfo[] = await Promise.all(
           </div>
           <div class="py-6">
             <dt class="label text-gold">Fandoms</dt>
-            <dd class="mt-4 flex items-start justify-between gap-4">
+            <dd class="mt-4">
               <span class="card-title block text-pretty">
                 One Piece, Star Trek, Star Wars
               </span>
-              <Picture
-                {...PHOTO_FORMATS}
-                src={starTrek}
-                alt="Sinduri in a Star Trek uniform."
-                width={THUMB_SIZE}
-                height={THUMB_SIZE}
-                densities={DENSITIES}
-                class="size-14 rounded-nav edge-block border-border object-cover"
-                pictureAttributes={{ class: 'shrink-0' }}
-              />
             </dd>
           </div>
           <div class="py-6">

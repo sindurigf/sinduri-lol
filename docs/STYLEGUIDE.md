@@ -1547,8 +1547,7 @@ shows no alt text. Enforced by `tests/replaced-elements.spec.ts` and
 
 ### The frame
 
-- Every photo but the Fandoms thumbnail on `/about`, a fixed 56px square
-  (`size-14`), sits in an `.aspect-frame` and fills it (`absolute inset-0
+- Every photo sits in an `.aspect-frame` and fills it (`absolute inset-0
 size-full object-cover`). Never put `aspect-ratio` on the image: WebKit
   drops it, and the ratio from `width` and `height`, when the image fails.
 - A designed ratio is a class on the frame, only where every file already has
