@@ -1443,7 +1443,8 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   Without JavaScript the hero shows that still frame as a WebP
   (`npm run hero-still` after a change to the field).
 - A click or tap in the hero field marks the spot with a fading ring in
-  `--color-hero-stalk`, and the rabbit hops there in one arc (1.1s) and sits.
+  `--color-hero-stalk`, and the rabbit hops there in low steps along the ground
+  (0.5s each, crouching on every landing) and sits, never leaving the field.
   Paused or under reduced motion it is placed there at once, with no ring. The
   field keeps `pointer-events: none`; `.hero-window` listens and skips presses
   on links and buttons. Pointer only: decoration, so no keyboard control.

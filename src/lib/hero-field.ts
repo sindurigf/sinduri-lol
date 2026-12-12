@@ -118,7 +118,9 @@ interface SpotHop {
   readonly x0: number;
   readonly x1: number;
   readonly start: number;
+  /** Seconds per hop. */
   readonly duration: number;
+  readonly hops: number;
   readonly hop: number;
   readonly facing: 1 | -1;
   /** Start of the ring's fade; `-Infinity` draws none. */
@@ -138,12 +140,13 @@ const STILL: RoutePoint = { x: 0, cycle: 0, sit: 0, hop: 0 };
 const PARKED_SIT = 1;
 
 const spotPoint = (spot: SpotHop, seconds: number): RoutePoint => {
-  const f = (seconds - spot.start) / spot.duration;
+  const f = (seconds - spot.start) / (spot.duration * spot.hops);
   if (!(f < 1)) return { x: spot.x1, cycle: 0, sit: PARKED_SIT, hop: 0 };
-  const cycle = Math.max(0, f);
+  const progress = Math.max(0, f) * spot.hops;
+  const done = Math.min(spot.hops - 1, Math.floor(progress));
   return {
-    x: spot.x0 + (spot.x1 - spot.x0) * cycle,
-    cycle,
+    x: spot.x0 + (spot.x1 - spot.x0) * Math.max(0, f),
+    cycle: progress - done,
     sit: 0,
     hop: spot.hop,
   };
@@ -654,8 +657,13 @@ const hopTo = (
   seconds: number,
   animate: boolean,
 ): void => {
-  const from = routeAt(state, seconds).x;
-  const { world } = state.scene;
+  const { world, boxWidth, hareRoot, hareScale } = state.scene;
+  const edge = Math.min(boxWidth / 2, SPOT_HOP.halfWidth * hareScale);
+  const from = Math.min(
+    boxWidth - edge,
+    Math.max(edge, routeAt(state, seconds).x),
+  );
+  x = Math.min(boxWidth - edge, Math.max(edge, x));
   const distance = Math.abs(x - from);
   const previous = state.spot?.facing ?? 1;
   state.spot = {
@@ -663,9 +671,10 @@ const hopTo = (
     x1: x,
     start: animate ? seconds : -Infinity,
     duration: SPOT_HOP.seconds,
-    hop: Math.min(
-      SPOT_HOP.maxHeight * world,
-      Math.max(SPOT_HOP.minHeight * world, distance * SPOT_HOP.heightShare),
+    hops: Math.max(1, Math.ceil(distance / (SPOT_HOP.step * world))),
+    hop: Math.max(
+      0,
+      Math.min(SPOT_HOP.height * world, hareRoot / hareScale - SPOT_HOP.body),
     ),
     facing: x === from ? previous : x > from ? 1 : -1,
     ring: animate ? seconds : -Infinity,

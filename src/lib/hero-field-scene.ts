@@ -290,12 +290,17 @@ export const BUD_SIZE = { min: 0.55, bySize: 3.3 } as const;
 /* Horizon grass: too small for buds. Reference units. */
 export const BUD_MIN_HEIGHT = 13;
 
-/** A hop to a pressed spot: one arc, its height a share of the distance, within reference units. */
+/*
+ * Hops to a pressed spot: low, rabbit-sized steps along the ground. `step` and
+ * `height` in reference units, `seconds` per hop; `body` and `halfWidth` are
+ * the rabbit's size in drawing units, which keep every frame inside the box.
+ */
 export const SPOT_HOP = {
-  seconds: 1.1,
-  heightShare: 0.35,
-  minHeight: 40,
-  maxHeight: 160,
+  step: 110,
+  height: 26,
+  seconds: 0.5,
+  body: 95,
+  halfWidth: 32,
 } as const;
 
 /** The ring on a pressed spot: seconds shown, radii in drawing units, growth share, CSS pixel line. */
