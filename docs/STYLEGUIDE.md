@@ -1461,7 +1461,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   then plays on at random. The list leaves out moves that cannot fit the
   band's width.
 - A theme pick sends a copy of the logo rabbit onto the theme button and back
-  (`src/scripts/theme-hop.ts`, about two seconds). The theme changes first;
+  (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two seconds). The theme changes first;
   the copy is `aria-hidden`, takes no pointer, and never starts under reduced
   motion (`tests/theme-hop.spec.ts`).
 - A talk in full screen (`src/components/DeckBar.astro`,

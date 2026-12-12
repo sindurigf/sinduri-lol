@@ -69,9 +69,10 @@ const hop = async (button: HTMLElement): Promise<void> => {
   }
 };
 
-/* A pick in any theme menu; the hop lands on the button that opened it. */
-document.querySelectorAll<HTMLElement>('.theme-menu').forEach((menu) => {
-  menu.addEventListener('change', () => {
+/* src/scripts/on-demand.ts loads this file on the first click in a theme fieldset, then dispatches on-demand on every click; the hop lands on the button that opened the menu. */
+document.querySelectorAll('.theme-menu fieldset').forEach((fieldset) => {
+  fieldset.addEventListener('on-demand', () => {
+    const menu = fieldset.closest('.theme-menu')!;
     const button = [
       ...document.querySelectorAll<HTMLElement>(
         `.theme-switch[popovertarget="${menu.id}"]`,

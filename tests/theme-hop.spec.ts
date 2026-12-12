@@ -1,6 +1,6 @@
 import { expect, test, type Page } from './test';
 
-/** The hop on a theme pick (src/scripts/theme-hop.ts): decoration only. */
+/** The hop on a theme pick (src/scripts/theme-hop-run.ts): decoration only. */
 const ROUTE = '/';
 const DESKTOP = { width: 1280, height: 800 };
 
