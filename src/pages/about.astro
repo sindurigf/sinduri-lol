@@ -269,7 +269,7 @@ const catInfo: CatInfo[] = await Promise.all(
     </p>
 
     <nav aria-label="On This Page" class="mt-8">
-      <ul role="list" class="flex flex-wrap gap-6">
+      <ul role="list" class="flex flex-wrap gap-3 lg:gap-6">
         {SECTIONS.map((section) => (
           <li>
             <a href={`#${section.id}`} class="chip">
@@ -289,34 +289,33 @@ const catInfo: CatInfo[] = await Promise.all(
   </PageHero>
 
   <Section id={SECTIONS[0].id} headless>
-    <div class="lepus-row flex flex-wrap items-center gap-8 lg:gap-12">
-      <span class="lepus-tile relative block shrink-0 rotate-3 rounded-nav border-fill-edge bg-block-gold shadow-hard-bunny-8 lg:shadow-hard-bunny-12">
-        <ModeArt
-          dark={lepusRabbit}
-          light={lepusRabbitLight}
-          alt=""
-          width={lepusRabbit.width}
-          height={lepusRabbit.height}
-          loading="lazy"
-          decoding="async"
-          class="lepus-rabbit"
-        />
-      </span>
-      <div class="min-w-0">
-        <h2 id="lepus-ridet-heading" class="text-h2 text-text">
-          {/* &nbsp;: an ordinary space beside `.sr-only` collapses and Chromium copies "WHYLEPUS RIDET". */}
-          <span class="sr-only">Why&nbsp;</span>
-          <span lang="la">Lepus Ridet</span>
-        </h2>
-        <p class="mt-3 text-body text-text text-pretty">
-          Latin for &ldquo;the hare laughs&rdquo;
-        </p>
-      </div>
-    </div>
-
-    <div class="cat-perch mt-head">
+    <div class="cat-perch">
       <div class="cat-spot" id="cat-spot-minerva"></div>
       <div class="card card-ground">
+        <div class="lepus-row mb-8 flex flex-wrap items-center gap-8 lg:gap-12">
+          <span class="lepus-tile relative block shrink-0 rotate-3 rounded-nav border-fill-edge bg-block-gold shadow-hard-bunny-8 lg:shadow-hard-bunny-12">
+            <ModeArt
+              dark={lepusRabbit}
+              light={lepusRabbitLight}
+              alt=""
+              width={lepusRabbit.width}
+              height={lepusRabbit.height}
+              loading="lazy"
+              decoding="async"
+              class="lepus-rabbit"
+            />
+          </span>
+          <div class="min-w-0">
+            <h2 id="lepus-ridet-heading" class="text-h2 text-text">
+              {/* &nbsp;: an ordinary space beside `.sr-only` collapses and Chromium copies "WHYLEPUS RIDET". */}
+              <span class="sr-only">Why&nbsp;</span>
+              <span lang="la">Lepus Ridet</span>
+            </h2>
+            <p class="mt-3 text-body text-text text-pretty">
+              Latin for &ldquo;the hare laughs&rdquo;
+            </p>
+          </div>
+        </div>
         <p class="mb-paragraph max-w-2xl text-lead font-black text-text text-pretty">
           My pet name is Bunny. My uncle started it: in a Telugu children’s
           poem, Bunny means a doll.
