@@ -9,6 +9,8 @@ const PRESS_MS = 260;
 /* px above the straight line between tile and button at the top of the arc. */
 const ARC_HEIGHT = 110;
 const TILT_DEG = 15;
+/* px kept between the top of the arc and the top of the window, so the rabbit stays on screen. */
+const TOP_EDGE = 8;
 /* px the rabbit sinks onto the button, and the button into its throw. */
 const PRESS_DEPTH = 4;
 
@@ -34,7 +36,8 @@ const hop = async (button: HTMLElement): Promise<void> => {
 
   const dx = to.left + to.width / 2 - (from.left + from.width / 2);
   const dy = to.top - from.bottom + PRESS_DEPTH;
-  const peak = `${dx / 2}px ${Math.min(dy, 0) - ARC_HEIGHT}px`;
+  const rise = Math.max(Math.min(dy, 0) - ARC_HEIGHT, TOP_EDGE - from.top);
+  const peak = `${dx / 2}px ${rise}px`;
   const landed = `${dx}px ${dy}px`;
   try {
     await copy.animate(
