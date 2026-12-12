@@ -1464,6 +1464,11 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   sleeping cat first, and trots the cat to room if the move needs it; the cat
   then plays on at random. The list leaves out moves that cannot fit the
   band's width.
+- On a post, the footer rabbit (`src/scripts/post-end-rabbit.ts`) waits
+  below its feet line until the name band is 60% on screen, then pops up
+  (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
+  under reduced motion it stands where it always does; Let It Fall puts it
+  back at once.
 - A talk in full screen (`src/components/DeckBar.astro`,
   `src/styles/components/slides.css`) shows one slide, arrows named Previous
   and Next with the count at the foot, and ✕ named Exit Full Screen in the
