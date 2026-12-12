@@ -1435,6 +1435,11 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - Controls lift off their shadow under a hovering pointer and press into it at
   once ([Control states](#control-states)); no movement under reduced motion.
 - No marquee.
+- The hare laughs (`src/scripts/hare-laughs.ts`): three presses on the logo
+  within a second on `/` wobble the tile (1s) and show a "HA HA HA" bubble
+  above it (2s, `aria-hidden`, no pointer). On `/` a plain press scrolls to the
+  top instead of reloading; elsewhere the logo navigates as usual. Under
+  reduced motion the bubble shows and the tile holds still.
 - Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/hero-field.ts`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
