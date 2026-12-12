@@ -1460,6 +1460,13 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   sleeping cat first, and trots the cat to room if the move needs it; the cat
   then plays on at random. The list leaves out moves that cannot fit the
   band's width.
+- Typing "bunny" outside a form field, with no modifier key, sends three
+  copies of the logo rabbit hopping along the window's bottom edge and off
+  the far side (`src/scripts/bunny-word-run.ts`, loaded on the first word,
+  about 2.6 seconds). They are `aria-hidden`, take no pointer and never stop
+  on text. Keyboard Surprises in the Theme menu turns the word off (SC 2.1.4),
+  remembered in local storage; under reduced motion nothing starts
+  (`tests/bunny-word.spec.ts`).
 - On a post, the footer rabbit (`src/scripts/post-end-rabbit.ts`) waits
   below its feet line until the name band is 60% on screen, then pops up
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or

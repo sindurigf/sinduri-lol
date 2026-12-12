@@ -46,6 +46,15 @@
     background-clip: border-box;
   }
 
+  /* The rabbits that hop along the window's bottom edge (src/scripts/bunny-word-run.ts). */
+  .bunny-word {
+    @apply pointer-events-none fixed bottom-0 z-50;
+
+    width: auto;
+    max-width: none;
+    transform-origin: 50% 100%;
+  }
+
   /* The rabbit jumps the tile's top-right corner, so it overflows the tile and moves with it. */
   .logo-tile .logo-rabbit {
     position: absolute;
