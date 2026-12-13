@@ -3,6 +3,7 @@ import { THEME_CHOICES } from '../lib/theme';
 import TextSizeGroup from './TextSizeGroup.astro';
 import themeHop from '../scripts/theme-hop-run.ts?worker&url';
 import { isDeckPath } from '../lib/paths';
+import bunnyWord from '../scripts/bunny-word-run.ts?worker&url';
 
 interface Props {
   /** The popover's id and the radios' name: unique per page. */
@@ -69,6 +70,11 @@ const { id = 'theme-menu', textSize = false } = Astro.props;
       </label>
     ))}
   </fieldset>
+  {/* Typing "bunny" sends rabbits; this turns that character key shortcut off (SC 2.1.4). */}
+  <label class="theme-option keyboard-surprises">
+    <input type="checkbox" checked data-bunny-word={bunnyWord} />
+    Keyboard Surprises
+  </label>
   {textSize && (
     <TextSizeGroup idPrefix="popover-text-size" class="popover-text-size" />
   )}
@@ -76,4 +82,5 @@ const { id = 'theme-menu', textSize = false } = Astro.props;
 
 <script>
   import '../scripts/theme-switch';
+  import '../scripts/bunny-word';
 </script>

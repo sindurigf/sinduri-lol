@@ -1474,6 +1474,13 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two seconds). The theme changes first;
   the copy is `aria-hidden`, takes no pointer, and never starts under reduced
   motion (`tests/theme-hop.spec.ts`).
+- Typing "bunny" outside a form field, with no modifier key, sends three
+  copies of the logo rabbit hopping along the window's bottom edge and off
+  the far side (`src/scripts/bunny-word-run.ts`, loaded on the first word,
+  about 2.6 seconds). They are `aria-hidden`, take no pointer and never stop
+  on text. Keyboard Surprises in the Theme menu turns the word off (SC 2.1.4),
+  remembered in local storage; under reduced motion nothing starts
+  (`tests/bunny-word.spec.ts`).
 - On a post, the footer rabbit (`src/scripts/post-end-rabbit.ts`) waits
   below its feet line until the name band is 60% on screen, then pops up
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or

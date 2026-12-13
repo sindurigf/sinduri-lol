@@ -396,7 +396,7 @@ test.describe('The reading tab: Drink Me, Eat Me and Just Right', () => {
     await expect(menu).toBeHidden();
     await theme.click();
     /* The menu's toggle event moves focus to the chosen radio; wait for it, or it lands after the Tab. */
-    await expect(menu.locator('input:checked')).toBeFocused();
+    await expect(menu.locator('input[type="radio"]:checked')).toBeFocused();
     await menu.getByRole('button', { name: /^Just Right/ }).focus();
     await page.keyboard.press('Tab');
     await expect(menu).toBeHidden();

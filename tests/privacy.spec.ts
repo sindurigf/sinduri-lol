@@ -20,7 +20,7 @@ const PRIVACY_PAGE = '/privacy';
 /** The page's `<strong>` labels, lower-cased, without the trailing full stop. */
 const CLAIMS = [
   'no cookies',
-  'two browser settings',
+  'three browser settings',
   'nothing loaded from other websites',
 ];
 
@@ -42,12 +42,13 @@ const TRACKER = join(
 
 const ownHost = (): string => new URL(configuredSite()).host;
 
-// The two writes /privacy discloses: the color choice (BaseLayout.astro reads it, theme-switch.ts writes it) and the text size (BaseLayout.astro reads it, text-size.ts writes it).
+// The three writes /privacy discloses: the color choice (BaseLayout.astro reads it, theme-switch.ts writes it), the text size (BaseLayout.astro reads it, text-size.ts writes it) and Keyboard Surprises (bunny-word.ts).
 const DISCLOSED_STORAGE = {
   files: [
     join('src', 'layouts', 'BaseLayout.astro'),
     join('src', 'scripts', 'theme-switch.ts'),
     join('src', 'scripts', 'text-size.ts'),
+    join('src', 'scripts', 'bunny-word.ts'),
   ],
   api: 'localStorage',
 };
