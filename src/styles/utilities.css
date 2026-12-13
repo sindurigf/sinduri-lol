@@ -72,7 +72,7 @@
     }
   }
 
-  /* The logo rabbit's copy on its hop to the theme button (src/scripts/theme-hop.ts). */
+  /* The logo rabbit's copy on its hop to the theme pull cord (src/scripts/theme-hop-run.ts). */
   .theme-hop {
     @apply pointer-events-none fixed z-50;
 
