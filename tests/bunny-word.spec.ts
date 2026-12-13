@@ -6,7 +6,7 @@ import { BUNNY_WORD } from '../src/lib/bunny-word';
 const ROUTE = '/';
 const FORM_ROUTE = '/contact';
 const SWITCH_NAME = 'Keyboard Surprises';
-/* ms: longer than the rabbits' run, so a run that started would have shown. */
+/* ms: long enough for the on-demand script to load and start a run. */
 const SETTLE_MS = 600;
 
 const openMenu = async (page: Page) => {
@@ -54,7 +54,7 @@ test.describe('keyboard surprises', () => {
     ).not.toBeChecked();
   });
 
-  test('typing bunny sends rabbits hidden from assistive technology that take no pointer', async ({
+  test('typing bunny sends a rabbit and block hidden from assistive technology that take no pointer', async ({
     page,
   }) => {
     await page.goto(ROUTE);
@@ -66,8 +66,8 @@ test.describe('keyboard surprises', () => {
     }
     await expect(
       rabbits(page),
-      'The rabbits must leave once the run ends.',
-    ).toHaveCount(0, { timeout: 5_000 });
+      'Every piece must leave once the gag ends.',
+    ).toHaveCount(0, { timeout: 6_000 });
   });
 
   test('with the switch off, typing bunny sends nothing', async ({ page }) => {

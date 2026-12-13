@@ -55,7 +55,7 @@ import {
   ROUTE_SEED,
   SPEED_LIMIT_RATIO,
   SIT,
-  SPOT_HOP,
+  SPOT_COPTER,
   SPOT_RING,
   SPRING,
   STALK_MIN_DEVICE_PX,
@@ -110,16 +110,14 @@ interface FieldState {
   /* Blurred hare shadows by air step, for the scene and pixel ratio they were drawn at. */
   shadows: Map<number, ShadowSprite>;
   shadowRatio: number;
-  /* A hop to a pressed spot; once landed the rabbit stays there instead of following the route. */
-  spot: SpotHop | null;
+  /* A flight to a pressed spot; once landed the rabbit stays there instead of following the route. */
+  spot: SpotFlight | null;
 }
 
-interface SpotHop {
+interface SpotFlight {
   readonly x0: number;
   readonly x1: number;
   readonly start: number;
-  readonly duration: number;
-  readonly hop: number;
   readonly facing: 1 | -1;
   /** Start of the ring's fade; `-Infinity` draws none. */
   readonly ring: number;
@@ -137,17 +135,56 @@ const STILL: RoutePoint = { x: 0, cycle: 0, sit: 0, hop: 0 };
 /* Fully sat, so the parked rabbit sits and glances up as on a rest. */
 const PARKED_SIT = 1;
 
-const spotPoint = (spot: SpotHop, seconds: number): RoutePoint => {
-  const f = (seconds - spot.start) / spot.duration;
-  if (!(f < 1)) return { x: spot.x1, cycle: 0, sit: PARKED_SIT, hop: 0 };
-  const cycle = Math.max(0, f);
+interface Copter {
+  readonly x: number;
+  /** 0 on the ground, 1 at full lift. */
+  readonly air: number;
+  /** -1 to 1, scaled by `SPOT_COPTER.bob`. */
+  readonly bob: number;
+  /** Radians, positive leaning right. */
+  readonly tilt: number;
+  /** 0 upright, 1 fully squashed. */
+  readonly squash: number;
+  readonly spinning: boolean;
+}
+
+const smooth = (from: number, to: number, f: number): number => {
+  const t = Math.min(1, Math.max(0, (f - from) / (to - from)));
+  return t * t * (3 - 2 * t);
+};
+
+/* Up, nose-forward across, level hover with a bob, straight down. */
+const copterAt = (spot: SpotFlight, seconds: number): Copter => {
+  const f = (seconds - spot.start) / SPOT_COPTER.seconds;
+  const { spinUp, rise, cross, hover, descend, bank } = SPOT_COPTER;
+  if (!(f >= 0 && f < 1))
+    return { x: spot.x1, air: 0, bob: 0, tilt: 0, squash: 0, spinning: false };
+  const air = smooth(spinUp, rise, f) * (1 - smooth(hover, descend, f));
+  const hovering = f >= cross && f < hover;
+  const bob = hovering
+    ? Math.sin(
+        (f - cross) * SPOT_COPTER.seconds * SPOT_COPTER.bobRate * Math.PI * 2,
+      )
+    : 0;
   return {
-    x: spot.x0 + (spot.x1 - spot.x0) * cycle,
-    cycle,
-    sit: 0,
-    hop: spot.hop,
+    x: spot.x0 + (spot.x1 - spot.x0) * smooth(rise, cross, f),
+    air,
+    bob,
+    tilt:
+      spot.facing *
+      SPOT_COPTER.tilt *
+      (smooth(rise, rise + bank, f) - smooth(cross - bank, cross, f)),
+    squash: f < descend ? 0 : Math.sin(smooth(descend, 1, f) * Math.PI),
+    spinning: f < descend,
   };
 };
+
+const spotPoint = (spot: SpotFlight, seconds: number): RoutePoint => ({
+  x: copterAt(spot, seconds).x,
+  cycle: 0,
+  sit: PARKED_SIT,
+  hop: 0,
+});
 
 const groundAt = (scene: Scene, z: number): number =>
   scene.horizon + scene.projection / z;
@@ -648,6 +685,68 @@ const routeAt = (state: FieldState, seconds: number): RoutePoint => {
   return state.cached;
 };
 
+/* Drawing units, capped so the ears and blade stay below the canvas top. */
+const copterLift = ({ hareRoot, hareScale }: Scene): number =>
+  Math.max(
+    0,
+    Math.min(SPOT_COPTER.lift, hareRoot / hareScale - SPOT_COPTER.headroom),
+  );
+
+/* A faint disc for the blur, and one blade foreshortened by its turn. */
+const drawBlade = (
+  ctx: CanvasRenderingContext2D,
+  palette: HeroPalette,
+  seconds: number,
+): void => {
+  const { bladeY, bladeHalf, bladeWidth, blurAlpha, spin } = SPOT_COPTER;
+  const reach = Math.abs(bladeHalf * Math.cos(seconds * spin * Math.PI * 2));
+  ctx.fillStyle = palette.blade;
+  ctx.globalAlpha = blurAlpha;
+  ctx.beginPath();
+  ctx.ellipse(0, -bladeY, bladeHalf, bladeWidth, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.beginPath();
+  ctx.ellipse(0, -bladeY, reach, bladeWidth / 2, 0, 0, Math.PI * 2);
+  ctx.fill();
+};
+
+/* Tilted about its feet, squashed on landing. */
+const drawCopter = (
+  ctx: CanvasRenderingContext2D,
+  palette: HeroPalette,
+  sheet: { canvas: HTMLCanvasElement; density: number },
+  state: FieldState,
+  copter: Copter,
+  seconds: number,
+): void => {
+  const { hareRoot, hareScale } = state.scene;
+  const lift =
+    (copter.air * copterLift(state.scene) + copter.bob * SPOT_COPTER.bob) *
+    hareScale;
+  const squash = copter.squash * SPOT_COPTER.squash;
+  ctx.save();
+  ctx.translate(copter.x, hareRoot - lift);
+  ctx.rotate(copter.tilt);
+  ctx.scale(1 + squash, 1 - squash);
+  drawRabbit(
+    ctx,
+    sheet.canvas,
+    0,
+    0,
+    hareScale,
+    squash > 0 ? 'crouch' : 'sit',
+    0,
+    sheet.density,
+    state.spot?.facing ?? 1,
+  );
+  if (copter.spinning) {
+    ctx.scale(hareScale, hareScale);
+    drawBlade(ctx, palette, seconds);
+  }
+  ctx.restore();
+};
+
 const hopTo = (
   state: FieldState,
   x: number,
@@ -655,18 +754,11 @@ const hopTo = (
   animate: boolean,
 ): void => {
   const from = routeAt(state, seconds).x;
-  const { world } = state.scene;
-  const distance = Math.abs(x - from);
   const previous = state.spot?.facing ?? 1;
   state.spot = {
     x0: animate ? from : x,
     x1: x,
     start: animate ? seconds : -Infinity,
-    duration: SPOT_HOP.seconds,
-    hop: Math.min(
-      SPOT_HOP.maxHeight * world,
-      Math.max(SPOT_HOP.minHeight * world, distance * SPOT_HOP.heightShare),
-    ),
     facing: x === from ? previous : x > from ? 1 : -1,
     ring: animate ? seconds : -Infinity,
   };
@@ -803,7 +895,15 @@ const drawMid = (
 
   drawSpotRing(ctx, palette, state, seconds);
 
-  if (atlas) {
+  const flying =
+    state.spot !== null && seconds < state.spot.start + SPOT_COPTER.seconds;
+  if (atlas && flying && state.spot) {
+    const copter = copterAt(state.spot, seconds);
+    if (palette.shadow)
+      drawHareShadow(ctx, palette, state, copter.x, copter.air);
+    const sheet = atlasAt(atlas, atlasDensity(hareScale, ctx.getTransform().a));
+    drawCopter(ctx, palette, sheet, state, copter, seconds);
+  } else if (atlas) {
     if (palette.shadow) drawHareShadow(ctx, palette, state, here.x, air);
     const sheet = atlasAt(atlas, atlasDensity(hareScale, ctx.getTransform().a));
     drawRabbit(
