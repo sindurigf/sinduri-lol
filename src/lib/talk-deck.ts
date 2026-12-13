@@ -24,3 +24,12 @@ export const talkDecks = async (): Promise<Map<string, DeckSlide[]>> => {
     }),
   );
 };
+
+/** The cover's first paragraph under its title: the deck's own subtitle, if it has one. */
+export const coverSubtitle = (
+  cover: CollectionEntry<'talks'>,
+): string | undefined => {
+  const paragraph = /<p>([\s\S]*?)<\/p>/.exec(cover.rendered?.html ?? '')?.[1];
+  const text = paragraph?.replace(/<[^>]+>/g, '').trim();
+  return text || undefined;
+};
