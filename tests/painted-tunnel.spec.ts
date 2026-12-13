@@ -7,6 +7,7 @@ import { DESKTOP_VIEWPORT } from './wcag';
  */
 const ROUTE = '/career/';
 const POST = '/blog/five-years-in-drupal/';
+const NOT_FOUND = '/404';
 const DECK = '/talks/open-source-is-not-just-code/';
 /* ms: longer than the 4.5s run. */
 const RUN_MS = 6000;
@@ -74,7 +75,7 @@ test.describe('painted tunnel', () => {
     await expect(gag(page)).toHaveCount(0);
   });
 
-  for (const route of [POST, DECK])
+  for (const route of [POST, NOT_FOUND, DECK])
     test(`${route} has no trigger, where another toy or a deck owns the page`, async ({
       page,
     }) => {

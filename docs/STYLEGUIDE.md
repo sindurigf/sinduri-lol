@@ -1494,6 +1494,13 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   Surprises in the Theme menu turns the word off (SC 2.1.4),
   remembered in local storage; under reduced motion nothing starts
   (`tests/bunny-word.spec.ts`).
+- On the 404 page a burrow opens on the White Rabbit card's top edge, right of
+  its sticker; a copy of the logo rabbit pops out, looks both ways, reads a
+  map, does a double take, shrugs and sinks back, and the hole closes
+  (`src/scripts/wrong-page.ts`, its own file, once per load, about 4.2
+  seconds). It is `aria-hidden`, takes no pointer, never covers text, skips
+  when the gap is too small and never starts under reduced motion
+  (`tests/wrong-page.spec.ts`).
 - On a post, the footer rabbit (`src/scripts/post-end-rabbit.ts`) waits
   below its feet line until the name band is 60% on screen, then pops up
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
@@ -1503,7 +1510,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   the logo rabbit paints an arch in the band's free end past the name, backs
   up, sprints, goes flat against it and slides off the bottom; the arch fades
   (4.5s). Never over the name; skipped where the free end is too narrow, on
-  posts (the rabbit above) and decks. `aria-hidden`, no pointer, removed
+  posts (the rabbit above), the 404 page (Wrong Page) and decks. `aria-hidden`, no pointer, removed
   after, never under reduced motion, stopped if it switches on
   (`tests/painted-tunnel.spec.ts`).
 - A talk in full screen (`src/components/DeckBar.astro`,
