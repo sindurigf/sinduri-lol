@@ -132,17 +132,22 @@ const run = (slide: HTMLElement): void => {
   played = true;
   const plan = build(slide, logo);
   if (!plan) return;
-  const { rabbitH, rabbitW, buttonW, buttonH, floor, corner, rabbitLeft } =
-    plan;
+  const { rabbitH, rabbitW, buttonW, buttonH, corner, rabbitLeft } = plan;
+  const floor = plan.floor - slide.scrollTop;
   /* Toward the slide's middle is forward: the bow leans that way. */
   const bowSign = corner === 'right' ? -1 : 1;
 
   const stage = document.createElement('div');
   stage.className = 'curtain-call print:hidden';
   stage.setAttribute('aria-hidden', 'true');
+  /* Beside the slide, not in it: its children are content that must clear the full-screen controls. */
+  const frame = slide.getBoundingClientRect();
   Object.assign(stage.style, {
-    position: 'absolute',
-    inset: '0',
+    position: 'fixed',
+    left: `${frame.left + slide.clientLeft}px`,
+    top: `${frame.top + slide.clientTop}px`,
+    width: `${slide.clientWidth}px`,
+    height: `${slide.clientHeight}px`,
     overflow: 'hidden',
     pointerEvents: 'none',
     zIndex: '1',
@@ -194,7 +199,7 @@ const run = (slide: HTMLElement): void => {
   });
 
   stage.append(rabbit, button);
-  slide.append(stage);
+  slide.after(stage);
 
   /* Just past the slide's edge on the rabbit's side: where it enters from and leaves to. */
   const edgeX =
@@ -330,9 +335,14 @@ const run = (slide: HTMLElement): void => {
     body.animate(bodyFrames, timing),
     button.animate(buttonFrames, timing),
   ];
+  const leave = new MutationObserver(() => {
+    if (!slide.hasAttribute('data-current')) stop();
+  });
   const stop = (): void => {
     animations.forEach((animation) => animation.cancel());
     stage.remove();
+    leave.disconnect();
+    slide.removeEventListener('scroll', stop);
     removeEventListener('beforeprint', stop);
     removeEventListener('resize', stop);
     document.removeEventListener('fullscreenchange', stop);
@@ -340,6 +350,8 @@ const run = (slide: HTMLElement): void => {
     running = undefined;
   };
   running = { stop };
+  leave.observe(slide, { attributeFilter: ['data-current'] });
+  slide.addEventListener('scroll', stop);
   /* Sizes are measured once, so a new frame size or print ends the run. */
   addEventListener('beforeprint', stop);
   addEventListener('resize', stop);
