@@ -362,6 +362,10 @@ it stays out of the per-page script budgets (`tests/performance.spec.ts`).
   registry unhides it. Without JavaScript nothing shows. A trigger that takes
   room in the layout is drawn from first paint instead, so nothing moves when
   the registry runs: the Aa brick, hidden like Theme without `data-theme`.
+- Painted Tunnel's band carries `data-on-view="<feature file URL>"`.
+  `src/scripts/painted-tunnel-view.ts`, rendered only where the gag plays,
+  imports it, and it plays, the first time the band is fully on
+  screen; `on-demand.ts` stays as small as every page's budget needs.
 - The theme fieldset and theme button are triggers for the theme hop; they
   work without the file, so they are not shipped hidden. The button loads it
   before the first pick, so that pick waits for the cord pull too.

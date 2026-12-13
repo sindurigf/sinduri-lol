@@ -1515,6 +1515,13 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
   under reduced motion it stands where it always does; Let It Fall puts it
   back at once.
+- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a page view, when the footer's name band is first fully on screen, a copy of
+  the logo rabbit paints an arch in the band's free end past the name, backs
+  up, sprints, goes flat against it and slides off the bottom; the arch fades
+  (4.5s). Never over the name; skipped where the free end is too narrow, on
+  posts (the rabbit above), the 404 page (Wrong Page) and decks. `aria-hidden`, no pointer, removed
+  after, never under reduced motion, stopped if it switches on
+  (`tests/painted-tunnel.spec.ts`).
 - Curtain Call: the first time a deck reaches its last slide, a copy of the
   logo rabbit steps into the slide's bottom corner clear of its text, bows, is
   squashed by a falling THE END button, pops up dizzy and leaves
