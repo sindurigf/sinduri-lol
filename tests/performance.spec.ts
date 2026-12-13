@@ -16,6 +16,7 @@ import { LAYOUT_SHIFT, layoutShiftOf } from './layout-shift';
 const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
   '/': 30_000,
   '/about': 131_400,
+  '/404': 21_100,
   '/brand': 22_800,
 };
 const PAGE_SCRIPT_BUDGET = 18_500;
