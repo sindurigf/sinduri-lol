@@ -52,6 +52,8 @@ const setUp = (host: HTMLElement): void => {
   let boxHeight = 0;
   /* Matches only the current ratio, so it is re-armed after every change. */
   let resolution: MediaQueryList | null = null;
+  /** Where a press parked the rabbit, as a share of the box width; kept across rebuilds. */
+  let spot: number | null = null;
 
   /* From the host, not the root: light mode sets these tokens on <main>. */
   const readPalette = (): HeroPalette | null => {
@@ -199,6 +201,27 @@ const setUp = (host: HTMLElement): void => {
     if (!palette) return;
     field = createHeroField(palette, atlas);
     relayout();
+    if (spot === null) return;
+    field.hopTo(spot * boxWidth, elapsed, false);
+    draw(elapsed);
+  };
+
+  /*
+   * The field takes no pointer events, so the window listens and skips presses
+   * on controls. Paused or reduced, the rabbit is placed without moving.
+   */
+  const onMeadowPress = (event: MouseEvent): void => {
+    if (!field || boxWidth < 1) return;
+    if (event.target instanceof Element && event.target.closest('a, button'))
+      return;
+    if (document.getSelection()?.isCollapsed === false) return;
+    const box = host.getBoundingClientRect();
+    if (event.clientY < box.top || event.clientY > box.bottom) return;
+    const x = Math.min(boxWidth, Math.max(0, event.clientX - box.left));
+    const still = paused || loop.reducedMotion();
+    spot = x / boxWidth;
+    field.hopTo(x, elapsed, !still);
+    if (still) draw(elapsed);
   };
 
   /* The field draws without the rabbit until the atlas decodes, then rebuilds with it. */
@@ -223,6 +246,8 @@ const setUp = (host: HTMLElement): void => {
         console.error('The hero rabbit image did not load.', error);
       });
   };
+
+  host.parentElement?.addEventListener('click', onMeadowPress);
 
   button.addEventListener('click', () => {
     paused = !paused;

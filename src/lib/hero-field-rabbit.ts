@@ -38,7 +38,7 @@ export const rabbitAir = (here: RoutePoint): number =>
 /*
  * `lift` is the height above the ground in drawing units, `scale` CSS pixels
  * per unit. `atlas` holds the atlas at `density` times its own pixels: a copy
- * rasterised near the drawn size.
+ * rasterised near the drawn size. `facing` 1 is rightward, -1 leftward.
  */
 export const drawRabbit = (
   ctx: CanvasRenderingContext2D,
@@ -49,12 +49,13 @@ export const drawRabbit = (
   pose: RabbitPose,
   lift: number,
   density = 1,
+  facing: 1 | -1 = 1,
 ): void => {
   const frame = RABBIT_FRAMES[pose];
   const size = scale / ATLAS_PX_PER_UNIT;
   ctx.save();
   ctx.translate(x, ground - lift * scale);
-  ctx.scale(-size, size);
+  ctx.scale(-size * facing, size);
   ctx.drawImage(
     atlas,
     frame.x * density,
