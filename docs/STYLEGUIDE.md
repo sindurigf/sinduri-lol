@@ -1447,6 +1447,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   (3s). It ends where it started, so it never rests on text. On `/` a plain
   press scrolls to the top instead of reloading; elsewhere the logo navigates
   as usual. Under reduced motion nothing happens.
+- The pancake (`src/scripts/pancake-run.ts`): once on load of `/contact/sent/`,
+  a copy of the logo rabbit drops onto a copy of the Send button in the empty
+  side of the card, is pressed flat as the button presses into its shadow,
+  springs back and pops away (2.6s). Both copies are removed after. Without room
+  beside the card text, or with the card below the fold, nothing plays. Under
+  reduced motion nothing happens.
 - Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/hero-field.ts`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
@@ -1509,6 +1515,14 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
   under reduced motion it stands where it always does; Let It Fall puts it
   back at once.
+- Curtain Call: the first time a deck reaches its last slide, a copy of the
+  logo rabbit steps into the slide's bottom corner clear of its text, bows, is
+  squashed by a falling THE END button, pops up dizzy and leaves
+  (`src/scripts/curtain-call.ts`, imported by `slideshow.ts` on the last slide,
+  about 4.5 seconds). Audience view at `lg` or in full screen only, once per
+  page view. It is `aria-hidden`, takes no pointer or focus, never starts
+  under reduced motion and ends on print, resize or a full screen change
+  (`tests/curtain-call.spec.ts`).
 - A talk in full screen (`src/components/DeckBar.astro`,
   `src/styles/components/slides.css`) shows one slide, arrows named Previous
   and Next with the count at the foot, and ✕ named Exit Full Screen in the
