@@ -364,7 +364,7 @@ it stays out of the per-page script budgets (`tests/performance.spec.ts`).
   the registry runs: the Aa brick, hidden like Theme without `data-theme`.
 - Painted Tunnel's band carries `data-on-view="<feature file URL>"`.
   `src/scripts/painted-tunnel-view.ts`, rendered only where the gag plays,
-  imports it and dispatches `on-demand` the first time the band is fully on
+  imports it, and it plays, the first time the band is fully on
   screen; `on-demand.ts` stays as small as every page's budget needs.
 - The theme fieldset is a trigger for the theme hop; it works without the
   file, so it is not shipped hidden.

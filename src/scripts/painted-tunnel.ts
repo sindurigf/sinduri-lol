@@ -301,6 +301,6 @@ const play = (band: HTMLElement): void => {
 };
 
 const band = document.querySelector<HTMLElement>('.footer-name[data-on-view]');
-band?.addEventListener('on-demand', () => play(band));
+if (band) play(band);
 
 export {};

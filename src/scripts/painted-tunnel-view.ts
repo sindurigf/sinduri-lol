@@ -1,13 +1,10 @@
-/* Loads Painted Tunnel the first time the footer's name band is fully on screen; ARCHITECTURE.md "Scripts loaded on demand". */
+/* Loads Painted Tunnel, which plays on import, the first time the footer's name band is fully on screen; ARCHITECTURE.md "Scripts loaded on demand". */
 const band = document.querySelector<HTMLElement>('[data-on-view]');
 const viewed = new IntersectionObserver(
   ([entry]) => {
-    if (!entry?.isIntersecting || !band) return;
+    if (!entry?.isIntersecting) return;
     viewed.disconnect();
-    import(band.dataset.onView!).then(
-      () => band.dispatchEvent(new Event('on-demand')),
-      reportError,
-    );
+    import(band!.dataset.onView!).catch(reportError);
   },
   { threshold: 1 },
 );
