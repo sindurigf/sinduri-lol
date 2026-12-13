@@ -35,6 +35,32 @@ test.describe('the hare laughs', () => {
     await expect(page.locator(LOGO)).toHaveAccessibleName('sinduri.lol');
   });
 
+  test('at 390px the bubble rests clear of the report link and the logo rabbit', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await gotoSettled(page, '/');
+    await pressThrice(page);
+    const bubble = await page.locator(BUBBLE).boundingBox();
+    if (!bubble) throw new Error('The bubble has no box.');
+    const report = page.getByRole('link', {
+      name: /Report an Accessibility Problem/,
+    });
+    for (const other of [report, page.locator('header .logo-rabbit')]) {
+      const box = await other.boundingBox();
+      if (!box) throw new Error('A checked element has no box.');
+      const apart =
+        bubble.x >= box.x + box.width ||
+        box.x >= bubble.x + bubble.width ||
+        bubble.y >= box.y + box.height ||
+        box.y >= bubble.y + bubble.height;
+      expect(
+        apart,
+        'The bubble rests on the report link or the logo rabbit.',
+      ).toBe(true);
+    }
+  });
+
   test('under reduced motion the tile does not move', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await gotoSettled(page, '/');
