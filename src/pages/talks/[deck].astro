@@ -11,6 +11,8 @@ import { talkDecks } from '../../lib/talk-deck';
 import { getSortedPosts } from '../../lib/blog';
 import { postHref } from '../../lib/paths';
 import { talkTrail } from '../../lib/breadcrumbs';
+/* `?worker&url`: a separate file slideshow.ts imports on the last slide, outside the deck's script budget. */
+import curtainCall from '../../scripts/curtain-call.ts?worker&url';
 
 /*
  * Every slide is in the HTML; without JavaScript, and below `lg`, the page is a
@@ -54,7 +56,7 @@ const pdfKb = existsSync(pdfFile)
   description={description}
   trail={trail}
 >
-  <div class="deck" data-deck={cover.data.deck}>
+  <div class="deck" data-deck={cover.data.deck} data-curtain-call={curtainCall}>
     {/* No `download` attribute and no new window: the browser's viewer opens in place (SC 3.2.5). */}
     <div class="deck-narrow card surface-gold">
       <p class="text-body">
