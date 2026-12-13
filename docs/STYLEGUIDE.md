@@ -1479,7 +1479,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   the copy is `aria-hidden`, takes no pointer, and never starts under reduced
   motion (`tests/theme-hop.spec.ts`).
 - Typing "bunny" outside a form field, with no modifier key, sends a fountain
-  of 12 logo rabbits and 24 confetti pieces (`gold`, `cyan`, `red`) up from
+  of 12 logo rabbits and 24 confetti pieces (`gold`, `red`, `text`) up from
   the bottom centre of the window; they arc, spin and fall back off the
   bottom (`src/scripts/bunny-word-run.ts`, loaded on the first word, about
   3 seconds). They are `aria-hidden`, take no pointer, never start twice at

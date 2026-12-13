@@ -9,7 +9,7 @@ const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const RABBITS = 12;
 const CONFETTI = 24;
 /* Tokens from src/styles/global.css; the pieces sit on <body>, so both themes get the root values. */
-const CONFETTI_COLORS = ['gold', 'cyan', 'red'] as const;
+const CONFETTI_COLORS = ['gold', 'red', 'text'] as const;
 /* ms: each piece's flight, and the window its starts spread over; all end by 3s. */
 const FLIGHT_MS = 2000;
 const LAUNCH_SPREAD_MS = 1000;
