@@ -46,19 +46,6 @@
     background-clip: border-box;
   }
 
-  /* The rabbit and confetti fountain, launched from just below the window (src/scripts/bunny-word-run.ts). */
-  .bunny-word {
-    @apply pointer-events-none fixed top-full left-1/2 z-50;
-
-    width: auto;
-    max-width: none;
-  }
-
-  .bunny-word-confetti {
-    width: var(--spacing-confetti-w);
-    height: var(--spacing-confetti-h);
-  }
-
   /* The rabbit jumps the tile's top-right corner, so it overflows the tile and moves with it. */
   .logo-tile .logo-rabbit {
     position: absolute;
@@ -76,7 +63,7 @@
     }
   }
 
-  /* The logo rabbit's copy on its hop to the theme button (src/scripts/theme-hop.ts). */
+  /* The logo rabbit's copy on its hop to the theme pull cord (src/scripts/theme-hop-run.ts). */
   .theme-hop {
     @apply pointer-events-none fixed z-50;
 

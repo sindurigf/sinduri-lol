@@ -1478,13 +1478,15 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two seconds). The theme changes first;
   the copy is `aria-hidden`, takes no pointer, and never starts under reduced
   motion (`tests/theme-hop.spec.ts`).
-- Typing "bunny" outside a form field, with no modifier key, sends a fountain
-  of 12 logo rabbits and 24 confetti pieces (`gold`, `red`, `text`) up from
-  the bottom centre of the window; they arc, spin and fall back off the
-  bottom (`src/scripts/bunny-word-run.ts`, loaded on the first word, about
-  3 seconds). They are `aria-hidden`, take no pointer, never start twice at
-  once and never stop
-  on text. Keyboard Surprises in the Theme menu turns the word off (SC 2.1.4),
+- Typing "bunny" outside a form field, with no modifier key, plays Look Down
+  (`src/scripts/bunny-word-run.ts`, loaded on the first word, about 4
+  seconds). A `block-gold` block with a `fill-edge` border and hard shadow
+  slides in near the bottom; a copy of the logo rabbit trots off its end,
+  hangs still for 0.8 seconds, tilts to look down, flips to face out, then
+  drops off the bottom, and the block slides away. Styles are set in the
+  script, so no page CSS grows. Both pieces are `aria-hidden`, take no
+  pointer, never start twice at once and are removed at the end. Keyboard
+  Surprises in the Theme menu turns the word off (SC 2.1.4),
   remembered in local storage; under reduced motion nothing starts
   (`tests/bunny-word.spec.ts`).
 - On a post, the footer rabbit (`src/scripts/post-end-rabbit.ts`) waits

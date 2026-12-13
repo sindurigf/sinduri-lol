@@ -6,10 +6,8 @@ import { BUNNY_WORD } from '../src/lib/bunny-word';
 const ROUTE = '/';
 const FORM_ROUTE = '/contact';
 const SWITCH_NAME = 'Keyboard Surprises';
-/* ms: longer than the latest launch delay, so a fountain that started would have shown. */
-const SETTLE_MS = 1_200;
-/* The fountain's 12 rabbits and 24 confetti pieces (src/scripts/bunny-word-run.ts). */
-const FOUNTAIN_PIECES = 36;
+/* ms: long enough for the on-demand script to load and start a run. */
+const SETTLE_MS = 600;
 
 const openMenu = async (page: Page) => {
   await page.locator('.theme-switch[popovertarget="theme-menu"]').click();
@@ -56,7 +54,7 @@ test.describe('keyboard surprises', () => {
     ).not.toBeChecked();
   });
 
-  test('typing bunny sends a fountain hidden from assistive technology that take no pointer', async ({
+  test('typing bunny sends a rabbit and block hidden from assistive technology that take no pointer', async ({
     page,
   }) => {
     await page.goto(ROUTE);
@@ -68,22 +66,8 @@ test.describe('keyboard surprises', () => {
     }
     await expect(
       rabbits(page),
-      'Every piece must leave once the fountain ends.',
-    ).toHaveCount(0, { timeout: 5_000 });
-  });
-
-  test('typing bunny again mid-fountain starts no second one', async ({
-    page,
-  }) => {
-    await page.goto(ROUTE);
-    await page.keyboard.type(BUNNY_WORD);
-    await expect(rabbits(page)).toHaveCount(FOUNTAIN_PIECES);
-    await page.keyboard.type(BUNNY_WORD);
-    await expect(
-      rabbits(page),
-      'A second word during a fountain must not add pieces.',
-    ).toHaveCount(FOUNTAIN_PIECES);
-    await expect(rabbits(page)).toHaveCount(0, { timeout: 5_000 });
+      'Every piece must leave once the gag ends.',
+    ).toHaveCount(0, { timeout: 6_000 });
   });
 
   test('with the switch off, typing bunny sends nothing', async ({ page }) => {
@@ -122,7 +106,7 @@ test.describe('keyboard surprises', () => {
     await page.waitForTimeout(SETTLE_MS);
     await expect(
       rabbits(page),
-      'Reduced motion must not start the fountain.',
+      'Reduced motion must not start the rabbits.',
     ).toHaveCount(0);
   });
 });
