@@ -1447,6 +1447,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   (3s). It ends where it started, so it never rests on text. On `/` a plain
   press scrolls to the top instead of reloading; elsewhere the logo navigates
   as usual. Under reduced motion nothing happens.
+- The pancake (`src/scripts/pancake-run.ts`): once on load of `/contact/sent/`,
+  a copy of the logo rabbit drops onto a copy of the Send button in the empty
+  side of the card, is pressed flat as the button presses into its shadow,
+  springs back and pops away (2.6s). Both copies are removed after. Without room
+  beside the card text, or with the card below the fold, nothing plays. Under
+  reduced motion nothing happens.
 - Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/hero-field.ts`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
