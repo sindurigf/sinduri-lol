@@ -72,6 +72,15 @@
     }
   }
 
+  /* The logo rabbit's copy on its hop to the theme button (src/scripts/theme-hop.ts). */
+  .theme-hop {
+    @apply pointer-events-none fixed z-50;
+
+    width: auto;
+    max-width: none;
+    transform-origin: 50% 100%;
+  }
+
   /* The row keeps the rabbit's rise above the tile, plus a step for its tilt, so the room and the rise never drift apart. */
   .lepus-row {
     --lepus-tile: calc(var(--spacing) * 20);
@@ -145,6 +154,27 @@
       transition-duration: var(--logo-rabbit-crouch-time);
       transition-timing-function: ease-out;
     }
+  }
+
+  /* The hare laughs (hare-laughs.ts): above the tile, decoration only. */
+  .logo-link {
+    position: relative;
+  }
+
+  .hare-bubble {
+    @apply text-label font-black;
+
+    position: absolute;
+    bottom: 100%;
+    left: calc(var(--spacing) * 8);
+    z-index: 1;
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+    border: var(--block-edge) solid var(--color-fill-edge);
+    background: var(--color-block-light);
+    box-shadow: var(--shadow-hard-red-4);
+    color: var(--color-fill-edge);
+    white-space: nowrap;
+    pointer-events: none;
   }
 
   /*

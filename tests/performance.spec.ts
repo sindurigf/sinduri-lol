@@ -14,11 +14,11 @@ import { LAYOUT_SHIFT, layoutShiftOf } from './layout-shift';
 
 /* Decoded script bytes. `/` carries the hero meadow, `/about` the cats; `/brand` is one page with every part's script. */
 const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
-  '/': 27_000,
+  '/': 28_500,
   '/about': 131_400,
-  '/brand': 21_800,
+  '/brand': 22_800,
 };
-const PAGE_SCRIPT_BUDGET = 17_500;
+const PAGE_SCRIPT_BUDGET = 18_500;
 
 /* Decoded bytes of the stylesheets a page links plus its inline `<style>`. A talk also links the deck's sheet. */
 const TALK_STYLE_BUDGET = 120_500;

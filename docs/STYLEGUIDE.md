@@ -1435,6 +1435,11 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - Controls lift off their shadow under a hovering pointer and press into it at
   once ([Control states](#control-states)); no movement under reduced motion.
 - No marquee.
+- The hare laughs (`src/scripts/hare-laughs.ts`): three presses on the logo
+  within a second on `/` wobble the tile (1s) and show a "HA HA HA" bubble
+  above it (2s, `aria-hidden`, no pointer). On `/` a plain press scrolls to the
+  top instead of reloading; elsewhere the logo navigates as usual. Under
+  reduced motion the bubble shows and the tile holds still.
 - Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/hero-field.ts`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
@@ -1442,6 +1447,11 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   ("Play the hero animation" / "Pause the hero animation"), no `aria-pressed`.
   Without JavaScript the hero shows that still frame as a WebP
   (`npm run hero-still` after a change to the field).
+- A click or tap in the hero field marks the spot with a fading ring in
+  `--color-hero-stalk`, and the rabbit hops there in one arc (1.1s) and sits.
+  Paused or under reduced motion it is placed there at once, with no ring. The
+  field keeps `pointer-events: none`; `.hero-window` listens and skips presses
+  on links and buttons. Pointer only: decoration, so no keyboard control.
 - One frame loop (`src/scripts/motion-loop.ts`) at most 30 frames a second,
   stopped while paused, while the tab is hidden and while the field is off
   screen.
@@ -1460,6 +1470,10 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   sleeping cat first, and trots the cat to room if the move needs it; the cat
   then plays on at random. The list leaves out moves that cannot fit the
   band's width.
+- A theme pick sends a copy of the logo rabbit onto the theme button and back
+  (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two seconds). The theme changes first;
+  the copy is `aria-hidden`, takes no pointer, and never starts under reduced
+  motion (`tests/theme-hop.spec.ts`).
 - Typing "bunny" outside a form field, with no modifier key, sends three
   copies of the logo rabbit hopping along the window's bottom edge and off
   the far side (`src/scripts/bunny-word-run.ts`, loaded on the first word,

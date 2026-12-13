@@ -28,6 +28,8 @@ export interface HeroField {
   back(ctx: CanvasRenderingContext2D, seconds: number): void;
   mid(ctx: CanvasRenderingContext2D, seconds: number): void;
   near(ctx: CanvasRenderingContext2D, seconds: number): void;
+  /** Hops the rabbit to `x`, CSS pixels, from `seconds` and parks it there; `animate` false places it at once. */
+  hopTo(x: number, seconds: number, animate: boolean): void;
 }
 
 export const REFERENCE_HEIGHT = 780;
@@ -287,3 +289,20 @@ export const BUD_SIZE = { min: 0.55, bySize: 3.3 } as const;
 
 /* Horizon grass: too small for buds. Reference units. */
 export const BUD_MIN_HEIGHT = 13;
+
+/** A hop to a pressed spot: one arc, its height a share of the distance, within reference units. */
+export const SPOT_HOP = {
+  seconds: 1.1,
+  heightShare: 0.35,
+  minHeight: 40,
+  maxHeight: 160,
+} as const;
+
+/** The ring on a pressed spot: seconds shown, radii in drawing units, growth share, CSS pixel line. */
+export const SPOT_RING = {
+  seconds: 1.1,
+  rx: 22,
+  ry: 4,
+  grow: 0.6,
+  width: 2,
+} as const;
