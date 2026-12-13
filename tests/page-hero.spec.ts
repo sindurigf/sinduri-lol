@@ -24,12 +24,11 @@ const FULL_ROUTES = [
   '/blog',
   '/credits',
   '/brand',
-  '/talks',
   '/accessibility',
   '/privacy',
   '/404',
 ] as const;
-const THIN_ROUTES = ['/contact/sent'];
+const THIN_ROUTES = ['/contact/sent', '/talks'];
 const PLAIN_ROUTES = HERO_ROUTES.filter(
   (route) =>
     !(FULL_ROUTES as readonly string[]).includes(route) &&
