@@ -16,6 +16,14 @@ import socialIcons from '../assets/social-icons.svg?url';
 /* `?worker&url`: a separate file, so no Vite preload helper, loaded by src under Trusted Types. */
 import onDemandRegistry from '../scripts/on-demand.ts?worker&url';
 import letItFall from '../scripts/let-it-fall.ts?worker&url';
+import paintedTunnel from '../scripts/painted-tunnel.ts?worker&url';
+import paintedTunnelView from '../scripts/painted-tunnel-view.ts?worker&url';
+
+interface Props {
+  bandToy?: boolean;
+}
+
+const { bandToy = true } = Astro.props;
 
 /* Source order is the reading order at every width; no CSS `order`. */
 
@@ -108,6 +116,9 @@ const RABBIT_HEIGHT = 160;
       {onDemand && (
         <script is:inline type="module" src={onDemandRegistry}></script>
       )}
+      {onDemand && bandToy && (
+        <script is:inline type="module" src={paintedTunnelView}></script>
+      )}
       {onDemand && (
         <button
           type="button"
@@ -128,7 +139,11 @@ const RABBIT_HEIGHT = 160;
     </div>
 
     {/* A <div>: a <p> trips WAVE's "Possible heading" (tests/wave-alerts.spec.ts). */}
-    <div class="footer-name" lang="la">
+    <div
+      class="footer-name"
+      lang="la"
+      data-on-view={onDemand && bandToy ? paintedTunnel : undefined}
+    >
       <span class="footer-name-text">
         Lepus Ridet
         <img
