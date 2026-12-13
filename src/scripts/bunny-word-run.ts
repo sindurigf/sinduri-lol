@@ -1,83 +1,116 @@
 /*
- * Three copies of the logo rabbit hop along the bottom edge of the window and
- * off the far side. Decoration: aria-hidden, no pointer, gone when done.
+ * A fountain of logo rabbits and confetti bursts up from the bottom centre of
+ * the window, arcs, spins and falls back off the bottom. Decoration:
+ * aria-hidden, no pointer, every piece removed when done.
  */
 import { BUNNY_WORD_EVENT } from '../lib/bunny-word';
 
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
-const RABBITS = 3;
-/* ms: each rabbit's run, and the gap between starts; the last ends at about 2.6s. */
-const RUN_MS = 2100;
-const STAGGER_MS = 250;
-const HOPS = 4;
-/* px: the rabbit's height, and the top of each hop above the bottom edge. */
-const HEIGHT = 48;
-const HOP_HEIGHT = 40;
-const TILT_DEG = 8;
+const RABBITS = 12;
+const CONFETTI = 24;
+/* Tokens from src/styles/global.css; the pieces sit on <body>, so both themes get the root values. */
+const CONFETTI_COLORS = ['gold', 'cyan', 'red'] as const;
+/* ms: each piece's flight, and the window its starts spread over; all end by 3s. */
+const FLIGHT_MS = 2000;
+const LAUNCH_SPREAD_MS = 1000;
+/* Share of the flight spent rising, matching the mockup's 45% apex. */
+const APEX_AT = 0.45;
+/* px: rabbit height. */
+const RABBIT_HEIGHT = 48;
+/* Ranges as shares of the window: apex height, and sideways drift either way. */
+const APEX_MIN = 0.45;
+const APEX_MAX = 0.85;
+const DRIFT_MAX = 0.45;
+const TURNS_MAX = 2;
+const FULL_TURN_DEG = 360;
 
 let running = false;
 
-const frames = (distance: number): Keyframe[] => {
-  const steps: Keyframe[] = [];
-  for (let hop = 0; hop < HOPS; hop += 1) {
-    const at = hop / HOPS;
-    const mid = (hop + 0.5) / HOPS;
-    steps.push(
-      { offset: at, translate: `${distance * at}px 0`, rotate: '0deg' },
-      {
-        offset: mid,
-        translate: `${distance * mid}px -${HOP_HEIGHT}px`,
-        rotate: `-${TILT_DEG}deg`,
-        easing: 'ease-in',
-      },
-    );
-  }
-  steps.push({ offset: 1, translate: `${distance}px 0`, rotate: '0deg' });
-  return steps;
+const between = (min: number, max: number): number =>
+  min + Math.random() * (max - min);
+
+const markDecoration = (piece: HTMLElement): void => {
+  piece.classList.add('bunny-word');
+  piece.setAttribute('aria-hidden', 'true');
 };
 
-const hop = async (): Promise<void> => {
+const makeRabbit = (logo: HTMLImageElement): HTMLElement => {
+  const rabbit = logo.cloneNode() as HTMLImageElement;
+  rabbit.className = '';
+  rabbit.alt = '';
+  rabbit.removeAttribute('id');
+  rabbit.style.height = `${RABBIT_HEIGHT}px`;
+  markDecoration(rabbit);
+  return rabbit;
+};
+
+const makeConfetti = (index: number): HTMLElement => {
+  const piece = document.createElement('span');
+  markDecoration(piece);
+  piece.classList.add('bunny-word-confetti');
+  piece.style.background = `var(--color-${CONFETTI_COLORS[index % CONFETTI_COLORS.length]})`;
+  return piece;
+};
+
+const fly = (piece: HTMLElement, delay: number): Promise<unknown> => {
+  const { clientWidth, clientHeight } = document.documentElement;
+  const apex = between(APEX_MIN, APEX_MAX) * clientHeight;
+  const drift = between(-DRIFT_MAX, DRIFT_MAX) * clientWidth;
+  const turns =
+    Math.round(between(-TURNS_MAX, TURNS_MAX)) * FULL_TURN_DEG || FULL_TURN_DEG;
+  const fall = piece.offsetHeight * 2;
+  const timing = { duration: FLIGHT_MS, delay, fill: 'both' } as const;
+  const rise = piece.animate(
+    [
+      { translate: '0 0', easing: 'cubic-bezier(.2,.6,.4,1)' },
+      { offset: APEX_AT, translate: `0 -${apex}px`, easing: 'ease-in' },
+      { translate: `0 ${fall}px` },
+    ],
+    timing,
+  );
+  const spin = piece.animate(
+    [
+      { transform: 'translateX(-50%) rotate(0deg) scaleY(1)' },
+      {
+        offset: APEX_AT,
+        transform: `translateX(calc(-50% + ${drift * APEX_AT}px)) rotate(${turns / 2}deg) scaleY(-1)`,
+      },
+      {
+        transform: `translateX(calc(-50% + ${drift}px)) rotate(${turns}deg) scaleY(1)`,
+      },
+    ],
+    { ...timing, easing: 'linear' },
+  );
+  return Promise.all([rise.finished, spin.finished]);
+};
+
+const burst = async (): Promise<void> => {
   const logo = document.querySelector<HTMLImageElement>('.logo-rabbit');
   if (!logo || running || REDUCED_MOTION.matches) return;
   running = true;
-  const distance = document.documentElement.clientWidth + HEIGHT * 2;
-  const rabbits = Array.from({ length: RABBITS }, () => {
-    const rabbit = logo.cloneNode() as HTMLImageElement;
-    rabbit.className = 'bunny-word';
-    rabbit.alt = '';
-    rabbit.removeAttribute('id');
-    rabbit.setAttribute('aria-hidden', 'true');
-    rabbit.style.height = `${HEIGHT}px`;
-    rabbit.style.left = `-${HEIGHT * 2}px`;
-    document.body.append(rabbit);
-    return rabbit;
-  });
+  const pieces = [
+    ...Array.from({ length: RABBITS }, () => makeRabbit(logo)),
+    ...Array.from({ length: CONFETTI }, (_, index) => makeConfetti(index)),
+  ];
+  document.body.append(...pieces);
   try {
     await Promise.all(
-      rabbits.map(
-        (rabbit, index) =>
-          rabbit.animate(frames(distance), {
-            duration: RUN_MS,
-            delay: index * STAGGER_MS,
-            easing: 'linear',
-            fill: 'both',
-          }).finished,
-      ),
+      pieces.map((piece) => fly(piece, Math.random() * LAUNCH_SPREAD_MS)),
     );
   } finally {
-    for (const rabbit of rabbits) rabbit.remove();
+    for (const piece of pieces) piece.remove();
     running = false;
   }
 };
 
 addEventListener(BUNNY_WORD_EVENT, () => {
-  hop().catch(reportError);
+  burst().catch(reportError);
 });
 
 /* Reduced motion switched on mid-run ends it at once. */
 REDUCED_MOTION.addEventListener('change', () => {
   if (REDUCED_MOTION.matches)
-    document.querySelectorAll('.bunny-word').forEach((rabbit) => {
-      rabbit.getAnimations().forEach((animation) => animation.finish());
+    document.querySelectorAll('.bunny-word').forEach((piece) => {
+      piece.getAnimations().forEach((animation) => animation.finish());
     });
 });

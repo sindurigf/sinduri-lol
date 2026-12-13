@@ -630,6 +630,9 @@
   --spacing-menu-bar: 3px;
   --spacing-menu-bar-mid: 7px;
   --spacing-menu-bar-end: 14px;
+  /* A bunny fountain confetti piece (src/scripts/bunny-word-run.ts). */
+  --spacing-confetti-w: 8px;
+  --spacing-confetti-h: 12px;
 }
 
 @import './base.css';

@@ -46,13 +46,17 @@
     background-clip: border-box;
   }
 
-  /* The rabbits that hop along the window's bottom edge (src/scripts/bunny-word-run.ts). */
+  /* The rabbit and confetti fountain, launched from just below the window (src/scripts/bunny-word-run.ts). */
   .bunny-word {
-    @apply pointer-events-none fixed bottom-0 z-50;
+    @apply pointer-events-none fixed top-full left-1/2 z-50;
 
     width: auto;
     max-width: none;
-    transform-origin: 50% 100%;
+  }
+
+  .bunny-word-confetti {
+    width: var(--spacing-confetti-w);
+    height: var(--spacing-confetti-h);
   }
 
   /* The rabbit jumps the tile's top-right corner, so it overflows the tile and moves with it. */
