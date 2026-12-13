@@ -65,6 +65,7 @@ const setUp = (host: HTMLElement): void => {
       fill: read('--color-hero-fill'),
       outline: read('--color-hero-outline'),
       background: read('--color-background'),
+      blade: read('--color-text'),
     };
     const missing = Object.entries(required)
       .filter(([, value]) => value.length === 0)

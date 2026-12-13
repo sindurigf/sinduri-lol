@@ -14,7 +14,7 @@ import { LAYOUT_SHIFT, layoutShiftOf } from './layout-shift';
 
 /* Decoded script bytes. `/` carries the hero meadow, `/about` the cats; `/brand` is one page with every part's script. */
 const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
-  '/': 29_000,
+  '/': 30_000,
   '/about': 131_400,
   '/brand': 22_800,
 };
