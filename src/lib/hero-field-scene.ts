@@ -290,17 +290,31 @@ export const BUD_SIZE = { min: 0.55, bySize: 3.3 } as const;
 /* Horizon grass: too small for buds. Reference units. */
 export const BUD_MIN_HEIGHT = 13;
 
-/** A hop to a pressed spot: one arc, its height a share of the distance, within reference units. */
-export const SPOT_HOP = {
-  seconds: 1.1,
-  heightShare: 0.35,
-  minHeight: 40,
-  maxHeight: 160,
+/**
+ * The ear copter to a pressed spot. Phase ends are shares of `seconds`: rise,
+ * cross, drop, then squash. Lengths in drawing units, sway and spin in radians
+ * and turns per second; `headroom` keeps the ears and blade inside the canvas.
+ */
+export const SPOT_COPTER = {
+  seconds: 2.6,
+  rise: 0.22,
+  cross: 0.7,
+  drop: 0.86,
+  lift: 70,
+  headroom: 112,
+  sway: 0.12,
+  swayTurns: 1.5,
+  squash: 0.22,
+  bladeY: 100,
+  bladeHalf: 26,
+  bladeWidth: 3,
+  blurAlpha: 0.25,
+  spin: 7,
 } as const;
 
 /** The ring on a pressed spot: seconds shown, radii in drawing units, growth share, CSS pixel line. */
 export const SPOT_RING = {
-  seconds: 1.1,
+  seconds: SPOT_COPTER.seconds,
   rx: 22,
   ry: 4,
   grow: 0.6,
