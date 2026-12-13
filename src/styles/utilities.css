@@ -72,7 +72,7 @@
     }
   }
 
-  /* The logo rabbit's copy on its hop to the theme button (src/scripts/theme-hop.ts). */
+  /* The logo rabbit's copy on its hop to the theme pull cord (src/scripts/theme-hop-run.ts). */
   .theme-hop {
     @apply pointer-events-none fixed z-50;
 
@@ -154,27 +154,6 @@
       transition-duration: var(--logo-rabbit-crouch-time);
       transition-timing-function: ease-out;
     }
-  }
-
-  /* The hare laughs (hare-laughs.ts): above the tile, decoration only. */
-  .logo-link {
-    position: relative;
-  }
-
-  .hare-bubble {
-    @apply text-label font-black;
-
-    position: absolute;
-    top: 100%;
-    left: calc(var(--spacing) * 8);
-    z-index: 1;
-    padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
-    border: var(--block-edge) solid var(--color-fill-edge);
-    background: var(--color-block-light);
-    box-shadow: var(--shadow-hard-red-4);
-    color: var(--color-fill-edge);
-    white-space: nowrap;
-    pointer-events: none;
   }
 
   /*

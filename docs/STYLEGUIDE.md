@@ -57,6 +57,7 @@ blur, uppercase headings, tilted marks.
 | 10  | The header bar's marks: the current-page brick, theme switch, text size brick and call to action, gold on the ink bar (11.32) | every route                             |
 | 11  | The footer name band: "Lepus Ridet" in ink on a `block-gold` band at every page's end, the rabbit standing on it              | every route                             |
 | 12  | The homepage hero ledge: the gold block's top course, ink joints (11.32), under the taglines                                  | `/`                                     |
+| 13  | The theme pull cord's knob, a gold dot on a `text` cord, only while the rabbit pulls it after a theme pick                    | every route, after a pick               |
 
 - 9 is the edge because the only two colors are ink and gold: an ink edge
   vanishes on the dark page and a light one adds a third color. Gold reads as
@@ -65,6 +66,8 @@ blur, uppercase headings, tilted marks.
 - 11 closes every page with the site's own name in ink on gold.
 - 12 lets the block rise into the hero, so the field meets one fill;
   gold on the dark page is 11.99.
+- 13 belongs to the theme switch it hangs from (10) and the rabbit that pulls
+  it (3); it shows for about 2.5 seconds after a pick.
 - 4a's lead-in terms and links make a projected slide's key words readable at
   a glance; light mode turns them ink, like bold words.
 - A use with a replacement takes it: a `/career` date is `subtle`; the
@@ -1440,10 +1443,10 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   once ([Control states](#control-states)); no movement under reduced motion.
 - No marquee.
 - The hare laughs (`src/scripts/hare-laughs.ts`): three presses on the logo
-  within a second on `/` wobble the tile (1s) and show a "HA HA HA" bubble
-  above it (2s, `aria-hidden`, no pointer). On `/` a plain press scrolls to the
-  top instead of reloading; elsewhere the logo navigates as usual. Under
-  reduced motion the bubble shows and the tile holds still.
+  within a second on `/` roll the tile one turn 70px sideways and back home
+  (3s). It ends where it started, so it never rests on text. On `/` a plain
+  press scrolls to the top instead of reloading; elsewhere the logo navigates
+  as usual. Under reduced motion nothing happens.
 - Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/hero-field.ts`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
@@ -1474,10 +1477,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   sleeping cat first, and trots the cat to room if the move needs it; the cat
   then plays on at random. The list leaves out moves that cannot fit the
   band's width.
-- A theme pick sends a copy of the logo rabbit onto the theme button and back
-  (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two seconds). The theme changes first;
-  the copy is `aria-hidden`, takes no pointer, and never starts under reduced
-  motion (`tests/theme-hop.spec.ts`).
+- A theme pick drops a pull cord from under the theme button; a copy of the
+  logo rabbit hops over, pulls it and hops home, and the cord goes back up and
+  is removed (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about
+  2.5 seconds). The theme changes first and the cord exists only after a pick.
+  Cord and copy are `aria-hidden`, take no pointer, and never start under
+  reduced motion (`tests/theme-hop.spec.ts`).
 - Typing "bunny" outside a form field, with no modifier key, sends three
   copies of the logo rabbit hopping along the window's bottom edge and off
   the far side (`src/scripts/bunny-word-run.ts`, loaded on the first word,
