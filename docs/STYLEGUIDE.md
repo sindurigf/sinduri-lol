@@ -1495,8 +1495,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
   under reduced motion it stands where it always does; Let It Fall puts it
   back at once.
-- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a visit (session
-  storage), when the footer's name band is first fully on screen, a copy of
+- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a page view, when the footer's name band is first fully on screen, a copy of
   the logo rabbit paints an arch in the band's free end past the name, backs
   up, sprints, goes flat against it and slides off the bottom; the arch fades
   (4.5s). Never over the name; skipped where the free end is too narrow, on
