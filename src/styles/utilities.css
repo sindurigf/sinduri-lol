@@ -156,27 +156,6 @@
     }
   }
 
-  /* The hare laughs (hare-laughs.ts): above the tile, decoration only. */
-  .logo-link {
-    position: relative;
-  }
-
-  .hare-bubble {
-    @apply text-label font-black;
-
-    position: absolute;
-    top: 100%;
-    left: calc(var(--spacing) * 8);
-    z-index: 1;
-    padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
-    border: var(--block-edge) solid var(--color-fill-edge);
-    background: var(--color-block-light);
-    box-shadow: var(--shadow-hard-red-4);
-    color: var(--color-fill-edge);
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
   /*
    * Each joined brick casts the throw and the next covers it: a box-shadow, as a
    * filter layer stalled Playwright input on an older build. Opt-in, not
