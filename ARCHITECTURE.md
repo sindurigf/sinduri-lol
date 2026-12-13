@@ -362,9 +362,10 @@ it stays out of the per-page script budgets (`tests/performance.spec.ts`).
   registry unhides it. Without JavaScript nothing shows. A trigger that takes
   room in the layout is drawn from first paint instead, so nothing moves when
   the registry runs: the Aa brick, hidden like Theme without `data-theme`.
-- `[data-on-view="<feature file URL>"]` loads its file and dispatches
-  `on-demand` once, the first time the element is fully on screen: the
-  footer's name band for Painted Tunnel.
+- Painted Tunnel's band carries `data-on-view="<feature file URL>"`.
+  `src/scripts/painted-tunnel-view.ts`, rendered only where the gag plays,
+  imports it and dispatches `on-demand` the first time the band is fully on
+  screen; `on-demand.ts` stays as small as every page's budget needs.
 - The theme fieldset is a trigger for the theme hop; it works without the
   file, so it is not shipped hidden.
 - First click imports the file, then dispatches an `on-demand` event on the

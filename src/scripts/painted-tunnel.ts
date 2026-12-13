@@ -2,7 +2,7 @@
  * Painted Tunnel: once a page view, when the footer's name band is first fully on
  * screen, a copy of the logo rabbit paints a tunnel in the band's free end,
  * runs at it, goes flat against it and slides off. Decoration: aria-hidden,
- * no pointer, gone when done. Loaded by src/scripts/on-demand.ts.
+ * no pointer, gone when done. Loaded by src/scripts/painted-tunnel-view.ts.
  */
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const TOTAL_MS = 4500;

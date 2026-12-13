@@ -17,6 +17,7 @@ import socialIcons from '../assets/social-icons.svg?url';
 import onDemandRegistry from '../scripts/on-demand.ts?worker&url';
 import letItFall from '../scripts/let-it-fall.ts?worker&url';
 import paintedTunnel from '../scripts/painted-tunnel.ts?worker&url';
+import paintedTunnelView from '../scripts/painted-tunnel-view.ts?worker&url';
 
 interface Props {
   bandToy?: boolean;
@@ -114,6 +115,9 @@ const RABBIT_HEIGHT = 160;
 
       {onDemand && (
         <script is:inline type="module" src={onDemandRegistry}></script>
+      )}
+      {onDemand && bandToy && (
+        <script is:inline type="module" src={paintedTunnelView}></script>
       )}
       {onDemand && (
         <button

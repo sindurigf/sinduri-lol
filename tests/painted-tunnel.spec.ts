@@ -74,8 +74,8 @@ test.describe('painted tunnel', () => {
     await expect(gag(page)).toHaveCount(0);
   });
 
-  for (const route of [POST, DECK])
-    test(`${route} has no trigger, where another toy or a deck owns the page`, async ({
+  for (const route of ['/', POST, DECK])
+    test(`${route} has no trigger, where other toys or a deck own the page`, async ({
       page,
     }) => {
       await page.goto(route);

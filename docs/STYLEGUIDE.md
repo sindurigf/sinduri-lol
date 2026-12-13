@@ -1502,8 +1502,8 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a page view, when the footer's name band is first fully on screen, a copy of
   the logo rabbit paints an arch in the band's free end past the name, backs
   up, sprints, goes flat against it and slides off the bottom; the arch fades
-  (4.5s). Never over the name; skipped where the free end is too narrow, on
-  posts (the rabbit above) and on decks. `aria-hidden`, no pointer, removed
+  (4.5s). Never over the name; skipped where the free end is too narrow, on `/`
+  (the hero toys), posts (the rabbit above) and decks. `aria-hidden`, no pointer, removed
   after, never under reduced motion, stopped if it switches on
   (`tests/painted-tunnel.spec.ts`).
 - A talk in full screen (`src/components/DeckBar.astro`,
