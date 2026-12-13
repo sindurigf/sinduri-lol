@@ -6,6 +6,7 @@
  */
 
 import { requiredElementIn } from './required-element';
+import { CURTAIN_CALL_EVENT } from '../lib/curtain-call';
 
 const required = requiredElementIn('slideshow');
 
@@ -110,6 +111,19 @@ const wire = (deck: HTMLElement): void => {
 
   let current = indexOf(location.hash) ?? 0;
 
+  /* Once per deck, audience view only; a URL import adds no Vite preload helper. */
+  const curtainCall = deck.dataset.curtainCall;
+  let curtainCalled = deck.classList.contains('presenter') || !curtainCall;
+  const callCurtain = (slide: HTMLElement): void => {
+    if (curtainCalled || (!slideshow.matches && !inFullScreen())) return;
+    curtainCalled = true;
+    import(/* @vite-ignore */ curtainCall!).then(
+      () =>
+        slide.dispatchEvent(new Event(CURTAIN_CALL_EVENT, { bubbles: true })),
+      reportError,
+    );
+  };
+
   const show = (
     index: number,
     { focus, address = true }: { focus: boolean; address?: boolean },
@@ -136,6 +150,7 @@ const wire = (deck: HTMLElement): void => {
         : 'The end of the talk.';
     }
     count.textContent = `${index + 1} / ${slides.length}`;
+    if (index === slides.length - 1) callCurtain(target);
     part.textContent = target.dataset.part ?? '';
     setUnavailable(previous, index === 0);
     setUnavailable(next, index === slides.length - 1);
