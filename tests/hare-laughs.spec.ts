@@ -28,15 +28,21 @@ test.describe('the hare laughs', () => {
     const rest = await tile.boundingBox();
     if (!rest) throw new Error('The tile has no box.');
     await pressThrice(page);
-    const [animation] = await tile.evaluate((el) =>
-      el.getAnimations().map((a) => Number(a.effect?.getTiming().duration)),
-    );
-    expect(
-      animation,
-      'Three presses on "/" do not roll the tile.',
-    ).toBeGreaterThan(0);
+    await expect
+      .poll(
+        () =>
+          tile.evaluate(
+            (el) =>
+              el.getAnimations().filter((a) => !(a instanceof CSSTransition))
+                .length,
+          ),
+        { message: 'Three presses on "/" do not roll the tile.' },
+      )
+      .toBe(1);
     const widest = await tile.evaluate((el) => {
-      const [roll] = el.getAnimations();
+      const [roll] = el
+        .getAnimations()
+        .filter((a) => !(a instanceof CSSTransition));
       const duration = Number(roll.effect?.getTiming().duration);
       roll.pause();
       let right = 0;

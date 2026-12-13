@@ -29,9 +29,15 @@ const link = document.querySelector<HTMLAnchorElement>(
 const tile = link?.querySelector<HTMLElement>('.logo-tile');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
+let rolling: Animation | undefined;
+
+/* Not `getAnimations()`: the tile's hover and press transitions run on every click. */
 const roll = (target: HTMLElement): void => {
-  if (!motion.matches || target.getAnimations().length > 0) return;
-  target.animate(ROLL_FRAMES, { duration: ROLL_MS, easing: 'ease-in-out' });
+  if (!motion.matches || rolling?.playState === 'running') return;
+  rolling = target.animate(ROLL_FRAMES, {
+    duration: ROLL_MS,
+    easing: 'ease-in-out',
+  });
 };
 
 if (link && tile) {
