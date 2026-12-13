@@ -124,10 +124,17 @@ const part = (style: Partial<CSSStyleDeclaration>): HTMLDivElement => {
   return element;
 };
 
-const svg = (name: string, attributes: Record<string, string>): SVGElement => {
+/* Styles through CSSOM: the CSP blocks style attributes. */
+const svg = (
+  name: string,
+  attributes: Record<string, string>,
+  style: Record<string, string> = {},
+): SVGElement => {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
   for (const [key, value] of Object.entries(attributes))
     element.setAttribute(key, value);
+  for (const [key, value] of Object.entries(style))
+    element.style.setProperty(key, value);
   return element;
 };
 
@@ -145,37 +152,56 @@ const drawMap = (width: number, height: number): HTMLDivElement => {
     preserveAspectRatio: 'none',
   });
   const fold = (x: number) =>
-    svg('path', {
-      d: `M${x} 0 V${MAP_H}`,
-      style: 'stroke: var(--color-block-ink); stroke-width: 0.8; opacity: 0.35',
-    });
+    svg(
+      'path',
+      {
+        d: `M${x} 0 V${MAP_H}`,
+      },
+      {
+        stroke: 'var(--color-block-ink)',
+        'stroke-width': '0.8',
+        opacity: '0.35',
+      },
+    );
   art.append(
     fold(MAP_W / 3),
     fold((2 * MAP_W) / 3),
-    svg('path', {
-      d: ROUTE,
-      fill: 'none',
-      'stroke-dasharray': ROUTE_DASH,
-      'stroke-linecap': 'round',
-      style: 'stroke: var(--color-light-red-text); stroke-width: 2.2',
-    }),
-    svg('circle', {
-      cx: '31',
-      cy: '8',
-      r: '2.6',
-      style: 'fill: var(--color-light-red-text)',
-    }),
+    svg(
+      'path',
+      {
+        d: ROUTE,
+        fill: 'none',
+        'stroke-dasharray': ROUTE_DASH,
+        'stroke-linecap': 'round',
+      },
+      { stroke: 'var(--color-light-red-text)', 'stroke-width': '2.2' },
+    ),
+    svg(
+      'circle',
+      {
+        cx: '31',
+        cy: '8',
+        r: '2.6',
+      },
+      { fill: 'var(--color-light-red-text)' },
+    ),
   );
   map.append(art);
   return map;
 };
 
-/* The burrow sits on the card's top edge, right of its sticker; the rabbit fits the gap below the hero. */
+/* The burrow sits on the card's top edge, right of its sticker; the rabbit fits the gap below what is drawn above it. */
 const place = (card: HTMLElement, logo: HTMLImageElement) => {
   const box = card.getBoundingClientRect();
   const sticker = card.querySelector('.sticker')?.getBoundingClientRect();
   const above = card.closest('.band')?.previousElementSibling;
-  const ceiling = above ? above.getBoundingClientRect().bottom : 0;
+  const ceiling = above
+    ? Math.max(
+        ...[...above.querySelectorAll('*')].map(
+          (element) => element.getBoundingClientRect().bottom,
+        ),
+      )
+    : 0;
   const left = (sticker?.right ?? box.left) + STICKER_GAP;
   const right = box.right - CORNER_GAP;
   const height = Math.min(
