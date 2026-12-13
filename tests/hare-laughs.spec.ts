@@ -43,6 +43,7 @@ test.describe('the hare laughs', () => {
       const [roll] = el
         .getAnimations()
         .filter((a) => !(a instanceof CSSTransition));
+      if (!roll) throw new Error('The tile has no roll animation.');
       const duration = Number(roll.effect?.getTiming().duration);
       roll.pause();
       let right = 0;
