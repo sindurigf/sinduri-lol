@@ -1513,6 +1513,14 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   posts (the rabbit above), the 404 page (Wrong Page) and decks. `aria-hidden`, no pointer, removed
   after, never under reduced motion, stopped if it switches on
   (`tests/painted-tunnel.spec.ts`).
+- Curtain Call: the first time a deck reaches its last slide, a copy of the
+  logo rabbit steps into the slide's bottom corner clear of its text, bows, is
+  squashed by a falling THE END button, pops up dizzy and leaves
+  (`src/scripts/curtain-call.ts`, imported by `slideshow.ts` on the last slide,
+  about 4.5 seconds). Audience view at `lg` or in full screen only, once per
+  page view. It is `aria-hidden`, takes no pointer or focus, never starts
+  under reduced motion and ends on print, resize or a full screen change
+  (`tests/curtain-call.spec.ts`).
 - A talk in full screen (`src/components/DeckBar.astro`,
   `src/styles/components/slides.css`) shows one slide, arrows named Previous
   and Next with the count at the foot, and ✕ named Exit Full Screen in the
