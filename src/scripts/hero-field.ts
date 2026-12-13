@@ -227,7 +227,7 @@ const setUp = (host: HTMLElement): void => {
 
   /* The field draws without the rabbit until the atlas decodes, then rebuilds with it. */
   const atlasSrc = (): string =>
-    document.documentElement.dataset.theme === 'light'
+    document.documentElement.classList.contains('light')
       ? heroRabbitLight.src
       : heroRabbit.src;
   const loadAtlas = (): void => {
@@ -270,7 +270,7 @@ const setUp = (host: HTMLElement): void => {
   new ResizeObserver(onResize).observe(host);
   loop.observe([host], { rootMargin: VIEW_MARGIN, assumeOnScreen: true });
   watchRatio();
-  /* Watches data-theme itself, so the hero imports nothing from the switch's module. */
+  /* Watches `.light` itself, which a theme pick holds until the cord pull (BaseLayout.astro). */
   const onTheme = (): void => {
     if (atlas && atlas.src !== new URL(atlasSrc(), location.href).href)
       loadAtlas();
@@ -278,7 +278,7 @@ const setUp = (host: HTMLElement): void => {
   };
   new MutationObserver(onTheme).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-theme'],
+    attributeFilter: ['class'],
   });
   loop.start();
 };
