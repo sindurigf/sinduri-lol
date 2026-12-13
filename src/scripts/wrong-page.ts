@@ -194,27 +194,32 @@ const drawMap = (width: number, height: number): HTMLDivElement => {
 const place = (card: HTMLElement, logo: HTMLImageElement) => {
   const box = card.getBoundingClientRect();
   const sticker = card.querySelector('.sticker')?.getBoundingClientRect();
-  const above = card.closest('.band')?.previousElementSibling;
-  const ceiling = above
-    ? Math.max(
-        ...[...above.querySelectorAll('*')].map(
-          (element) => element.getBoundingClientRect().bottom,
-        ),
-      )
-    : 0;
   const left = (sticker?.right ?? box.left) + STICKER_GAP;
   const right = box.right - CORNER_GAP;
+  const x = Math.max(left + HOLE_WIDTH / 2, right - HOLE_WIDTH * 1.5);
+  let ceiling = 0;
+  /* Only what is drawn in the hole's column counts. */
+  for (const element of card
+    .closest('.band')
+    ?.previousElementSibling?.querySelectorAll('*') ?? []) {
+    const r = element.getBoundingClientRect();
+    if (
+      r.left < x + HOLE_WIDTH &&
+      r.right > x - HOLE_WIDTH &&
+      r.bottom <= box.top
+    )
+      ceiling = Math.max(ceiling, r.bottom);
+  }
   const height = Math.min(
     logo.getBoundingClientRect().height,
     box.top - ceiling - HERO_GAP,
   );
   if (right - left < HOLE_WIDTH || height < MIN_RABBIT) return undefined;
-  const width = (height * logo.naturalWidth) / logo.naturalHeight;
   return {
-    x: scrollX + Math.max(left + HOLE_WIDTH / 2, right - HOLE_WIDTH * 1.5),
+    x: scrollX + x,
     y: scrollY + box.top,
     height,
-    width,
+    width: (height * logo.naturalWidth) / logo.naturalHeight,
   };
 };
 
@@ -296,19 +301,7 @@ const play = async (): Promise<void> => {
   }
 };
 
-const start = (): void => {
-  setTimeout(() => void play(), START_DELAY_MS);
-};
-
-if (document.visibilityState === 'visible') start();
-else
-  document.addEventListener(
-    'visibilitychange',
-    () => {
-      if (document.visibilityState === 'visible') start();
-    },
-    { once: true },
-  );
+setTimeout(() => void play(), START_DELAY_MS);
 
 /* Reduced motion switched on mid-run ends it at once. */
 REDUCED_MOTION.addEventListener('change', () => {
