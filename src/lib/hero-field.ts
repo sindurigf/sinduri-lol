@@ -139,7 +139,9 @@ interface Copter {
   readonly x: number;
   /** 0 on the ground, 1 at full lift. */
   readonly air: number;
-  /** Radians. */
+  /** -1 to 1, scaled by `SPOT_COPTER.bob`. */
+  readonly bob: number;
+  /** Radians, positive leaning right. */
   readonly tilt: number;
   /** 0 upright, 1 fully squashed. */
   readonly squash: number;
@@ -151,24 +153,39 @@ const smooth = (from: number, to: number, f: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-const copterAt = (spot: SpotFlight, seconds: number): Copter => {
-  const f = (seconds - spot.start) / SPOT_COPTER.seconds;
-  const { rise, cross, drop, sway, swayTurns } = SPOT_COPTER;
+/* Up, nose-forward across, level hover with a bob, straight down. */
+const copterAt = (
+  spot: SpotFlight,
+  seconds: number,
+  facing: 1 | -1,
+): Copter => {
+  const elapsed = seconds - spot.start;
+  const f = elapsed / SPOT_COPTER.seconds;
+  const { spinUp, rise, cross, hover, descend, bank } = SPOT_COPTER;
   if (!(f >= 0 && f < 1))
-    return { x: spot.x1, air: 0, tilt: 0, squash: 0, spinning: false };
-  const across = smooth(rise, cross, f);
-  const air = smooth(0, rise, f) * (1 - smooth(cross, drop, f));
+    return { x: spot.x1, air: 0, bob: 0, tilt: 0, squash: 0, spinning: false };
+  const air = smooth(spinUp, rise, f) * (1 - smooth(hover, descend, f));
+  const hovering = f >= cross && f < hover;
+  const bob = hovering
+    ? Math.sin(
+        (f - cross) * SPOT_COPTER.seconds * SPOT_COPTER.bobRate * Math.PI * 2,
+      )
+    : 0;
   return {
-    x: spot.x0 + (spot.x1 - spot.x0) * across,
+    x: spot.x0 + (spot.x1 - spot.x0) * smooth(rise, cross, f),
     air,
-    tilt: Math.sin(across * Math.PI * 2 * swayTurns) * sway * air,
-    squash: f < drop ? 0 : Math.sin(smooth(drop, 1, f) * Math.PI),
-    spinning: f < drop,
+    bob,
+    tilt:
+      facing *
+      SPOT_COPTER.tilt *
+      (smooth(rise, rise + bank, f) - smooth(cross - bank, cross, f)),
+    squash: f < descend ? 0 : Math.sin(smooth(descend, 1, f) * Math.PI),
+    spinning: f < descend,
   };
 };
 
 const spotPoint = (spot: SpotFlight, seconds: number): RoutePoint => ({
-  x: copterAt(spot, seconds).x,
+  x: copterAt(spot, seconds, spot.facing).x,
   cycle: 0,
   sit: PARKED_SIT,
   hop: 0,
@@ -688,7 +705,7 @@ const drawBlade = (
 ): void => {
   const { bladeY, bladeHalf, bladeWidth, blurAlpha, spin } = SPOT_COPTER;
   const reach = Math.abs(bladeHalf * Math.cos(seconds * spin * Math.PI * 2));
-  ctx.fillStyle = palette.stalk;
+  ctx.fillStyle = palette.blade;
   ctx.globalAlpha = blurAlpha;
   ctx.beginPath();
   ctx.ellipse(0, -bladeY, bladeHalf, bladeWidth, 0, 0, Math.PI * 2);
@@ -709,7 +726,9 @@ const drawCopter = (
   seconds: number,
 ): void => {
   const { hareRoot, hareScale } = state.scene;
-  const lift = copter.air * copterLift(state.scene) * hareScale;
+  const lift =
+    (copter.air * copterLift(state.scene) + copter.bob * SPOT_COPTER.bob) *
+    hareScale;
   const squash = copter.squash * SPOT_COPTER.squash;
   ctx.save();
   ctx.translate(copter.x, hareRoot - lift);
@@ -884,7 +903,7 @@ const drawMid = (
   const flying =
     state.spot !== null && seconds < state.spot.start + SPOT_COPTER.seconds;
   if (atlas && flying && state.spot) {
-    const copter = copterAt(state.spot, seconds);
+    const copter = copterAt(state.spot, seconds, state.spot.facing);
     if (palette.shadow)
       drawHareShadow(ctx, palette, state, copter.x, copter.air);
     const sheet = atlasAt(atlas, atlasDensity(hareScale, ctx.getTransform().a));

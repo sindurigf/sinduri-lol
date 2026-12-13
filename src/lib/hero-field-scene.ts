@@ -16,6 +16,8 @@ export interface HeroPalette {
   readonly background: string;
   /** `--color-hero-shadow`, or empty: the rabbit's ground shadow. */
   readonly shadow: string;
+  /** `--color-text`: the ear-copter blade, against the gold stalks. */
+  readonly blade: string;
 }
 
 export interface HeroField {
@@ -291,24 +293,29 @@ export const BUD_SIZE = { min: 0.55, bySize: 3.3 } as const;
 export const BUD_MIN_HEIGHT = 13;
 
 /**
- * The ear copter to a pressed spot. Phase ends are shares of `seconds`: rise,
- * cross, drop, then squash. Lengths in drawing units, sway and spin in radians
- * and turns per second; `headroom` keeps the ears and blade inside the canvas.
+ * The ear copter to a pressed spot. Phase ends are shares of `seconds`: spin
+ * up, rise, cross, hover, descend, then squash. Lengths in drawing units, tilt
+ * in radians, bob and spin in turns per second; `headroom` keeps the ears and
+ * blade inside the canvas.
  */
 export const SPOT_COPTER = {
-  seconds: 2.6,
-  rise: 0.22,
-  cross: 0.7,
-  drop: 0.86,
-  lift: 70,
+  seconds: 3.6,
+  spinUp: 0.08,
+  rise: 0.28,
+  cross: 0.66,
+  hover: 0.8,
+  descend: 0.92,
+  bank: 0.05,
+  lift: 130,
   headroom: 112,
-  sway: 0.12,
-  swayTurns: 1.5,
+  tilt: 0.22,
+  bob: 4,
+  bobRate: 2,
   squash: 0.22,
   bladeY: 100,
   bladeHalf: 26,
   bladeWidth: 3,
-  blurAlpha: 0.25,
+  blurAlpha: 0.35,
   spin: 7,
 } as const;
 
