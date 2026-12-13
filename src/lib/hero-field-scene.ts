@@ -16,6 +16,8 @@ export interface HeroPalette {
   readonly background: string;
   /** `--color-hero-shadow`, or empty: the rabbit's ground shadow. */
   readonly shadow: string;
+  /** `--color-text`: the ear-copter blade, against the gold stalks. */
+  readonly blade: string;
 }
 
 export interface HeroField {
@@ -290,17 +292,36 @@ export const BUD_SIZE = { min: 0.55, bySize: 3.3 } as const;
 /* Horizon grass: too small for buds. Reference units. */
 export const BUD_MIN_HEIGHT = 13;
 
-/** A hop to a pressed spot: one arc, its height a share of the distance, within reference units. */
-export const SPOT_HOP = {
-  seconds: 1.1,
-  heightShare: 0.35,
-  minHeight: 40,
-  maxHeight: 160,
+/**
+ * The ear copter to a pressed spot. Phase ends are shares of `seconds`: spin
+ * up, rise, cross, hover, descend, then squash. Lengths in drawing units, tilt
+ * in radians, bob and spin in turns per second; `headroom` keeps the ears and
+ * blade inside the canvas.
+ */
+export const SPOT_COPTER = {
+  seconds: 3.6,
+  spinUp: 0.08,
+  rise: 0.28,
+  cross: 0.66,
+  hover: 0.8,
+  descend: 0.92,
+  bank: 0.05,
+  lift: 130,
+  headroom: 112,
+  tilt: 0.22,
+  bob: 4,
+  bobRate: 2,
+  squash: 0.22,
+  bladeY: 100,
+  bladeHalf: 26,
+  bladeWidth: 3,
+  blurAlpha: 0.35,
+  spin: 7,
 } as const;
 
 /** The ring on a pressed spot: seconds shown, radii in drawing units, growth share, CSS pixel line. */
 export const SPOT_RING = {
-  seconds: 1.1,
+  seconds: SPOT_COPTER.seconds,
   rx: 22,
   ry: 4,
   grow: 0.6,
