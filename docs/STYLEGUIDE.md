@@ -1465,6 +1465,10 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   sleeping cat first, and trots the cat to room if the move needs it; the cat
   then plays on at random. The list leaves out moves that cannot fit the
   band's width.
+- A theme pick sends a copy of the logo rabbit onto the theme button and back
+  (`src/scripts/theme-hop-run.ts`, loaded on the first pick, about two seconds). The theme changes first;
+  the copy is `aria-hidden`, takes no pointer, and never starts under reduced
+  motion (`tests/theme-hop.spec.ts`).
 - On a post, the footer rabbit (`src/scripts/post-end-rabbit.ts`) waits
   below its feet line until the name band is 60% on screen, then pops up
   (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or

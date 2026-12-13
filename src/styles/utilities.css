@@ -63,6 +63,15 @@
     }
   }
 
+  /* The logo rabbit's copy on its hop to the theme button (src/scripts/theme-hop.ts). */
+  .theme-hop {
+    @apply pointer-events-none fixed z-50;
+
+    width: auto;
+    max-width: none;
+    transform-origin: 50% 100%;
+  }
+
   /* The row keeps the rabbit's rise above the tile, plus a step for its tilt, so the room and the rise never drift apart. */
   .lepus-row {
     --lepus-tile: calc(var(--spacing) * 20);
