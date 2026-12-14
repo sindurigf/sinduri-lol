@@ -1,5 +1,5 @@
 // @ts-check
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from 'astro/config';
 
@@ -17,6 +17,7 @@ import { tableStack } from './src/plugins/table-stack.mjs';
 import { postFigure } from './src/plugins/post-figure.mjs';
 import { MARKDOWN_WIDTHS } from './src/lib/image-densities.ts';
 import { cssColorToken } from './src/lib/css-token.ts';
+import { factsTableValue } from './src/lib/facts-table.ts';
 import { recordFingerprint } from './scripts/build-fingerprint.mjs';
 import { licenses } from './scripts/licenses.mjs';
 import { slashRedirects } from './scripts/slash-redirects.mjs';
@@ -44,6 +45,10 @@ const posts = readPosts();
 
 /* Resolved here so a `?raw` stylesheet import never reaches the Worker. */
 const themeColor = cssColorToken('--color-background');
+const publicReporting = factsTableValue(
+  readFileSync('ACCESSIBILITY.md', 'utf8'),
+  'Public reporting',
+);
 
 /*
  * The floor in ARCHITECTURE.md > Browser support, pinned so it cannot move with
@@ -140,6 +145,7 @@ export default defineConfig({
     define: {
       __VIDEO_SIZES__: JSON.stringify(videoSizes),
       __THEME_COLOR__: JSON.stringify(themeColor),
+      __PUBLIC_REPORTING__: JSON.stringify(publicReporting),
       __PRERENDERED__: 'true',
     },
     build: {

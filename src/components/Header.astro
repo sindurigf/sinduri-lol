@@ -5,10 +5,11 @@ import {
   HEADER_LINKS,
   HOME_HREF,
   NAV_LINKS,
-  REPORT_LINK,
+  REPORT_LINK_LABEL,
   ariaCurrent,
 } from '../lib/nav';
-import { SITE_NAME } from '../lib/site';
+import { SITE_NAME, requireSite } from '../lib/site';
+import { reportProblemHref } from '../lib/report-link';
 import NavList from './NavList.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import TextSizeButton from './TextSizeButton.astro';
@@ -19,6 +20,16 @@ import hareLaughs from '../scripts/hare-laughs.ts?worker&url';
 const RABBIT_HEIGHT = 64;
 
 const currentPath = Astro.url.pathname;
+
+const reportHref = reportProblemHref(
+  new URL(
+    currentPath,
+    requireSite(
+      Astro.site,
+      'the report link names the page by its absolute URL.',
+    ),
+  ),
+);
 
 /* A slide deck loads no on-demand script, so it has no text size control. */
 const sizeControls = !isDeckPath(currentPath);
@@ -42,10 +53,10 @@ const onHome = currentPath === HOME_HREF;
   ></div>
   <div class="report-band-row flex min-h-target items-center justify-end py-2">
     <a
-      href={REPORT_LINK.href}
+      href={reportHref}
       class="link relative inline-flex min-h-target items-center text-label font-black"
     >
-      {REPORT_LINK.label}
+      {REPORT_LINK_LABEL}
     </a>
   </div>
 </aside>
