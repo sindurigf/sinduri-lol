@@ -12,6 +12,7 @@ import { codeBlock } from '../src/plugins/code-block.mjs';
 import { tableScope } from '../src/plugins/table-scope.mjs';
 import { tableStack } from '../src/plugins/table-stack.mjs';
 import { tableScroll } from '../src/plugins/table-scroll.mjs';
+import { postAbbr } from '../src/plugins/post-abbr.mjs';
 import { MODULE_TOGGLE_LABEL, hasFoldMarkup } from '../src/lib/post-folds';
 import { BLOG_CONTENT_DIR } from '../src/lib/paths';
 import { builtHtml, POST_ROUTES, PUBLISHED_POST_ROUTES } from './routes';
@@ -146,6 +147,7 @@ const PLUGINS: Record<string, unknown> = {
   tableStack,
   tableScroll,
   moduleFold,
+  postAbbr,
 };
 
 const FIXTURE = 'tests/fixtures/post-folds.md';
@@ -164,6 +166,7 @@ const renderPost = async (markdown: string): Promise<string> => {
       'hastPlugins has a plugin this spec does not import',
     ).toEqual([]);
     return createSatteriMarkdownProcessor({
+      features: { rawHtml: true },
       hastPlugins: names.map((name) => PLUGINS[name]) as never,
       syntaxHighlight: false,
     });

@@ -15,6 +15,7 @@ import { tableScroll } from './src/plugins/table-scroll.mjs';
 import { moduleFold } from './src/plugins/post-fold.mjs';
 import { tableStack } from './src/plugins/table-stack.mjs';
 import { postFigure } from './src/plugins/post-figure.mjs';
+import { postAbbr } from './src/plugins/post-abbr.mjs';
 import { MARKDOWN_WIDTHS } from './src/lib/image-densities.ts';
 import { cssColorToken } from './src/lib/css-token.ts';
 import { factsTableValue } from './src/lib/facts-table.ts';
@@ -118,6 +119,8 @@ export default defineConfig({
      */
     syntaxHighlight: false,
     processor: satteri({
+      /* Real elements, so post-abbr.mjs can see a post's `<abbr>`. */
+      features: { rawHtml: true },
       hastPlugins: [
         linkListItem,
         postFigure,
@@ -126,6 +129,7 @@ export default defineConfig({
         tableStack,
         tableScroll,
         moduleFold,
+        postAbbr,
       ],
     }),
   },

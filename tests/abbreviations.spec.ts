@@ -9,8 +9,9 @@ import { LICENSED_PHOTOS } from '../src/lib/credits';
 /**
  * SC 3.1.4 Abbreviations, by H28 with a programmatic expansion: on functional
  * pages each abbreviation's first use in `<main>` is described by its
- * expansion (src/components/Abbr.astro). Posts, About and Career are editorial
- * copy (AGENTS.md "Copy") and are not listed.
+ * expansion (src/components/Abbr.astro, or src/plugins/post-abbr.mjs in a
+ * post). About and Career are editorial copy (AGENTS.md "Copy") and are not
+ * listed; a post lists the abbreviations its author marked.
  */
 const FIRST_USES: readonly {
   route: string;
@@ -80,6 +81,16 @@ const FIRST_USES: readonly {
     expansion: 'continuous integration',
   },
   { route: '/brand', abbreviation: 'CSS', expansion: 'Cascading Style Sheets' },
+  {
+    route: '/blog/five-years-in-drupal',
+    abbreviation: 'QA',
+    expansion: 'quality assurance',
+  },
+  {
+    route: '/blog/open-source-is-not-just-code',
+    abbreviation: 'DDoS',
+    expansion: 'distributed denial of service',
+  },
   {
     route: '/brand',
     abbreviation: 'AI',
