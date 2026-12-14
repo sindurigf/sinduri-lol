@@ -6,6 +6,7 @@ import {
 } from '../src/lib/profiles';
 import { NON_TEXT, PAGE_HELPERS } from './contrast';
 import { gotoSettled } from './settle';
+import { TALKS_PATH } from '../src/lib/paths';
 import { ENGINE_INVARIANT } from './tags';
 
 /**
@@ -54,6 +55,23 @@ test.describe('the footer', () => {
     await expect(
       page.locator('.footer-sticker svg:not([aria-hidden="true"])'),
     ).toHaveCount(0);
+  });
+
+  /* Function and SEO: every page links to /talks/, and the link takes keyboard focus (SC 2.1.1). */
+  test('the site links include Talks, reached by Tab', async ({ page }) => {
+    const talks = page
+      .getByRole('navigation', { name: 'Site' })
+      .getByRole('link', { name: 'Talks', exact: true });
+    await expect(talks).toHaveAttribute('href', TALKS_PATH);
+    const tabs = await page
+      .locator('a[href], button, input, select, textarea, summary')
+      .count();
+    let reached = false;
+    for (let step = 0; step < tabs && !reached; step += 1) {
+      await page.keyboard.press('Tab');
+      reached = await talks.evaluate((el) => el === document.activeElement);
+    }
+    expect(reached, 'Tab never reaches the footer Talks link').toBe(true);
   });
 
   test('every sticker icon stands out from its tile', async ({ page }) => {
