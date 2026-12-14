@@ -4,7 +4,7 @@ date: 2026-09-13
 category: 'professional-journey'
 placeholder: false
 tags: ['drupal', 'community', 'career', 'women-in-drupal']
-teaser: 'In January 2021, Klaus Purer brought me into the Drupal community. There is a Sinduri before Klausi and Drupal, and a Sinduri after.'
+teaser: 'In January 2021, Klaus Purer (Klausi) brought me into the Drupal community. There is a Sinduri before Klausi and Drupal, and a Sinduri after.'
 featured: true
 readingTime: 6
 seoTitle: 'Five Years in Drupal'
@@ -17,7 +17,7 @@ seoDescription: 'How a civil engineer in Vienna discovered Drupal, said yes to t
 
 I studied civil engineering in India, then moved to the US to study environmental engineering. In 2017 I moved to Vienna, and that is when my tech journey began.
 
-I always wanted to become a developer, but I never felt ready to make the switch until I moved to Vienna. Honestly, after doing a few German courses, learning to code seemed much easier! In 2019 I took a short Python course just to see if I was actually good at programming, and I loved it. That gave me the confidence to do a full-stack web development course focused on PHP.
+I always wanted to become a developer, but I never felt ready to make the switch until I moved to Vienna. Honestly, after doing a few German courses, learning to code seemed much easier. In 2019 I took a short Python course just to see if I was actually good at programming, and I loved it. That gave me the confidence to do a full-stack web development course focused on PHP.
 
 ## The Drupal Test
 
@@ -33,7 +33,7 @@ If you have never heard of it either: Drupal is a free, open source content mana
 
 When layoffs hit my company, I faced a choice: continue as a developer outside of open source, or try something new. drunomics offered me a product manager role. I was immediately drawn to their commitment to the Drupal community and to open source contributions.
 
-At drunomics I worked on mossbo, our cloud CMS, and the projects that tie into it: product development cycles, QA, client requirements and documentation. My developer background helped every single day. It helped me create realistic timelines, improve communication between stakeholders and engineering, and understand what developers actually need to be successful. I am so proud that our baby mossbo collected multiple awards in 2025!
+At drunomics I worked on mossbo, our cloud CMS, and the projects that tie into it: product development cycles, <abbr title="quality assurance">QA</abbr>, client requirements and documentation. My developer background helped every single day. It helped me create realistic timelines, improve communication between stakeholders and engineering, and understand what developers actually need to be successful. I am so proud that our baby mossbo collected multiple awards in 2025.
 
 ![Sinduri and colleagues on stage at the International Splash Awards, two of them holding trophies.](../../assets/blog/five-years-in-drupal/splash-awards.jpg 'Photo: Paul Johnson')
 
@@ -79,7 +79,7 @@ My incredible cheerleaders and support system: Arthur Lorenz, Petar Basic, Alexa
 
 The Swiss community, especially Daniel Lemon, Josef Kruckenberg, Guzman Bellon, and Jens Vranckx, thank you for adopting me and teaching me so much about events and the community.
 
-The Austria community, especially Nico Grienauer, Christian Ziegler, Alenka Vozelj, Baris Tosun, Oliver Köhler, David Fröhlich, Thomas, Rosie, Lucas Renner, .lowfidelity and many more, thank you for welcoming me so warmly and making me feel at home in the community.
+The Austrian community, especially Nico Grienauer, Christian Ziegler, Alenka Vozelj, Baris Tosun, Oliver Köhler, David Fröhlich, Thomas, Rosie, Lucas Renner, .lowfidelity and many more, thank you for welcoming me so warmly and making me feel at home in the community.
 
 Special thanks to Miro Michalicka, Niklas Franke, Gábor Hojtsy, Norman Kämper-Leymann, Yannick Leyendecker, Joris Vercammen, Mikko Hämäläinen, Hilmar Kári Hallbjörnsson, Ben Peter Mathew, Günter Dressel, Johanna Mayr-Keber, Kostis Kourakis, Michael Lenahan, Rouven Volk and so many more wonderful people for your endless support and kindness!
 
