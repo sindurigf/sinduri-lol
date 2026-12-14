@@ -7,7 +7,7 @@ import { cardGroups, DECK_FILE, splitDeck } from '../src/lib/slides';
 import { NODE } from './tags';
 import { gotoSettled } from './settle';
 import { TALKS_PATH } from '../src/lib/paths';
-import { talkEvent } from '../src/lib/talk-deck';
+import { talkEvent } from '../src/lib/talk-events';
 import { isoDate } from '../src/lib/time';
 
 /**
