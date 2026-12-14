@@ -29,6 +29,8 @@ const SOLID_GAP = 12;
 const STACK_GAP = 4;
 /* px between blocks when the heap packs tight to fit under Put It Back. */
 const TIGHT_GAP = 1;
+/* Times the floor drops to fit the heap under Put It Back before the heap shifts down whole. */
+const SINK_TRIES = 2;
 /* Rises without overshoot, so it never passes the top of the screen. */
 const RISE_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 /* The main menu bar: a shelf in the heap about two thirds down, and the rabbit's ledge on its climb. */
@@ -209,6 +211,9 @@ type Landing = {
 
 /* The heap's bounds and packing: its floor and ceiling, the space between blocks, and whether blocks tilt. */
 type Room = { floor: number; ceiling: number; gap: number; tilt: boolean };
+
+const overlaps = (a: Spot, b: Spot): boolean =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 /*
  * The lowest bottom edge, at or above the floor, where a box of this span and
@@ -439,6 +444,7 @@ const topEdges = async (breathe: Breathe): Promise<Edge[]> => {
     const turn = new DOMMatrix(getComputedStyle(block).transform);
     const angle = Math.atan2(turn.b, turn.a);
     for (const el of [block, ...block.querySelectorAll('*')]) {
+      await breathe();
       if (!(el instanceof HTMLElement) || !painted(el, known)) continue;
       const box = el.getBoundingClientRect();
       const half = { w: el.offsetWidth / 2, h: el.offsetHeight / 2 };
@@ -768,7 +774,9 @@ const planClimb = async (
     const breathe = planner(pile);
     try {
       const edges = await topEdges(breathe);
+      await breathe();
       const controls = controlBoxes();
+      await breathe();
       const surface = surfaceFinder(edges);
       const spot = await perch(edges, controls, posed, surface, breathe);
       if (!spot) return null;
@@ -1002,6 +1010,9 @@ const shelve = (
     bottom: spot.bottom + lowerBy,
   });
   const below = under.heap.slice(solid.length).map(lowered);
+  /* Lowered as one, the wide blocks may come down over a control that stays: then no shelf. */
+  if (below.some((spot) => solid.some((stay) => overlaps(spot, stay))))
+    return stack([shelf, ...blocks], room, solid, sizes).landings;
   const middle = screen / 2;
   const stretch = climbHeight() + 2 * SLOT_STEP;
   const spots: Spot[] = [
@@ -1073,13 +1084,15 @@ const settle = async (
       try {
         await climber.climb(plan.path.map(climber.local), plan.spot.scale);
       } catch (error) {
+        /* Stopped by reduced motion switching on mid-climb: the sticker still takes the perch. */
         if (error instanceof DOMException && error.name === 'AbortError') {
-          return;
+          if (motion.matches || fallen !== pile) return;
+        } else {
+          /* The atlas failed to load: the sticker takes the perch instead, and the next press tries again. */
+          reportError(error);
+          climber.stop();
+          if (hopper === climber) hopper = null;
         }
-        /* The atlas failed to load: the sticker takes the perch instead, and the next press tries again. */
-        reportError(error);
-        climber.stop();
-        if (hopper === climber) hopper = null;
       }
       if (fallen !== pile) return;
       if (motion.matches && hopper === climber) {
@@ -1173,7 +1186,15 @@ const fall = (): void => {
       ? shelve(ledge, heaped, room, solid, sizes)
       : stack(heaped, room, solid, sizes).landings;
   let landings = plan(loose);
-  if (topOf(landings) < ceiling) landings = plan(tight);
+  /* The floor drops past the screen's bottom, so the heap packs around a control that stays instead of shifting over it. */
+  for (
+    let room = tight, tries = 0;
+    topOf(landings) < ceiling && tries < SINK_TRIES;
+    tries += 1
+  ) {
+    landings = plan(room);
+    room = { ...room, floor: room.floor + ceiling - topOf(landings) };
+  }
   const sink = Math.max(0, ceiling - topOf(landings));
   const moves = landings
     .map((landing) =>
