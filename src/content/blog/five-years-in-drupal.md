@@ -33,7 +33,7 @@ If you have never heard of it either: Drupal is a free, open source content mana
 
 When layoffs hit my company, I faced a choice: continue as a developer outside of open source, or try something new. drunomics offered me a product manager role. I was immediately drawn to their commitment to the Drupal community and to open source contributions.
 
-At drunomics I worked on mossbo, our cloud CMS, and the projects that tie into it: product development cycles, <abbr title="quality assurance">QA</abbr>, client requirements and documentation. My developer background helped every single day. It helped me create realistic timelines, improve communication between stakeholders and engineering, and understand what developers actually need to be successful. I am so proud that our baby mossbo collected multiple awards in 2025!
+At drunomics I worked on mossbo, our cloud CMS, and the projects that tie into it: product development cycles, <abbr title="quality assurance">QA</abbr>, client requirements and documentation. My developer background helped every single day. It helped me create realistic timelines, improve communication between stakeholders and engineering, and understand what developers actually need to be successful. I am so proud that our baby mossbo collected multiple awards in 2025.
 
 ![Sinduri and colleagues on stage at the International Splash Awards, two of them holding trophies.](../../assets/blog/five-years-in-drupal/splash-awards.jpg 'Photo: Paul Johnson')
 
