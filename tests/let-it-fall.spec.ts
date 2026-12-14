@@ -360,8 +360,8 @@ test('on a short screen the static header falls with the page and gets its layer
 test('every control that stays on screen stays uncovered while the page is down', async ({
   page,
 }) => {
-  /* /contact's "Read About Me" stays, under where the sticky header was. */
-  await page.setViewportSize({ width: 390, height: 844 });
+  /* /contact's "Read About Me" stays, under where the sticky header was; the screen is tall enough to keep it in view. */
+  await page.setViewportSize({ width: 390, height: 1100 });
   await gotoSettled(page, '/contact');
   await press(page);
   await landed(page);
