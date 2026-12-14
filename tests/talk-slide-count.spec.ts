@@ -6,8 +6,9 @@ import { DIST_DIR } from './routes';
 import { slideCountLabel } from '../src/lib/slides';
 
 const TALKS_INDEX = join(DIST_DIR, 'talks', 'index.html');
-const CARD_LABEL =
-  /<li class="card[^"]*">[\s\S]*?<span class="label[^"]*">([^<]*)<\/span>/g;
+const CARD = /<li class="card[^"]*">[\s\S]*?<\/li>/g;
+/* A card's meta lines; the slide count is the last, after an optional event line. */
+const META_LINE = /<span class="meta[^"]*">([^<]*)<\/span>/g;
 const COUNT_LABEL = /^\d+ slides?$/;
 
 test.describe('talk slide count label', NODE, () => {
@@ -25,8 +26,8 @@ test.describe('talk index built HTML', NODE, () => {
       `${TALKS_INDEX} is missing; run npm run build`,
     ).toBe(true);
     const html = readFileSync(TALKS_INDEX, 'utf8');
-    const labels = [...html.matchAll(CARD_LABEL)].map((match) =>
-      (match[1] ?? '').trim(),
+    const labels = [...html.matchAll(CARD)].map((card) =>
+      ([...card[0].matchAll(META_LINE)].at(-1)?.[1] ?? '').trim(),
     );
     expect(labels.length, 'the talks index lists no cards').toBeGreaterThan(0);
     for (const label of labels) {
