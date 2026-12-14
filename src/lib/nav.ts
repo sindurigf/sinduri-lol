@@ -1,4 +1,10 @@
-import { ABOUT_PATH, BLOG_PATH, CAREER_PATH, CONTACT_PATH } from './paths';
+import {
+  ABOUT_PATH,
+  BLOG_PATH,
+  CAREER_PATH,
+  CONTACT_PATH,
+  TALKS_PATH,
+} from './paths';
 
 /* Shared by Header.astro's three navigations so they agree on "current". */
 
@@ -14,6 +20,11 @@ export const NAV_LINKS: readonly NavLink[] = [
   { href: ABOUT_PATH, label: 'About' },
   { href: CAREER_PATH, label: 'Career' },
   { href: BLOG_PATH, label: 'Blog' },
+];
+
+export const FOOTER_LINKS: readonly NavLink[] = [
+  ...NAV_LINKS,
+  { href: TALKS_PATH, label: 'Talks' },
 ];
 
 /* No Home: beside the logo link it would be a redundant link and tab stop. */

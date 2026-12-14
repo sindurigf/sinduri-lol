@@ -3,7 +3,7 @@ import bunnyFooter from '../assets/bunny-footer.svg';
 import climbAtlas from '../assets/hero-rabbit-climb.webp';
 import climbAtlasLight from '../assets/hero-rabbit-climb-light.webp';
 import { CONTACT_MAILTO } from '../lib/contact';
-import { NAV_LINKS, ariaCurrent } from '../lib/nav';
+import { FOOTER_LINKS, ariaCurrent } from '../lib/nav';
 import {
   EMAIL_LINK_NAME,
   SOCIAL_PROFILES,
@@ -82,12 +82,12 @@ const RABBIT_HEIGHT = 160;
         </nav>
         <nav aria-label="Site" class="footer-pages">
           <ul>
-            {NAV_LINKS.map((link) => (
+            {FOOTER_LINKS.map((link) => (
               <li>
                 <a
                   href={link.href}
                   aria-current={current(link.href)}
-                  class="label text-text hover:text-cyan"
+                  class="meta text-text hover:text-cyan"
                 >
                   {link.label}
                 </a>
@@ -103,7 +103,7 @@ const RABBIT_HEIGHT = 160;
                 <a
                   href={link.href}
                   aria-current={current(link.href)}
-                  class="label text-subtle hover:text-cyan"
+                  class="meta text-subtle hover:text-cyan"
                 >
                   {link.label}
                 </a>
