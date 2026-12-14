@@ -1,4 +1,5 @@
 import source from '../../ACCESSIBILITY.md?raw';
+import { factsTableValue } from './facts-table';
 
 /*
  * The volatile facts on /accessibility, read from the ACCESSIBILITY.md §1
@@ -6,25 +7,7 @@ import source from '../../ACCESSIBILITY.md?raw';
  * statement nobody checked.
  */
 
-/** One `| Field | Value |` row, without bold markers or autolink brackets. */
-const tableValue = (field: string): string => {
-  const escaped = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const value = new RegExp(`^\\|\\s*${escaped}\\s*\\|([^|]+)\\|`, 'm').exec(
-    source,
-  )?.[1];
-
-  if (value === undefined) {
-    throw new Error(
-      `ACCESSIBILITY.md has no "${field}" row in its section 1 table; ` +
-        'restore it or update src/lib/accessibility-facts.ts.',
-    );
-  }
-
-  return value
-    .trim()
-    .replace(/\*\*/g, '')
-    .replace(/^<(.*)>$/, '$1');
-};
+const tableValue = (field: string): string => factsTableValue(source, field);
 
 export const accessibilityFacts = {
   targetStandard: tableValue('Target standard'),
@@ -35,10 +18,3 @@ export const accessibilityFacts = {
   publicReporting: tableValue('Public reporting'),
   privateReporting: tableValue('Private reporting'),
 } as const;
-
-/** The public issue form with its Page Address field (`id: page`) filled in. */
-export const reportProblemHref = (page: URL): string => {
-  const form = new URL(accessibilityFacts.publicReporting);
-  form.searchParams.set('page', page.href);
-  return form.href;
-};
