@@ -95,6 +95,10 @@
     @apply pt-head pb-section;
   }
 
+  .page-hero-compact {
+    @apply py-6 lg:py-8;
+  }
+
   /* Bottom room for the roundel's upper half plus 24px. */
   .plain-slab {
     padding-block: var(--spacing-head)

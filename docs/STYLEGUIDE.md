@@ -42,8 +42,8 @@ blur, uppercase headings, tilted marks.
 
 | #   | Where gold is spent                                                                                                           | Measured on                             |
 | --- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 1a  | Ground, full slab: `/about`, `/career`, `/contact`, `/blog`, `/credits`, `/brand`                                             | the routes listed                       |
-| 1b  | Ground, thin slab: `/contact/sent`, `/talks`, every post                                                                      | the routes listed                       |
+| 1a  | Ground, full slab: `/about`, `/career`, `/contact`, `/credits`, `/brand`; compact slab: `/blog`, `/talks`                     | the routes listed                       |
+| 1b  | Ground, thin slab: `/contact/sent`, every post                                                                                | the routes listed                       |
 | 1c  | Ground, mid-page: a `Section surface="gold"`, the kindness quote, `/contact`'s closing band                                   | `/career`, `/about`, `/`, `/contact`    |
 | 2   | The primary action: `.nav-cta`, `.btn-primary`                                                                                | every page; pages with a `.btn-primary` |
 | 3   | The bunny marks: the logo tile, the laughing rabbit tile on `/about`, the roundel, the homepage sticker                       | every page; the pages listed            |
@@ -843,18 +843,22 @@ Four openings, no fifth: Home's canvas hero, a talk's cover slide, a post's
 Set by `PageHero`'s `slab` prop. The tier follows what is under the title, not
 how important the page is.
 
-| Tier  | `slab`   | Routes                                                                                                                                  | Ground     | Title                                                                                      | Aside             | Padding              |
-| ----- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------ | ----------------- | -------------------- |
-| Full  | `"full"` | `/about`, `/career`, `/contact`, `/blog`, `/credits`, `/brand`, `/accessibility`, `/privacy`, `/404`; `/contact/send`, `/blog/page/<n>` | gold       | `text-h1`; `text-reading-h1` on `/accessibility` and `/privacy`; `text-h2` on the last two | `.standfirst`     | `pt-head pb-section` |
-| Thin  | `"thin"` | `/contact/sent`, `/talks` and a post's own `.post-slab`                                                                                 | gold       | `text-post-title`                                                                          | `text-standfirst` | `pt-head pb-section` |
-| Plain | `"none"` | category and tag listings                                                                                                               | gold block | `text-h2`                                                                                  | `text-standfirst` | `pt-head pb-section` |
+| Tier    | `slab`      | Routes                                                                                                                         | Ground     | Title                                                                                      | Aside             | Padding              |
+| ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------ | ----------------- | -------------------- |
+| Full    | `"full"`    | `/about`, `/career`, `/contact`, `/credits`, `/brand`, `/accessibility`, `/privacy`, `/404`; `/contact/send`, `/blog/page/<n>` | gold       | `text-h1`; `text-reading-h1` on `/accessibility` and `/privacy`; `text-h2` on the last two | `.standfirst`     | `pt-head pb-section` |
+| Compact | `"compact"` | `/blog`, `/talks`                                                                                                              | gold       | `text-h1`                                                                                  | none              | `py-6 lg:py-8`       |
+| Thin    | `"thin"`    | `/contact/sent` and a post's own `.post-slab`                                                                                  | gold       | `text-post-title`                                                                          | `text-standfirst` | `pt-head pb-section` |
+| Plain   | `"none"`    | category and tag listings                                                                                                      | gold block | `text-h2`                                                                                  | `text-standfirst` | `pt-head pb-section` |
 
 - **Full:** the opening is a statement and the other half of the composition
   has content.
 - A full slab with a photo keeps `py-section`: the photo is centered in it.
 - **Thin:** one short line and no section headings after it. A 32px thin title
   over 28px panel headings is not a 0.8 step, so a page with panels is never
-  thin. `/blog` is not thin: its featured title is `text-h2`.
+  thin.
+- **Compact:** a listing index whose title is the whole opening: `/blog` and
+  `/talks`. `.page-hero-compact` (`py-6 lg:py-8`) puts the cards higher; the
+  roundel hangs into the next section's top padding.
 - **Plain:** a listing whose chips and cards say what it is.
 - The plain tier is a gold block in the gold column's shape holding the title
   and roundel; the breadcrumb sits above it and everything else under it, on
@@ -865,9 +869,10 @@ how important the page is.
 | Variant  | Where                                                        | Title                            | Column                             |
 | -------- | ------------------------------------------------------------ | -------------------------------- | ---------------------------------- |
 | Home     | `/` only                                                     | `text-hero-h1`, `.hero-plate`    | its own composition                |
-| Standard | About, Career, Contact, Blog, Credits, Brand, `/404`         | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
+| Standard | About, Career, Contact, Credits, Brand, `/404`               | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
 | Reading  | Privacy, Accessibility (`measure="reading"`)                 | `text-reading-h1`                | `max-w-measure`, the prose column  |
-| Compact  | category and tag listings, `/contact/send`, `/blog/page/<n>` | `text-h2`, still the page's `h1` | `max-w-page`                       |
+| Compact  | Blog, Talks (`slab="compact"`)                               | `text-h1`                        | `max-w-page`                       |
+| Small    | category and tag listings, `/contact/send`, `/blog/page/<n>` | `text-h2`, still the page's `h1` | `max-w-page`                       |
 | Thin     | `/contact/sent`                                              | `text-post-title`                | `max-w-page`                       |
 
 A post opens on its article header, not PageHero, but its slab is the thin
