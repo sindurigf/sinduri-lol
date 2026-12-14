@@ -35,3 +35,10 @@ export const accessibilityFacts = {
   publicReporting: tableValue('Public reporting'),
   privateReporting: tableValue('Private reporting'),
 } as const;
+
+/** The public issue form with its Page Address field (`id: page`) filled in. */
+export const reportProblemHref = (page: URL): string => {
+  const form = new URL(accessibilityFacts.publicReporting);
+  form.searchParams.set('page', page.href);
+  return form.href;
+};
