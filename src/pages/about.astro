@@ -314,7 +314,7 @@ const catInfo: CatInfo[] = await Promise.all(
             </p>
           </div>
         </div>
-        <p class="mb-paragraph max-w-2xl text-lead font-black text-text text-pretty">
+        <p class="mb-paragraph max-w-2xl text-lead font-bold text-text text-pretty">
           My pet name is Bunny. My uncle started calling me that because, in a
           Telugu children’s poem, Bunny means a doll.
         </p>
@@ -335,10 +335,10 @@ const catInfo: CatInfo[] = await Promise.all(
   <Section id={SECTIONS[1].id} title={SECTIONS[1].title} brick>
     <div class="card-block grid lg:card-rise-room lg:grid-cols-2">
       <blockquote class="card surface-gold flex flex-col justify-center">
-        <span aria-hidden="true" class="self-start text-quote-mark font-black">
+        <span aria-hidden="true" class="self-start text-quote-mark font-bold">
           &ldquo;
         </span>
-        <p class="mt-6 text-h2 font-black text-pretty">
+        <p class="mt-6 text-h2 font-bold text-pretty">
           We could all be a little kinder and more empathetic.
         </p>
       </blockquote>
@@ -502,7 +502,7 @@ const catInfo: CatInfo[] = await Promise.all(
           />
         </div>
         <figcaption class="mt-4 text-body text-text">
-          <span class="block font-black">Drupal Mountain Camp</span>
+          <span class="block font-bold">Drupal Mountain Camp</span>
           Photo:{' '}
           <a href={photographerHref(MOUNTAIN_CAMP_PHOTOGRAPHER)}>
             {MOUNTAIN_CAMP_PHOTOGRAPHER}
@@ -563,7 +563,7 @@ const catInfo: CatInfo[] = await Promise.all(
     <ul role="list" class="flex flex-col gap-4">
       {CATS.map((cat) => (
         <li class="text-body text-text">
-          <strong class="font-black">{cat.name}.</strong> {cat.role}
+          <strong class="font-bold">{cat.name}.</strong> {cat.role}
         </li>
       ))}
     </ul>

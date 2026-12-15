@@ -249,7 +249,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
         <dl class:list={[NAMED_LIST, 'md:grid-cols-2']}>
           {THANKS.map((person) => (
             <div class={NAMED_ENTRY}>
-              <dt class="text-body font-black">
+              <dt class="text-body font-bold">
                 <a href={person.href} class={LINK_ITEM}>
                   {person.name}
                 </a>
@@ -272,7 +272,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
         <dl class={NAMED_LIST}>
           {GUIDES.map((guide) => (
             <div class:list={[NAMED_ENTRY, GUIDE_ROW]}>
-              <dt class="min-w-0 text-body font-black lg:col-span-3">
+              <dt class="min-w-0 text-body font-bold lg:col-span-3">
                 <a href={guide.href} class={LINK_ITEM}>
                   {guide.name}
                 </a>
@@ -350,7 +350,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
         <dl class={NAMED_LIST}>
           {DESIGNED_WITH.map((tool) => (
             <div class={NAMED_ENTRY}>
-              <dt class="text-body font-black">
+              <dt class="text-body font-bold">
                 <a href={tool.href} class={LINK_ITEM}>
                   {tool.name}
                 </a>
@@ -359,7 +359,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
             </div>
           ))}
           <div class={NAMED_ENTRY}>
-            <dt class="text-body font-black text-text">Canva and Claude</dt>
+            <dt class="text-body font-bold text-text">Canva and Claude</dt>
             <dd class="mt-1 text-body text-text">For the logo</dd>
           </div>
         </dl>
@@ -438,7 +438,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
             </li>
           ))}
         </ul>
-        <p class="mt-8 mb-paragraph text-h2 leading-paragraph font-black text-text uppercase text-balance">
+        <p class="mt-8 mb-paragraph text-h2 leading-paragraph font-bold text-text uppercase text-balance">
           Thank you to all the artists whose designs AI models are trained on
           and ripped off from.
         </p>

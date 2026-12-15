@@ -139,7 +139,7 @@ Dark is the default. Colors and rules:
 - spacing utilities off the [Spacing scale](docs/STYLEGUIDE.md#spacing-scale)
 - border widths other than 0, 4, 8 (a bare `border` included)
 - a radius off [Borders, shadows and radius](docs/STYLEGUIDE.md#borders-shadows-and-radius)
-- weights other than `font-normal`, `font-black`; Tailwind's own sizes,
+- weights other than `font-normal`, `font-bold`, `font-black`; Tailwind's own sizes,
   leading or tracking (`leading-none`, `tracking-normal` allowed)
 - a removed outline
 - an inline `style` attribute in a component
@@ -883,7 +883,9 @@ evidence.
   the error summary says what is missing instead of a silent button.
 - **Reset the contact form on a timer after Stop:** invites a double send; Esc
   and `navigateerror` cover it, Firefox's Stop button does not.
-- **Drop uppercase from headings, labels, nav and buttons:** the advice
+- **Drop uppercase from headings, labels, nav and buttons:** meta lines,
+  breadcrumbs, footer links and the contents summary use `.meta`, in written
+  case; the rest keep capitals. The advice
   against capitals is about "large amounts of text"
   ([GOV.UK](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)),
   "continuous text"
