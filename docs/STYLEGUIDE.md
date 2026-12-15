@@ -1143,8 +1143,8 @@ Enforced by `tests/post-page.spec.ts`.
   This Post", around a native `<details>`.
 - Closed below `xl`. From `xl`, `src/scripts/post-contents.ts` opens it and
   follows width changes. Without JavaScript it stays closed.
-- The summary: `text-label` 700 uppercase in `text` (13.51 on `surface`), at
-  least 44px tall, a plus or minus marker hidden from assistive technology.
+- The summary: `text-label` 700, `--tracking-meta`, written case, in `text`
+  (13.51 on `surface`), at least 44px tall, a plus or minus marker hidden from assistive technology.
   On hover the label is cyan (`gold-link` in a block) under a
   `--underline-thin` underline, which clears the next line of a wrapped
   label; the marker takes no underline. Every
