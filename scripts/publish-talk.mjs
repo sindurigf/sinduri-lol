@@ -33,7 +33,7 @@ const BYTES_PER_KB = 1024;
  * glyph warnings stall offline veraPDF past the CI job's timeout.
  */
 const PRINT_FONT = 'Lexend Print';
-const PRINT_WEIGHTS = [400, 900];
+const PRINT_WEIGHTS = [400, 700];
 const fontFace = (weight) => {
   const file = `node_modules/@fontsource/lexend/files/lexend-latin-${weight}-normal.woff2`;
   const data = readFileSync(file).toString('base64');
