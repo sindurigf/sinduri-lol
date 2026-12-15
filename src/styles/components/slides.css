@@ -225,12 +225,12 @@
 
   /* Keeps the case slides.md uses; capitals at slide size read as shouting. */
   .slide-title {
-    @apply text-slide-title font-black normal-case tracking-title text-pretty;
+    @apply text-slide-title font-bold normal-case tracking-title text-pretty;
   }
 
   /* Gold passes SC 1.4.3 on `surface` and on the ground. */
   .slide-label {
-    @apply mb-2 block text-label font-black uppercase tracking-label text-gold;
+    @apply mb-2 block text-label font-bold uppercase tracking-label text-gold;
   }
 
   /* Number in gold above a centered title; the line under it `subtle`. */
@@ -239,7 +239,7 @@
   }
 
   .slide-number {
-    @apply mb-4 text-slide-number font-black text-gold;
+    @apply mb-4 text-slide-number font-bold text-gold;
   }
 
   .slide-opener .slide-body p {
@@ -295,7 +295,7 @@
 
   /* A group label (`cardGroups` in src/lib/slides.ts): `.card-title`'s size, in the slide titles' case. */
   .slide-body h3 {
-    @apply text-h3 font-black text-text normal-case tracking-title;
+    @apply text-h3 font-bold text-text normal-case tracking-title;
   }
 
   .slide-body :is(p, h3, ul, ol, table) {
@@ -332,7 +332,7 @@
 
   /* A lead-in term (src/lib/slides.ts markLeadIns), weighted like bold. */
   .slide-lead {
-    @apply font-black text-gold;
+    @apply font-bold text-gold;
   }
 
   /* Underlined like every text link (base.css); gold at rest, cyan on hover. */
@@ -471,11 +471,11 @@
   }
 
   .deck-count {
-    @apply ml-auto text-label font-black uppercase tabular-nums tracking-label;
+    @apply ml-auto text-label font-bold uppercase tabular-nums tracking-label;
   }
 
   .deck-part {
-    @apply text-label font-black uppercase tracking-label text-subtle
+    @apply text-label font-bold uppercase tracking-label text-subtle
       max-sm:hidden;
   }
 
@@ -514,7 +514,7 @@
   }
 
   .presenter-upcoming {
-    @apply mt-4 text-display font-black;
+    @apply mt-4 text-display font-bold;
   }
 
   /* One slide per 16:9 page; print.css keeps everything outside main off paper. */

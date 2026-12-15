@@ -189,7 +189,7 @@ const run = (slide: HTMLElement): void => {
     color: 'var(--color-gold-text)',
     border: 'var(--block-edge) solid var(--color-gold-border)',
     boxShadow: 'var(--shadow-brick)',
-    fontWeight: 'var(--font-weight-black)',
+    fontWeight: 'var(--font-weight-bold)',
     letterSpacing: 'var(--tracking-label)',
     fontSize: `${buttonH * BUTTON_FONT}px`,
     lineHeight: '1',

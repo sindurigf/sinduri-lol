@@ -125,6 +125,7 @@
 @theme static {
   --font-weight-*: initial;
   --font-weight-normal: 400;
+  --font-weight-bold: 700;
   --font-weight-black: 900;
   --color-background: #0b0b0b;
   --color-surface: #1a1a1a;
@@ -266,6 +267,9 @@
   /* Blog post title, in its own case; "Communities" fits at 305px. */
   --text-post-title: 2rem;
   --text-post-title--line-height: 1.06;
+  /* From `sm`, which 200% zoom of a 1280px window still reaches (SC 1.4.4). */
+  --text-post-title-wide: 2.75rem;
+  --text-post-title-wide--line-height: 1.06;
   --text-contents: 1rem;
   --text-contents--line-height: 1.35;
   /* The h3 is 0.8 of the h2 or less (tests/headings.spec.ts); a post card title is set at h3 size, a featured one at h2. */
@@ -369,6 +373,7 @@
   /* -0.05em suits capitals and crowds lowercase. */
   --tracking-title: -0.02em;
   --tracking-label: 0.1em;
+  --tracking-meta: 0.01em;
 
   /* Zero except the logo tile, and the laughing rabbit tile and Fandoms photo on /about. */
   --radius-nav: 14px;

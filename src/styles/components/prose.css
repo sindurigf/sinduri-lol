@@ -70,7 +70,7 @@
     }
 
     & strong {
-      @apply flex min-h-target items-center text-label font-black uppercase tracking-label;
+      @apply flex min-h-target items-center text-label font-bold uppercase tracking-label;
 
       padding: var(--pillar-pad);
       border-bottom: var(--block-edge) solid var(--color-block-ink);
@@ -191,7 +191,7 @@
   }
 
   .prose strong {
-    @apply font-black text-text;
+    @apply font-bold text-text;
   }
 
   /*
@@ -238,7 +238,7 @@
    * italic: Lexend ships none, so it would be synthesized.
    */
   .prose blockquote p {
-    @apply font-black text-text;
+    @apply font-bold text-text;
   }
 
   .prose blockquote > :first-child {
@@ -343,7 +343,7 @@
 
   /* Not uppercased: it would widen the narrowest columns on the page. */
   .prose th {
-    @apply font-black text-text;
+    @apply font-bold text-text;
   }
 
   /* A row header names its row; only the column headers are bold. */
@@ -382,7 +382,7 @@
       }
 
       & tbody tr > :first-child {
-        @apply font-black;
+        @apply font-bold;
       }
 
       & tbody tr > * + * {
@@ -390,7 +390,7 @@
       }
 
       & .table-label {
-        @apply mb-1 block text-label font-black text-subtle;
+        @apply mb-1 block text-label font-bold text-subtle;
       }
 
       /* A long identifier may break anywhere; words never do. */

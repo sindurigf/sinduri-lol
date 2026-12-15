@@ -78,6 +78,21 @@
     border: var(--block-edge) solid var(--color-block-ink);
 
     @apply shadow-hard-red-object;
+
+    /*
+     * From `md` the taglines stand on the field's lowest strip, so both show in
+     * the first view. Their own opaque fill keeps the field behind their text.
+     */
+    @variant md {
+      position: relative;
+      margin-block-start: calc(
+        -1 *
+          (
+            var(--text-h3) * var(--text-h3--line-height) + 2 * --spacing(2) +
+              2 * var(--block-edge)
+          )
+      );
+    }
   }
 
   @media (width < 40rem) {
@@ -282,7 +297,7 @@
     font-size: var(--text-hero-sticker);
     line-height: var(--text-hero-sticker--line-height);
 
-    @apply edge-block border-block-ink px-4 py-2 font-black uppercase;
+    @apply edge-block border-block-ink px-4 py-2 font-bold uppercase;
   }
 
   /* A page-colored fill on the page: its edge is the page's ring (SC 1.4.11). */
@@ -317,6 +332,6 @@
   }
 
   .home-tag {
-    @apply px-4 py-2 font-black;
+    @apply px-4 py-2 font-bold;
   }
 }

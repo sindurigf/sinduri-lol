@@ -707,7 +707,7 @@ const WRAPPING_LABELS = [
   {
     name: "a post card's category and date",
     built: /<article class="card[^"]*"[\s\S]*?class="card-link"/,
-    selector: 'article:has(.card-link) .label',
+    selector: 'article:has(.card-link) .meta',
   },
   {
     name: 'a pillar wall',
