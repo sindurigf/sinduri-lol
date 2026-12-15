@@ -5,6 +5,10 @@ import { defined } from '../src/lib/defined';
 import { builtPages, deckOf, DIST_DIR, TALK_ROUTES, TALKS_DIR } from './routes';
 import { cardGroups, DECK_FILE, splitDeck } from '../src/lib/slides';
 import { NODE } from './tags';
+import { gotoSettled } from './settle';
+import { TALKS_PATH } from '../src/lib/paths';
+import { talkEvent } from '../src/lib/talk-events';
+import { isoDate } from '../src/lib/time';
 
 /**
  * `splitDeck` is shared with the loader, so a lost slide would vanish on both
@@ -269,4 +273,23 @@ test.describe('cardGroups', NODE, () => {
     const body = '**One**\n\n```\ncode\n\nmore\n```\n\n**Two**\n\n- b';
     expect(cardGroups(body)).toBe(body);
   });
+});
+
+/* Function and SEO: each talk card names its event as text, with a machine-readable date. */
+test('every talk with an event names it on the talks page, dated in a time element', async ({
+  page,
+}) => {
+  const events = TALK_ROUTES.map((route) => talkEvent(deckOf(route))).filter(
+    (event) => event !== undefined,
+  );
+  expect(events.length, 'no talk has an event to check').toBeGreaterThan(0);
+  await gotoSettled(page, TALKS_PATH);
+  for (const event of events) {
+    const line = page.locator('main span', { hasText: event.name });
+    await expect(line).toHaveCount(1);
+    await expect(line.locator('time')).toHaveAttribute(
+      'datetime',
+      isoDate(event.date),
+    );
+  }
 });
