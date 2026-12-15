@@ -36,6 +36,9 @@ const PROBE_OPTIONS = {
   atlasCutArgs: ATLAS_CUT_ARGS,
 } as const;
 
+/** `waitForFunction` polls by requestAnimationFrame unless given an interval, and the probe stubs that. */
+const PROBE_POLL_MS = 50;
+
 /** The near canvas is blurred by CSS; its ink spreads about twice the radius. */
 const BLUR_REACH = 2;
 
@@ -139,7 +142,7 @@ const openHero = async (
   await page.waitForFunction(
     () => (window as unknown as HeroProbe).rabbitDrawn,
     undefined,
-    { timeout: 10_000 },
+    { timeout: 10_000, polling: PROBE_POLL_MS },
   );
 };
 
