@@ -50,11 +50,11 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/lexend": "^5.3.0",
+    "@fontsource-variable/lexend": "^5.3.1",
     "@plausible-analytics/tracker": "0.4.7",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.14",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.0",
     "tailwindcss": "^4.3.3"
   },
   "allowScripts": {
@@ -65,7 +65,7 @@
     "@accesslint/core": "^0.21.0",
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@fontsource/lexend": "^5.3.0",
+    "@fontsource/lexend": "^5.3.1",
     "@pa11y/html_codesniffer": "^2.6.0",
     "@playwright/test": "1.66.0",
     "@types/node": "^26.6.12",
@@ -75,7 +75,7 @@
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
-    "wrangler": "4.171.0"
+    "wrangler": "4.172.1"
   },
   "overrides": {
     "ws": "^8.23.0",
