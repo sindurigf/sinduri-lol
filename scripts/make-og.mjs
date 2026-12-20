@@ -103,16 +103,16 @@ html,body{margin:0}
 .og{position:relative;width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden;background:${TOKENS.gold};font-family:'Lexend Variable';color:${TOKENS.goldText}}
 .text{position:absolute;left:80px;top:0;bottom:62px;width:${ART_LEFT - 110}px;display:flex;flex-direction:column}
 .name{margin-top:96px;font-size:80px;font-weight:900;line-height:.94;text-transform:uppercase;letter-spacing:.01em}
-.eyebrow{margin-top:120px;font-size:26px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.title{margin-top:24px;font-weight:900;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
+.eyebrow{margin-top:120px;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.title{margin-top:24px;font-weight:700;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
 .tag{margin-top:30px;font-size:30px;line-height:1.35}
-.domain{margin-top:auto;font-size:24px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.domain{margin-top:auto;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .tile{position:absolute;left:${TILE_LEFT}px;top:${TILE_TOP}px;box-sizing:border-box;width:${TILE.size}px;height:${TILE.size}px;display:grid;place-items:center;background:${TOKENS.gold};border:${TILE.edge}px solid ${TOKENS.fillEdge};border-radius:${TILE.radius}px;box-shadow:${TILE.shadow}px ${TILE.shadow}px 0 ${TOKENS.bunny};rotate:5deg}
 .tile img{position:absolute;left:${RABBIT.left}px;top:${RABBIT.top}px;width:${RABBIT.width}px;height:${RABBIT.height}px}
 .photo{position:absolute;display:flex;align-items:center;justify-content:center}
 .photo img{box-sizing:border-box;border:${PHOTO_EDGE}px solid ${TOKENS.fillEdge};box-shadow:${PHOTO_SHADOW}px ${PHOTO_SHADOW}px 0 ${TOKENS.red};rotate:2deg}
 .sticker{display:inline-flex;align-self:flex-start;margin-top:34px;rotate:-3deg;box-shadow:10px 10px 0 ${TOKENS.red}}
-.sticker span{padding:14px 26px;background:${TOKENS.background};font-size:40px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.sticker span{padding:14px 26px;background:${TOKENS.background};font-size:40px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .sticker span+span{border-left:4px solid ${TOKENS.gold}}
 .lepus{color:${TOKENS.gold}}
 .ridet{color:${TOKENS.redText}}
