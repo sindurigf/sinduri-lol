@@ -1219,7 +1219,8 @@ Enforced by `tests/footer.spec.ts`.
   it. A block taller than 60% of the screen stays and the blocks inside it
   fall; a footer row falls as its link alone.
 - Put It Back rises to the top of the screen, centered, over every fallen
-  block, with room above it for the rabbit. The header bar, the main menu,
+  block, with room above it for the rabbit. A control that stays pushes it
+  down until it and the rabbit's room clear that control. The header bar, the main menu,
   becomes a shelf in the heap about two thirds down: the wide blocks land under
   it and it sits on them as low as that allows, at most two thirds down; the
   small blocks fill the gaps and land on it, around a clear stretch kept for
