@@ -501,7 +501,7 @@ Contact Form:
 
 404 Follow Me:
 
-- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose). Set reading controls to Headings, then swipe down. Expect: The first heading is “I’m Late! This Page Is Gone”, heading level 1. No image is announced. → SC 1.3.1, 1.1.1
+- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose). Set reading controls to Headings, then swipe down. Expect: The first heading is “I'm Late! This Page Is Gone”, heading level 1. No image is announced. → SC 1.3.1, 1.1.1
 - [ ] Swipe right to the White Rabbit's link. Expect: “Follow Me to Five Years in Drupal: A Sinduri Before and a Sinduri After”, a link: it names the page the address meant. → SC 2.4.4
 - [ ] Double-tap it. Expect: The Five Years in Drupal post opens and its title is read. → SC 2.1.1
 
@@ -565,7 +565,7 @@ Contact Form:
 
 404 Follow Me:
 
-- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose), then press 1. Expect: “I’m Late! This Page Is Gone heading level 1”. No image is announced. → SC 1.3.1, 1.1.1
+- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose), then press 1. Expect: “I'm Late! This Page Is Gone heading level 1”. No image is announced. → SC 1.3.1, 1.1.1
 - [ ] Press K until the White Rabbit's link. Expect: “Follow Me to Five Years in Drupal: A Sinduri Before and a Sinduri After link”: it names the page the address meant. → SC 2.4.4
 - [ ] Press Enter on it. Expect: The Five Years in Drupal post opens and its title is read. → SC 2.1.1
 
@@ -618,7 +618,7 @@ Contact form:
 
 404 Follow Me:
 
-- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose). Expect: The first heading is “I’m Late! This Page Is Gone, heading level 1”. No image is announced. → SC 1.3.1, 1.1.1
+- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose). Expect: The first heading is “I'm Late! This Page Is Gone, heading level 1”. No image is announced. → SC 1.3.1, 1.1.1
 - [ ] Swipe right to the White Rabbit's link. Expect: “Follow Me to Five Years in Drupal: A Sinduri Before and a Sinduri After, link”: it names the page the address meant. → SC 2.4.4
 - [ ] Double-tap it. Expect: The Five Years in Drupal post opens and its title is read. → SC 2.1.1
 
