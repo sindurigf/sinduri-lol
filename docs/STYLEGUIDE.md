@@ -382,7 +382,7 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 | `text-hero-h1`            | 36     | 88     | 0.94        | 900    | Homepage name only                     |
 | `text-h1`                 | 48     | 48     | 0.94        | 700    | Page title                             |
 | `text-deck-cover`         | 33     | 80     | 0.94        | 700    | Talk cover title                       |
-| `text-reading-h1`         | 40     | 40     | 0.94        | 700    | Privacy, Accessibility title           |
+| `text-reading-h1`         | 40     | 40     | 0.94        | 700    | Privacy, Accessibility, Site Map title |
 | `text-h2`                 | 28     | 28     | 1.02        | 700    | Section, post section, featured card   |
 | `text-h3`                 | 22     | 22     | 1.15        | 700    | Third level, post card title (an `h2`) |
 | `text-display`            | 20     | 32     | 1.1         | 700    | Links, values and stats, not headings  |
@@ -451,7 +451,7 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
   `20svh - 2.25rem` on a short one). The homepage name stays two lines
   (`tests/hero-fit.spec.ts`), in every layout and at every width. It is the one
   heading that follows the window: 2x comes at 500% zoom.
-- `text-reading-h1` is for the Privacy and Accessibility titles only.
+- `text-reading-h1` is for the Privacy, Accessibility and Site Map titles only.
 - The talk cover keeps the fluid `text-deck-cover`; the deck has its own
   rule ([ACCESSIBILITY.md](../ACCESSIBILITY.md) gap 7).
 - Post titles use `text-post-title`. Do not raise them to the page scale.
@@ -715,7 +715,7 @@ The grid rule in `scripts/check-tokens.mjs` enforces the grid;
 | Open    | `Section`: `text-h2` heading, optional `.lead` 24px under it, content at `--spacing-head`, `max-w-page` in `.page-gutter`.                                                                                                                                                                                                                                                          |
 | Panel   | `Section panel`: the same box, the whole section in one `.card`, its h2 `text-h2` inside the card.                                                                                                                                                                                                                                                                                  |
 | Listing | Grid of cards, 1 to 3 columns, `--spacing-grid` gaps: blog index, categories, tags, Home's two grids.                                                                                                                                                                                                                                                                               |
-| Reading | One `.prose` column, `max-w-measure` (36rem): Privacy, Accessibility, a post's body.                                                                                                                                                                                                                                                                                                |
+| Reading | One `.prose` column, `max-w-measure` (36rem): Privacy, Accessibility, Site Map, a post's body.                                                                                                                                                                                                                                                                                      |
 | Surface | The gold band (Home, Career, Contact), a `.gold-column`. With the hero slab, the only change of ground.                                                                                                                                                                                                                                                                             |
 | Close   | `CloseRow`, its own band, always last, never nested.                                                                                                                                                                                                                                                                                                                                |
 | Brand   | `BrandFrame`: the sections list (`BrandMenu`, `--container-brand-rail` wide, so the search placeholder shows in full; sticky from `lg` under the header, scrolling inside itself when the screen is shorter than the list, and static under 30rem tall, and a closed details box under `lg`) beside the content. Plain numbered links; the section you jumped to is the gold block. |
@@ -798,20 +798,20 @@ Kept by review: no spec compares instances across pages.
 
 ### Page compositions
 
-| Page                   | Order (type)                                                   |
-| ---------------------- | -------------------------------------------------------------- |
-| Home                   | Hero, Surface, Listing, Listing, Close                         |
-| About                  | Hero, Open, Open, Open, Open, Open, Close                      |
-| Career                 | Hero, Panel, Open (with the solid block), Open, Surface, Close |
-| Contact                | Hero, Open, Surface                                            |
-| Contact sent           | Hero, Panel, Close                                             |
-| Credits                | Hero, Open (panels) x4, Close                                  |
-| Privacy, Accessibility | Hero (reading measure), Reading                                |
-| Blog index             | Hero, Listing, Close                                           |
-| Blog category, tag     | Hero, Listing                                                  |
-| Post                   | Article header, Reading (contents box from 1280px), Tags nav   |
-| 404                    | Hero, then the White Rabbit and Cheshire Cat cards             |
-| Brand                  | Hero (full), Facts, Brand (sections list), Close               |
+| Page                             | Order (type)                                                   |
+| -------------------------------- | -------------------------------------------------------------- |
+| Home                             | Hero, Surface, Listing, Listing, Close                         |
+| About                            | Hero, Open, Open, Open, Open, Open, Close                      |
+| Career                           | Hero, Panel, Open (with the solid block), Open, Surface, Close |
+| Contact                          | Hero, Open, Surface                                            |
+| Contact sent                     | Hero, Panel, Close                                             |
+| Credits                          | Hero, Open (panels) x4, Close                                  |
+| Privacy, Accessibility, Site Map | Hero (reading measure), Reading                                |
+| Blog index                       | Hero, Listing, Close                                           |
+| Blog category, tag               | Hero, Listing                                                  |
+| Post                             | Article header, Reading (contents box from 1280px), Tags nav   |
+| 404                              | Hero, then the White Rabbit and Cheshire Cat cards             |
+| Brand                            | Hero (full), Facts, Brand (sections list), Close               |
 
 - Contact ends on its gold surface, not a closing row: the band is its call to
   action.
@@ -851,12 +851,12 @@ Four openings, no fifth: Home's canvas hero, a talk's cover slide, a post's
 Set by `PageHero`'s `slab` prop. The tier follows what is under the title, not
 how important the page is.
 
-| Tier    | `slab`      | Routes                                                                                                                         | Ground     | Title                                                                                      | Aside             | Padding              |
-| ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------ | ----------------- | -------------------- |
-| Full    | `"full"`    | `/about`, `/career`, `/contact`, `/credits`, `/brand`, `/accessibility`, `/privacy`, `/404`; `/contact/send`, `/blog/page/<n>` | gold       | `text-h1`; `text-reading-h1` on `/accessibility` and `/privacy`; `text-h2` on the last two | `.standfirst`     | `pt-head pb-section` |
-| Compact | `"compact"` | `/blog`, `/talks`                                                                                                              | gold       | `text-h1`                                                                                  | none              | `py-6 lg:py-8`       |
-| Thin    | `"thin"`    | `/contact/sent` and a post's own `.post-slab`                                                                                  | gold       | `text-post-title`                                                                          | `text-standfirst` | `pt-head pb-section` |
-| Plain   | `"none"`    | category and tag listings                                                                                                      | gold block | `text-h2`                                                                                  | `text-standfirst` | `pt-head pb-section` |
+| Tier    | `slab`      | Routes                                                                                                                                      | Ground     | Title                                                                                                   | Aside             | Padding              |
+| ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------- | ----------------- | -------------------- |
+| Full    | `"full"`    | `/about`, `/career`, `/contact`, `/credits`, `/brand`, `/accessibility`, `/privacy`, `/site-map`, `/404`; `/contact/send`, `/blog/page/<n>` | gold       | `text-h1`; `text-reading-h1` on `/accessibility`, `/privacy` and `/site-map`; `text-h2` on the last two | `.standfirst`     | `pt-head pb-section` |
+| Compact | `"compact"` | `/blog`, `/talks`                                                                                                                           | gold       | `text-h1`                                                                                               | none              | `py-6 lg:py-8`       |
+| Thin    | `"thin"`    | `/contact/sent` and a post's own `.post-slab`                                                                                               | gold       | `text-post-title`                                                                                       | `text-standfirst` | `pt-head pb-section` |
+| Plain   | `"none"`    | category and tag listings                                                                                                                   | gold block | `text-h2`                                                                                               | `text-standfirst` | `pt-head pb-section` |
 
 - **Full:** the opening is a statement and the other half of the composition
   has content.
@@ -878,7 +878,7 @@ how important the page is.
 | -------- | ------------------------------------------------------------ | -------------------------------- | ---------------------------------- |
 | Home     | `/` only                                                     | `text-hero-h1`, `.hero-plate`    | its own composition                |
 | Standard | About, Career, Contact, Credits, Brand, `/404`               | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
-| Reading  | Privacy, Accessibility (`measure="reading"`)                 | `text-reading-h1`                | `max-w-measure`, the prose column  |
+| Reading  | Privacy, Accessibility, Site Map (`measure="reading"`)       | `text-reading-h1`                | `max-w-measure`, the prose column  |
 | Compact  | Blog, Talks (`slab="compact"`)                               | `text-h1`                        | `max-w-page`                       |
 | Small    | category and tag listings, `/contact/send`, `/blog/page/<n>` | `text-h2`, still the page's `h1` | `max-w-page`                       |
 | Thin     | `/contact/sent`                                              | `text-post-title`                | `max-w-page`                       |

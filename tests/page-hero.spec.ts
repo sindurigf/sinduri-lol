@@ -25,6 +25,7 @@ const FULL_ROUTES = [
   '/brand',
   '/accessibility',
   '/privacy',
+  '/site-map',
   '/404',
 ] as const;
 const COMPACT_ROUTES = ['/blog', '/talks'];

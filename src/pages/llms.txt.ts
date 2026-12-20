@@ -15,6 +15,7 @@ import {
   PRIVACY_PATH,
   SITE_FEED_PATH,
   SITEMAP_PATH,
+  SITE_MAP_PATH,
   TALKS_PATH,
 } from '../lib/paths';
 import { PERSON_NAME } from '../lib/profiles';
@@ -94,6 +95,11 @@ const ROUTE_NOTES: { path: string; label: string; note: string }[] = [
     note:
       'Where the name comes from, who took the photos, and what I built ' +
       'and tested my website with.',
+  },
+  {
+    path: SITE_MAP_PATH,
+    label: 'Site Map',
+    note: 'Every page on my website, grouped by section, with a link to each.',
   },
 ];
 
