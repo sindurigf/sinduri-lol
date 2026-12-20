@@ -173,7 +173,7 @@ label: 'Pillar 2 · From Experience'
 - 45 min just to open the issue, scared of being judged
 - Nobody judged. Community was welcoming
 
-The issue: Add opttions for Remove Advanced and Target Tabs in CKEditor. Status: Closed (fixed).
+The issue: Add options for Remove Advanced and Target Tabs in CKEditor. Status: Closed (fixed).
 
 - [drupal.org/node/3227702](https://www.drupal.org/node/3227702)
 
