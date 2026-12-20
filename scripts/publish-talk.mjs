@@ -34,6 +34,8 @@ const BYTES_PER_KB = 1024;
  */
 const PRINT_FONT = 'Lexend Print';
 const PRINT_WEIGHTS = [400, 700];
+/* From 0.08em up, poppler reads some gaps as spaces and splits the word. */
+const PRINT_LABEL_TRACKING = '0.07em';
 const fontFace = (weight) => {
   const file = `node_modules/@fontsource/lexend/files/lexend-latin-${weight}-normal.woff2`;
   const data = readFileSync(file).toString('base64');
@@ -41,7 +43,7 @@ const fontFace = (weight) => {
 };
 const PRINT_CSS = [
   ...PRINT_WEIGHTS.map(fontFace),
-  `:root { --font-sans: '${PRINT_FONT}', sans-serif; }`,
+  `:root { --font-sans: '${PRINT_FONT}', sans-serif; --tracking-label: ${PRINT_LABEL_TRACKING}; }`,
 ].join('\n');
 
 const fail = (message) => {
