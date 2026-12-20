@@ -63,11 +63,11 @@ export const PLATFORM_FACTS: Readonly<Record<string, PlatformFact>> = {
     checkedOn: '2026-11-13',
   },
   workerLogRetention: {
-    claim: `Worker logs and traces are deleted after ${WORKER_LOG_RETENTION_DAYS} days`,
+    claim: `Worker logs are deleted after ${WORKER_LOG_RETENTION_DAYS} days`,
     check:
       'Cloudflare dashboard > Workers & Pages > sinduri-lol > Observability: ' +
-      'the log and trace retention of the plan ' +
-      '(developers.cloudflare.com/workers/observability/traces)',
+      'the log retention of the plan ' +
+      '(developers.cloudflare.com/workers/observability/logs/workers-logs)',
     checkedOn: '2026-09-25',
   },
   d1RestoreWindow: {

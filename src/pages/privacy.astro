@@ -22,7 +22,7 @@ import {
  */
 
 /* Set by hand when the policy text changes; a build date would re-date it on every deploy. */
-const lastUpdated = '2026-11-13';
+const lastUpdated = '2026-12-20';
 
 const CLOUDFLARE_PRIVACY = 'https://www.cloudflare.com/privacypolicy/';
 const CLOUDFLARE_NEL =
@@ -40,10 +40,10 @@ const PLAUSIBLE_HOST = new URL(PLAUSIBLE_ORIGIN).host;
       I am {PERSON_NAME}, and I decide what this website collects. It sets no
       cookies and loads nothing from any other website. Visits are counted with
       Plausible, which does not use cookies either. When you use the contact
-      form, I store what you type so I can reply. The request for each form
-      submission is logged for {WORKER_LOG_RETENTION_DAYS} days, including your{' '}
-      <Abbr short="IP" long="Internet Protocol" /> address (the internet address
-      of your connection).
+      form, I store what you type so I can reply. If my website's own code logs
+      a problem, the entry is kept for {WORKER_LOG_RETENTION_DAYS} days and may
+      include your <Abbr short="IP" long="Internet Protocol" /> address (the
+      internet address of your connection).
     </p>
 
     <p class="mt-6 text-body">
@@ -94,8 +94,8 @@ const PLAUSIBLE_HOST = new URL(PLAUSIBLE_ORIGIN).host;
           </li>
           <li>
             <strong>No accounts.</strong> There is nothing to sign up for and
-            nothing to log in to. The contact form, and the log kept of each
-            submission, are explained below.
+            nothing to log in to. The contact form and what it stores are
+            explained below.
           </li>
         </ul>
         <h2>Visit Counts</h2>
@@ -195,17 +195,15 @@ const PLAUSIBLE_HOST = new URL(PLAUSIBLE_ORIGIN).host;
         </p>
 
         <p>
-          Requests that run my website's own code are also logged to my
-          Cloudflare account so I can find and fix problems. In practice, that
-          means sending the contact form; loading a page in a browser is not
-          logged this way. A log entry holds the request and response, which can
-          include your IP address, your browser and your approximate location
-          (city, country and network provider). A <dfn>trace</dfn>, a timed
-          record of the same request, holds its timing, status and the address
-          requested, along with your browser and device, approximate location,
-          network provider and the database lookups it ran. Logs and traces are
-          deleted automatically after {WORKER_LOG_RETENTION_DAYS} days and are
-          not stored with your message.
+          Some events are also logged to my Cloudflare account so I can find and
+          fix problems: an error in my website's own code, a contact form
+          submission it could not handle or treated as spam, and the result of
+          the daily job described below. Loading a page is not logged this way
+          unless it causes an error. An entry says what happened, never the
+          name, email address or message you typed. Cloudflare may add details
+          of the request, such as your IP address, your browser and your
+          approximate location. Log entries are deleted automatically after{' '}
+          {WORKER_LOG_RETENTION_DAYS} days and are not stored with your message.
         </p>
 
         <p>
