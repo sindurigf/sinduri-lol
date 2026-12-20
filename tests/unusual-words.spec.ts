@@ -56,7 +56,6 @@ const DEFINED: readonly { route: string; term: string; definition: string }[] =
       term: 'Cloudflare Worker',
       definition: "runs on Cloudflare's servers",
     },
-    { route: '/privacy', term: 'trace', definition: 'a timed record' },
     {
       route: '/privacy',
       term: 'rate limiter',
