@@ -232,7 +232,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `text` #E5E2E1            | `gold` #FFC000         | never      | Dark-surface text is never used on gold                   | n/a   | 1.27  | never used |
 | `subtle` #9EB6C7          | `gold` #FFC000         | never      | Dark-surface meta is never used on gold                   | n/a   | 1.28  | never used |
 | `red-text` #FF8080        | `gold` #FFC000         | never      | Error text is never used on gold                          | n/a   | 1.48  | never used |
-| `border` #FFC000          | `gold` #FFC000         | never      | A gold area’s outer edge, never inside gold               | n/a   | 1.00  | never used |
+| `border` #FFC000          | `gold` #FFC000         | never      | A gold area's outer edge, never inside gold               | n/a   | 1.00  | never used |
 | `gold-btn-label` #FFFFFF  | `gold` #FFC000         | never      | Only on the dark button fill                              | n/a   | 1.64  | never used |
 | `cyan` #00DCFD            | `red` #FF8080          | apart      | A ring never touches a red shadow                         | n/a   | 1.46  | kept apart |
 | `cyan` #00DCFD            | `gold` #FFC000         | apart      | A ring never touches a gold shadow or fill                | n/a   | 1.01  | kept apart |
@@ -460,6 +460,8 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
   -0.02em on h3, post and slide titles, `--tracking-label`
   0.1em on labels and buttons.
 - The standfirst is `max-w-2xl`, `--spacing` step 8 under the title.
+- A one-sentence intro is `.hero-line`, `text-body`: from `lg` it shares the
+  title's baseline.
 
 ### Heading floors
 
@@ -632,6 +634,7 @@ file per area.
 | `.card-block`                           | A wall: blocks share 4px walls, alternate gold and light (light first with `.card-block-paper-first`, /talks), and step up to the right (`card-rise-*`, `card-step-*` from `src/lib/wall.ts`); each brick casts the throw, the next covers it                                                  |
 | `.lead`                                 | Paragraph under a section heading, `text-lead` 400, 24px under it                                                                                                                                                                                                                              |
 | `.standfirst`                           | Line beside PageHero's title, `text-standfirst` 400                                                                                                                                                                                                                                            |
+| `.hero-line`                            | One-sentence line beside PageHero's title, `text-body`                                                                                                                                                                                                                                         |
 | `.bullet-list`                          | Bulleted list, gold markers                                                                                                                                                                                                                                                                    |
 | `.chip`                                 | Tags, jump links, filters, pager. Always a link. `edge-block`, 44px target; a chip list is `gap-6`, or `gap-3 lg:gap-6` where it opens a page. The blog filter and pager are a `.chip-row`: joined light bricks, one throw, the current one gold with an ink marker (`tests/chip-row.spec.ts`) |
 | `.badge`                                | A non-link fact or state. Flat `bg-text`, `background` label, no border or shadow                                                                                                                                                                                                              |
@@ -1161,7 +1164,7 @@ A heading, a sentence, one way on. Enforced by `tests/empty-states.spec.ts`,
 
 | State                   | Where                                   | Heading                                                                             | Sentence                                                                  | Action                                        | Announced by                       |
 | ----------------------- | --------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------- |
-| Not found               | `/404`                                  | `h1` "I’m Late! This Page Is Gone"                                                  | the page does not exist, and a link to report a broken one                | Follow Me (primary), Or Ask the Cat           | the page load                      |
+| Not found               | `/404`                                  | `h1` "I'm Late! This Page Is Gone"                                                  | the page does not exist, and a link to report a broken one                | Follow Me (primary), Or Ask the Cat           | the page load                      |
 | Empty category or tag   | not built: pages exist only with a post |                                                                                     |                                                                           |                                               |                                    |
 | Empty blog              | `/blog` with no posts                   | `h2` "No Posts Yet"                                                                 | "Nothing has been published here yet."                                    | "Go to the Homepage"                          | the page load                      |
 | Invalid form            | `/contact/send`, 422                    | `h2` "There Is One Problem with This Form" or "There Are N Problems with This Form" | one linked entry per field                                                | each entry moves to its field                 | focus on the summary on arrival    |
