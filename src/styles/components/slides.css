@@ -247,7 +247,7 @@
   }
 
   .slide-cover .slide-title {
-    @apply text-deck-cover;
+    @apply text-balance text-deck-cover;
   }
 
   /*
