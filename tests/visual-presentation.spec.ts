@@ -22,6 +22,7 @@ const VIEWPORT_HEIGHT = 900;
 const NOTHING_TO_MEASURE: Readonly<Record<string, string>> = {
   '/contact': 'a one-sentence intro, a form and a list of topics',
   '/talks': 'a list of deck titles and no sentences',
+  '/site-map': 'headings over lists of page links, no sentences',
   '/talks/open-source-is-not-just-code':
     'one slide of headings and one-sentence bullets',
 };

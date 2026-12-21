@@ -10,6 +10,8 @@ export const REPORT_BARRIER_ID = 'report-a-barrier';
 export const PRIVACY_PATH = '/privacy/';
 export const CREDITS_PATH = '/credits/';
 export const TALKS_PATH = '/talks/';
+/* Not `/sitemap/`: SITEMAP_PATH is the XML index for crawlers. */
+export const SITE_MAP_PATH = '/site-map/';
 
 /** A slideshow, not the /talks/ listing. */
 export const isDeckPath = (path: string): boolean =>

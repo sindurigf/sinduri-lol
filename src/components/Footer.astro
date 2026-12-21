@@ -9,7 +9,7 @@ import {
   SOCIAL_PROFILES,
   profileLinkName,
 } from '../lib/profiles';
-import { isDeckPath } from '../lib/paths';
+import { isDeckPath, SITE_MAP_PATH } from '../lib/paths';
 import { SITE_NAME } from '../lib/site';
 /* Hashed under /_astro/ and cached once, instead of inline on every page. */
 import socialIcons from '../assets/social-icons.svg?url';
@@ -41,6 +41,7 @@ const POLICY_LINKS = [
   { href: '/privacy/', label: 'Privacy' },
   { href: '/credits/', label: 'Credits' },
   { href: '/brand/', label: 'Brand' },
+  { href: SITE_MAP_PATH, label: 'Site Map' },
 ] as const;
 
 const current = (href: string) => ariaCurrent(Astro.url.pathname, href);
