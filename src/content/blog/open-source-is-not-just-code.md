@@ -157,7 +157,7 @@ That work lives in:
 
 Great code that nobody understands just sits there unused, so explaining it should never be an afterthought. Drupal now counts this work as contribution: in a pilot, the Drupal Association awards contribution credit for advocacy, such as telling the story of modern Drupal.
 
-![Drupal Association announcement: advocacy now earns contribution credit, at drupal.org/advocacy.](../../assets/blog/open-source-is-not-just-code/advocacy-contribution-credit.png 'Screenshot: Drupal Association')
+![Drupal Association announcement: advocacy now earns contribution credit. Create, share, earn credits, at drupal.org/advocacy.](../../assets/blog/open-source-is-not-just-code/advocacy-contribution-credit.png 'Screenshot: Drupal Association')
 
 ### 6. Funding and Sponsorship
 
