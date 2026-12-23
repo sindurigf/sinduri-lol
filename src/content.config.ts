@@ -43,6 +43,8 @@ const blog = defineCollection({
       /* Kebab-case: each tag is a URL segment in /blog/tag/<tag>/. */
       tags: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).default([]),
       teaser: z.string(),
+      /* A plain summary shown in a box above the text, at grade 9 or lower (SC 3.1.5). */
+      inShort: z.string().min(1).optional(),
       featured: z.boolean().default(false),
       readingTime: z.number().optional(),
       seoTitle: z.string().optional(),

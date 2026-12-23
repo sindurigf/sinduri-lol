@@ -1046,8 +1046,10 @@ Enforced by `tests/post-page.spec.ts`.
   `.band.py-section` holding `.post-layout`. `BaseLayout` adds no
   element, so articles never nest.
 - Source order: the `<header>` in the slab (breadcrumb, `h1`, teaser, date and
-  reading time, then the cover), contents list,
-  `.prose`, tags.
+  reading time, then the cover), the In Short box when the post has `inShort`,
+  contents list, `.prose`, tags.
+- In Short (`InShort.astro`, /career and posts): a `.card-ground` with an `h2`
+  in `.card-title` and one paragraph at grade 9 or lower (SC 3.1.5, G86).
 - A cover takes [Media](#media) in PageHero's photo layout, in its own ratio
   (`.aspect-sizer`): text in the left half, the photo in columns 8 to 12
   crossing the slab's bottom edge, no roundel. `tests/post-page.spec.ts`.

@@ -4,6 +4,7 @@ import CodeCopy from '../../components/CodeCopy.astro';
 import PostFolds from '../../components/PostFolds.astro';
 import { hasFoldMarkup } from '../../lib/post-folds';
 import { hasCodeBlock, hasTable } from '../../lib/code-blocks';
+import InShort from '../../components/InShort.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { formatPostDate, isoDateTime } from '../../lib/post-date';
 import { isoDate } from '../../lib/time';
@@ -48,6 +49,7 @@ const {
   category,
   tags,
   teaser,
+  inShort,
   cover,
   coverAlt,
   coverCredit,
@@ -150,6 +152,8 @@ const article = placeholder
 
     <div class="band py-section">
       <div class="post-layout mx-auto max-w-page">
+        {inShort && <InShort>{inShort}</InShort>}
+
         {contents.length > 0 ? (
           <nav aria-labelledby="post-contents" class="post-contents">
             {/*

@@ -186,6 +186,7 @@ Headings, alt text, focus rings and axe are checked on the rendered page by
 | `placeholder`    | boolean           | yes      |          |
 | `tags`           | slug[], see below | no       | `[]`     |
 | `teaser`         | string            | yes      |          |
+| `inShort`        | string            | no       |          |
 | `featured`       | boolean           | no       | `false`  |
 | `readingTime`    | number            | no       |          |
 | `seoTitle`       | string            | no       |          |
