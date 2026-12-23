@@ -143,18 +143,13 @@
       }
 
       /*
-       * Row 1, beside the article's first block. The width cap keeps the
-       * reading column centered.
+       * Two rows from the first, so a list taller than an In Short box leaves
+       * no gap above the text. The width cap keeps the reading column centered.
        */
       & > .post-contents {
         grid-column: 3;
-        grid-row: 1;
-        width: min(100%, var(--container-rail));
-      }
-
-      /* Two rows, so a list taller than the summary leaves no gap above the text. */
-      & > .in-short ~ .post-contents {
         grid-row: 1 / span 2;
+        width: min(100%, var(--container-rail));
       }
     }
   }
