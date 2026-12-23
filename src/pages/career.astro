@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CloseRow from '../components/CloseRow.astro';
+import InShort from '../components/InShort.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import { CV_PATH, JOURNEY_POST_HREF } from '../lib/paths';
@@ -166,6 +167,17 @@ const pairWall = (count: number) =>
       </a>
     </p>
   </PageHero>
+
+  <div class="band pt-section">
+    <div class="mx-auto max-w-page">
+      <InShort>
+        I started in civil engineering and moved into tech. Since then I have
+        worked in web development, product management and developer programs. I
+        love open source, and I am active in the Drupal community. When
+        something is new to me, I learn whatever it takes.
+      </InShort>
+    </div>
+  </div>
 
   <Section title="Summary" panel>
     <p class="lead mt-0 mb-paragraph">

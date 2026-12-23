@@ -91,3 +91,18 @@ for (const route of ROUTES)
       expect(problems).toEqual([]);
     });
   }
+
+/* SC 3.1.5, technique G86: the plain summary comes before the text it sums up. */
+for (const route of ['/career', '/blog/five-years-in-drupal'])
+  test(`${route} opens with its plain summary`, async ({ page }) => {
+    await gotoSettled(page, route);
+    const main = page.getByRole('main');
+    await expect(
+      main.getByRole('heading', { level: 2 }).first(),
+      'The summary is not the first section of the page.',
+    ).toHaveAccessibleName('In Short');
+    await expect(
+      main.getByRole('region', { name: 'In Short' }).getByRole('paragraph'),
+      'The summary box has no text.',
+    ).toHaveText(/\S/);
+  });

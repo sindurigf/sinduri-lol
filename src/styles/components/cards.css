@@ -151,6 +151,11 @@
         grid-row: 1;
         width: min(100%, var(--container-rail));
       }
+
+      /* Two rows, so a list taller than the summary leaves no gap above the text. */
+      & > .in-short ~ .post-contents {
+        grid-row: 1 / span 2;
+      }
     }
   }
 

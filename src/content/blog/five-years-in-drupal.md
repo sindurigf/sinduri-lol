@@ -5,6 +5,7 @@ category: 'professional-journey'
 placeholder: false
 tags: ['drupal', 'community', 'career', 'women-in-drupal']
 teaser: 'In January 2021, Klaus Purer (Klausi) brought me into the Drupal community. There is a Sinduri before Klausi and Drupal, and a Sinduri after.'
+inShort: 'This is the story of my first five years in Drupal. I joined in 2021 without knowing what Drupal was. I worked as a developer and then as a product manager. I started helping at events, and in 2025 I won the Women in Drupal Award. The community is why I stay.'
 featured: true
 readingTime: 6
 seoTitle: 'Five Years in Drupal'
