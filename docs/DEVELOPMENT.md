@@ -78,6 +78,7 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 | `npm run test:coverage`        | `test:a11y` in Chromium, with line and branch coverage of `src/`                                                                                                                                                |
 | `npm run check:live`           | Production headers and markup against this repository                                                                                                                                                           |
 | `npm run check:live:console`   | Every production route in a browser, failing on console errors                                                                                                                                                  |
+| `npm run check:live:speed`     | Median LCP of five Lighthouse mobile loads of the live home page, failing over 2500 ms                                                                                                                          |
 | `npm run og`                   | After a build, redraws `public/images/og-default.png` and every page's card in `public/images/og/`                                                                                                              |
 | `npm run hero-still`           | After a build, redraws the hero stills in `src/assets/hero-still-*.webp` shown without JavaScript                                                                                                               |
 | `npm run climb-atlas`          | Redraws `src/assets/hero-rabbit-climb*.webp`, the lossless rasters of the rabbit atlas the Let It Fall climb uses                                                                                               |
@@ -163,7 +164,8 @@ Agents never post that review
 - Content that may be absent is asserted absent, never skipped: a talk with no
   PDF offers no PDF link.
 - `.github/workflows/scheduled.yml` runs weekly, never on pull requests:
-  `check:live` and `tests/security-txt.spec.ts`. After a deploy:
+  `check:live`, `check:live:speed` and `tests/security-txt.spec.ts`. After a
+  deploy:
   [DEPLOYMENT.md](DEPLOYMENT.md).
 - `.github/workflows/audit.yml` runs `check:audit` daily, never on pull
   requests. Fix an advisory with an upgrade or an `overrides` entry. One with no

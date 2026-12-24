@@ -843,8 +843,8 @@ evidence.
 - **Cap stored contact messages across all senders:** the per-address limit
   cannot stop a flood spread over many addresses, but the worst case is a
   temporary 503 when D1's writes run out; nothing stored is lost or exposed.
-- **Run Lighthouse in CI:** timing scores vary on shared runners; what CI
-  gates instead, and when Lighthouse runs, is in
+- **Run Lighthouse on pull requests:** timing scores vary on shared runners;
+  what CI gates instead, and the weekly Lighthouse run, are in
   [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - **Add ESLint, or `checkJs` for the `.mjs` scripts:** the strictest tsconfig,
   `astro check` at hint level, Prettier and the `check:*` scripts
