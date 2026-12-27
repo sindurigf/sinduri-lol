@@ -1,5 +1,7 @@
 import { expect, test, type Page } from './test';
 import { gotoSettled } from './settle';
+import { AA_LARGE } from './contrast';
+import { expectLettersReadable } from './letter-contrast';
 
 /**
  * SC 1.4.3 for the homepage name and stickers: the hare may hop past text but
@@ -8,10 +10,11 @@ import { gotoSettled } from './settle';
  * time does not depend on the machine's speed.
  */
 const HERO_ROUTE = '/';
+const NAME = '.hero-plate h1';
 const HERO_PAUSE_NAME = /pause the hero animation/i;
 const HERO_PLAY_NAME = /play the hero animation/i;
 
-/** `MAX_FRAME_RATE` in src/scripts/hero-field.ts. */
+/** `MAX_FRAME_RATE` in src/scripts/hero-meadow.ts. */
 const FRAME_RATE = 30;
 
 /** Frames run before each pause. At 740x360 the hare passes behind "Ridet" from frame 1180 to 1330. */
@@ -259,7 +262,9 @@ const clearance = (page: Page): Promise<Clearance> =>
     return result;
   }, BLUR_REACH);
 
-test.describe('the homepage hare and meadow keep clear of text (SC 1.4.3)', () => {
+test.describe('the homepage hare and meadow keep clear of text in light mode (SC 1.4.3)', () => {
+  test.use({ colorScheme: 'light' });
+
   for (const viewport of VIEWPORTS)
     test(`no paused frame rests the hare on text at ${viewport.width}x${viewport.height}`, async ({
       page,
@@ -314,5 +319,60 @@ test.describe('the homepage hare and meadow keep clear of text (SC 1.4.3)', () =
         underName,
         'the reduced-motion frame paints the meadow under the name.',
       ).toEqual([]);
+    });
+});
+
+/** Moments of one turn of the world, in frames, each with other things by the sun. */
+const DARK_PAUSE_AT_FRAMES = [30, 240, 700, 1300] as const;
+
+test.describe('the homepage name stays readable over the sun in dark mode (SC 1.4.3)', () => {
+  const openDark = async (
+    page: Page,
+    viewport: { width: number; height: number },
+  ) => {
+    await page.setViewportSize(viewport);
+    await gotoSettled(page, HERO_ROUTE);
+    await expect(page.locator('.hero-field')).toHaveAttribute(
+      'data-hero-drawn',
+      'dark',
+    );
+  };
+
+  for (const viewport of VIEWPORTS)
+    test(`every paused frame leaves the name readable at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await installProbe(page);
+      await openDark(page, viewport);
+      let pumped = 0;
+      for (const frame of DARK_PAUSE_AT_FRAMES) {
+        await page.evaluate(
+          (count) => (window as unknown as HeroProbe).pumpFrames(count),
+          frame - pumped,
+        );
+        pumped = frame;
+        await page.getByRole('button', { name: HERO_PAUSE_NAME }).click();
+        await expectLettersReadable(
+          page,
+          NAME,
+          AA_LARGE,
+          `paused at frame ${frame}`,
+        );
+        await page.getByRole('button', { name: HERO_PLAY_NAME }).click();
+      }
+    });
+
+  for (const viewport of STILL_VIEWPORTS)
+    test(`the reduced-motion frame leaves the name readable at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await openDark(page, viewport);
+      await expectLettersReadable(
+        page,
+        NAME,
+        AA_LARGE,
+        'in the reduced-motion frame',
+      );
     });
 });

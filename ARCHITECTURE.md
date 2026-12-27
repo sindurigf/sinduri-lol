@@ -119,8 +119,14 @@ Dark is the default. Colors and rules:
   when focus leaves.
 - Without JavaScript the page is dark and the switch hidden; without popovers
   the switch is hidden and the page follows the system.
-- The hero field (`src/scripts/hero-field.ts`) reads its palette from its own
-  element and rebuilds when a `MutationObserver` sees `data-theme` change. A `(resolution)` media query resizes its canvases
+- The hero (`src/scripts/hero-field.ts`) runs one scene per theme and downloads
+  only the one shown: `hero-meadow.ts` in light mode, `hero-world.ts` in dark
+  mode, whose drawing is `src/lib/small-world/`. A `MutationObserver` on the
+  root's class swaps them. Each reads its palette from the hero's own element.
+- In dark mode CSS places the sun, the name and the roles
+  (`src/styles/components/home-dark.css`), and the canvas reads their boxes, so
+  both agree at every size. All words are HTML text over the canvas. A
+  `(resolution)` media query resizes its canvases
   when only the pixel ratio changes. In forced colors it is hidden
   (`tests/hero-media.spec.ts`).
 - The About cats (`src/scripts/about-cats.ts`) need neither: the cats are drawings with their outline
@@ -482,21 +488,30 @@ in `wrangler.jsonc`).
   the logo's share-card copy).
   Nothing in it ships.
 
-| Path                            | Artwork   | Goes on              | Used by                                      |
-| ------------------------------- | --------- | -------------------- | -------------------------------------------- |
-| `src/assets/roundel-rabbit.svg` | Sticker   | Hero slab edge       | `Roundel.astro`                              |
-| `src/assets/logo-rabbit.svg`    | Sticker   | The logo tile        | `Header.astro` logo tile                     |
-| `src/assets/lepus-rabbit.svg`   | Sticker   | The Lepus Ridet tile | `about.astro`                                |
-| `src/assets/hero-rabbit.svg`    | Atlas     | The hero field       | `src/scripts/hero-field.ts`                  |
-| `src/assets/bunny-footer.svg`   | Sticker   | The footer name band | `Footer.astro`                               |
-| `public/images/og-default.png`  | Composite | n/a                  | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`        | Composite | n/a                  | `BaseLayout.astro`, every other page         |
+| Path                                   | Artwork        | Goes on                              | Used by                                      |
+| -------------------------------------- | -------------- | ------------------------------------ | -------------------------------------------- |
+| `src/assets/roundel-rabbit-light.svg`  | Sticker        | Hero slab edge, light mode           | `Roundel.astro`                              |
+| `src/assets/roundel-rabbit-patch.webp` | Stitched patch | Hero slab edge, dark mode            | `Roundel.astro`                              |
+| `src/assets/logo-rabbit.svg`           | Sticker        | The logo tile, light mode            | `light-mode.css`                             |
+| `src/assets/logo-rabbit-paper.webp`    | Cut paper      | The logo tile, dark mode             | `Header.astro` logo tile                     |
+| `src/assets/logo-rabbit-moving.svg`    | Plain rabbit   | Moving copies of the logo, dark mode | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/lepus-rabbit.svg`          | Sticker        | The Lepus Ridet tile                 | `about.astro`                                |
+| `src/assets/hero-rabbit-light.svg`     | Atlas          | The hero, light mode                 | `src/scripts/hero-meadow.ts`                 |
+| `src/assets/hero-rabbit-poses.json`    | Outlines       | The hero, dark mode                  | `src/scripts/hero-world.ts`                  |
+| `src/assets/bunny-footer-light.svg`    | Sticker        | The footer name band, light mode     | `light-mode.css`                             |
+| `src/assets/bunny-footer-paper.webp`   | Cut paper      | The footer name band, dark mode      | `Footer.astro`                               |
+| `public/images/og-default.png`         | Composite      | n/a                                  | `BaseLayout.astro`, the homepage and the 404 |
+| `public/images/og/*.jpg`               | Composite      | n/a                                  | `BaseLayout.astro`, every other page         |
 
 - Each rabbit but the logo has a `-light.svg` twin in `--color-light-red-text`
   and `--color-light-ink`
   (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`); `ModeArt.astro` and
-  light-mode.css show the one for the mode. The footer rabbit swaps its `src`
-  in `theme-switch.ts`, as Let It Fall moves that element.
+  light-mode.css show the one for the mode. The logo and the
+  footer rabbit are one element each, since scripts move them: `light-mode.css`
+  swaps their picture with `content`.
+- Dark mode's still rabbits come from `artwork/rabbit-paper.webp` and
+  `artwork/rabbit-patch.webp` (`npm run dark-stills`), sized ahead of the build:
+  `/contact/send` renders in the Worker, which has no image service.
 - `favicon.svg` switches reds with `prefers-color-scheme`: a tab icon cannot
   see `data-theme`.
 - `og-default.png`: 1200x630, in the dark mode colors: the name in gold on the
@@ -523,8 +538,7 @@ in `wrangler.jsonc`).
   at its drawn size with `DENSITIES` (1x, 2x).
 - Footer links: seven sticker tiles with Simple Icons (CC0) paths, one
   `<symbol>` per link label in `src/assets/social-icons.svg`. The footer rabbit
-  is `src/assets/bunny-footer.svg` with `alt=""`, standing on the name band:
-  the Looking Up pose of a Canva sheet, traced with Potrace and
+  has `alt=""` and stands on the name band. Light mode's is the Looking Up pose of a Canva sheet, traced with Potrace and
   exported as a vector die-cut sticker on a red block behind it, like the roundel;
   sources and scripts are kept outside the repo.
   The footer runs JavaScript only for features
@@ -590,7 +604,7 @@ in `wrangler.jsonc`).
 - Each trace holds two outlines, both the smoothed silhouette. `cut` places the
   rabbit, draws the rim, block and throw, and fills the tab icons; `sil` takes
   the white fill and the thin ink edge.
-- The logo, roundel, Lepus Ridet, footer and hero rabbits ship as SVG, with the rim and
+- The Lepus Ridet rabbit and light mode's logo, roundel, footer and hero rabbits ship as SVG, with the rim and
   block as strokes of one shared outline (`<use>`), so their lines stay sharp
   at every size and zoom. The hero canvas rasterises its atlas at the size it
   draws the rabbit (`atlasDensity`), off the animation frame, so the rabbit is

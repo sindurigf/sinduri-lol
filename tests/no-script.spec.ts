@@ -341,7 +341,7 @@ test.describe('the hero without JavaScript', () => {
   ];
 
   for (const viewport of VIEWPORTS) {
-    test(`at ${viewport.width}x${viewport.height} the still frame loads and fits one screen`, async ({
+    test(`at ${viewport.width}x${viewport.height} the still frame loads and the page does not scroll sideways (SC 1.4.10)`, async ({
       browser,
     }) => {
       const context = await browser.newContext({
@@ -354,17 +354,12 @@ test.describe('the hero without JavaScript', () => {
         await page.goto('/');
 
         const field = await page.locator('.hero-field').evaluate((element) => {
-          const header = document.querySelector('header');
-          const sticky =
-            header && getComputedStyle(header).position === 'sticky'
-              ? header.getBoundingClientRect().height
-              : 0;
+          const { scrollWidth, clientWidth } = document.documentElement;
           return {
             image: /url\("?([^")]+)"?\)/.exec(
               getComputedStyle(element).backgroundImage,
             )?.[1],
-            height: element.getBoundingClientRect().height,
-            room: innerHeight - sticky,
+            sideways: scrollWidth - clientWidth,
           };
         });
 
@@ -373,9 +368,9 @@ test.describe('the hero without JavaScript', () => {
         expect(response.ok(), 'The hero still frame does not load.').toBe(true);
         expect(response.headers()['content-type']).toContain('image/');
         expect(
-          field.height,
-          'The hero window, and with it the still frame, is taller than the screen below the header.',
-        ).toBeLessThanOrEqual(field.room);
+          field.sideways,
+          'The hero without JavaScript makes the page scroll sideways.',
+        ).toBe(0);
       } finally {
         await context.close();
       }

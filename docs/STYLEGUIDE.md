@@ -56,7 +56,7 @@ blur, uppercase headings, tilted marks.
 | 9   | Edges in dark mode: `border` on fields, controls, chips, rules and the outer edge of a gold area                                  | every route                             |
 | 10  | The header bar's marks: the current-page brick, theme switch, text size brick and call to action, gold on the page ground (12.78) | every route                             |
 | 11  | The footer name band: "Lepus Ridet" in ink on a `block-gold` band at every page's end, the rabbit standing on it                  | every route                             |
-| 12  | The homepage hero ledge: the gold block's top course, ink joints (12.78), under the taglines                                      | `/`                                     |
+| 12  | The homepage hero in dark mode: the sun, the land's edge, stalks and leaves                                                       | `/`                                     |
 | 13  | The theme pull cord's knob, a gold dot on a `text` cord, only while the rabbit pulls it after a theme pick                        | every route, after a pick               |
 
 - 9 is the edge because the only two colors are ink and gold: an ink edge
@@ -942,10 +942,10 @@ roundel.**
 - `PageHero` renders the roundel whenever it has no `image`. There is no prop.
 - About and every post have a photo, so no roundel.
 - The homepage is not a PageHero and has no roundel on its window.
-- The roundel is the jumping rabbit with no disc: a die-cut sticker (white
-  rim, thin ink line) on a `red` block that falls behind the rabbit, its back
-  face edged in ink, drawn into `src/assets/roundel-rabbit.svg` by
-  `scripts/make-logo.mjs`, tilted 3deg. `variant="hero"` sizes its box by
+- The roundel is a rabbit with no disc, tilted 3deg. Dark mode's is a stitched
+  patch (`artwork/rabbit-patch.webp`). Light mode's is the jumping rabbit, a
+  die-cut sticker (white rim, thin ink line) on a `red` block edged in ink,
+  drawn by `scripts/make-logo.mjs`. `variant="hero"` sizes its box by
   `--spacing-roundel`; the page variant is 96px, 128px from `lg`.
 - Its center sits `--spacing(1)` above the slab's bottom edge; its right side
   on the column's text edge (`.hero-roundel`).
@@ -1016,9 +1016,28 @@ text-gold-muted` under the standfirst. Color
 None. Gold buttons lift and press like every control
 ([Control states](#control-states)). The roundel's tilt is static.
 
+### The dark homepage hero
+
+Dark mode only (`src/styles/components/home-dark.css`,
+`src/lib/small-world/`). Lengths are drawing units, `--hero-u`.
+
+- A `block-gold` sun stands still, a round world turns under the rabbit and
+  leaves flow around the sun. In the sun everything is ink; outside it, gold,
+  `red` and `text`.
+- The rabbit rests between two story things at a time, laughs, then hops on.
+  LEPUS and RIDET show only while it laughs.
+- The name turns ink where it crosses the sun, by a gradient clipped to the
+  letters. The roles are `block-light` stickers under it.
+- Leaves fade out before they reach the text.
+- The rabbit in motion is plain. Paper and stitched edges are for still
+  rabbits: paper on the logo tile and the footer band, stitched on the roundel.
+- On a phone the sun fills the first screen under the name, and the roles stand
+  under the meadow.
+
 ### The hero pause control
 
-- Beside the first name at every size (`.hero-motion-toggle`): right edge on
+- In dark mode: bottom right of the first screen; beside SINDURI on a phone.
+- In light mode: beside the first name at every size (`.hero-motion-toggle`): right edge on
   the window's, `--spacing(4)` above its top rule. The window can be too low to
   hold it clear of the name.
 - Its focus ring is the page's `cyan`.
@@ -1028,7 +1047,7 @@ None. Gold buttons lift and press like every control
 
 ### The homepage shelf
 
-Homepage only (`src/pages/index.astro`, `src/styles/components/home.css`).
+The homepage's hero in light mode (`src/pages/index.astro`, `src/styles/components/home.css`).
 
 - The window fills the first screen: `min-height` of `100svh` less the header,
   the name's overhang and the padding, so it grows at 400% zoom.
@@ -1486,14 +1505,15 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   springs back and pops away (2.6s). Both copies are removed after. Without room
   beside the card text, or with the card below the fold, nothing plays. Under
   reduced motion nothing happens.
-- Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/hero-field.ts`):
+- Pattern (`src/scripts/hero-field.ts`, the scenes in `src/lib/hero-field.ts` and
+  `src/lib/small-world/`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
   frame and keeps the button hidden. The state lives in the accessible name
   ("Play the hero animation" / "Pause the hero animation"), no `aria-pressed`.
-  Without JavaScript the hero shows that still frame as a WebP
-  (`npm run hero-still` after a change to the field).
-- A click or tap in the hero field marks the spot with a fading ring in
+  Without JavaScript the page is dark and shows that frame as a WebP
+  (`npm run hero-still` after a change to `src/lib/small-world/`).
+- In light mode a click or tap in the hero field marks the spot with a fading ring in
   `--color-hero-stalk`, and the rabbit hops there in one arc (1.1s) and sits.
   Paused or under reduced motion it is placed there at once, with no ring. The
   field keeps `pointer-events: none`; `.hero-window` listens and skips presses

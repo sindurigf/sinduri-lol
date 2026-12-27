@@ -218,9 +218,9 @@
    * buds without an outline. Light mode sets ink stalks and outlines, cyan buds and
    * `hero-shadow`, the rabbit's ground shadow, which ink cannot show here.
    */
-  --color-hero-stalk: var(--color-block-gold);
-  --color-hero-fill: var(--color-block-gold);
-  --color-hero-outline: var(--color-block-gold);
+  /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
+  --color-hero-fur: #ffffff;
+  --color-hero-ear: #df1b64;
 
   /*
    * Family name from @fontsource-variable/lexend: one wght axis file, latin
@@ -265,6 +265,15 @@
    */
   --hero-name-ink-foot: 0.0831;
   --hero-name-ink-head: 0.1188;
+  /*
+   * Dark mode's hero (components/home-dark.css). A drawing unit on a phone of
+   * 390px: less only where the phone is narrower.
+   */
+  --hero-u-phone: 1px;
+  /* 36px is still twice the 90px cap at 500% zoom (SC 1.4.4). */
+  --text-hero-name-min: 2.25rem;
+  --text-hero-name-cap: 5.625rem;
+  --text-hero-role-min: calc(0.875rem * var(--text-scale, 1));
   /*
    * Titles of Privacy and Accessibility. ACCES-SIBILITY breaks at its soft
    * hyphen at 305px.
@@ -590,8 +599,9 @@
   /* The post code frame, and light mode's edge on post modules and code labels: the full edge reads too heavy on white. */
   --border-width-thin: 2px;
   --size-footer-rabbit: clamp(96px, 12vw, 160px);
-  /* How far the rabbit's box drops below the type's top: the cap gap (0.04em) and the image's rim and throw (9%). */
-  --footer-rabbit-sink: calc(0.04em + var(--size-footer-rabbit) * 0.09);
+  /* How far the rabbit's box drops below the type's top: the cap gap, then the share of the image under its feet. */
+  --footer-rabbit-cap-gap: 0.04em;
+  --footer-rabbit-rim: 0.04;
   /* A post module's Steps toggle: "STEPS" and its marker with padding, grown with Text Size like the label. */
   --size-module-toggle: calc(8.5rem * var(--text-scale, 1));
   /*

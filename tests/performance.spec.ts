@@ -12,9 +12,9 @@ import { LAYOUT_SHIFT, layoutShiftOf } from './layout-shift';
  * so it is checked with Lighthouse on the live site (docs/DEPLOYMENT.md).
  */
 
-/* Decoded script bytes. `/` carries the hero meadow, `/about` the cats; `/brand` is one page with every part's script. */
+/* Decoded script bytes. `/` carries the hero's scene, `/about` the cats; `/brand` is one page with every part's script. */
 const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
-  '/': 30_200,
+  '/': 51_500,
   '/about': 131_400,
   '/404': 21_100,
   '/brand': 22_800,
@@ -64,18 +64,20 @@ const scriptsFetched = async (
   return Promise.all(pending);
 };
 
-/* Gzipped bytes of each rabbit SVG; the logo and footer load on every page, so a regrown trace fails here. */
-const RABBIT_SVG_BUDGETS: Readonly<Record<string, number>> = {
+/* Gzipped bytes of each rabbit drawing; the logo and footer load on every page, so a regrown trace fails here. */
+const RABBIT_BUDGETS: Readonly<Record<string, number>> = {
   'logo-rabbit.svg': 12_000,
+  'logo-rabbit-moving.svg': 4_000,
   'roundel-rabbit.svg': 12_000,
   'bunny-footer.svg': 13_000,
   'bunny-footer-light.svg': 13_000,
   'lepus-rabbit.svg': 4_000,
   'hero-rabbit.svg': 48_000,
+  'hero-rabbit-poses.json': 52_000,
 };
 
 test.describe('rabbit artwork weight', NODE, () => {
-  for (const [file, budget] of Object.entries(RABBIT_SVG_BUDGETS))
+  for (const [file, budget] of Object.entries(RABBIT_BUDGETS))
     test(`${file} stays within ${budget} gzipped bytes`, () => {
       const bytes = gzipSync(readFileSync(join('src/assets', file))).length;
       expect(

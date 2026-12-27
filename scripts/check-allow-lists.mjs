@@ -28,8 +28,6 @@ export const AUDIT_EXCEPTIONS = new Map([]);
 export const SERVED_AS_IS = new Map([
   ...[
     'logo-rabbit.svg',
-    'roundel-rabbit.svg',
-    'bunny-footer.svg',
     'lepus-rabbit.svg',
     'roundel-rabbit-light.svg',
     'bunny-footer-light.svg',
@@ -46,23 +44,37 @@ export const SERVED_AS_IS = new Map([
     name,
     "Let It Fall's climbing rabbit draws its poses from it by offset; a lossless WebP from scripts/make-climb-atlas.mjs already.",
   ]),
-  ...['hero-rabbit.svg', 'hero-rabbit-light.svg'].map((name) => [
-    name,
-    'the hero canvas rasterises the vector atlas at the size it draws the rabbit.',
-  ]),
   [
-    'hero-still-short.webp',
-    'layout.css links it as the hero background under `scripting: none`; ' +
-      'scripts/make-hero-still.mjs writes it as WebP already.',
+    'hero-rabbit-light.svg',
+    'the hero canvas rasterises the vector atlas at the size it draws the rabbit.',
   ],
   [
+    'hero-rabbit-poses.json',
+    "dark mode's hero script fetches the rabbit's outlines from it.",
+  ],
+  [
+    'logo-rabbit-moving.svg',
+    'src/lib/moving-rabbit.ts draws the moving copies of the logo from it in dark mode.',
+  ],
+  ...[
+    'logo-rabbit-paper.webp',
+    'bunny-footer-paper.webp',
+    'roundel-rabbit-patch.webp',
+    'logo-rabbit-paper-2x.webp',
+    'bunny-footer-paper-2x.webp',
+    'roundel-rabbit-patch-2x.webp',
+  ].map((name) => [
+    name,
+    'scripts/make-dark-stills.mjs writes it as WebP at the size it is drawn already; the Worker page has no image service.',
+  ]),
+  [
     'hero-still-tall.webp',
-    'layout.css links it as the hero background under `scripting: none`; ' +
+    'home-dark.css links it as the hero background under `scripting: none`; ' +
       'scripts/make-hero-still.mjs writes it as WebP already.',
   ],
   [
     'hero-still-wide.webp',
-    'layout.css links it as the hero background under `scripting: none`; ' +
+    'home-dark.css links it as the hero background under `scripting: none`; ' +
       'scripts/make-hero-still.mjs writes it as WebP already.',
   ],
   [
