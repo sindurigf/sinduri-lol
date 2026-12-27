@@ -112,19 +112,26 @@ export const licensedCaption = ({
   ')',
 ];
 
-/** Where the dark mode colors were looked up; the tokens are in src/styles/global.css. */
+/** Where the colors were looked up; the tokens are in src/styles/global.css. */
 export const COLOR_BOOK = {
   title: 'A Dictionary of Color Combinations',
   author: 'Sanzo Wada',
   publisher: 'Seigensha',
   href: 'https://en.seigensha.com/books/978-4-86152-247-5/',
   used: [
-    { role: 'Background', color: 'Dark Tyrian Blue, made darker' },
-    { role: 'Quieter text', color: "Pale King's Blue" },
+    {
+      role: "Dark mode's background and light mode's text",
+      color: 'Dark Tyrian Blue, made darker',
+    },
+    { role: 'Quieter text on dark', color: "Pale King's Blue" },
+    {
+      role: "Light mode's background",
+      color: "Pale King's Blue, made much lighter",
+    },
   ],
   compared: [
     {
-      role: 'the background',
+      role: "dark mode's background",
       colors: [
         'Dull Violet Black',
         'Deep Indigo',
@@ -133,11 +140,11 @@ export const COLOR_BOOK = {
       ],
     },
     {
-      role: 'the gold',
+      role: "dark mode's gold",
       colors: ['Yellow Ocher', 'Apricot Yellow', 'Yellow Orange'],
     },
     {
-      role: 'the pink',
+      role: "dark mode's pink",
       colors: [
         'Indian Lake',
         'Eupatorium Purple',
@@ -147,6 +154,20 @@ export const COLOR_BOOK = {
         'Spinel Red',
         'Eugenia Red',
         'Spectrum Red',
+      ],
+    },
+    {
+      role: 'light mode',
+      colors: [
+        'Apricot Orange',
+        'Scarlet',
+        'Green Blue',
+        'Pale Cinnamon-Pink',
+        'English Red',
+        "Vandar Poel's Blue",
+        'Spectrum Red',
+        'Yellow Ocher',
+        'Diamine Green',
       ],
     },
   ],
