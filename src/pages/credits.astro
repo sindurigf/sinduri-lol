@@ -70,9 +70,6 @@ const DESIGNED_WITH = [
   },
 ] as const;
 
-/* British, for no comma before "and", as in the page's other lists. */
-const colorNames = new Intl.ListFormat('en-GB');
-
 const GUIDES = [
   {
     name: 'ACCESSIBILITY.md',
@@ -226,7 +223,7 @@ const NAMED_ENTRY = 'min-w-0 bg-background p-card-tight wrap-anywhere';
 const GUIDE_ROW = 'lg:grid lg:grid-cols-12 lg:gap-x-grid';
 
 const PEOPLE_WALL = wallClasses({}, 2);
-/* Design Tools, Built and Tested With, Colors, The Homepage Meadow, The 404 Page, Alice in Wonderland, Made with AI. */
+/* Design Tools, Built and Tested With, Color Inspiration, The Homepage Meadow, The 404 Page, Alice in Wonderland, Made with AI. */
 const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5], [6]] }, 7);
 ---
 
@@ -409,40 +406,20 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5], [6]] }, 7);
         id="colors"
         class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[2]]}
       >
-        <h2 class={CARD_HEADING}>Colors</h2>
-        <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
-          I already had yellow, pink and black planned. I played around with the
-          colors in{' '}
-          {COLOR_BOOKS.volumes.map(({ title, href }, index) => (
-            <Fragment>
-              {index > 0 && ' and '}
-              <a href={href}>
-                <cite>{title}</cite>
-              </a>
-            </Fragment>
-          ))}{' '}
-          by {COLOR_BOOKS.author} to find inspiration.
-        </p>
-        <ul class="bullet-list mt-6 text-body text-text">
-          <li>Used: {COLOR_BOOKS.used}</li>
-          <li>Tried: {colorNames.format(COLOR_BOOKS.tried)}</li>
-        </ul>
-        <p class="mt-6 max-w-measure text-body text-text text-pretty">
-          Most color values come from data shared by{' '}
-          <a href="https://github.com/dblodorn/sanzo-wada">
-            Dain M. Blodorn Kim
-          </a>{' '}
-          and{' '}
-          <a href="https://github.com/mattdesl/dictionary-of-colour-combinations">
-            Matt DesLauriers
-          </a>
-          . Color blindness was checked with{' '}
-          <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html">
-            a color vision model
-          </a>{' '}
-          by Gustavo Machado, Manuel Oliveira and Leandro Fernandes. Thank you
-          all!
-        </p>
+        <h2 class={CARD_HEADING}>Color Inspiration</h2>
+
+        <dl class:list={[NAMED_LIST, 'sm:grid-cols-2']}>
+          {COLOR_BOOKS.map(({ title, href, author }) => (
+            <div class={NAMED_ENTRY}>
+              <dt class="text-body font-bold">
+                <a href={href} class={LINK_ITEM}>
+                  <cite>{title}</cite>
+                </a>
+              </dt>
+              <dd class="mt-1 text-body text-text">By {author}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <div

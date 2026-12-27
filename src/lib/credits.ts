@@ -112,44 +112,19 @@ export const licensedCaption = ({
   ')',
 ];
 
-/** The books the colors were played with; the tokens are in src/styles/global.css. */
-export const COLOR_BOOKS = {
-  author: 'Sanzo Wada',
-  volumes: [
-    {
-      title: 'A Dictionary of Color Combinations',
-      href: 'https://en.seigensha.com/books/978-4-86152-247-5/',
-    },
-    {
-      title: 'A Dictionary of Color Combinations Vol. 2',
-      href: 'https://en.seigensha.com/books/978-4-86152-772-2/',
-    },
-  ],
-  used: "Dark Tyrian Blue, made darker, and Pale King's Blue",
-  tried: [
-    'Apricot Orange',
-    'Apricot Yellow',
-    'Deep Indigo',
-    'Diamine Green',
-    'Dull Violet Black',
-    'Dusky Madder Violet',
-    'English Red',
-    'Eugenia Red',
-    'Eupatorium Purple',
-    'Green Blue',
-    'Indian Lake',
-    'Old Rose',
-    'Pale Cinnamon-Pink',
-    'Pomegranate Purple',
-    'Rosolanc Purple',
-    'Scarlet',
-    'Spectrum Red',
-    'Spinel Red',
-    "Vandar Poel's Blue",
-    'Yellow Ocher',
-    'Yellow Orange',
-  ],
-} as const;
+/** The books that inspired the colors in src/styles/global.css. */
+export const COLOR_BOOKS = [
+  {
+    title: 'A Dictionary of Color Combinations',
+    author: 'Sanzo Wada',
+    href: 'https://en.seigensha.com/books/978-4-86152-247-5/',
+  },
+  {
+    title: 'A Dictionary of Color Combinations Vol. 2',
+    author: 'Sanzo Wada',
+    href: 'https://en.seigensha.com/books/978-4-86152-772-2/',
+  },
+] as const;
 
 /** The site's name and email address are borrowed from norman.lol. */
 export const NAME_INSPIRATION = {
