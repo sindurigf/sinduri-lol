@@ -172,6 +172,16 @@
     background-color: var(--color-gold-link);
     box-shadow: 0 0 0 var(--gold-marker-pad) var(--color-gold-link);
   }
+
+  /* A block's link and a hovered card's title fill the same way, in the block's own color: no second ink shows on the fill. */
+  :is(.card, .plain-slab):not(.surface-gold, .surface-gold *, .card-ground)
+    a:not([class*='btn-'], .chip, .contact-brick, .post-contents a):hover,
+  .card:not(.surface-gold, .surface-gold *, .card-ground):has(.card-link):hover
+    .card-link {
+    color: var(--color-background);
+    background-color: var(--color-gold-link);
+    box-shadow: 0 0 0 var(--gold-marker-pad) var(--color-gold-link);
+  }
 }
 
 /*
