@@ -166,7 +166,7 @@
   --color-error-mark: #030e19;
   /* The rabbit's inner ear, on its white fur (4.69). Baked into the art. */
   --color-ear: #df1b64;
-  /* Words on stickers and the RIDET tag. */
+  /* Words on stickers and the Ridet tag. */
   --color-sticker-text: #ffc800;
   /* The system color forced-colors mode pairs with the button face; bars on it use `forced-colors:bg-button-text`. */
   --color-button-text: ButtonText;

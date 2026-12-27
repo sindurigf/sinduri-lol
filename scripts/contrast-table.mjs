@@ -34,7 +34,7 @@ const PAIRS = [
   ['gold', 'surface', 'text', 'Labels on a surface'],
   ['red-text', 'error-fill', 'text', 'Error words in their light box'],
   ['error-mark', 'error-fill', 'text', 'Heading and mark of an error'],
-  ['sticker-text', 'background', 'text', 'RIDET, stickers'],
+  ['sticker-text', 'background', 'text', 'Ridet, stickers'],
   ['sticker-text', 'surface', 'text', 'A sticker on its own fill'],
   ['fill-edge', 'brick', 'text', 'Header and menu links'],
   ['block-subtle', 'block-light', 'text', 'Quiet text on a light block'],

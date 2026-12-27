@@ -111,7 +111,7 @@ blur, uppercase headings, tilted marks.
 | `red`          | `#E8246C`    | Depth and error edges, shadows; ink on gold       |
 | `red-text`     | `#8F0A2B`    | Error words, on `error-fill`                      |
 | `error-fill`   | `#E5E2E1`    | The box behind error words                        |
-| `sticker-text` | `#FFC800`    | Words on stickers and the RIDET tag               |
+| `sticker-text` | `#FFC800`    | Words on stickers and the Ridet tag               |
 | `brick`        | `#E5E2E1`    | Header and menu links                             |
 | `block-cyan`   | `#1FC8F0`    | Light-mode header slab; ink on it is 9.36         |
 | `button-text`  | `ButtonText` | Forced colors only: bars on the button face       |
@@ -208,7 +208,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `gold` #FFC800            | `surface` #051927      | text       | Labels on a surface                                       | 7.0   | 11.50 | pass       |
 | `red-text` #8F0A2B        | `error-fill` #E5E2E1   | text       | Error words in their light box                            | 7.0   | 7.26  | pass       |
 | `error-mark` #030E19      | `error-fill` #E5E2E1   | text       | Heading and mark of an error                              | 7.0   | 15.08 | pass       |
-| `sticker-text` #FFC800    | `background` #030E19   | text       | RIDET, stickers                                           | 7.0   | 12.50 | pass       |
+| `sticker-text` #FFC800    | `background` #030E19   | text       | Ridet, stickers                                           | 7.0   | 12.50 | pass       |
 | `sticker-text` #FFC800    | `surface` #051927      | text       | A sticker on its own fill                                 | 7.0   | 11.50 | pass       |
 | `fill-edge` #030E19       | `brick` #E5E2E1        | text       | Header and menu links                                     | 7.0   | 15.08 | pass       |
 | `block-subtle` #1D3444    | `block-light` #E5E2E1  | text       | Quiet text on a light block                               | 7.0   | 10.02 | pass       |
@@ -380,7 +380,7 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
   `border`: the mode's red, ink on gold.
 - The label on a gold fill is `gold-text`, never `background` (white in
   light).
-- RIDET is a black block. A `.sticker` follows the tokens: white fill,
+- Ridet is a black block. A `.sticker` follows the tokens: white fill,
   `#131313` edge, `light-red-text` label.
 - `tests/light-mode.spec.ts` scans every route in light at WCAG 2.2 AA.
 
