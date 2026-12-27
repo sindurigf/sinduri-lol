@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '../lib/contact';
 import {
-  COLOR_BOOK,
+  COLOR_BOOKS,
   LICENSED_PHOTOS,
   NAME_INSPIRATION,
   PHOTOGRAPHERS,
@@ -412,18 +412,24 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5], [6]] }, 7);
         <h2 class={CARD_HEADING}>Colors</h2>
         <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
           The colors of this site started with{' '}
-          <a href={COLOR_BOOK.href}>
-            <cite>{COLOR_BOOK.title}</cite>
-          </a>{' '}
-          by {COLOR_BOOK.author}, published by {COLOR_BOOK.publisher}.
+          {COLOR_BOOKS.volumes.map(({ title, href }, index) => (
+            <Fragment>
+              {index > 0 && ' and '}
+              <a href={href}>
+                <cite>{title}</cite>
+              </a>
+            </Fragment>
+          ))}
+          , both by {COLOR_BOOKS.author} and published by{' '}
+          {COLOR_BOOKS.publisher}.
         </p>
         <ul class="bullet-list mt-6 text-body text-text">
-          {COLOR_BOOK.used.map(({ role, color }) => (
+          {COLOR_BOOKS.used.map(({ role, color }) => (
             <li>
               {role}: {color}
             </li>
           ))}
-          {COLOR_BOOK.compared.map(({ role, colors }) => (
+          {COLOR_BOOKS.compared.map(({ role, colors }) => (
             <li>
               Compared for {role}: {colorNames.format(colors)}
             </li>
@@ -431,10 +437,10 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5], [6]] }, 7);
         </ul>
         <p class="mt-6 max-w-measure text-body text-text text-pretty">
           The gold and pink in dark mode and the green and raspberry in light
-          mode are not in the book.
+          mode were not taken from the books.
         </p>
         <p class="mt-6 max-w-measure text-body text-text text-pretty">
-          Most screen values of the book's colors come from the data{' '}
+          Most screen values of the books' colors come from the data{' '}
           <a href="https://github.com/dblodorn/sanzo-wada">
             Dain M. Blodorn Kim
           </a>{' '}

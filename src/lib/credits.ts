@@ -113,11 +113,19 @@ export const licensedCaption = ({
 ];
 
 /** Where the colors were looked up; the tokens are in src/styles/global.css. */
-export const COLOR_BOOK = {
-  title: 'A Dictionary of Color Combinations',
+export const COLOR_BOOKS = {
   author: 'Sanzo Wada',
   publisher: 'Seigensha',
-  href: 'https://en.seigensha.com/books/978-4-86152-247-5/',
+  volumes: [
+    {
+      title: 'A Dictionary of Color Combinations',
+      href: 'https://en.seigensha.com/books/978-4-86152-247-5/',
+    },
+    {
+      title: 'A Dictionary of Color Combinations Vol. 2',
+      href: 'https://en.seigensha.com/books/978-4-86152-772-2/',
+    },
+  ],
   used: [
     {
       role: "Dark mode's background and light mode's text",
@@ -157,7 +165,7 @@ export const COLOR_BOOK = {
       ],
     },
     {
-      role: 'light mode',
+      role: 'light mode, from volume 2',
       colors: [
         'Apricot Orange',
         'Scarlet',
