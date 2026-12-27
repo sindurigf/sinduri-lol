@@ -14,9 +14,8 @@ before changing anything it covers.
 - An arbitrary value: no raw hex, `text-[32px]` or `shadow-[8px_8px_0]`. Add a
   token to `@theme` instead ([Tokens only](../../../docs/STYLEGUIDE.md#tokens-only)).
 - `red` as text, `red-text` as a border, shadow or fill, or any red on
-  gold: throws on gold are ink. In dark mode `red` sits on `background` only,
-  4.5:1 or more, and `red-text` on `error-fill` only; in light mode every red
-  is 7:1 or more.
+  gold: throws on gold are `fill-edge`. `red` sits on `background` only, 4.5:1
+  or more, and in dark mode `red-text` on `error-fill` only.
 - `cyan` at rest. It is hover and focus only; inside a block, hover and focus
   are `gold-link`. A still state sample on `/brand` may show its hover color.
 - A gold ground without `.surface-gold`, or `.btn-primary`/`.btn-secondary`

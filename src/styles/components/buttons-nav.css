@@ -17,7 +17,7 @@
 
   /* A light block: quieter than the gold primary, in the same block language. */
   .btn-secondary {
-    @apply lift-control inline-block edge-block border-block-ink bg-block-light px-8
+    @apply lift-control inline-block edge-block border-fill-edge bg-block-light px-8
       py-4 text-button font-bold uppercase tracking-label text-block-ink
       shadow-hard-red-4 wrap-anywhere max-w-full;
   }
@@ -49,7 +49,7 @@
   /* The menu's bricks; the header's joined bricks share their row's throw and hold still. */
   .press-brick {
     --press-throw: var(--brick-throw);
-    --press-throw-color: var(--color-brick-throw);
+    --press-throw-color: var(--color-red);
   }
 
   /*
@@ -353,8 +353,8 @@
   .header-slab {
     --slab-fill: var(--page-ground);
     --menu-fill: var(--color-brick);
-    --menu-label: var(--color-fill-edge);
-    --menu-ring: var(--color-fill-edge);
+    --menu-label: var(--color-block-ink);
+    --menu-ring: var(--color-block-ink);
     --logo-name: var(--color-text);
     --logo-focus-fill: var(--color-text);
     --logo-focus-name: var(--slab-fill);
@@ -498,7 +498,7 @@
 
     border-color: var(--color-fill-edge);
     background-color: var(--color-brick);
-    color: var(--color-fill-edge);
+    color: var(--color-block-ink);
   }
 
   /* The ring takes the label's color, so it reads on whichever fill the brick has. */

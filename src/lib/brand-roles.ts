@@ -41,7 +41,6 @@ const SWATCH: Record<string, Swatch> = {
   'error-fill': { paint: 'fill', cls: 'bg-error-fill' },
   'sticker-text': { paint: 'glyph', cls: 'text-sticker-text' },
   brick: { paint: 'fill', cls: 'bg-brick' },
-  'block-cyan': { paint: 'fill', cls: 'bg-block-cyan' },
 };
 
 /* The page's own edge is the token the `bg-border` swatch paints; spelled out, check-tokens would read it as a width. */
@@ -87,7 +86,7 @@ interface RoleToken {
 }
 
 interface RoleRead {
-  /** The pair's tokens as painted: light mode's gold text becomes ink on the page ground. */
+  /** The pair's tokens as painted: light mode's gold words take the sticker text's shade. */
   fg: string;
   bg: string;
   kind: Kind;
@@ -104,8 +103,9 @@ export interface Role {
 }
 
 const measure = (reading: Reading, mode: Mode): RoleRead => {
-  const ink = mode === 'light' && reading.fg === 'gold';
-  const fg = ink ? 'text' : reading.fg;
+  const words =
+    mode === 'light' && reading.kind === 'text' && reading.fg === 'gold';
+  const fg = words ? 'sticker-text' : reading.fg;
   const bg = reading.bg;
   const value = ratio(hexOf(fg, mode), hexOf(bg, mode)) as number;
   if (value < NEEDS[reading.kind]) {
@@ -191,7 +191,7 @@ export const roles: Role[] = [
   role(
     'role-accent',
     'the one thing to notice.',
-    'Gold reads on the dark ground; light mode turns gold text to ink.',
+    'Gold on the dark page, green on the light one.',
     ['gold', 'fill-edge'],
     {
       fg: 'gold',
@@ -224,7 +224,7 @@ export const roles: Role[] = [
   role(
     'role-edges',
     'every boundary but table lines.',
-    'The edge is gold on the dark page and ink on the light one.',
+    'The edge is gold on the dark page and green on the light one.',
     [PAGE_EDGE],
     {
       fg: PAGE_EDGE,

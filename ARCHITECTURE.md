@@ -93,7 +93,7 @@ Dark is the default. Colors and rules:
   which no other page loads.
 - The whole `<body>` changes; the header bar takes the page's
   ground in both modes. The no-JS nav stays dark.
-- The logo tile is `block-gold` in dark mode and `block-cyan` in light mode, with an 8px `red` shadow.
+- The logo tile is `block-gold`, with an 8px `red` shadow.
 - An inline script in `BaseLayout.astro`'s `<head>` sets `data-theme` from the
   saved choice or `prefers-color-scheme` before the body parses (a
   `MutationObserver` keeps the `light` class in step with it), rereads it on
@@ -492,7 +492,7 @@ in `wrangler.jsonc`).
 | `public/images/og-default.png`  | Composite | n/a                  | `BaseLayout.astro`, the homepage and the 404 |
 | `public/images/og/*.jpg`        | Composite | n/a                  | `BaseLayout.astro`, every other page         |
 
-- Each rabbit but the logo has a `-light.svg` twin in `--color-light-red-text`
+- Each rabbit but the logo has a `-light.svg` twin in `--color-light-red`
   and `--color-light-ink`
   (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`); `ModeArt.astro` and
   light-mode.css show the one for the mode. The footer rabbit swaps its `src`

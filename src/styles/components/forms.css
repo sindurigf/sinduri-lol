@@ -56,7 +56,7 @@
 
   /* Takes focus on render. */
   .error-summary {
-    --color-text: var(--color-fill-edge);
+    --color-text: var(--color-block-ink);
 
     @apply mt-8 edge border-red bg-error-fill p-6 text-text;
   }

@@ -75,7 +75,7 @@
   .v-column section.hero + section {
     margin: 0 calc(var(--block-edge) * -1) calc(var(--block-edge) * -1);
     padding-inline: 0;
-    border: var(--block-edge) solid var(--color-block-ink);
+    border: var(--block-edge) solid var(--color-fill-edge);
 
     @apply shadow-hard-red-object;
 
@@ -141,12 +141,12 @@
     display: flex;
     height: var(--hero-ledge-h);
     background-color: var(--color-block-gold);
-    border-right: var(--block-edge) solid var(--color-block-ink);
+    border-right: var(--block-edge) solid var(--color-fill-edge);
   }
 
   .hero-ledge > * {
     flex: 1 1 0;
-    border: 0 solid var(--color-block-ink);
+    border: 0 solid var(--color-fill-edge);
     border-width: var(--block-edge) 0 0 var(--block-edge);
     background-color: var(--color-block-gold);
   }
@@ -297,7 +297,7 @@
     font-size: var(--text-hero-sticker);
     line-height: var(--text-hero-sticker--line-height);
 
-    @apply edge-block border-block-ink px-4 py-2 font-bold uppercase;
+    @apply edge-block border-fill-edge px-4 py-2 font-bold uppercase;
   }
 
   /* A page-colored fill on the page: its edge is the page's ring (SC 1.4.11). */

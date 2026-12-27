@@ -295,7 +295,7 @@ With JavaScript, the page turns light when the
 header's Theme menu is on Light, or on System (the default) while
 `prefers-color-scheme` is `light`; System follows a device change at once.
 Light and Dark are remembered. Without JavaScript the page stays dark and the
-switch is hidden. Every text color clears 7:1 on white:
+switch is hidden. Every text color clears 7:1 on its ground:
 [Light mode](docs/STYLEGUIDE.md#light-mode).
 
 ## 6. How it is tested
