@@ -81,18 +81,6 @@
     color: var(--dark-block-ink);
   }
 
-  /* No second text color reaches 7:1 on the green, so a hovered link in a block fills, as on a gold surface. */
-  :is(:root.light main, main .mode-light)
-    :is(
-      :is(.card, .plain-slab, .post-contents):not(.surface-gold, .card-ground)
-        a:not([class*='btn-'], .chip, .contact-brick):hover,
-      .card:not(.surface-gold, .card-ground):has(.card-link):hover .card-link
-    ):not(.mode-dark *) {
-    background-color: var(--color-gold-link);
-    box-shadow: 0 0 0 var(--gold-marker-pad) var(--color-gold-link);
-    color: var(--color-background);
-  }
-
   /* Quiet words on a dark brick of a wall on the green. */
   :is(:root.light main, main .mode-light)
     .surface-gold
