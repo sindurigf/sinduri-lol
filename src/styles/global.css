@@ -127,35 +127,47 @@
   --font-weight-normal: 400;
   --font-weight-bold: 700;
   --font-weight-black: 900;
-  --color-background: #0b0b0b;
-  --color-surface: #1a1a1a;
-  --color-border: #ffc000;
+  --color-background: #030e19;
+  --color-surface: #051927;
+  --color-border: #ffc800;
   /* A card draws no edge in dark mode: its fill and throw set it apart. */
   --color-card-edge: transparent;
   /*
    * The edge of a gold or light fill: the fill delimits it on the page, so the
-   * edge needs to read on gold only (11.32).
+   * edge needs to read on gold only (12.50).
    */
-  --color-fill-edge: #131313;
+  --color-fill-edge: #030e19;
   --color-text: #e5e2e1;
   /*
    * Blocks (cards.css): gold, or light every second card in a block, with an
    * ink edge. Fixed values: inside a block the color tokens are remapped.
    */
-  --color-block-gold: #ffc000;
+  --color-block-gold: #ffc800;
   --color-block-light: #e5e2e1;
-  --color-block-ink: #131313;
+  --color-block-ink: #030e19;
+  /* Quiet text on a light block. */
+  --color-block-subtle: #1d3444;
+  /* The header and menu links' fill, and the throw they cast. */
+  --color-brick: #e5e2e1;
+  --color-brick-throw: #e8246c;
   /* The light mode header slab: ink on it is 9.4. */
   --color-block-cyan: #1fc8f0;
-  --color-subtle: #9eb6c7;
-  --color-gold: #ffc000;
+  --color-subtle: #a7d4e4;
+  --color-gold: #ffc800;
   --color-cyan: #00dcfd;
   /*
-   * One red per mode, 7:1+ on every surface it sits on; on gold the throws
-   * are ink. Ratios: docs/STYLEGUIDE.md's generated table.
+   * Edges and throws, never text: 4.5:1+ on `background`, under it on `surface`
+   * (4.17); on gold the throws are ink. Ratios: docs/STYLEGUIDE.md's generated table.
    */
-  --color-red: #ff8080;
-  --color-red-text: #ff8080;
+  --color-red: #e8246c;
+  /* Error words, on `error-fill` only. */
+  --color-red-text: #8f0a2b;
+  --color-error-fill: #e5e2e1;
+  --color-error-mark: #030e19;
+  /* The rabbit's inner ear, on its white fur (4.69). Baked into the art. */
+  --color-ear: #df1b64;
+  /* Words on stickers and the RIDET tag. */
+  --color-sticker-text: #ffc800;
   /* The system color forced-colors mode pairs with the button face; bars on it use `forced-colors:bg-button-text`. */
   --color-button-text: ButtonText;
   /* The About cats' toy box and scratching post, read by about-cats.css. */
@@ -171,8 +183,9 @@
   --color-light-subtle: #3f4650;
   --color-light-focus: #0047b3;
   --color-light-red-text: #560000;
+  --color-light-gold-link: #1e0d16;
   /* A code block's edge in a post, kept gray so the gold label is the only gold. */
-  --color-code-edge: #707070;
+  --color-code-edge: #64757f;
   /* Its light mode value. */
   --color-light-code-edge: #767676;
   /* A code block's fill: the surface in dark mode, the light block fill in light mode, so it reads as a block on white. */
@@ -183,10 +196,10 @@
    * Build one with .surface-gold; ratios in docs/STYLEGUIDE.md.
    */
   /* The ink on gold; not tied to `background`, which retones on its own. */
-  --color-gold-text: #131313;
-  --color-gold-muted: #3a3020;
+  --color-gold-text: #030e19;
+  --color-gold-muted: #0f1b26;
   /* Same hex as gold-text: on gold, text and edges are one ink. */
-  --color-gold-border: #131313;
+  --color-gold-border: #030e19;
   /*
    * Fails on gold: label on the dark fill of .btn-gold-primary and a hovered
    * .btn-gold-secondary, and the primary's inner focus ring. Body copy is `text`, since pure white halates on dark.
@@ -198,10 +211,10 @@
    * .surface-gold a is what satisfies SC 1.4.1. Never drop the underline for a
    * stronger color.
    */
-  --color-gold-link: #1e0d16;
+  --color-gold-link: #0f1b26;
 
   /*
-   * The homepage canvas on the page ground: stalks and buds (11.99), the
+   * The homepage canvas on the page ground: stalks and buds (12.50), the
    * buds without an outline. Light mode sets ink stalks and outlines, cyan buds and
    * `hero-shadow`, the rabbit's ground shadow, which ink cannot show here.
    */
@@ -404,8 +417,8 @@
   --hairline: 1px;
   --shadow-hard-red-4: var(--control-throw) var(--control-throw) 0
     var(--color-red);
-  /* In the color opposite the ground, so it shows in both modes. */
-  --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-text);
+  --shadow-brick: var(--brick-throw) var(--brick-throw) 0
+    var(--color-brick-throw);
   --shadow-hard-red-object: var(--hard-throw) var(--hard-throw) 0
     var(--color-red);
   --shadow-hard-bunny-4: var(--control-throw) var(--control-throw) 0
@@ -422,7 +435,7 @@
   --inset-shadow-gold-btn-ring: inset 0 0 0 3px var(--color-gold-btn-label);
 
   /*
-   * Current-page ring on a gold nav brick and .nav-cta: ink, 11.32 on gold, so
+   * Current-page ring on a gold nav brick and .nav-cta: ink, 12.50 on gold, so
    * the state is a shape as well as a fill (SC 1.4.1).
    */
   --inset-shadow-current: inset 0 0 0 4px var(--color-gold-text);

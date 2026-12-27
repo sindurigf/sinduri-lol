@@ -30,8 +30,8 @@ blur, uppercase headings, tilted marks.
 ### The gold register
 
 - `cyan` is what you are touching: hover and focus, never at rest. Inside a
-  block that job goes to `gold-link` (11.38 on gold, 14.49 on light): cyan is
-  1.01 on gold.
+  block that job goes to `gold-link` (11.21 on gold, 13.52 on light): cyan is
+  1.07 on gold.
 - `red` is depth and error: hard shadows, the invalid edge.
 - `border` is boundary. `text` is words.
 - Gold is the single accent, held by a register rather than one job. A review
@@ -40,32 +40,32 @@ blur, uppercase headings, tilted marks.
 - **A gold use not on this list adds a row, with its argument, in the same
   change.**
 
-| #   | Where gold is spent                                                                                                           | Measured on                             |
-| --- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 1a  | Ground, full slab: `/about`, `/career`, `/contact`, `/credits`, `/brand`; compact slab: `/blog`, `/talks`                     | the routes listed                       |
-| 1b  | Ground, thin slab: `/contact/sent`, every post                                                                                | the routes listed                       |
-| 1c  | Ground, mid-page: a `Section surface="gold"`, the kindness quote, `/contact`'s closing band                                   | `/career`, `/about`, `/`, `/contact`    |
-| 2   | The primary action: `.nav-cta`, `.btn-primary`                                                                                | every page; pages with a `.btn-primary` |
-| 3   | The bunny marks: the logo tile, the laughing rabbit tile on `/about`, the roundel, the homepage sticker                       | every page; the pages listed            |
-| 4   | Card labels, `.label text-gold`; a form's field labels are `text`                                                             | `/about`, `/accessibility`, `/contact`  |
-| 4a  | A talk slide's label, bold words, part number and lead-in term before a colon; its text links, still underlined               | `/talks/<deck>/`                        |
-| 5   | Category: the blog label and the homepage glyph tiles, ink-edged on gold                                                      | blog listings and `/`                   |
-| 6   | Display words: `Guntupalli`; section title bricks (`Section brick`)                                                           | `/`, `/about`, `/career`, `/contact`    |
-| 7   | List markers in `.bullet-list`                                                                                                | wherever a bulleted list is             |
-| 8   | The `gold` swatch and the contrast samples on gold; fills, hex in both modes                                                  | `/brand`                                |
-| 9   | Edges in dark mode: `border` on fields, controls, chips, rules and the outer edge of a gold area                              | every route                             |
-| 10  | The header bar's marks: the current-page brick, theme switch, text size brick and call to action, gold on the ink bar (11.32) | every route                             |
-| 11  | The footer name band: "Lepus Ridet" in ink on a `block-gold` band at every page's end, the rabbit standing on it              | every route                             |
-| 12  | The homepage hero ledge: the gold block's top course, ink joints (11.32), under the taglines                                  | `/`                                     |
-| 13  | The theme pull cord's knob, a gold dot on a `text` cord, only while the rabbit pulls it after a theme pick                    | every route, after a pick               |
+| #   | Where gold is spent                                                                                                               | Measured on                             |
+| --- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 1a  | Ground, full slab: `/about`, `/career`, `/contact`, `/credits`, `/brand`; compact slab: `/blog`, `/talks`                         | the routes listed                       |
+| 1b  | Ground, thin slab: `/contact/sent`, every post                                                                                    | the routes listed                       |
+| 1c  | Ground, mid-page: a `Section surface="gold"`, the kindness quote, `/contact`'s closing band                                       | `/career`, `/about`, `/`, `/contact`    |
+| 2   | The primary action: `.nav-cta`, `.btn-primary`                                                                                    | every page; pages with a `.btn-primary` |
+| 3   | The bunny marks: the logo tile, the laughing rabbit tile on `/about`, the roundel, the homepage sticker                           | every page; the pages listed            |
+| 4   | Card labels, `.label text-gold`; a form's field labels are `text`                                                                 | `/about`, `/accessibility`, `/contact`  |
+| 4a  | A talk slide's label, bold words, part number and lead-in term before a colon; its text links, still underlined                   | `/talks/<deck>/`                        |
+| 5   | Category: the blog label and the homepage glyph tiles, ink-edged on gold                                                          | blog listings and `/`                   |
+| 6   | Display words: `Guntupalli`; section title bricks (`Section brick`)                                                               | `/`, `/about`, `/career`, `/contact`    |
+| 7   | List markers in `.bullet-list`                                                                                                    | wherever a bulleted list is             |
+| 8   | The `gold` swatch and the contrast samples on gold; fills, hex in both modes                                                      | `/brand`                                |
+| 9   | Edges in dark mode: `border` on fields, controls, chips, rules and the outer edge of a gold area                                  | every route                             |
+| 10  | The header bar's marks: the current-page brick, theme switch, text size brick and call to action, gold on the page ground (12.50) | every route                             |
+| 11  | The footer name band: "Lepus Ridet" in ink on a `block-gold` band at every page's end, the rabbit standing on it                  | every route                             |
+| 12  | The homepage hero ledge: the gold block's top course, ink joints (12.50), under the taglines                                      | `/`                                     |
+| 13  | The theme pull cord's knob, a gold dot on a `text` cord, only while the rabbit pulls it after a theme pick                        | every route, after a pick               |
 
 - 9 is the edge because the only two colors are ink and gold: an ink edge
   vanishes on the dark page and a light one adds a third color. Gold reads as
-  structure there (10.60 or more on both dark grounds), and inside gold every edge
+  structure there (11.50 or more on both dark grounds), and inside gold every edge
   is ink.
 - 11 closes every page with the site's own name in ink on gold.
 - 12 lets the block rise into the hero, so the field meets one fill;
-  gold on the dark page is 11.99.
+  gold on the dark page is 12.50.
 - 13 belongs to the theme switch it hangs from (10) and the rabbit that pulls
   it (3); it shows for about 2.5 seconds after a pick.
 - 4a's lead-in terms and links make a projected slide's key words readable at
@@ -86,34 +86,37 @@ blur, uppercase headings, tilted marks.
 | Tension                             | Resolution                                                                                                                                                                                                                          |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Heavy uppercase, tight tracking     | Uppercase on headings, labels and buttons only. Tracking -0.05em on h1 and h2, -0.02em on h3 and titles; labels +0.1em. A heading word over 12 characters takes a soft hyphen.                                                      |
-| Loud accents against 4.5:1          | One red per mode, `#FF8080` dark and `#560000` light, 7:1 or more on every surface it sits on; on gold its throws are ink ([Contrast](#contrast)).                                                                                  |
-| Hard shadow looks like a focus ring | The ring is cyan, which appears only on interaction, offset past the element's shadow by `--lift`, so it only touches ground (11.86).                                                                                               |
-| Error signaled by color             | `red` against `border` or gold is 1.48. An error is a shape change (a 4px red inset ring inside the edge, which stays ink in a block), a ✕ mark and words.                                                                          |
+| Loud accents against 4.5:1          | One red per mode for edges and throws: `#E8246C` dark, 4.5:1 or more on the page ground, and `#560000` light, 7:1 or more. On gold its throws are ink ([Contrast](#contrast)).                                                      |
+| Hard shadow looks like a focus ring | The ring is cyan, which appears only on interaction, offset past the element's shadow by `--lift`, so it only touches ground (11.71).                                                                                               |
+| Error signaled by color             | `red` against `border` or gold is 2.76. An error is a shape change (a 4px red inset ring inside the edge, which stays ink in a block), a ✕ mark and words, in a light box in dark mode.                                             |
 | Tilt hurts reading                  | Tilt only marks (tile, roundel, stickers), at 3deg, and the homepage portrait, at 2deg. Text and headings never rotate; a sticker's label of one to three words turns with it (close row eyebrow, post tags; `tests/tilt.spec.ts`). |
-| Grayed-out disabled fails SC 1.4.11 | Dashed edge, no shadow. Label stays 9.34; control stays focusable (`aria-disabled`).                                                                                                                                                |
+| Grayed-out disabled fails SC 1.4.11 | Dashed edge, no shadow. Label stays 12.20; control stays focusable (`aria-disabled`).                                                                                                                                               |
 | Density against 320px reflow        | Spacing tokens are fluid; every border is counted in the 288px content box before any heading floor changes.                                                                                                                        |
 
 ## Color tokens
 
-| Token         | Hex          | Job                                               |
-| ------------- | ------------ | ------------------------------------------------- |
-| `background`  | `#0B0B0B`    | Page ground; header, footer, bands                |
-| `surface`     | `#1A1A1A`    | Inputs and controls off a block                   |
-| `border`      | `#FFC000`    | Every boundary but table lines: the gold edge     |
-| `card-edge`   | none         | Card and plain slab edge; `#131313` in light mode |
-| `fill-edge`   | `#131313`    | Edge of a gold or light fill: buttons             |
-| `code-edge`   | `#707070`    | Post code frame edge; `#767676` in light mode     |
-| `code-fill`   | `surface`    | Post code fill; `block-light` in light mode       |
-| `text`        | `#E5E2E1`    | Words and table lines                             |
-| `subtle`      | `#9EB6C7`    | Captions, meta, helper text                       |
-| `gold`        | `#FFC000`    | The accent, only where the style guide allows     |
-| `cyan`        | `#00DCFD`    | Hover and focus only                              |
-| `red`         | `#FF8080`    | Depth and error edges, shadows; ink on gold       |
-| `red-text`    | `#FF8080`    | Every red glyph                                   |
-| `block-cyan`  | `#1FC8F0`    | Light-mode header slab; ink on it is 9.36         |
-| `button-text` | `ButtonText` | Forced colors only: bars on the button face       |
-| `cat-*`       | 2 fills      | About cat props; decoration, never a boundary     |
-| `hero-*`      | 4 values     | Homepage canvas stalk, bud and shadow; decoration |
+| Token          | Hex          | Job                                               |
+| -------------- | ------------ | ------------------------------------------------- |
+| `background`   | `#030E19`    | Page ground; header, footer, bands                |
+| `surface`      | `#051927`    | Inputs and controls off a block                   |
+| `border`       | `#FFC800`    | Every boundary but table lines: the gold edge     |
+| `card-edge`    | none         | Card and plain slab edge; `#131313` in light mode |
+| `fill-edge`    | `#030E19`    | Edge of a gold or light fill: buttons             |
+| `code-edge`    | `#64757F`    | Post code frame edge; `#767676` in light mode     |
+| `code-fill`    | `surface`    | Post code fill; `block-light` in light mode       |
+| `text`         | `#E5E2E1`    | Words and table lines                             |
+| `subtle`       | `#A7D4E4`    | Captions, meta, helper text                       |
+| `gold`         | `#FFC800`    | The accent, only where the style guide allows     |
+| `cyan`         | `#00DCFD`    | Hover and focus only                              |
+| `red`          | `#E8246C`    | Depth and error edges, shadows; ink on gold       |
+| `red-text`     | `#8F0A2B`    | Error words, on `error-fill`                      |
+| `error-fill`   | `#E5E2E1`    | The box behind error words                        |
+| `sticker-text` | `#FFC800`    | Words on stickers and the RIDET tag               |
+| `brick`        | `#E5E2E1`    | Header and menu links                             |
+| `block-cyan`   | `#1FC8F0`    | Light-mode header slab; ink on it is 9.36         |
+| `button-text`  | `ButtonText` | Forced colors only: bars on the button face       |
+| `cat-*`        | 2 fills      | About cat props; decoration, never a boundary     |
+| `hero-*`       | 4 values     | Homepage canvas stalk, bud and shadow; decoration |
 
 The gold-ground set is in [Gold surface](#gold-surface), light values in
 [Light mode](#light-mode).
@@ -124,8 +127,8 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
   `block-gold` or light `block-light` fill with a 4px `block-ink` edge
   (`--block-edge`) and the red throw. Cards are gold; every second card in a
   `.card-block` (every first in `.card-block-paper-first`), `.card-solid` and the post contents are light. Inside a block the color tokens are remapped, so `text-text` and
-  `text-gold` are ink (11.32 on gold, 14.42 on light), `subtle` is `gold-muted`
-  (7.88) or `light-subtle` (7.40), and a badge inverts. Gold fills use
+  `text-gold` are ink (12.50 on gold, 15.08 on light), `subtle` is `gold-muted`
+  (11.21) or `block-subtle` (10.02), and a badge inverts. Gold fills use
   `block-gold`, which never remaps. `tests/blocks.spec.ts`.
 - Three card forms: ground (`.card-ground`), paper (`block-light`) and gold
   (`block-gold`, the plain `.card` and `.card.surface-gold`). A card on gold
@@ -133,7 +136,7 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
 - Ground cards: `.card-ground` (/about, /career, /credits, blog listings,
   /contact, /contact/send, /contact/sent) is no block. A section fills one
   card at most, 3 to 5 per page; lists and text-heavy cards stay on the
-  ground. It keeps the page's tokens and ground, takes a 4px `text` edge and
+  ground. It keeps the page's tokens and ground, takes a 4px `border` edge and
   casts the red throw; its controls keep the page's red throws and focus ring.
 - Walls: blocks in a `.card-block` share 4px walls with no gap. Each brick
   casts the throw as a `box-shadow` and the next brick covers it, so it shows
@@ -154,9 +157,15 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
   hover; in running text underlined at 2px, 4px on hover.
 - `cyan` never at rest: a cyan label, fill or shadow reads as a control under
   the pointer.
-- `red` is for edges, shadows and fills; `red-text` for glyphs. Both hold
-  the mode's one red, 7:1 or more on every surface it sits on. Utilities: `bg-red`, `border-red`,
-  `text-red-text`.
+- `red` is for edges, shadows and fills, never text. In dark mode it sits on
+  `background` only (4.53): on `surface` it is 4.17, so the header bar and a
+  failing field take the page ground.
+- `red-text` is for error words. In dark mode they sit on `error-fill` (7.26),
+  the heading and ✕ in `error-mark`; in light mode on the page, with no box.
+- `sticker-text` is for words on stickers: `gold` in dark mode, the mode's red
+  in light mode.
+- `ear` is the rabbit's inner ear, one color in both modes, baked into the art.
+- Utilities: `bg-red`, `border-red`, `text-red-text`, `text-sticker-text`.
 - A gold or light fill takes the `fill-edge`, never `border`: the fill is
   what meets the page. A dark fill (a `.sticker`, a chip, a disabled button)
   keeps `border`: an ink edge would vanish on it.
@@ -170,7 +179,7 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
 ### Adding a color
 
 1. Add it as a token in `@theme`.
-2. Measure it on `#0B0B0B` and `#1A1A1A`, on `#FFC000` if it can appear on
+2. Measure it on `#030E19` and `#051927`, on `#FFC800` if it can appear on
    gold, and its light value on `#ffffff`. A color with alpha is measured as
    it paints: composite it over each ground first, then take the ratio.
 3. Meet 4.5:1 for text (7:1 where achievable), 3:1 for large text, borders,
@@ -191,63 +200,69 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 
 | Foreground                | Background             | Job        | Used for                                                  | Needs | Ratio | Result     |
 | ------------------------- | ---------------------- | ---------- | --------------------------------------------------------- | ----- | ----- | ---------- |
-| `text` #E5E2E1            | `background` #0B0B0B   | text       | Reading text, headings                                    | 7.0   | 15.28 | pass       |
-| `text` #E5E2E1            | `surface` #1A1A1A      | text       | Text in inputs and controls                               | 7.0   | 13.51 | pass       |
-| `subtle` #9EB6C7          | `background` #0B0B0B   | text       | Captions, meta, helper text                               | 7.0   | 9.34  | pass       |
-| `subtle` #9EB6C7          | `surface` #1A1A1A      | text       | Meta text on a surface                                    | 7.0   | 8.26  | pass       |
-| `gold` #FFC000            | `background` #0B0B0B   | text       | Card labels                                               | 7.0   | 11.99 | pass       |
-| `gold` #FFC000            | `surface` #1A1A1A      | text       | Labels on a surface                                       | 7.0   | 10.60 | pass       |
-| `red-text` #FF8080        | `background` #0B0B0B   | text       | Error text, red glyphs                                    | 7.0   | 8.11  | pass       |
-| `red-text` #FF8080        | `surface` #1A1A1A      | text       | Error text on a surface                                   | 7.0   | 7.17  | pass       |
-| `cyan` #00DCFD            | `background` #0B0B0B   | text       | Hover text; the focus ring (needs 3)                      | 7.0   | 11.86 | pass       |
-| `cyan` #00DCFD            | `surface` #1A1A1A      | text       | Hover text and focus ring on a surface                    | 7.0   | 10.49 | pass       |
-| `border` #FFC000          | `background` #0B0B0B   | non-text   | Every boundary but table lines                            | 3.0   | 11.99 | pass       |
-| `border` #FFC000          | `surface` #1A1A1A      | non-text   | Input and chip edges on a surface                         | 3.0   | 10.60 | pass       |
-| `text` #E5E2E1            | `background` #0B0B0B   | non-text   | Table lines                                               | 3.0   | 15.28 | pass       |
-| `red` #FF8080             | `background` #0B0B0B   | non-text   | Error edge; action shadow                                 | 3.0   | 8.11  | pass       |
-| `red` #FF8080             | `surface` #1A1A1A      | non-text   | Error edge on a field off a block                         | 3.0   | 7.17  | pass       |
-| `background` #0B0B0B      | `gold` #FFC000         | text       | Label on a gold fill                                      | 7.0   | 11.99 | pass       |
-| `background` #0B0B0B      | `cyan` #00DCFD         | text       | Label on a hovered button                                 | 7.0   | 11.86 | pass       |
-| `background` #0B0B0B      | `text` #E5E2E1         | text       | Badge; the current page block                             | 7.0   | 15.28 | pass       |
-| `gold-text` #131313       | `gold` #FFC000         | text       | Text on the gold surface                                  | 7.0   | 11.32 | pass       |
-| `gold-muted` #3A3020      | `gold` #FFC000         | text       | Secondary text on gold                                    | 7.0   | 7.88  | pass       |
-| `gold-link` #1E0D16       | `gold` #FFC000         | text       | Links on gold                                             | 7.0   | 11.38 | pass       |
-| `gold` #FFC000            | `gold-link` #1E0D16    | text       | A link filled under the pointer                           | 7.0   | 11.38 | pass       |
-| `gold-border` #131313     | `gold` #FFC000         | non-text   | Boundaries on gold                                        | 3.0   | 11.32 | pass       |
-| `fill-edge` #131313       | `gold` #FFC000         | non-text   | Edge of a gold fill                                       | 3.0   | 11.32 | pass       |
-| `fill-edge` #131313       | `text` #E5E2E1         | non-text   | Edge of a light fill                                      | 3.0   | 14.42 | pass       |
-| `code-edge` #707070       | `background` #0B0B0B   | non-text   | Post code frame edge on the page                          | 3.0   | 3.97  | pass       |
-| `code-edge` #707070       | `surface` #1A1A1A      | non-text   | Post code frame edge on its fill                          | 3.0   | 3.51  | pass       |
+| `text` #E5E2E1            | `background` #030E19   | text       | Reading text, headings                                    | 7.0   | 15.08 | pass       |
+| `text` #E5E2E1            | `surface` #051927      | text       | Text in inputs and controls                               | 7.0   | 13.87 | pass       |
+| `subtle` #A7D4E4          | `background` #030E19   | text       | Captions, meta, helper text                               | 7.0   | 12.20 | pass       |
+| `subtle` #A7D4E4          | `surface` #051927      | text       | Meta text on a surface                                    | 7.0   | 11.22 | pass       |
+| `gold` #FFC800            | `background` #030E19   | text       | Card labels                                               | 7.0   | 12.50 | pass       |
+| `gold` #FFC800            | `surface` #051927      | text       | Labels on a surface                                       | 7.0   | 11.50 | pass       |
+| `red-text` #8F0A2B        | `error-fill` #E5E2E1   | text       | Error words in their light box                            | 7.0   | 7.26  | pass       |
+| `error-mark` #030E19      | `error-fill` #E5E2E1   | text       | Heading and mark of an error                              | 7.0   | 15.08 | pass       |
+| `sticker-text` #FFC800    | `background` #030E19   | text       | RIDET, stickers                                           | 7.0   | 12.50 | pass       |
+| `sticker-text` #FFC800    | `surface` #051927      | text       | A sticker on its own fill                                 | 7.0   | 11.50 | pass       |
+| `fill-edge` #030E19       | `brick` #E5E2E1        | text       | Header and menu links                                     | 7.0   | 15.08 | pass       |
+| `block-subtle` #1D3444    | `block-light` #E5E2E1  | text       | Quiet text on a light block                               | 7.0   | 10.02 | pass       |
+| `cyan` #00DCFD            | `background` #030E19   | text       | Hover text; the focus ring (needs 3)                      | 7.0   | 11.71 | pass       |
+| `cyan` #00DCFD            | `surface` #051927      | text       | Hover text and focus ring on a surface                    | 7.0   | 10.77 | pass       |
+| `border` #FFC800          | `background` #030E19   | non-text   | Every boundary but table lines                            | 3.0   | 12.50 | pass       |
+| `border` #FFC800          | `surface` #051927      | non-text   | Input and chip edges on a surface                         | 3.0   | 11.50 | pass       |
+| `text` #E5E2E1            | `background` #030E19   | non-text   | Table lines                                               | 3.0   | 15.08 | pass       |
+| `red` #E8246C             | `background` #030E19   | non-text   | Error edge; action shadow                                 | 3.0   | 4.53  | pass       |
+| `red` #E8246C             | `error-fill` #E5E2E1   | non-text   | Edge of the error summary                                 | 3.0   | 3.33  | pass       |
+| `background` #030E19      | `gold` #FFC800         | text       | Label on a gold fill                                      | 7.0   | 12.50 | pass       |
+| `background` #030E19      | `cyan` #00DCFD         | text       | Label on a hovered button                                 | 7.0   | 11.71 | pass       |
+| `background` #030E19      | `text` #E5E2E1         | text       | Badge; the current page block                             | 7.0   | 15.08 | pass       |
+| `gold-text` #030E19       | `gold` #FFC800         | text       | Text on the gold surface                                  | 7.0   | 12.50 | pass       |
+| `gold-muted` #0F1B26      | `gold` #FFC800         | text       | Secondary text on gold                                    | 7.0   | 11.21 | pass       |
+| `gold-link` #0F1B26       | `gold` #FFC800         | text       | Links on gold                                             | 7.0   | 11.21 | pass       |
+| `gold` #FFC800            | `gold-link` #0F1B26    | text       | A link filled under the pointer                           | 7.0   | 11.21 | pass       |
+| `gold-border` #030E19     | `gold` #FFC800         | non-text   | Boundaries on gold                                        | 3.0   | 12.50 | pass       |
+| `fill-edge` #030E19       | `gold` #FFC800         | non-text   | Edge of a gold fill                                       | 3.0   | 12.50 | pass       |
+| `fill-edge` #030E19       | `text` #E5E2E1         | non-text   | Edge of a light fill                                      | 3.0   | 15.08 | pass       |
+| `code-edge` #64757F       | `background` #030E19   | non-text   | Post code frame edge on the page                          | 3.0   | 4.06  | pass       |
+| `code-edge` #64757F       | `surface` #051927      | non-text   | Post code frame edge on its fill                          | 3.0   | 3.74  | pass       |
 | `light-code-edge` #767676 | `light-ground` #FFFFFF | non-text   | Post code frame edge on the light page                    | 3.0   | 4.54  | pass       |
 | `light-code-edge` #767676 | `block-light` #E5E2E1  | non-text   | Post code frame edge on its light fill                    | 3.0   | 3.53  | pass       |
 | `light-ink` #131313       | `block-light` #E5E2E1  | text       | Post code on its light fill                               | 7.0   | 14.42 | pass       |
-| `surface` #1A1A1A         | `background` #0B0B0B   | decoration | A surface; its edge sets it apart                         | n/a   | 1.13  | decoration |
-| `surface` #1A1A1A         | `gold` #FFC000         | non-text   | Chip fill on the hero slab                                | 3.0   | 10.60 | pass       |
-| `gold-btn-label` #FFFFFF  | `gold-text` #131313    | text       | Label on the dark button on gold                          | 7.0   | 18.58 | pass       |
-| `gold` #FFC000            | `background` #0B0B0B   | decoration | Object shadow; the canvas stalks                          | n/a   | 11.99 | decoration |
-| `cyan` #00DCFD            | `background` #0B0B0B   | decoration | Hovered card shadow                                       | n/a   | 11.86 | decoration |
-| `light-ground` #FFFFFF    | `background` #0B0B0B   | non-text   | About cat outline, baked into the drawings: its white rim | 3.0   | 19.68 | pass       |
-| `light-ground` #FFFFFF    | `surface` #1A1A1A      | non-text   | About cat outline on a card: its white rim                | 3.0   | 17.40 | pass       |
-| `red` #FF8080             | `gold` #FFC000         | never      | Shadows on gold are ink                                   | n/a   | 1.48  | never used |
-| `text` #E5E2E1            | `gold` #FFC000         | never      | Dark-surface text is never used on gold                   | n/a   | 1.27  | never used |
-| `subtle` #9EB6C7          | `gold` #FFC000         | never      | Dark-surface meta is never used on gold                   | n/a   | 1.28  | never used |
-| `red-text` #FF8080        | `gold` #FFC000         | never      | Error text is never used on gold                          | n/a   | 1.48  | never used |
-| `border` #FFC000          | `gold` #FFC000         | never      | A gold area's outer edge, never inside gold               | n/a   | 1.00  | never used |
-| `gold-btn-label` #FFFFFF  | `gold` #FFC000         | never      | Only on the dark button fill                              | n/a   | 1.64  | never used |
-| `cyan` #00DCFD            | `red` #FF8080          | apart      | A ring never touches a red shadow                         | n/a   | 1.46  | kept apart |
-| `cyan` #00DCFD            | `gold` #FFC000         | apart      | A ring never touches a gold shadow or fill                | n/a   | 1.01  | kept apart |
-| `cyan` #00DCFD            | `border` #FFC000       | apart      | A ring never touches a neighbor edge                      | n/a   | 1.01  | kept apart |
-| `red` #FF8080             | `border` #FFC000       | apart      | An error is a shape change, not a recolor                 | n/a   | 1.48  | kept apart |
-| `red` #FF8080             | `gold` #FFC000         | never      | An invalid edge in a block stays ink                      | n/a   | 1.48  | never used |
-| `text` #E5E2E1            | `subtle` #9EB6C7       | apart      | The two text colors never carry a state                   | n/a   | 1.63  | kept apart |
+| `surface` #051927         | `background` #030E19   | decoration | A surface; its edge sets it apart                         | n/a   | 1.09  | decoration |
+| `surface` #051927         | `gold` #FFC800         | non-text   | Chip fill on the hero slab                                | 3.0   | 11.50 | pass       |
+| `gold-btn-label` #FFFFFF  | `gold-text` #030E19    | text       | Label on the dark button on gold                          | 7.0   | 19.43 | pass       |
+| `gold` #FFC800            | `background` #030E19   | decoration | Object shadow; the canvas stalks                          | n/a   | 12.50 | decoration |
+| `cyan` #00DCFD            | `background` #030E19   | decoration | Hovered card shadow                                       | n/a   | 11.71 | decoration |
+| `light-ground` #FFFFFF    | `background` #030E19   | non-text   | About cat outline, baked into the drawings: its white rim | 3.0   | 19.43 | pass       |
+| `light-ground` #FFFFFF    | `surface` #051927      | non-text   | About cat outline on a card: its white rim                | 3.0   | 17.88 | pass       |
+| `red` #E8246C             | `gold` #FFC800         | never      | Shadows on gold are ink                                   | n/a   | 2.76  | never used |
+| `red` #E8246C             | `surface` #051927      | never      | Shadows and error edges sit on the page                   | n/a   | 4.17  | never used |
+| `ear` #DF1B64             | `light-ground` #FFFFFF | decoration | The rabbit's inner ear on its fur                         | n/a   | 4.69  | decoration |
+| `text` #E5E2E1            | `gold` #FFC800         | never      | Dark-surface text is never used on gold                   | n/a   | 1.21  | never used |
+| `subtle` #A7D4E4          | `gold` #FFC800         | never      | Dark-surface meta is never used on gold                   | n/a   | 1.03  | never used |
+| `red-text` #8F0A2B        | `gold` #FFC800         | never      | Error text is never used on gold                          | n/a   | 6.02  | never used |
+| `border` #FFC800          | `gold` #FFC800         | never      | A gold area's outer edge, never inside gold               | n/a   | 1.00  | never used |
+| `gold-btn-label` #FFFFFF  | `gold` #FFC800         | never      | Only on the dark button fill                              | n/a   | 1.55  | never used |
+| `cyan` #00DCFD            | `red` #E8246C          | apart      | A ring never touches a red shadow                         | n/a   | 2.58  | kept apart |
+| `cyan` #00DCFD            | `gold` #FFC800         | apart      | A ring never touches a gold shadow or fill                | n/a   | 1.07  | kept apart |
+| `cyan` #00DCFD            | `border` #FFC800       | apart      | A ring never touches a neighbor edge                      | n/a   | 1.07  | kept apart |
+| `red` #E8246C             | `border` #FFC800       | apart      | An error is a shape change, not a recolor                 | n/a   | 2.76  | kept apart |
+| `red` #E8246C             | `gold` #FFC800         | never      | An invalid edge in a block stays ink                      | n/a   | 2.76  | never used |
+| `text` #E5E2E1            | `subtle` #A7D4E4       | apart      | The two text colors never carry a state                   | n/a   | 1.24  | kept apart |
 
 <!-- contrast-table:end -->
 
 ## Gold surface
 
-`#FFC000` as a ground: the grounds in [the gold register](#the-gold-register),
-rows 1a to 1c. L(`#FFC000`) is 0.5896, so AAA needs a foreground luminance of
-0.0414 or less: only near-blacks read on it. Every dark token (`border`,
+`#FFC800` as a ground: the grounds in [the gold register](#the-gold-register),
+rows 1a to 1c. L(`#FFC800`) is 0.6257, so AAA needs a foreground luminance of
+0.0465 or less: only near-blacks read on it. Every dark token (`border`,
 `text`, `subtle`, `red-text`, `red`, `cyan`) fails on gold. Use the inverted
 set; hex values and ratios are in the generated [Contrast](#contrast) table:
 
@@ -272,9 +287,9 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
   with `gold-text` type and a `fill-edge` top, not `.surface-gold`. It holds
   the name and the rabbit and never a control, so there is nothing for
   `.surface-gold` to repaint.
-- Keep the link underline: `gold-link` is 1.01 against `gold-text`, so the
+- Keep the link underline: `gold-link` is 1.12 against `gold-text`, so the
   underline carries SC 1.4.1.
-- `gold-btn-label` sits only on a `#131313` button fill (18.58):
+- `gold-btn-label` sits only on a `gold-text` button fill (19.43):
   `.btn-gold-primary` and a hovered `.btn-gold-secondary`, never on gold.
 - No `gold-subtle`: a third step would be indistinguishable from `gold-text`.
   Below `gold-muted`, hierarchy is weight and size.
@@ -301,14 +316,14 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
   section has a visible edge: a fill that differs from the ground, or a border
   of at least 3:1.
 - Paper (a light block) takes the same two buttons and a linked chip, not new
-  forms: ink edges and labels on `block-light`, 14.42.
+  forms: ink edges and labels on `block-light`, 15.08.
 - `.btn-gold-primary` is scoped to `.surface-gold` and blocks (`.card`);
   `.btn-gold-secondary` and the linked chip's ink edge to `.surface-gold` and
   every block but `.card-ground`. Both buttons render unstyled elsewhere.
 - `tests/states.spec.ts` measures the /brand paper sample at rest, hover, focus
   and press: label 7:1, edge and ring 3:1, dark and light.
-- The /brand form sample is `.btn-gold-primary` in a block. Its fill is 11.32
-  on a gold block, 9.36 on light mode's cyan block and 14.42 on a light one.
+- The /brand form sample is `.btn-gold-primary` in a block. Its fill is 12.50
+  on a gold block, 9.36 on light mode's cyan block and 15.08 on a light one.
 - The /contact submit sits on a ground card and is `.btn-primary`. In light
   mode it is ink with a white label, and blue on hover.
 - Both `text-button`, 700, 0.1em, uppercase, `px-8 py-4`. No underline on the
@@ -333,7 +348,7 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 | `card-edge`                                   | `#131313` | 18.58        |
 | gold as text, `.text-gold`                    | `#131313` | 18.58        |
 | `subtle`                                      | `#3f4650` | 9.53         |
-| `red`, `red-text`                             | `#560000` | 15.05        |
+| `red`, `red-text`, `sticker-text`             | `#560000` | 15.05        |
 | `code-edge`                                   | `#767676` | 4.54         |
 | `code-fill`                                   | `#e5e2e1` | 1.29         |
 | `cyan` (focus ring and hover text)            | `#0047b3` | 8.23         |
@@ -348,15 +363,15 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
   (9.36); `gold-muted` is `#131313`. The homepage hero stands on the page:
   both modes draw every stalk at full strength and half width, no thinner than
   0.55px or 1.5 device pixels (thinner antialiases under 7:1 on a 1x screen).
-  Dark mode draws gold stalks and buds (11.99), the buds without an
+  Dark mode draws gold stalks and buds (12.50), the buds without an
   outline; light mode ink stalks and outlines (18.58) with cyan buds. The
   rabbit's ground shadow is ink, so it shows in light mode only.
 - Hover on a cyan fill is `#131313` under `#E5E2E1`.
 - Gold text turns ink; a `.label.text-gold` and a slide label gain a cyan
   square before the word (`--label-mark`).
 - Blocks keep the `#131313` edge (18.58 on white).
-- The header bar turns white, the page's ground, the mirror of its ink bar in
-  dark mode ([Navigation](#navigation)).
+- The header bar takes the page's ground, as in dark mode
+  ([Navigation](#navigation)).
 - The report band, the skip link and the text size tab follow the mode: the
   band and the tab white, the skip link cyan under `gold-text`.
 - The footer follows the mode like `<main>`: white in light mode, its words
@@ -592,7 +607,7 @@ with a comment beside it.
   defaults to `currentColor`); `gold-border` inside `.surface-gold`.
 - Each ground has one edge role. Dark page: `border` (gold), but post table
   lines take `text`. A block: `block-ink`,
-  4px; the header bar's edge takes its own fill. Inside gold: `gold-border` (ink). A
+  4px. Inside gold: `gold-border` (ink). A
   gold or light fill: `fill-edge` (ink). Light mode: ink everywhere.
   `tests/edges.spec.ts` asserts each reaches 3:1 in both modes.
 - Shadows are hard offsets, no blur. Gold casts none (gold on gold is 1.00).
@@ -605,7 +620,7 @@ with a comment beside it.
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `shadow-hard-red-object`  | Cards, post contents, gold areas, popovers, slide cards; `--hard-throw` (8px)                                                                                           |
 | `shadow-hard-red-4`       | The PageHero photo, `.btn-primary`, `.btn-secondary`, link chips, footer stickers, slide cards; `--control-throw` (4px)                                                 |
-| `shadow-brick`            | The header's brick rows (in `block-ink`), the menu's links, call to action and Close; `--brick-throw` (6px) in `text`                                                   |
+| `shadow-brick`            | The header's brick rows, the menu's links, call to action and Close; `--brick-throw` (6px) in `brick-throw`: `red` in dark mode, ink in light mode                      |
 | `shadow-hard-cyan-object` | A hovered linked card, in place of red; a contact link brick fills instead, cyan in dark mode and ink in light mode (label 14.42), its ring inside in the label's color |
 | `shadow-hard-bunny-4`     | `.sticker`, `.btn-gold-primary`                                                                                                                                         |
 | `shadow-hard-bunny-8`     | The homepage stickers, the laughing rabbit tile on `/about` below `lg`, the logo tile                                                                                   |
@@ -624,7 +639,7 @@ file per area.
 
 | Class                                   | What                                                                                                                                                                                                                                                                                           |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.btn-primary`                          | Gold fill, `gold-text` label, `edge-block` in `text` (ink inside a block), red 4px shadow, `text-button` 700                                                                                                                                                                                   |
+| `.btn-primary`                          | Gold fill, `gold-text` label, `edge-block` in `fill-edge`, red 4px shadow, `text-button` 700                                                                                                                                                                                                   |
 | `.btn-secondary`                        | Light block: `block-light` fill, `block-ink` label and `edge-block`, red 4px shadow                                                                                                                                                                                                            |
 | `.actions`                              | Button row; its 32px row gap clears shadow and ring when buttons wrap                                                                                                                                                                                                                          |
 | `.card`                                 | A gold block: `block-gold`, 4px `block-ink` edge, red 8px shadow, padding 24px, 40px from `sm`                                                                                                                                                                                                 |
@@ -638,7 +653,7 @@ file per area.
 | `.bullet-list`                          | Bulleted list, gold markers                                                                                                                                                                                                                                                                    |
 | `.chip`                                 | Tags, jump links, filters, pager. Always a link. `edge-block`, 44px target; a chip list is `gap-6`, or `gap-3 lg:gap-6` where it opens a page. The blog filter and pager are a `.chip-row`: joined light bricks, one throw, the current one gold with an ink marker (`tests/chip-row.spec.ts`) |
 | `.badge`                                | A non-link fact or state. Flat `bg-text`, `background` label, no border or shadow                                                                                                                                                                                                              |
-| `.nav-cta`                              | Nav call to action: `block-ink` with a `block-light` label and a 6px `red` throw in the header, gold in the menu, `edge-block` in `text`; current takes the bar's current mark                                                                                                                 |
+| `.nav-cta`                              | Nav call to action: gold with a `gold-text` label, `edge-block` in `fill-edge` and `shadow-brick`, in the header and the menu; current takes the bar's current mark                                                                                                                            |
 | `.label`                                | `text-label` 700 uppercase, 0.1em                                                                                                                                                                                                                                                              |
 | `.meta`                                 | `text-label` 700, written case, 0.01em                                                                                                                                                                                                                                                         |
 | `.link`                                 | Running-text underline for a classed standalone link                                                                                                                                                                                                                                           |
@@ -655,7 +670,7 @@ file per area.
 ### Control states
 
 - Hover: `.btn-primary`, `.btn-secondary` and the menu's `.nav-cta` fill cyan with a
-  `background` label (11.86). On gold, see [Buttons on gold](#buttons-on-gold).
+  `background` label (11.71). On gold, see [Buttons on gold](#buttons-on-gold).
 - Lifted: under a hovering pointer the same controls rise `--press-lift` (2px)
   off their shadow, which grows by as much, so its far corner stays put. Not
   on touch screens, where hover sticks after a tap, and not under reduced
@@ -691,8 +706,8 @@ file per area.
 - Photos: a 4px `border` frame, no shadow or tilt, except the PageHero photo
   (4px red shadow) and the homepage portrait (tilted -2deg from `lg`,
   [The homepage shelf](#the-homepage-shelf)).
-- A block's focus ring is its remapped `cyan`, `gold-link` (11.38 on gold,
-  14.49 on light); the block's own ring and hover throw keep the page's cyan.
+- A block's focus ring is its remapped `cyan`, `gold-link` (11.21 on gold,
+  13.52 on light); the block's own ring and hover throw keep the page's cyan.
   Focusable content sits far enough inside that its ring stays in the block
   (`tests/blocks.spec.ts`).
 - Breadcrumbs stop at the parent; JSON-LD `BreadcrumbList` adds the page
@@ -752,7 +767,7 @@ Kept by review: no spec compares instances across pages.
   keeps its own top: two `--spacing-section` across that join. `CloseRow` is
   `py-section`, not `pb-section`, for this reason.
 - The slab's edge separates the hero from the first section; no line under it.
-- The only ground change is gold (hero slab and gold surface), 11.99 against
+- The only ground change is gold (hero slab and gold surface), 12.50 against
   the page, never color alone.
 - Panels and the closing row are cards: `card-edge` and 8px shadow.
 - No rules or dividers between sections or before the footer.
@@ -760,7 +775,7 @@ Kept by review: no spec compares instances across pages.
 ### Section headers
 
 - `<section aria-labelledby="{id}-heading">` with `<h2 id="{id}-heading">`.
-- Heading: `text-h2`, 700, uppercase, `--tracking-heading`, `text` (15.28). No
+- Heading: `text-h2`, 700, uppercase, `--tracking-heading`, `text` (15.08). No
   eyebrow label; labels belong to cards.
 - Lead: `.lead`, `text-lead` (24px) at 400, 24px under the heading.
 - Content: `--spacing-head` under the heading or lead.
@@ -949,21 +964,21 @@ roundel.**
 
 | What                        | Color on ground                 | Ratio | Needs      |
 | --------------------------- | ------------------------------- | ----- | ---------- |
-| Title, standfirst, body     | `gold-text` on gold             | 11.32 | 4.5        |
-| Breadcrumb separators       | `gold-muted` on gold            | 7.88  | 4.5        |
-| Links (breadcrumbs, mailto) | `gold-link` on gold, underlined | 11.38 | 4.5        |
-| Chip fill against the slab  | `surface` on gold               | 10.60 | 3          |
-| Chip label                  | `text` on `surface`             | 13.51 | 4.5        |
-| Focus ring                  | `gold-text` on gold             | 11.32 | 3          |
-| Photo border                | `gold-text` on gold             | 11.32 | decoration |
-| Roundel rabbit back edge    | `block-ink` on gold             | 11.32 | decoration |
-| Roundel rabbit off the slab | white fill on `background`      | 19.68 | decoration |
-| Photo and chip shadows      | `block-ink` on gold             | 11.32 | decoration |
+| Title, standfirst, body     | `gold-text` on gold             | 12.50 | 4.5        |
+| Breadcrumb separators       | `gold-muted` on gold            | 11.21 | 4.5        |
+| Links (breadcrumbs, mailto) | `gold-link` on gold, underlined | 11.21 | 4.5        |
+| Chip fill against the slab  | `surface` on gold               | 11.50 | 3          |
+| Chip label                  | `text` on `surface`             | 13.87 | 4.5        |
+| Focus ring                  | `gold-text` on gold             | 12.50 | 3          |
+| Photo border                | `gold-text` on gold             | 12.50 | decoration |
+| Roundel rabbit back edge    | `block-ink` on gold             | 12.50 | decoration |
+| Roundel rabbit off the slab | white fill on `background`      | 19.43 | decoration |
+| Photo and chip shadows      | `block-ink` on gold             | 12.50 | decoration |
 
 - No red on the slab; shadows on it are ink. Nothing delimits anything on the slab by shadow: every control has its fill or a
   `gold-text` border.
-- The page's own colors fail here: `subtle` 1.28, `border` 1.00, the page
-  link color, `text`, 1.27.
+- The page's own colors fail here: `subtle` 1.03, `border` 1.00, the page
+  link color, `text`, 1.21.
 
 ### Calls to action
 
@@ -1106,7 +1121,7 @@ Enforced by `tests/post-page.spec.ts`.
 | `h2`        | `mt-16`, `text-h2` (28px); its text follows at the next `mt-6`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `h3`        | `mt-12`, `text-h3` (22px). The last level                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Inline code | `.prose code`: the mono stack at `--text-code`, on a `surface` fill with `px-1` and no border                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Code block  | `.prose pre`: mono, scrolls sideways, a named tab stop while it overflows. In a post, `.code-block` (`src/styles/components/code-block.css`): a `--border-width-thin` `code-edge` frame on `code-fill`, the fence language in a gold label brick on its top edge (`block-gold`, `fill-edge`, 4px in both modes), and a Copy button in its top-right corner, the word beside the icon, named "Copy `<language>` code", 44px, its ring inside. The code group is named "`<language>` code"; the label is hidden from assistive technology. The room for the button is kept only with JavaScript (`.js`). A failed copy (no clipboard, or the browser refuses) selects the code and says how to copy it, in `red-text` under the block, on the page ground. No script, no button                                                                                                                                                                                                                                       |
+| Code block  | `.prose pre`: mono, scrolls sideways, a named tab stop while it overflows. In a post, `.code-block` (`src/styles/components/code-block.css`): a `--border-width-thin` `code-edge` frame on `code-fill`, the fence language in a gold label brick on its top edge (`block-gold`, `fill-edge`, 4px in both modes), and a Copy button in its top-right corner, the word beside the icon, named "Copy `<language>` code", 44px, its ring inside. The code group is named "`<language>` code"; the label is hidden from assistive technology. The room for the button is kept only with JavaScript (`.js`). A failed copy (no clipboard, or the browser refuses) selects the code and says how to copy it, in `red-text` under the block, on `error-fill` in dark mode. No script, no button                                                                                                                                                                                                                             |
 | Lists       | `mt-6 pl-6`, items `mt-3`, gold markers; a link-only item is 44px tall                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Blockquote  | `mt-6`, `edge-l border-border`, `pl-6`, its text at weight 700; with a source, a `figure` whose `figcaption` names it below                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Table       | In a `.table-scroll` box (`mt-6`) that scrolls sideways from 640px, a named tab stop while it overflows; auto layout, words never break, cells `px-4 py-3` with `hairline` lines in `text`, column headers bold on no fill. Below 640px a post table's rows stack (`.table-stack`; `/brand`'s and any with a spanned cell keep scrolling): the first cell bold as its title, each other value under its column name, and in a two-column table the first value too, in a `text-label` `subtle` label (`aria-hidden`, from `table-stack.mjs`), `hairline` lines between rows and fields, long code breaking anywhere. Markdown headers get `scope="col"`, a table with row headers is HTML. Slide tables take the same lines, in fixed layout with no scroller and no stacking; below about 390px a long word in a two-column slide cell can still split                                                                                                                                                             |
@@ -1127,7 +1142,7 @@ Enforced by `tests/post-page.spec.ts`.
 - `astro.config.mjs` sets `syntaxHighlight: false`; `tests/code-block.spec.ts`
   asserts the setting and the CSP directive together.
 - Highlighting needs a palette first (five to ten new tokens, each 4.5:1 on
-  `#1A1A1A`, added to [Color tokens](#color-tokens), with a forced-colors
+  `#051927`, added to [Color tokens](#color-tokens), with a forced-colors
   decision), then a class-emitting highlighter (Prism, or Shiki with a
   CSS-variables theme).
 - Never widen `style-src` to `'unsafe-inline'`. Hashing Shiki's output is not
@@ -1149,7 +1164,7 @@ Enforced by `tests/post-page.spec.ts`.
 - Closed below `xl`. From `xl`, `src/scripts/post-contents.ts` opens it and
   follows width changes. Without JavaScript it stays closed.
 - The summary: `text-label` 700, `--tracking-meta`, written case, in `text`
-  (13.51 on `surface`), at least 44px tall, a plus or minus marker hidden from assistive technology.
+  (13.87 on `surface`), at least 44px tall, a plus or minus marker hidden from assistive technology.
   On hover the label is cyan (`gold-link` in a block) under a
   `--underline-thin` underline, which clears the next line of a wrapped
   label; the marker takes no underline. Every
@@ -1178,7 +1193,8 @@ A heading, a sentence, one way on. Enforced by `tests/empty-states.spec.ts`,
 | Loading a photo         | the photo viewer, past 200ms            | none: a step keeps the previous photo                                               | "Loading photo 4 of 12" in the count                                      | on a step, the previous photo and its caption | the viewer's count region          |
 | Photo that never loads  | the photo viewer, on a failed decode    | none                                                                                | "This photo could not be loaded." on the frame                            | the caption still describes it                | the viewer's count region          |
 
-- `.error-summary`: 6px `red` edge on `surface`, `tabindex="-1"` and
+- `.error-summary`: 6px `red` edge on `error-fill` in dark mode and on
+  the page in light mode, `tabindex="-1"` and
   `autofocus`, no `role="alert"` (focus already announces it; some screen
   readers read an alert twice).
 - A status region exists, empty, before anything is written to it.
@@ -1315,8 +1331,8 @@ No rule or divider joins the footer to the page.
 
 ### Links and stickers
 
-- Links are `.label`: Site in `text` (15.28), About This Site in `subtle`
-  (9.34), cyan on hover (11.86). Each row is 44px tall (`--spacing-target`).
+- Links are `.label`: Site in `text` (15.08), About This Site in `subtle`
+  (12.20), cyan on hover (11.71). Each row is 44px tall (`--spacing-target`).
 - The current page has `aria-current` and the 2px text-link underline; hover
   changes color only, so the two never look alike.
 - Stickers: `--size-sticker` 48px (`--size-sticker-lg` 56px from 64rem),
@@ -1328,7 +1344,7 @@ No rule or divider joins the footer to the page.
   in, `--peel-out-time` 200ms out, at once under reduced motion. Never
   `clip-path` on the tile itself: it clips the focus ring.
 - One colorway, the `.badge` inversion: `text` fill, `background` glyph
-  (15.28). Not cycled by `nth-child`.
+  (15.08). Not cycled by `nth-child`.
 - Sizes are `@theme` tokens: `--size-sticker`, `--size-sticker-lg`,
   `--size-sticker-icon` (22px), `--size-footer-rabbit`
   (96px to 160px).
@@ -1351,7 +1367,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   `src/lib/accessibility-facts.ts`) with Page Address set to the page's
   canonical URL. Same tab, no new window. Second
   in tab order, after the skip link (SC 2.4.1, 3.2.6).
-- `text-label`, `font-bold`, `.link` underline in `text` (15.28), cyan on
+- `text-label`, `font-bold`, `.link` underline in `text` (15.08), cyan on
   hover. The link's own box is 44px tall (`min-h-target`). The band is at least 44px
   (`--spacing-target`) and grows as the link wraps at larger text; its
   8px padding keeps the ring inside it, clear of the header.
@@ -1371,38 +1387,37 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 
 - Links come from `NAV_LINKS` and `CTA` in `src/lib/nav.ts`; the desktop
   header uses `HEADER_LINKS` (no Home; the logo links to `/`).
-- The header bar (`.header-slab`) is a slab of the page's own colors:
-  `block-ink` on the dark page, white on the light page, with no edge or
-  shadow of its own. Its bricks keep the page's edges, fills and hovers.
+- The header bar (`.header-slab`) takes the page's own ground in both modes, with no edge or
+  shadow of its own: in dark mode a `red` throw needs `background` under it. Its bricks keep the page's edges, fills and hovers.
   80px tall in a 104px header. `.site-header` keeps the page's values as
   `--page-*` for the menu dialog.
 - The slab sets `--slab-fill`, `--menu-*`, `--logo-*` and `--cta-shadow`;
   dark is the base in `buttons-nav.css`, light overrides in `light-mode.css`.
   The menu dialog and Theme menu reset the page's values.
 - The logo tile is a `block-gold` tile in dark mode and a `block-cyan` tile in
-  light mode, no edge, with an 8px `red` shadow. Get in Touch throws 6px in `text`.
+  light mode, no edge, with an 8px `red` shadow.
 - Focused, the logo link turns into a block in the bar's opposite color, with
   no ring: the rabbit jumps higher than the bar leaves room for a ring. Its
   ring is transparent, and `CanvasText` in forced colors
   (`tests/header-bricks.spec.ts`, `tests/focus.spec.ts`).
 - Nav links are joined bricks (`.header-bricks` in the Primary nav): 44px
-  tall, the target (SC 2.5.5), sharing their 4px edges, one ink `shadow-brick`
+  tall, the target (SC 2.5.5), sharing their 4px edges, one `shadow-brick`
   per row, each row half its throw high. A brick after another drops its left
   edge, so the two share one 4px wall.
 - `.header-actions` holds Get in Touch, then a 24px gap, then the theme
   switch, text size brick and menu button as their own `.header-bricks` row.
-  Get in Touch is a `block-ink` brick with a `block-light` label and its own
-  6px `red` shadow.
-- Link bricks take the page's ground and text (`--brick-fill`,
-  `--brick-label`): ink in dark mode, white in light mode. The current page has
-  a 4px `block-gold` underline.
-- Hover: link bricks fill `cyan` under ink in dark mode (11.20) and ink under
+  Get in Touch is a gold brick with a `gold-text` label and its own
+  `shadow-brick`.
+- Link bricks and the menu button take the `brick` fill with an ink label and
+  edge (15.08): light in dark mode, white in light mode. The current page is
+  gold with the 4px `--inset-shadow-current` ring.
+- Hover: link bricks fill `cyan` under ink in dark mode (11.71) and ink under
   `block-light` in light mode (14.42). Solid bricks hover to `cyan` in dark
   mode and to the light ground under ink in light mode (18.58). The ring sits
   inside each brick in its label color.
 - The bar takes `.gold-column`'s margins, so it starts and ends where the gold
   hero does at every width (`tests/header-fit.spec.ts`).
-- The menu follows the same rule on the page ground: `text` edges, each brick
+- The menu follows the same rule on the page ground: `fill-edge` edges, each brick
   its own 6px throw, the current page gold.
 
 ### By height
@@ -1426,12 +1441,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 
 ### States
 
-| Item                | Current                                                                                                                                                                                                                                                                                                            | Hover                                      | Focus                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Nav link, menu link | `aria-current`, `"page"` on the page and `"true"` inside its section: on the light bar an ink brick, `block-light` label and a 4px gold underline; on the ink bar a `block-gold` fill, `gold-text` label (11.32) and the 4px `--inset-shadow-current` ring; in the menu, gold, pressed 6px into its shadow instead | cyan fill, `gold-text` label (11.20)       | in the header, the ring inside the brick, in the label's color; in the menu, past the throw |
-| No-JavaScript link  | the same value, a flat `bg-text` block with a `border` edge, label in `background` (15.28)                                                                                                                                                                                                                         | cyan text (11.86), not on the current item | the 4px cyan ring at a 4px offset, on the current item too                                  |
-| Call to action      | `aria-current`, `"page"` or `"true"`, the bar's current mark, no hover fill                                                                                                                                                                                                                                        | cyan fill                                  | in the header, inside the brick in its label's color; in the menu, past the throw           |
-| Logo link           | `aria-current="page"` on `/`, no visual state: the homepage hero says where you are                                                                                                                                                                                                                                | none                                       | no ring: the link turns into a block in the bar's opposite color (14.49)                    |
+| Item                | Current                                                                                                                                                                                                                | Hover                                      | Focus                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Nav link, menu link | `aria-current`, `"page"` on the page and `"true"` inside its section: a `block-gold` fill, `gold-text` label (12.50) and the 4px `--inset-shadow-current` ring; in the menu, gold, pressed 6px into its shadow instead | cyan fill, `gold-text` label (11.71)       | in the header, the ring inside the brick, in the label's color; in the menu, past the throw |
+| No-JavaScript link  | the same value, a flat `bg-text` block with a `border` edge, label in `background` (15.08)                                                                                                                             | cyan text (11.71), not on the current item | the 4px cyan ring at a 4px offset, on the current item too                                  |
+| Call to action      | `aria-current`, `"page"` or `"true"`, the bar's current mark, no hover fill                                                                                                                                            | cyan fill                                  | in the header, inside the brick in its label's color; in the menu, past the throw           |
+| Logo link           | `aria-current="page"` on `/`, no visual state: the homepage hero says where you are                                                                                                                                    | none                                       | no ring: the link turns into a block in the bar's opposite color (15.08)                    |
 
 - `ariaCurrent` in `src/lib/nav.ts` decides the value.
 - Inactive no-JavaScript links keep a `border-transparent` 4px edge so nothing
@@ -1602,12 +1617,12 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   whole ring on screen.
 - On gold the ring is `gold-text`. Ratios: [Contrast](#contrast).
 - The header's joined bricks draw the ring inside the brick, `--block-edge`
-  plus `--focus-gap` in, so it never crosses the next brick: `gold-link` on
-  a light brick (14.49), `gold-text` on gold (11.32), and `gold-text` on a
-  hovered brick's cyan (11.20).
+  plus `--focus-gap` in, so it never crosses the next brick: ink on a
+  light brick (15.08), `gold-text` on gold (12.50), and `gold-text` on a
+  hovered brick's cyan (11.71).
 - `--lift-control` (the `--control-throw`, 4px) beside a control's shadow, `--lift-object` (the
   `--hard-throw`, 8px) beside an object's shadow, `--lift-mark` 8px beside the
-  logo tile's 8px shadow, so the ring clears the shadow (cyan on red is 1.46). The button,
+  logo tile's 8px shadow, so the ring clears the shadow (cyan on red is 2.58). The button,
   `.nav-cta` and `.chip` classes carry it. A current item with no shadow sets
   `--lift: 0px`. A new shadow without its lift is a bug.
 - Chip lists and the no-JavaScript nav are `gap-6` so one chip's ring never
@@ -1619,8 +1634,8 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 
 | Layer                           | Against        | Ratio |
 | ------------------------------- | -------------- | ----- |
-| inner `#FFFFFF`, 3px, inset     | `#131313` fill | 18.58 |
-| outer `#131313`, beyond the gap | gold `#FFC000` | 11.32 |
+| inner `#FFFFFF`, 3px, inset     | `#030E19` fill | 19.43 |
+| outer `#030E19`, beyond the gap | gold `#FFC800` | 12.50 |
 
 - A block's ring is `gold-link` ([Markup](#markup)).
 - Any new surface measures its own ring twice: against the ground behind the
@@ -1649,8 +1664,8 @@ size-full object-cover`). Never put `aspect-ratio` on the image: WebKit
   viewBox is the file's width and height. PhotoTile reads it from image
   metadata; post photos get it at build time in `src/plugins/post-figure.mjs`.
   An inline style is refused by the CSP.
-- The frame carries the border and shadow: `border` 4px on the page (11.99 on
-  `background`, 10.60 on `surface`), `gold-text` on the hero slab (11.32).
+- The frame carries the border and shadow: `border` 4px on the page (12.50 on
+  `background`, 11.50 on `surface`), `gold-text` on the hero slab (12.50).
 - `min-w-0`: WebKit gives a grid item with an aspect ratio a minimum width
   wider than its track.
 
@@ -1679,8 +1694,8 @@ size-full object-cover`). Never put `aspect-ratio` on the image: WebKit
 | -------- | ------------------------------------------------------------ | ------------------- |
 | Frame    | `surface` fill, its own border and shadow                    | border as above     |
 | Image    | `opacity: 0`; stays in the accessibility tree with its alt   |                     |
-| Alt text | a copy in `.aspect-frame-alt`, `aria-hidden`, `text`         | 13.51 on `surface`  |
-| Size     | `text-body`, inset 16px; `text-label` inset 12px below 20rem | 13.51 at both sizes |
+| Alt text | a copy in `.aspect-frame-alt`, `aria-hidden`, `text`         | 13.87 on `surface`  |
+| Size     | `text-body`, inset 16px; `text-label` inset 12px below 20rem | 13.87 at both sizes |
 | Overflow | clamped to the whole lines the frame holds, then an ellipsis |                     |
 
 - `markFailed` in `src/scripts/failed-frame.ts` sets `data-failed` on the

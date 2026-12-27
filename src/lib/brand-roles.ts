@@ -37,7 +37,10 @@ const SWATCH: Record<string, Swatch> = {
   gold: { paint: 'fill', cls: 'bg-gold' },
   cyan: { paint: 'empty', cls: '' },
   red: { paint: 'fill', cls: 'bg-red' },
-  'red-text': { paint: 'glyph', cls: 'text-red-text' },
+  'red-text': { paint: 'glyph', cls: 'bg-error-fill text-red-text' },
+  'error-fill': { paint: 'fill', cls: 'bg-error-fill' },
+  'sticker-text': { paint: 'glyph', cls: 'text-sticker-text' },
+  brick: { paint: 'fill', cls: 'bg-brick' },
   'block-cyan': { paint: 'fill', cls: 'bg-block-cyan' },
 };
 
@@ -119,13 +122,13 @@ const measure = (reading: Reading, mode: Mode): RoleRead => {
   };
 };
 
-/* Every text color reaches 7 on both grounds and every edge 3, not just the pair a role names. */
+/* Every text color reaches 7 on both grounds and every edge 3, not just the pair a role names; error words sit in their own box. */
 const assertEveryPair = (): void => {
   const pairs: [string, Kind][] = [
     ['text', 'text'],
     ['subtle', 'text'],
     ['gold', 'text'],
-    ['red-text', 'text'],
+    ['sticker-text', 'text'],
     [PAGE_EDGE, 'edge'],
     ['red', 'edge'],
     ['cyan', 'edge'],
@@ -135,6 +138,8 @@ const assertEveryPair = (): void => {
       for (const mode of MODES) measure({ fg, bg, kind }, mode);
     }
   }
+  for (const mode of MODES)
+    measure({ fg: 'red-text', bg: 'error-fill', kind: 'text' }, mode);
 };
 assertEveryPair();
 
@@ -208,11 +213,11 @@ export const roles: Role[] = [
   role(
     'role-depth',
     'shadows and errors.',
-    'Red casts the shadow; its text color carries error words.',
-    ['red', 'red-text'],
+    'Red casts the shadow; error words sit in a light box.',
+    ['red', 'red-text', 'error-fill'],
     {
       fg: 'red-text',
-      bg: 'background',
+      bg: 'error-fill',
       kind: 'text',
     },
   ),

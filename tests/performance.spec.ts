@@ -21,11 +21,14 @@ const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
 };
 const PAGE_SCRIPT_BUDGET = 18_500;
 
-/* Decoded bytes of the stylesheets a page links plus its inline `<style>`. A talk also links the deck's sheet. */
+/* Decoded bytes of the stylesheets a page links plus its inline `<style>`. A talk also links the deck's sheet; `/brand` carries both modes' tokens for its samples. */
 const TALK_STYLE_BUDGET = 121_500;
+const BRAND_STYLE_BUDGET = 122_000;
 const PAGE_STYLE_BUDGET = 120_000;
-const ROUTE_STYLE_BUDGETS: Readonly<Record<string, number>> =
-  Object.fromEntries(TALK_ROUTES.map((route) => [route, TALK_STYLE_BUDGET]));
+const ROUTE_STYLE_BUDGETS: Readonly<Record<string, number>> = {
+  ...Object.fromEntries(TALK_ROUTES.map((route) => [route, TALK_STYLE_BUDGET])),
+  '/brand': BRAND_STYLE_BUDGET,
+};
 const styleBudget = (route: string): number =>
   ROUTE_STYLE_BUDGETS[route] ?? PAGE_STYLE_BUDGET;
 

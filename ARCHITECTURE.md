@@ -89,8 +89,10 @@ Dark is the default. Colors and rules:
 - `data-theme="light"` and the `light` class on `<html>`; light-mode CSS keys
   on `:root.light`, shorter than the attribute for the CSS budget.
   `src/styles/light-mode.css`, imported last, overrides a subset of tokens on `<body>` while it is set. No `dark:` variants.
-- The whole `<body>` changes; the header bar is ink in dark
-  mode and white in light mode. The no-JS nav stays dark.
+- `/brand`'s `.mode-dark` samples take the dark values back in `brand.css`,
+  which no other page loads.
+- The whole `<body>` changes; the header bar takes the page's
+  ground in both modes. The no-JS nav stays dark.
 - The logo tile is `block-gold` in dark mode and `block-cyan` in light mode, with an 8px `red` shadow.
 - An inline script in `BaseLayout.astro`'s `<head>` sets `data-theme` from the
   saved choice or `prefers-color-scheme` before the body parses (a
@@ -491,6 +493,7 @@ in `wrangler.jsonc`).
 | `public/images/og/*.jpg`        | Composite | n/a                  | `BaseLayout.astro`, every other page         |
 
 - Each rabbit but the logo has a `-light.svg` twin in `--color-light-red-text`
+  and `--color-light-ink`
   (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`); `ModeArt.astro` and
   light-mode.css show the one for the mode. The footer rabbit swaps its `src`
   in `theme-switch.ts`, as Let It Fall moves that element.

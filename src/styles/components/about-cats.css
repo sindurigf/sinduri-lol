@@ -177,7 +177,7 @@
       @apply bg-block-gold text-gold-text;
     }
 
-    /* The cyan ring is 1.01:1 on the gold hover fill. */
+    /* The cyan ring is 1.07:1 on the gold hover fill. */
     &:hover:focus-visible {
       outline-color: var(--color-gold-text);
     }

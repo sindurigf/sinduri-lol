@@ -84,9 +84,9 @@ const TOKENS = {
   goldText: cssColorToken('--color-gold-text'),
   background: cssColorToken('--color-background'),
   fillEdge: cssColorToken('--color-fill-edge'),
-  bunny: cssColorToken('--color-red'),
-  red: cssColorToken('--color-red'),
-  redText: cssColorToken('--color-red-text'),
+  /* Throws on the gold card are ink, as on every gold surface. */
+  throw: cssColorToken('--color-block-ink'),
+  stickerText: cssColorToken('--color-sticker-text'),
 };
 
 const dataUri = (path, type) =>
@@ -107,15 +107,15 @@ html,body{margin:0}
 .title{margin-top:24px;font-weight:700;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
 .tag{margin-top:30px;font-size:30px;line-height:1.35}
 .domain{margin-top:auto;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.tile{position:absolute;left:${TILE_LEFT}px;top:${TILE_TOP}px;box-sizing:border-box;width:${TILE.size}px;height:${TILE.size}px;display:grid;place-items:center;background:${TOKENS.gold};border:${TILE.edge}px solid ${TOKENS.fillEdge};border-radius:${TILE.radius}px;box-shadow:${TILE.shadow}px ${TILE.shadow}px 0 ${TOKENS.bunny};rotate:5deg}
+.tile{position:absolute;left:${TILE_LEFT}px;top:${TILE_TOP}px;box-sizing:border-box;width:${TILE.size}px;height:${TILE.size}px;display:grid;place-items:center;background:${TOKENS.gold};border:${TILE.edge}px solid ${TOKENS.fillEdge};border-radius:${TILE.radius}px;box-shadow:${TILE.shadow}px ${TILE.shadow}px 0 ${TOKENS.throw};rotate:5deg}
 .tile img{position:absolute;left:${RABBIT.left}px;top:${RABBIT.top}px;width:${RABBIT.width}px;height:${RABBIT.height}px}
 .photo{position:absolute;display:flex;align-items:center;justify-content:center}
-.photo img{box-sizing:border-box;border:${PHOTO_EDGE}px solid ${TOKENS.fillEdge};box-shadow:${PHOTO_SHADOW}px ${PHOTO_SHADOW}px 0 ${TOKENS.red};rotate:2deg}
-.sticker{display:inline-flex;align-self:flex-start;margin-top:34px;rotate:-3deg;box-shadow:10px 10px 0 ${TOKENS.red}}
+.photo img{box-sizing:border-box;border:${PHOTO_EDGE}px solid ${TOKENS.fillEdge};box-shadow:${PHOTO_SHADOW}px ${PHOTO_SHADOW}px 0 ${TOKENS.throw};rotate:2deg}
+.sticker{display:inline-flex;align-self:flex-start;margin-top:34px;rotate:-3deg;box-shadow:10px 10px 0 ${TOKENS.throw}}
 .sticker span{padding:14px 26px;background:${TOKENS.background};font-size:40px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .sticker span+span{border-left:4px solid ${TOKENS.gold}}
 .lepus{color:${TOKENS.gold}}
-.ridet{color:${TOKENS.redText}}
+.ridet{color:${TOKENS.stickerText}}
 </style></head><body><div class="og">
 ${art}
 <div class="text"><div class="name"></div><div class="eyebrow"></div><div class="title"></div><div class="sticker" lang="la"><span class="lepus">Lepus</span><span class="ridet">Ridet</span></div><div class="tag"></div><div class="domain"></div></div>
