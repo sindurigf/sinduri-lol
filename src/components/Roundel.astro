@@ -1,11 +1,12 @@
 ---
-import roundelRabbit from '../assets/roundel-rabbit.svg';
+import roundelRabbitPatch from '../assets/roundel-rabbit-patch.webp';
+import roundelRabbitPatch2x from '../assets/roundel-rabbit-patch-2x.webp';
 import roundelRabbitLight from '../assets/roundel-rabbit-light.svg';
 import ModeArt from './ModeArt.astro';
 
 /*
- * The rabbit is the badge, with no disc: a die-cut sticker on a red block
- * (scripts/make-logo.mjs). The caller positions it with `class`. alt="": the
+ * The rabbit is the badge, with no disc: a stitched patch in dark mode, a
+ * die-cut sticker (scripts/make-logo.mjs) in light. The caller positions it with `class`. alt="": the
  * header names the site.
  */
 interface Props {
@@ -32,11 +33,14 @@ const BOX_CLASS = {
   {/* The art bleeds an eighth past the box (ROUNDEL_BLEED in scripts/make-logo.mjs). */}
   <span class="absolute -inset-1/8">
     <ModeArt
-      dark={roundelRabbit}
+      dark={{
+        src: roundelRabbitPatch.src,
+        srcset: `${roundelRabbitPatch2x.src} 2x`,
+      }}
       light={roundelRabbitLight}
       alt=""
-      width={roundelRabbit.width}
-      height={roundelRabbit.height}
+      width={roundelRabbitLight.width}
+      height={roundelRabbitLight.height}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       class="size-full"

@@ -4,6 +4,7 @@
  * then drops off the bottom. Decoration: aria-hidden, no pointer, gone when
  * done. Styles are set here so the toy adds no CSS to any page.
  */
+import { movingRabbit } from '../lib/moving-rabbit';
 import { BUNNY_WORD_EVENT } from '../lib/bunny-word';
 
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,9 +59,7 @@ const makeBlock = (width: number, bottom: number): HTMLElement => {
 };
 
 const makeRabbit = (logo: HTMLImageElement, bottom: number): HTMLElement => {
-  const rabbit = logo.cloneNode() as HTMLImageElement;
-  rabbit.alt = '';
-  rabbit.removeAttribute('id');
+  const rabbit = movingRabbit(logo);
   decorate(rabbit, bottom);
   Object.assign(rabbit.style, {
     height: `${RABBIT_HEIGHT}px`,
