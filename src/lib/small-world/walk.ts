@@ -1,8 +1,8 @@
 /*
  * The rabbit's path: hops between stops, and a long rest at each story thing
  * where it laughs. On a rest it tries to hold a giggle in, the head flies back
- * for a big "ha ha ha", it folds forward, calms down with a smile, puts its
- * paws down and opens its eyes. Times are seconds.
+ * for a big "ha ha ha", it folds forward and calms down with a smile. Then it
+ * leaves with a binky, the twisting leap of a happy rabbit. Times are seconds.
  */
 import type { Hold, Key } from './rabbit';
 import { TAU, clamp, ease, lerp, wrap } from './math';
@@ -13,7 +13,7 @@ export interface Stop {
   readonly rest: number;
 }
 
-export interface Step extends Omit<Hold, 'shut'> {
+export interface Step extends Hold {
   readonly x: number;
   readonly y: number;
   readonly keys: readonly Key[];
@@ -42,9 +42,22 @@ const HOP_REACH = 0.42;
 /** Share of a hop spent coming down. */
 const DROP = 0.2;
 
+/** The pose at each share of the leap after a laugh. */
+const BINKY: readonly Key[] = [
+  [0.17, 'rise'],
+  [0.32, 'leap'],
+  [0.48, 'twist'],
+  [0.6, 'twist'],
+  [0.75, 'leap'],
+  [0.9, 'down'],
+];
+/** What it adds to a hop: seconds, and height in the world's units. */
+const BINKY_LONGER = 0.36;
+const BINKY_HIGHER = 46;
+
 const MIRTH: readonly Key[] = [
-  [0.58, 'sit'],
-  [0.73, 'lower'],
+  [0.22, 'land'],
+  [0.62, 'lower'],
   [0.87, 'smile'],
   [1.03, 'giggle'],
   [1.09, 'giggle'],
@@ -54,15 +67,14 @@ const MIRTH: readonly Key[] = [
   [2.86, 'giggle'],
   [3.1, 'smile'],
   [3.26, 'smile'],
-  [3.46, 'lower'],
-  [3.64, 'sit'],
+  [3.4, 'lower'],
+  [3.74, 'lower'],
 ];
 
 const BURSTS = [
   { from: 1.2, to: 2.2, force: 1, perSecond: 4.6 },
   { from: 2.36, to: 2.96, force: 0.62, perSecond: 5.2 },
 ] as const;
-const EYES_CLOSED = { from: 0.5, to: 3.66 } as const;
 
 const mirth = (u: number): Pick<Step, 'ha' | 'glee'> => {
   const burst = BURSTS.find(({ from, to }) => u > from && u < to);
@@ -76,18 +88,15 @@ const mirth = (u: number): Pick<Step, 'ha' | 'glee'> => {
 const posesFor = (rest: number, hop: number, long: boolean): readonly Key[] => [
   [-DROP * hop, 'down'],
   [0, 'land'],
-  ...(long
-    ? ([
-        [0.3, 'sit'],
-        ...MIRTH,
-        [rest - 0.4, 'sit'],
-        [rest - 0.14, 'land'],
-      ] satisfies Key[])
-    : []),
+  ...(long ? ([...MIRTH, [rest - 0.14, 'land']] satisfies Key[]) : []),
   [rest, 'push'],
-  [rest + hop * 0.24, 'rise'],
-  [rest + hop * 0.52, 'leap'],
-  [rest + hop * (1 - DROP), 'down'],
+  ...(long
+    ? BINKY.map(([share, pose]): Key => [rest + hop * share, pose])
+    : ([
+        [rest + hop * 0.24, 'rise'],
+        [rest + hop * 0.52, 'leap'],
+        [rest + hop * (1 - DROP), 'down'],
+      ] satisfies Key[])),
   [rest + hop, 'land'],
   [rest + hop + (long ? 0.15 : rest), 'push'],
 ];
@@ -108,15 +117,15 @@ export const createWalk = (stops: readonly Stop[], pace: number): Walk => {
   const legs = stops.slice(0, -1).map((a, i) => {
     const b = stops[i + 1]!;
     const far = Math.hypot(b.x - a.x, b.y - a.y);
-    const hop = HOP_BASE + far / pace;
     const long = a.rest > LONG_REST;
+    const hop = HOP_BASE + far / pace + (long ? BINKY_LONGER : 0);
     const leg = {
       a,
       b,
       hop,
       long,
       start: total,
-      high: HOP_HEIGHT + far * HOP_REACH,
+      high: HOP_HEIGHT + far * HOP_REACH + (long ? BINKY_HIGHER : 0),
       keys: posesFor(a.rest, hop, long),
     };
     total += a.rest + hop;
@@ -146,7 +155,6 @@ export const createWalk = (stops: readonly Stop[], pace: number): Walk => {
           ear: 0,
           ha: 0,
           glee: 0,
-          happy: false,
         };
       }
       const calm = ease(u / 0.1) * ease((rest - u) / 0.12);
@@ -167,7 +175,6 @@ export const createWalk = (stops: readonly Stop[], pace: number): Walk => {
         ear: (bounce + Math.sin(t * 2.1) * 3.4 * idle) * calm,
         ha,
         glee,
-        happy: long && u > EYES_CLOSED.from && u < EYES_CLOSED.to,
       };
     },
   };

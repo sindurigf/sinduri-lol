@@ -1026,8 +1026,11 @@ Dark mode only (`src/styles/components/home-dark.css`,
 - A `block-gold` sun stands still, a round world turns under the rabbit and
   leaves flow around the sun. In the sun everything is ink; outside it, gold,
   `red` and `text`.
-- The rabbit rests between two story things at a time, laughs, then hops on.
-  LEPUS and RIDET show only while it laughs.
+- The rabbit rests between two story things at a time, laughs, leaves with a
+  binky (a twisting leap), then hops on. LEPUS and RIDET show only while it
+  laughs.
+- Dark mode's rabbit never sits upright on straight front legs: it laughs on
+  its haunches with its paws up, and leaps in the logo, footer and roundel.
 - The name turns ink where it crosses the sun, by a gradient clipped to the
   letters. The roles are `block-light` stickers under it.
 - Leaves fade out before they reach the text.

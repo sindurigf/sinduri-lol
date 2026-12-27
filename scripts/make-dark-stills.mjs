@@ -15,18 +15,50 @@ const DENSITIES = [
 ];
 const WEBP = { quality: 88, alphaQuality: 90, effort: 6 };
 
-/* CSS px at the largest size: --logo-rabbit-*, --size-footer-rabbit, and Roundel.astro's box with its bleed. */
+/*
+ * CSS px at the largest size: --logo-dark-width, --size-footer-rabbit, and
+ * Roundel.astro's box with its bleed. The rabbit is as wide as its box and
+ * stands `below` px over its bottom edge; the logo's animations count on that
+ * gap (FOOT_MARGIN in src/scripts/pancake-run.ts).
+ */
 const STILLS = [
-  { from: 'rabbit-paper', to: 'logo-rabbit-paper', width: 47, height: 64 },
-  { from: 'rabbit-paper', to: 'bunny-footer-paper', width: 117, height: 160 },
-  { from: 'rabbit-patch', to: 'roundel-rabbit-patch', width: 160, height: 160 },
+  {
+    from: 'rabbit-paper',
+    to: 'logo-rabbit-paper',
+    width: 61,
+    height: 83,
+    below: 8,
+  },
+  {
+    from: 'rabbit-paper',
+    to: 'bunny-footer-paper',
+    width: 146,
+    height: 160,
+    below: 0,
+  },
+  {
+    from: 'rabbit-patch',
+    to: 'roundel-rabbit-patch',
+    width: 160,
+    height: 160,
+    below: 12,
+  },
 ];
 
-for (const { from, to, width, height } of STILLS)
+const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
+
+for (const { from, to, width, height, below } of STILLS)
   for (const { scale, suffix } of DENSITIES) {
     const file = `src/assets/${to}${suffix}.webp`;
-    const { size } = await sharp(`artwork/${from}.webp`)
-      .resize(width * scale, height * scale, { fit: 'fill' })
+    const rabbit = await sharp(`artwork/${from}.webp`)
+      .resize({ width: width * scale })
+      .toBuffer({ resolveWithObject: true });
+    const { size } = await sharp(rabbit.data)
+      .extend({
+        top: (height - below) * scale - rabbit.info.height,
+        bottom: below * scale,
+        background: CLEAR,
+      })
       .webp(WEBP)
       .toFile(file);
     console.log(`make-dark-stills: wrote ${file}, ${size} bytes`);

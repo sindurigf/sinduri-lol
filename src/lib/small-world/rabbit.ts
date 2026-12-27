@@ -33,32 +33,21 @@ export interface Hold {
   readonly ear: number;
   /** One "ha", from -1 to 1. */
   readonly ha: number;
-  readonly happy: boolean;
-  /** 0 open, 1 shut. */
-  readonly shut: number;
 }
 
 type Four = readonly [number, number, number, number];
 type Spots = Record<string, Pair>;
 
-/** Height of the sitting rabbit in drawing units; its feet stand on y 0. */
+/** Height of the upright rabbit in drawing units; its feet stand on y 0. */
 const TALL = 300;
-
-/** A mark that is hidden in one of two poses does not lead between them. */
-const LOOSE: Readonly<Record<string, readonly string[]>> = {
-  'land sit': ['toeF'],
-  'sit land': ['toeF'],
-};
 
 /** Share of the way at which the next drawing takes over: the one whose parts do not touch is shown longer. */
 const SWAP: Readonly<Record<string, number>> = {
   'land push': 0.44,
   'push rise': 0.6,
   'leap down': 0.36,
-  'land sit': 0.42,
-  'sit land': 0.58,
-  'sit lower': 0.46,
-  'lower sit': 0.54,
+  'leap twist': 0.4,
+  'twist leap': 0.6,
 };
 const HALFWAY = 0.5;
 
@@ -198,56 +187,6 @@ const chuckle = (at: Spots, ha: number): void => {
   }
 };
 
-/** Mark, half width, half height, turn. */
-const EYES = [
-  ['eyeL', 19.5, 21.5, 0],
-  ['eyeR', 12.8, 19.6, -0.24],
-] as const;
-const LID_WIDTH = 4.6;
-const SMILE_WIDTH = 2;
-
-/** A half shut eye looks cross, so a blink goes straight from open to shut. */
-const drawLids = (
-  g: Ctx,
-  at: Spots,
-  { night, fur }: WorldColors,
-  happy: boolean,
-): void => {
-  for (const [name, a, b, turn] of EYES) {
-    const mark = at[name];
-    if (!mark) continue;
-    g.save();
-    g.translate(...mark);
-    g.rotate(turn);
-    g.beginPath();
-    g.ellipse(0, 0, a, b, 0, 0, TAU);
-    g.fillStyle = fur;
-    g.fill();
-    g.beginPath();
-    g.fillStyle = night;
-    g.strokeStyle = night;
-    if (happy) {
-      g.moveTo(-a * 0.9, b * 0.36);
-      g.quadraticCurveTo(-a * 0.55, -b * 0.62, a * 0.12, -b * 0.5);
-      g.quadraticCurveTo(a * 0.6, -b * 0.42, a * 0.95, b * 0.05);
-      g.quadraticCurveTo(a * 0.3, -b * 0.3, -a * 0.1, -b * 0.16);
-      g.quadraticCurveTo(-a * 0.55, -b * 0.02, -a * 0.72, b * 0.42);
-      g.closePath();
-      g.fill();
-      g.lineWidth = SMILE_WIDTH;
-      g.lineJoin = 'round';
-    } else {
-      const low = b * 0.1;
-      g.moveTo(-a * 0.86, low);
-      g.quadraticCurveTo(0, low + b * 0.75, a * 0.86, low);
-      g.lineWidth = LID_WIDTH;
-      g.lineCap = 'round';
-    }
-    g.stroke();
-    g.restore();
-  }
-};
-
 interface Moment {
   readonly from: string;
   readonly to: string;
@@ -306,12 +245,11 @@ export const createRabbit = (
       pose(to).at,
       pose(after).at,
     ];
-    const loose = LOOSE[`${from} ${to}`] ?? [];
     const at: Spots = {};
 
     for (const [name, b] of Object.entries(B)) {
       const c = C[name];
-      if (!b || !c || loose.includes(name)) continue;
+      if (!b || !c) continue;
       const known = A[name] && D[name];
       const tips = [
         (known && A[name]) || b,
@@ -398,7 +336,7 @@ export const createRabbit = (
     }
   };
 
-  return (g, keys, t, x, y, tall, { face, squash, ear, ha, happy, shut }) => {
+  return (g, keys, t, x, y, tall, { face, squash, ear, ha }) => {
     const moment = momentAt(keys, t);
     const { from, to, share, at } = moment;
     const late = share >= (SWAP[`${from} ${to}`] ?? HALFWAY);
@@ -411,8 +349,6 @@ export const createRabbit = (
     g.translate(x, y);
     g.scale(face * scale * (1 + squash * 0.5), scale * (1 - squash));
     drawPose(g, shown, at, tug);
-    if (shown === 'sit' && (happy || shut > HALFWAY))
-      drawLids(g, at, colors, happy);
     g.restore();
   };
 };

@@ -206,13 +206,6 @@ const smooth =
       path(t + (i - (SMOOTH_SAMPLES - 1) / 2) * SMOOTH_STEP),
     ).reduce((sum, x) => sum + x, 0) / SMOOTH_SAMPLES;
 
-/** Shut for a moment every few seconds: down fast, up a little slower. */
-const blink = (t: number): number => {
-  const u = t % 2.7;
-  if (u < 0.07) return u / 0.07;
-  return u < 0.11 ? 1 : clamp(1 - (u - 0.11) / 0.1);
-};
-
 const laughing = ({ since }: Step): number =>
   since === null || since > REST
     ? 0
@@ -500,7 +493,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
         sun.x + off,
         step.y + (off * off) / (2 * worldRadius),
         setup.rabbit * GROW,
-        { ...step, shut: step.since === null ? 0 : blink(t) },
+        step,
       );
     },
   };

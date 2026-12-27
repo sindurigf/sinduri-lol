@@ -117,6 +117,13 @@
     box-shadow: 0 0 0 var(--color-red);
   }
 
+  /* Dark mode's rabbit leaps, so it is wider than tall and its box is larger. */
+  :root:not(.light) .logo-rabbit {
+    inset: var(--logo-dark-inset);
+    width: var(--logo-dark-width);
+    height: auto;
+  }
+
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     .logo-link:hover:not(:active) .logo-tile {
       translate: calc(var(--press-lift) * -1) calc(var(--press-lift) * -1);
