@@ -598,7 +598,8 @@ in `wrangler.jsonc`).
 
 - `scripts/make-mark.mjs` (`npm run mark`) draws every icon, dark mode's logo,
   roundel and footer rabbits and the share cards' logo from
-  `artwork/rabbit-open.json` (laughing) and `artwork/rabbit-leap.json` (leaping).
+  `artwork/rabbit-open.json` (laughing), `artwork/rabbit-leap.json` (leaping)
+  and `artwork/rabbit-run.json` (running).
 - `scripts/make-logo.mjs` draws light mode's logo and roundel rabbits from
   `artwork/rabbit-jump.json` and the `/about` tile rabbit from
   `artwork/rabbit-laugh.json`, in Chromium.
@@ -615,9 +616,9 @@ in `wrangler.jsonc`).
 - Logo (`src/assets/logo-rabbit.svg`): the hairline die-cut rabbit with an ink
   throw, jumping the tile's top-right corner. The script prints its box;
   `--logo-rabbit-*` in `global.css` must match.
-- Tab icons (`favicon.*`, `artwork/favicon-*`): dark mode's logo, the laughing
-  rabbit on its tilted gold tile with the `red` block, on a transparent ground.
-  Its ink line is thicker than the header's, and holds on light and dark tabs.
+- Tab icons (`favicon.*`, `artwork/favicon-*`): a running rabbit as one flat
+  gold shape with a `red` inner ear, a white tail and an eye, on a transparent
+  ground. Its wide ink edge holds the shape on light tabs.
 - App icons (`apple-touch-icon`, `android-chrome-*`, `maskable-icon`): the
   rabbit on a full-bleed `--color-block-gold` square, standing on its foot.
 
@@ -634,9 +635,8 @@ in `wrangler.jsonc`).
 | `public/android-chrome-512x512.png` | 512          | PWA icon, from the manifest                        |
 | `public/maskable-icon-512x512.png`  | 512          | `purpose: maskable`, mark inside the 80% safe zone |
 
-- `favicon.svg` is a thinned copy: the outlines flattened, thinned and redrawn
-  as smooth curves on whole units (`scripts/svg-paths.mjs`), under 4 KB
-  (`tests/icons.spec.ts`); the PNGs keep the full curves.
+- `favicon.svg` stays under 4 KB (`tests/icons.spec.ts`); the PNGs are drawn
+  from it.
 - `favicon.ico` holds the 16, 32 and 48 frames as PNGs.
 
 ```sh
