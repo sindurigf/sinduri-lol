@@ -1,8 +1,7 @@
 ---
 import logoRabbit from '../assets/logo-rabbit.svg';
 import logoRabbitMoving from '../assets/logo-rabbit-moving.svg';
-import logoRabbitPaper from '../assets/logo-rabbit-paper.webp';
-import logoRabbitPaper2x from '../assets/logo-rabbit-paper-2x.webp';
+import logoRabbitOpen from '../assets/logo-rabbit-open.svg';
 import {
   CTA,
   HEADER_LINKS,
@@ -83,20 +82,21 @@ const onHome = currentPath === HOME_HREF;
       data-on-demand={onHome ? hareLaughs : undefined}
       class="logo-link flex min-w-0 items-center gap-4 max-xs:gap-2 lg:min-w-auto lg:justify-self-start"
     >
-      {/* One element, as scripts copy and hide it; light-mode.css swaps in the SVG. `data-*`: each mode's copy (src/lib/moving-rabbit.ts). */}
+      {/* One element, as scripts copy and hide it; light-mode.css swaps in its own. `data-*`: each mode's copy (src/lib/moving-rabbit.ts). */}
       <span class="logo-tile relative flex h-12 w-12 rotate-3 items-center justify-center rounded-nav bg-block-gold">
-        <img
-          src={logoRabbitPaper.src}
-          srcset={`${logoRabbitPaper2x.src} 2x`}
-          alt=""
-          width={RABBIT_WIDTH}
-          height={RABBIT_HEIGHT}
-          loading="eager"
-          decoding="async"
-          class="logo-rabbit"
-          data-dark={logoRabbitMoving.src}
-          data-light={logoRabbit.src}
-        />
+        <span class="logo-clip absolute inset-0">
+          <img
+            src={logoRabbitOpen.src}
+            alt=""
+            width={RABBIT_WIDTH}
+            height={RABBIT_HEIGHT}
+            loading="eager"
+            decoding="async"
+            class="logo-rabbit"
+            data-dark={logoRabbitMoving.src}
+            data-light={logoRabbit.src}
+          />
+        </span>
       </span>
       {/*
         Drawn from `md`; below it only the tile shows, which leaves room for the

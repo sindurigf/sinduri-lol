@@ -117,10 +117,14 @@
     box-shadow: 0 0 0 var(--color-red);
   }
 
-  /* Dark mode's rabbit leaps, so it is wider than tall and its box is larger. */
+  /* Dark mode's rabbit looks out of the tile: cut at the tile's foot, free above it. */
+  :root:not(.light) .logo-clip {
+    clip-path: inset(-100% 0 0 round var(--radius-nav));
+  }
+
   :root:not(.light) .logo-rabbit {
     inset: var(--logo-dark-inset);
-    width: var(--logo-dark-width);
+    width: auto;
     height: auto;
   }
 
@@ -144,7 +148,7 @@
 
     .logo-link:active .logo-rabbit {
       translate: 0 var(--logo-rabbit-crouch);
-      scale: 1 var(--logo-rabbit-squash);
+      scale: 1 0.88;
       transition-duration: var(--logo-rabbit-crouch-time);
       transition-timing-function: ease-out;
     }

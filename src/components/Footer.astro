@@ -1,6 +1,5 @@
 ---
-import bunnyFooterPaper from '../assets/bunny-footer-paper.webp';
-import bunnyFooterPaper2x from '../assets/bunny-footer-paper-2x.webp';
+import bunnyFooterLeap from '../assets/bunny-footer-leap.svg';
 import climbAtlas from '../assets/hero-rabbit-climb.webp';
 import climbAtlasLight from '../assets/hero-rabbit-climb-light.webp';
 import { CONTACT_MAILTO } from '../lib/contact';
@@ -149,11 +148,10 @@ const RABBIT_HEIGHT = 160;
       <span class="footer-name-text">
         Lepus Ridet
         <img
-          src={bunnyFooterPaper.src}
-          srcset={`${bunnyFooterPaper2x.src} 2x`}
+          src={bunnyFooterLeap.src}
           alt=""
           width={Math.round(
-            (bunnyFooterPaper.width * RABBIT_HEIGHT) / bunnyFooterPaper.height,
+            (bunnyFooterLeap.width * RABBIT_HEIGHT) / bunnyFooterLeap.height,
           )}
           height={RABBIT_HEIGHT}
           loading="lazy"

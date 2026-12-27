@@ -45,14 +45,16 @@ Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
 - the rest of that hero, the sun, the meadow and the story drawings, written as
   code by Claude (`src/lib/small-world/`), and its stills shown without
   JavaScript (`src/assets/hero-still-*.webp`);
-- the paper bunny in the logo and footer and the stitched bunny on page tops, in
-  dark mode, drawn with Canva AI (`artwork/rabbit-paper.webp`,
-  `artwork/rabbit-patch.webp`, `scripts/make-dark-stills.mjs`);
+- the laughing bunny in dark mode's header logo, every favicon and app icon and
+  the share images, and the leaping bunny in dark mode's footer and hero
+  roundel, drawn with Canva AI and traced with Potrace
+  (`artwork/rabbit-open.json`, `artwork/rabbit-leap.json`,
+  `scripts/make-mark.mjs`, `scripts/make-og.mjs`);
 - the sticker bunny in the footer and on the 404 page, drawn with Canva AI and
   traced with Potrace (`src/assets/bunny-footer.svg`);
-- the jumping bunny in the header logo, the hero roundel, every favicon and
-  app icon and the share images, the same Canva AI rabbit traced with Potrace
-  (`artwork/rabbit-jump.json`, `scripts/make-logo.mjs`, `scripts/make-og.mjs`);
+- the jumping bunny in light mode's header logo and hero roundel, the same
+  Canva AI rabbit traced with Potrace (`artwork/rabbit-jump.json`,
+  `scripts/make-logo.mjs`);
 - the laughing bunny on the `/about/` tile, drawn with Canva AI and traced with
   Potrace (`artwork/rabbit-laugh.json`, `scripts/make-logo.mjs`);
 - the animated cats on `/about/`, drawn with Canva AI from the cats' photos

@@ -24,7 +24,7 @@ test.describe('/credits Made with AI', () => {
       ).toHaveAttribute('href', '/');
       await expect(
         section.getByRole('link', {
-          name: 'The paper bunny in the logo and footer and the stitched bunny on page tops, in dark mode',
+          name: 'The laughing bunny in the logo and site icons, and the leaping bunny in the footer and on page tops',
         }),
       ).toHaveAttribute('href', '/brand/');
       await expect(
@@ -34,7 +34,7 @@ test.describe('/credits Made with AI', () => {
       ).toHaveAttribute('href', '/about/');
       await expect(
         section.getByRole('link', {
-          name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny in the logo, roundel, site icons and share images',
+          name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny in the logo and roundel, in light mode',
         }),
       ).toHaveAttribute('href', '/');
       await expect(

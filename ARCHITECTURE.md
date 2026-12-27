@@ -488,21 +488,21 @@ in `wrangler.jsonc`).
   the logo's share-card copy).
   Nothing in it ships.
 
-| Path                                   | Artwork        | Goes on                                    | Used by                                      |
-| -------------------------------------- | -------------- | ------------------------------------------ | -------------------------------------------- |
-| `src/assets/roundel-rabbit-light.svg`  | Sticker        | Hero slab edge, light mode                 | `Roundel.astro`                              |
-| `src/assets/roundel-rabbit-patch.webp` | Stitched patch | Hero slab edge, dark mode                  | `Roundel.astro`                              |
-| `src/assets/logo-rabbit.svg`           | Sticker        | The logo tile, light mode                  | `light-mode.css`                             |
-| `src/assets/logo-rabbit-paper.webp`    | Cut paper      | The logo tile, dark mode                   | `Header.astro` logo tile                     |
-| `src/assets/logo-rabbit-moving.svg`    | Plain rabbit   | Moving copies of the logo, dark mode       | `src/lib/moving-rabbit.ts`                   |
-| `src/assets/lepus-rabbit.svg`          | Sticker        | The Lepus Ridet tile                       | `about.astro`                                |
-| `src/assets/hero-rabbit-light.svg`     | Atlas          | The hero, light mode                       | `src/scripts/hero-meadow.ts`                 |
-| `src/assets/hero-rabbit-poses.json`    | Outlines       | The hero, dark mode                        | `src/scripts/hero-world.ts`                  |
-| `src/assets/bunny-footer-light.svg`    | Sticker        | The footer name band, light mode           | `light-mode.css`                             |
-| `src/assets/bunny-footer-paper.webp`   | Cut paper      | The footer name band, dark mode            | `Footer.astro`                               |
-| `src/assets/bunny-footer.svg`          | Sticker        | The paper card on the 404 page, light mode | `404.astro`                                  |
-| `public/images/og-default.png`         | Composite      | n/a                                        | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`               | Composite      | n/a                                        | `BaseLayout.astro`, every other page         |
+| Path                                  | Artwork          | Goes on                                    | Used by                                      |
+| ------------------------------------- | ---------------- | ------------------------------------------ | -------------------------------------------- |
+| `src/assets/roundel-rabbit-light.svg` | Sticker          | Hero slab edge, light mode                 | `Roundel.astro`                              |
+| `src/assets/roundel-rabbit-leap.svg`  | Leap on the tile | Hero slab edge, dark mode                  | `Roundel.astro`                              |
+| `src/assets/logo-rabbit.svg`          | Sticker          | The logo tile, light mode                  | `light-mode.css`                             |
+| `src/assets/logo-rabbit-open.svg`     | Laughing rabbit  | The logo tile, dark mode                   | `Header.astro` logo tile                     |
+| `src/assets/logo-rabbit-moving.svg`   | Plain rabbit     | Moving copies of the logo, dark mode       | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/lepus-rabbit.svg`         | Sticker          | The Lepus Ridet tile                       | `about.astro`                                |
+| `src/assets/hero-rabbit-light.svg`    | Atlas            | The hero, light mode                       | `src/scripts/hero-meadow.ts`                 |
+| `src/assets/hero-rabbit-poses.json`   | Outlines         | The hero, dark mode                        | `src/scripts/hero-world.ts`                  |
+| `src/assets/bunny-footer-light.svg`   | Sticker          | The footer name band, light mode           | `light-mode.css`                             |
+| `src/assets/bunny-footer-leap.svg`    | Leap on the tile | The footer name band, dark mode            | `Footer.astro`                               |
+| `src/assets/bunny-footer.svg`         | Sticker          | The paper card on the 404 page, light mode | `404.astro`                                  |
+| `public/images/og-default.png`        | Composite        | n/a                                        | `BaseLayout.astro`, the homepage and the 404 |
+| `public/images/og/*.jpg`              | Composite        | n/a                                        | `BaseLayout.astro`, every other page         |
 
 - Each rabbit but the logo has a `-light.svg` twin in `--color-light-red`
   and `--color-light-ink`
@@ -510,11 +510,9 @@ in `wrangler.jsonc`).
   light-mode.css show the one for the mode. The logo and the
   footer rabbit are one element each, since scripts move them: `light-mode.css`
   swaps their picture with `content`.
-- Dark mode's still rabbits come from `artwork/rabbit-paper.webp` and
-  `artwork/rabbit-patch.webp` (`npm run dark-stills`), sized ahead of the build:
-  `/contact/send` renders in the Worker, which has no image service.
-- `favicon.svg` switches reds with `prefers-color-scheme`: a tab icon cannot
-  see `data-theme`.
+- Dark mode's still rabbits come from `artwork/rabbit-open.json` and
+  `artwork/rabbit-leap.json` (`npm run mark`), as SVG: `/contact/send` renders
+  in the Worker, which has no image service.
 - `og-default.png`: 1200x630, in the dark mode colors: the name in gold on the
   blue ground, the joined Lepus Ridet sticker, the tagline in two lines, and the
   header logo scaled 7x, whole inside the card, with `red` shadows.
@@ -526,7 +524,7 @@ in `wrangler.jsonc`).
   is none. A title shrinks until it fits three lines and the sticker clears the
   domain line.
 - The logo's rabbit is `artwork/logo-rabbit-og.png`, which
-  `scripts/make-logo.mjs` renders from the header rabbit's box at 14x.
+  `scripts/make-mark.mjs` renders from the header rabbit's box at 14x.
   `OG_PHOTO_CHOICES` in `src/lib/og-cards.ts` overrides the photo for listed
   pages: a path names another photo, `null` keeps the logo. `cards.json` records
   each card's title, photo and alt; `tests/seo.spec.ts` fails when a page's
@@ -597,14 +595,15 @@ in `wrangler.jsonc`).
 
 ### The favicon set
 
-- One source: `scripts/make-logo.mjs` renders the logo rabbit, the roundel
-  rabbit and every icon from `artwork/rabbit-jump.json` (the jumping rabbit,
-  traced) in Chromium, and the `/about` tile rabbit from
-  `artwork/rabbit-laugh.json` (the laughing rabbit, traced) with the roundel's
-  die-cut.
-- Each trace holds two outlines, both the smoothed silhouette. `cut` places the
-  rabbit, draws the rim, block and throw, and fills the tab icons; `sil` takes
-  the white fill and the thin ink edge.
+- `scripts/make-mark.mjs` (`npm run mark`) draws every icon, dark mode's logo,
+  roundel and footer rabbits and the share cards' logo from
+  `artwork/rabbit-open.json` (laughing) and `artwork/rabbit-leap.json` (leaping).
+- `scripts/make-logo.mjs` draws light mode's logo and roundel rabbits from
+  `artwork/rabbit-jump.json` and the `/about` tile rabbit from
+  `artwork/rabbit-laugh.json`, in Chromium.
+- The traces of `make-logo.mjs` hold two outlines, both the smoothed silhouette.
+  `cut` places the rabbit and draws the rim, block and throw; `sil` takes the
+  white fill and the thin ink edge.
 - The Lepus Ridet rabbit and light mode's logo, roundel, footer and hero rabbits ship as SVG, with the rim and
   block as strokes of one shared outline (`<use>`), so their lines stay sharp
   at every size and zoom. The hero canvas rasterises its atlas at the size it
@@ -615,15 +614,11 @@ in `wrangler.jsonc`).
 - Logo (`src/assets/logo-rabbit.svg`): the hairline die-cut rabbit with an ink
   throw, jumping the tile's top-right corner. The script prints its box;
   `--logo-rabbit-*` in `global.css` must match.
-- Tab icons (`favicon.*`, `artwork/favicon-*`): the logo's jumping rabbit
-  alone, on a transparent ground: a gold body, a white ear, a thick ink rim,
-  then a `red` block behind the rabbit whose back face has an ink edge. Gold
-  reads on dark tabs, the ink rim on light tabs.
-- Each tab frame fits the whole sticker with a 1px clear border
-  (`TAB_BORDER`); `favicon.svg` is fitted as the 16px frame. The script
-  measures the sticker's reach and fails if a frame draws on its edge.
-- App icons (`apple-touch-icon`, `android-chrome-*`, `maskable-icon`): the same
-  artwork centered on a full-bleed `--color-block-gold` square.
+- Tab icons (`favicon.*`, `artwork/favicon-*`): dark mode's logo, the laughing
+  rabbit on its tilted gold tile with the `red` block, on a transparent ground.
+  Its ink line is thicker than the header's, and holds on light and dark tabs.
+- App icons (`apple-touch-icon`, `android-chrome-*`, `maskable-icon`): the
+  rabbit on a full-bleed `--color-block-gold` square, standing on its foot.
 
 | Path                                | Size         | Notes                                              |
 | ----------------------------------- | ------------ | -------------------------------------------------- |
@@ -638,10 +633,9 @@ in `wrangler.jsonc`).
 | `public/android-chrome-512x512.png` | 512          | PWA icon, from the manifest                        |
 | `public/maskable-icon-512x512.png`  | 512          | `purpose: maskable`, mark inside the 80% safe zone |
 
-- The icons drop the rabbit's inner lines: they turn to mush below 48px.
-- `favicon.svg` is a thinned copy: the outline flattened, thinned and redrawn
-  as smooth curves on a 256 grid, under 4 KB (`tests/icons.spec.ts`); the PNGs
-  keep the full curves.
+- `favicon.svg` is a thinned copy: the outlines flattened, thinned and redrawn
+  as smooth curves on whole units (`scripts/svg-paths.mjs`), under 4 KB
+  (`tests/icons.spec.ts`); the PNGs keep the full curves.
 - `favicon.ico` holds the 16, 32 and 48 frames as PNGs.
 
 ```sh
