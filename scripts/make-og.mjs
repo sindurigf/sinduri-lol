@@ -2,7 +2,7 @@
 /*
  * Renders the sharing images in Chromium with Lexend and the site tokens:
  * public/images/og-default.png, the name card, and one card per built page
- * (src/lib/og-cards.ts): the page title on gold, the Lepus Ridet sticker under
+ * (src/lib/og-cards.ts): the page title in gold on the dark ground, the sticker under
  * it, and the page's first photo or the header logo. Run after `npm run build`.
  *
  *   npm run build && npm run og
@@ -38,7 +38,7 @@ const JPEG_QUALITY = 85;
 const WIDTH = 1200;
 const HEIGHT = 630;
 const TAGLINE = ['Open source enthusiast', 'Positivity advocate'];
-/** A page title shrinks from this size until it fits the gold panel in three lines. */
+/** A page title shrinks from this size until it fits its column in three lines. */
 const TITLE_SIZE = { max: 96, min: 48, step: 2, maxHeight: 260, clearance: 24 };
 
 /* The header logo, scaled up: tile, edge, radius, shadow and rabbit keep their proportions. */
@@ -63,7 +63,7 @@ const RABBIT = {
   width: pxToken('--logo-rabbit-width'),
   height: pxToken('--logo-rabbit-height'),
 };
-/* The gold card's right part, where the logo or a photo sits. */
+/* The card's right part, where the logo or a photo sits. */
 const ART_LEFT = 700;
 /* Whole, with the rabbit's ears and the shadow inside the card: link previews crop the edges. */
 const TILE_LEFT = 745;
@@ -83,9 +83,8 @@ const TOKENS = {
   gold: cssColorToken('--color-gold'),
   goldText: cssColorToken('--color-gold-text'),
   background: cssColorToken('--color-background'),
-  fillEdge: cssColorToken('--color-fill-edge'),
-  /* Throws on the gold card are ink, as on every gold surface. */
-  throw: cssColorToken('--color-block-ink'),
+  text: cssColorToken('--color-text'),
+  throw: cssColorToken('--color-red'),
   stickerText: cssColorToken('--color-sticker-text'),
 };
 
@@ -100,22 +99,22 @@ const photoMarkup = (path) =>
 const page = (art) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:'Lexend Variable';src:url(${dataUri(FONT, 'font/woff2')}) format('woff2');font-weight:100 900}
 html,body{margin:0}
-.og{position:relative;width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden;background:${TOKENS.gold};font-family:'Lexend Variable';color:${TOKENS.goldText}}
+.og{position:relative;width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden;background:${TOKENS.background};font-family:'Lexend Variable';color:${TOKENS.text}}
 .text{position:absolute;left:80px;top:0;bottom:62px;width:${ART_LEFT - 110}px;display:flex;flex-direction:column}
+.name,.title{color:${TOKENS.gold}}
 .name{margin-top:96px;font-size:80px;font-weight:900;line-height:.94;text-transform:uppercase;letter-spacing:.01em}
 .eyebrow{margin-top:120px;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .title{margin-top:24px;font-weight:700;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
 .tag{margin-top:30px;font-size:30px;line-height:1.35}
 .domain{margin-top:auto;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.tile{position:absolute;left:${TILE_LEFT}px;top:${TILE_TOP}px;box-sizing:border-box;width:${TILE.size}px;height:${TILE.size}px;display:grid;place-items:center;background:${TOKENS.gold};border:${TILE.edge}px solid ${TOKENS.fillEdge};border-radius:${TILE.radius}px;box-shadow:${TILE.shadow}px ${TILE.shadow}px 0 ${TOKENS.throw};rotate:5deg}
+.tile{position:absolute;left:${TILE_LEFT}px;top:${TILE_TOP}px;box-sizing:border-box;width:${TILE.size}px;height:${TILE.size}px;display:grid;place-items:center;background:${TOKENS.gold};border:${TILE.edge}px solid ${TOKENS.gold};border-radius:${TILE.radius}px;box-shadow:${TILE.shadow}px ${TILE.shadow}px 0 ${TOKENS.throw};rotate:5deg}
 .tile img{position:absolute;left:${RABBIT.left}px;top:${RABBIT.top}px;width:${RABBIT.width}px;height:${RABBIT.height}px}
 .photo{position:absolute;display:flex;align-items:center;justify-content:center}
-.photo img{box-sizing:border-box;border:${PHOTO_EDGE}px solid ${TOKENS.fillEdge};box-shadow:${PHOTO_SHADOW}px ${PHOTO_SHADOW}px 0 ${TOKENS.throw};rotate:2deg}
-.sticker{display:inline-flex;align-self:flex-start;margin-top:34px;rotate:-3deg;box-shadow:10px 10px 0 ${TOKENS.throw}}
-.sticker span{padding:14px 26px;background:${TOKENS.background};font-size:40px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.sticker span+span{border-left:4px solid ${TOKENS.gold}}
-.lepus{color:${TOKENS.gold}}
-.ridet{color:${TOKENS.stickerText}}
+.photo img{box-sizing:border-box;border:${PHOTO_EDGE}px solid ${TOKENS.gold};box-shadow:${PHOTO_SHADOW}px ${PHOTO_SHADOW}px 0 ${TOKENS.throw};rotate:2deg}
+.sticker{display:inline-flex;align-self:flex-start;margin-top:34px;rotate:-3deg;border:4px solid ${TOKENS.gold};background:${TOKENS.gold};box-shadow:10px 10px 0 ${TOKENS.throw}}
+.sticker span{padding:10px 26px;font-size:40px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lepus{color:${TOKENS.goldText}}
+.ridet{background:${TOKENS.background};color:${TOKENS.stickerText}}
 </style></head><body><div class="og">
 ${art}
 <div class="text"><div class="name"></div><div class="eyebrow"></div><div class="title"></div><div class="sticker" lang="la"><span class="lepus">Lepus</span><span class="ridet">Ridet</span></div><div class="tag"></div><div class="domain"></div></div>
@@ -247,7 +246,7 @@ try {
       domain: SITE_NAME,
     }))
   ) {
-    throw new Error('make-og: the name runs past the gold panel; shorten it.');
+    throw new Error('make-og: the name runs past its column; shorten it.');
   }
   await tab.screenshot({ path: SITE_CARD });
   console.log(`make-og: ${SITE_CARD}`);

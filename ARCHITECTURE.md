@@ -499,13 +499,13 @@ in `wrangler.jsonc`).
   in `theme-switch.ts`, as Let It Fall moves that element.
 - `favicon.svg` switches reds with `prefers-color-scheme`: a tab icon cannot
   see `data-theme`.
-- `og-default.png`: 1200x630. All gold: the name, the joined Lepus Ridet
-  sticker and the tagline in two lines, and the header logo scaled 7x, whole
-  inside the card. `npm run og` (`scripts/make-og.mjs`) draws it in Chromium with
-  Lexend and the site tokens. PNG in `public/` because scrapers need a stable
-  URL and format.
+- `og-default.png`: 1200x630, in the dark mode colors: the name in gold on the
+  blue ground, the joined Lepus Ridet sticker, the tagline in two lines, and the
+  header logo scaled 7x, whole inside the card, with `red` shadows.
+  `npm run og` (`scripts/make-og.mjs`) draws it in Chromium with Lexend and the
+  site tokens. PNG in `public/` because scrapers need a stable URL and format.
 - `public/images/og/<route>.jpg`: every other page's card, drawn by the same
-  script from the built page: the page title and the sticker on gold, and on
+  script from the built page: the page title in gold, the sticker, and on
   the right the first photo in `<main>`, whole, or the header logo when there
   is none. A title shrinks until it fits three lines and the sticker clears the
   domain line.
