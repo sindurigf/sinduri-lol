@@ -33,9 +33,12 @@ export const SERVED_AS_IS = new Map([
     'roundel-rabbit-light.svg',
     'bunny-footer-light.svg',
     'lepus-rabbit-light.svg',
+    'logo-rabbit-open.svg',
+    'roundel-rabbit-leap.svg',
+    'bunny-footer-leap.svg',
   ].map((name) => [
     name,
-    'a vector from scripts/make-logo.mjs or the rabbit trace, drawn sharp at every size as it is.',
+    'a vector from scripts/make-logo.mjs, scripts/make-mark.mjs or the rabbit trace, drawn sharp at every size as it is.',
   ]),
   ...['minerva', 'rudra', 'hela'].map((cat) => [
     `about-cats-${cat}.avif`,
@@ -57,17 +60,6 @@ export const SERVED_AS_IS = new Map([
     'logo-rabbit-moving.svg',
     'src/lib/moving-rabbit.ts draws the moving copies of the logo from it in dark mode.',
   ],
-  ...[
-    'logo-rabbit-paper.webp',
-    'bunny-footer-paper.webp',
-    'roundel-rabbit-patch.webp',
-    'logo-rabbit-paper-2x.webp',
-    'bunny-footer-paper-2x.webp',
-    'roundel-rabbit-patch-2x.webp',
-  ].map((name) => [
-    name,
-    'scripts/make-dark-stills.mjs writes it as WebP at the size it is drawn already; the Worker page has no image service.',
-  ]),
   [
     'hero-still-tall.webp',
     'home-dark.css links it as the hero background under `scripting: none`; ' +

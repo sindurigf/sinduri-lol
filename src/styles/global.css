@@ -522,8 +522,8 @@
   --logo-rabbit-top: -19px;
   --logo-rabbit-width: 47px;
   --logo-rabbit-height: 64px;
+  /* Dark mode's corner, LOGO_BOX in scripts/make-mark.mjs; its size is the SVG's own. */
   --logo-dark-inset: -25px auto auto -3px;
-  --logo-dark-width: 61px;
   /* The laughing rabbit's box in /about's Lepus Ridet tile, as shares of the tile inside its border: it bursts out over the border and the bunny shadow. */
   --lepus-rabbit-left: 12%;
   --lepus-rabbit-rise: 0.42;
@@ -535,7 +535,6 @@
   /* The logo rabbit: rises when hovered; crouches with the pressed tile, then springs past its spot on release. */
   --logo-rabbit-hover-hop: 3px;
   --logo-rabbit-crouch: 4px;
-  --logo-rabbit-squash: 0.88;
   --logo-rabbit-crouch-time: 60ms;
   --logo-rabbit-spring-time: 320ms;
   /* Let It Fall: how long a block takes to drop into the pile or climb back. */

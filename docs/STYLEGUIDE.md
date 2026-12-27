@@ -944,8 +944,9 @@ roundel.**
 - `PageHero` renders the roundel whenever it has no `image`. There is no prop.
 - About and every post have a photo, so no roundel.
 - The homepage is not a PageHero and has no roundel on its window.
-- The roundel is a rabbit with no disc, tilted 3deg. Dark mode's is a stitched
-  patch (`artwork/rabbit-patch.webp`). Light mode's is the jumping rabbit, a
+- The roundel is a rabbit with no disc, tilted 3deg. Dark mode's leaps
+  across the logo's gold tile, edged in ink so the tile keeps its shape on gold
+  (`scripts/make-mark.mjs`). Light mode's is the jumping rabbit, a
   die-cut sticker (white rim, thin ink line) on a `red` block edged in ink,
   drawn by `scripts/make-logo.mjs`. `variant="hero"` sizes its box by
   `--spacing-roundel`; the page variant is 96px, 128px from `lg`.
@@ -1004,8 +1005,9 @@ text-gold-muted` under the standfirst. Color
 
 - The header is a bar on the hero's column, 12px below the top, with the
   logo tile at its left end, and from 48rem its name too ([Navigation](#navigation)).
-- The logo tile keeps its `red` shadow. The die-cut rabbit jumps its
-  top-right corner and casts an ink throw, so the corner never doubles the red.
+- The logo tile keeps its `red` shadow. Dark mode's laughing rabbit looks out of
+  it: `.logo-clip` cuts it at the tile's foot and leaves its ears free. Light
+  mode's die-cut rabbit jumps its top-right corner and casts an ink throw, so the corner never doubles the red.
 - The tile is the rabbit's springboard: hovered, the rabbit rises 3px; pressed,
   the tile drops into its shadow and the rabbit crouches with it; released, the
   rabbit springs past its spot and settles (`--ease-spring`). Not under
@@ -1030,12 +1032,13 @@ Dark mode only (`src/styles/components/home-dark.css`,
   binky (a twisting leap), then hops on. LEPUS and RIDET show only while it
   laughs.
 - Dark mode's rabbit never sits upright on straight front legs: it laughs on
-  its haunches with its paws up, and leaps in the logo, footer and roundel.
+  its haunches with its paws up, and leaps in the footer and roundel.
 - The name turns ink where it crosses the sun, by a gradient clipped to the
   letters. The roles are `block-light` stickers under it.
 - Leaves fade out before they reach the text.
-- The rabbit in motion is plain. Paper and stitched edges are for still
-  rabbits: paper on the logo tile and the footer band, stitched on the roundel.
+- The rabbit in motion is plain. The gold tile is for still rabbits: laughing in
+  the logo and icons, leaping on the footer band and the roundel. The twisting
+  leap stays in the hero.
 - On a phone the sun fills the first screen under the name, and the roles stand
   under the meadow.
 
