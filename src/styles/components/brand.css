@@ -372,3 +372,74 @@
     outline-offset: calc(var(--focus-gap) + var(--lift, 0px));
   }
 }
+
+/* The layer of light-mode.css, whose tokens these undo. */
+@layer utilities {
+  /* The dark values, read where light mode never reaches, for a .mode-dark sample on a light page; `--dark-cyan` is in light-mode.css. */
+  :root {
+    --dark-background: var(--color-background);
+    --dark-surface: var(--color-surface);
+    --dark-text: var(--color-text);
+    --dark-subtle: var(--color-subtle);
+    --dark-border: var(--color-border);
+    --dark-red: var(--color-red);
+    --dark-red-text: var(--color-red-text);
+    --dark-gold-border: var(--color-gold-border);
+    --dark-card-edge: var(--color-card-edge);
+    --dark-code-edge: var(--color-code-edge);
+    --dark-code-fill: var(--color-code-fill);
+    --dark-hero-stalk: var(--color-hero-stalk);
+    --dark-hero-fill: var(--color-hero-fill);
+    --dark-hero-outline: var(--color-hero-outline);
+    --dark-block-gold: var(--color-block-gold);
+    --dark-gold-muted: var(--color-gold-muted);
+    --dark-fill-edge: var(--color-fill-edge);
+    --dark-block-ink: var(--color-block-ink);
+    --dark-block-subtle: var(--color-block-subtle);
+    --dark-brick: var(--color-brick);
+    --dark-brick-throw: var(--color-brick-throw);
+    --dark-error-fill: var(--color-error-fill);
+    --dark-error-mark: var(--color-error-mark);
+    --dark-sticker-text: var(--color-sticker-text);
+    --dark-gold-text: var(--color-gold-text);
+    --dark-gold-link: var(--color-gold-link);
+  }
+
+  :root.light main .mode-dark {
+    --color-background: var(--dark-background);
+    --color-surface: var(--dark-surface);
+    --color-text: var(--dark-text);
+    --color-subtle: var(--dark-subtle);
+    --color-border: var(--dark-border);
+    --color-cyan: var(--dark-cyan);
+    --color-red: var(--dark-red);
+    --color-red-text: var(--dark-red-text);
+    --color-gold-border: var(--dark-gold-border);
+    --color-card-edge: var(--dark-card-edge);
+    --color-code-edge: var(--dark-code-edge);
+    --color-code-fill: var(--dark-code-fill);
+    --color-hero-stalk: var(--dark-hero-stalk);
+    --color-hero-fill: var(--dark-hero-fill);
+    --color-hero-outline: var(--dark-hero-outline);
+    --color-hero-shadow: initial;
+    --color-gold: var(--dark-block-gold);
+    --color-block-gold: var(--dark-block-gold);
+    --color-gold-muted: var(--dark-gold-muted);
+    --color-fill-edge: var(--dark-fill-edge);
+    --color-block-ink: var(--dark-block-ink);
+    --color-block-subtle: var(--dark-block-subtle);
+    --color-brick: var(--dark-brick);
+    --color-brick-throw: var(--dark-brick-throw);
+    --color-error-fill: var(--dark-error-fill);
+    --color-error-mark: var(--dark-error-mark);
+    --color-sticker-text: var(--dark-sticker-text);
+    --color-gold-text: var(--dark-gold-text);
+    --color-gold-link: var(--dark-gold-link);
+    --shadow-brick: var(--brick-throw) var(--brick-throw) 0
+      var(--color-brick-throw);
+    --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
+    color-scheme: dark;
+    color: var(--color-text);
+    background-color: var(--color-background);
+  }
+}

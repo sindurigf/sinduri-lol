@@ -20,6 +20,7 @@ import { cssColorToken } from '../src/lib/css-token.ts';
 const INK = cssColorToken('--color-block-ink');
 const GOLD = cssColorToken('--color-block-gold');
 const RED = cssColorToken('--color-red');
+const EAR = cssColorToken('--color-ear');
 const WHITE = cssColorToken('--color-light-ground');
 const LIGHT_RED = cssColorToken('--color-light-red-text');
 
@@ -168,8 +169,8 @@ const placement = ({ h, rotate, left, bottom }) => {
 const fill = (d, color, stroke = 0) =>
   `<path d="${d}" fill="${color}"${stroke ? ` stroke="${color}" stroke-width="${stroke}" stroke-linejoin="round"` : ''}/>`;
 
-/* The inner ear stays dark-mode red in both modes; src/lib/rabbit-modes.ts skips `data-ear`. */
-const ear = (d) => `<path d="${d}" fill="${RED}" data-ear=""/>`;
+/* The inner ear is one color in both modes; src/lib/rabbit-modes.ts skips `data-ear`. */
+const ear = (d) => `<path d="${d}" fill="${EAR}" data-ear=""/>`;
 
 const inside = (d, b) => {
   const q = bbox(d);

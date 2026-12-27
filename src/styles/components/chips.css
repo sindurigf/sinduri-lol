@@ -18,21 +18,21 @@
   }
 
   /*
-   * Carries its own surface ground, so on a block its red-text stays on that
+   * Carries its own surface ground, so on a block its label stays on that
    * ground (SC 1.4.3).
    * Tilt comes from markup.
    */
   .sticker {
     @apply inline-block edge-block border-border bg-surface px-4 py-2 text-label
-      font-bold uppercase tracking-label text-red-text shadow-hard-bunny-4;
+      font-bold uppercase tracking-label text-sticker-text shadow-hard-bunny-4;
   }
 
   .surface-gold .sticker {
-    color: var(--color-red-text);
+    color: var(--color-sticker-text);
   }
 
   .chip-sticker {
-    @apply text-red-text;
+    @apply text-sticker-text;
   }
 
   a.chip {
@@ -49,7 +49,7 @@
   }
 
   /*
-   * Current: a flat text-color block without shadow (15.28); the marker
+   * Current: a flat text-color block without shadow (15.08); the marker
    * inverts.
    */
   a.chip[aria-current] {
@@ -58,7 +58,7 @@
     --lift: 0px;
   }
 
-  /* background on text: 15.28. */
+  /* background on text: 15.08. */
   .badge {
     @apply inline-flex items-center bg-text px-2 py-1 text-label font-bold
       uppercase tracking-label text-background;

@@ -89,8 +89,10 @@ Dark is the default. Colors and rules:
 - `data-theme="light"` and the `light` class on `<html>`; light-mode CSS keys
   on `:root.light`, shorter than the attribute for the CSS budget.
   `src/styles/light-mode.css`, imported last, overrides a subset of tokens on `<body>` while it is set. No `dark:` variants.
-- The whole `<body>` changes; the header bar is ink in dark
-  mode and white in light mode. The no-JS nav stays dark.
+- `/brand`'s `.mode-dark` samples take the dark values back in `brand.css`,
+  which no other page loads.
+- The whole `<body>` changes; the header bar takes the page's
+  ground in both modes. The no-JS nav stays dark.
 - The logo tile is `block-gold` in dark mode and `block-cyan` in light mode, with an 8px `red` shadow.
 - An inline script in `BaseLayout.astro`'s `<head>` sets `data-theme` from the
   saved choice or `prefers-color-scheme` before the body parses (a
@@ -491,18 +493,19 @@ in `wrangler.jsonc`).
 | `public/images/og/*.jpg`        | Composite | n/a                  | `BaseLayout.astro`, every other page         |
 
 - Each rabbit but the logo has a `-light.svg` twin in `--color-light-red-text`
+  and `--color-light-ink`
   (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`); `ModeArt.astro` and
   light-mode.css show the one for the mode. The footer rabbit swaps its `src`
   in `theme-switch.ts`, as Let It Fall moves that element.
 - `favicon.svg` switches reds with `prefers-color-scheme`: a tab icon cannot
   see `data-theme`.
-- `og-default.png`: 1200x630. All gold: the name, the joined Lepus Ridet
-  sticker and the tagline in two lines, and the header logo scaled 7x, whole
-  inside the card. `npm run og` (`scripts/make-og.mjs`) draws it in Chromium with
-  Lexend and the site tokens. PNG in `public/` because scrapers need a stable
-  URL and format.
+- `og-default.png`: 1200x630, in the dark mode colors: the name in gold on the
+  blue ground, the joined Lepus Ridet sticker, the tagline in two lines, and the
+  header logo scaled 7x, whole inside the card, with `red` shadows.
+  `npm run og` (`scripts/make-og.mjs`) draws it in Chromium with Lexend and the
+  site tokens. PNG in `public/` because scrapers need a stable URL and format.
 - `public/images/og/<route>.jpg`: every other page's card, drawn by the same
-  script from the built page: the page title and the sticker on gold, and on
+  script from the built page: the page title in gold, the sticker, and on
   the right the first photo in `<main>`, whole, or the header logo when there
   is none. A title shrinks until it fits three lines and the sticker clears the
   domain line.

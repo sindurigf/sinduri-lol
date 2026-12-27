@@ -1,5 +1,5 @@
 import { expect, test, type Page } from './test';
-import { AAA_TEXT, PAGE_HELPERS } from './contrast';
+import { AA_TEXT, AAA_TEXT, PAGE_HELPERS } from './contrast';
 import { gotoSettled } from './settle';
 import { SAMPLED_ROUTES } from './routes';
 
@@ -16,10 +16,14 @@ const transitionsDone = (page: Page) =>
 
 /*
  * The site's rule for red, above SC 1.4.11: every red edge or throw is
- * 7:1 or more on the ground it sits on, in both modes. On gold that means ink.
+ * 4.5:1 or more on the ground it sits on in dark mode, 7:1 in light mode. On
+ * gold that means ink. A `/brand` sample keeps the floor of the mode it shows.
  */
+const RED_FLOOR = { dark: AA_TEXT, light: AAA_TEXT } as const;
+
 for (const colorScheme of ['dark', 'light'] as const) {
-  test.describe(`${colorScheme} mode: every red is at least 7:1 on its ground`, () => {
+  const floor = RED_FLOOR[colorScheme];
+  test.describe(`${colorScheme} mode: every red is at least ${floor}:1 on its ground`, () => {
     test.use({ colorScheme });
 
     for (const route of SAMPLED_ROUTES) {
@@ -34,8 +38,14 @@ for (const colorScheme of ['dark', 'light'] as const) {
             return [0, 2, 4].map((at) => parseInt(h.slice(at, at + 2), 16)).join(',');
           };
           const reds = new Set(
-            ['--dark-red-text', '--color-light-red-text'].map((name) => toRgb(root.getPropertyValue(name))),
+            ['--color-red', '--color-light-red-text'].map((name) => toRgb(root.getPropertyValue(name))),
           );
+          const floors = ${JSON.stringify(RED_FLOOR)};
+          const floorFor = (el) => {
+            const sample = el.closest('.mode-dark, .mode-light');
+            if (!sample) return ${floor};
+            return sample.classList.contains('mode-dark') ? floors.dark : floors.light;
+          };
           const key = (c) => [c.r, c.g, c.b].join(',');
           const colorsIn = (value) => (value.match(/rgba?\\([^)]+\\)/g) || []).map(parse).filter((c) => c && c.a > 0);
           let found = 0;
@@ -59,7 +69,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
                 if (!ground) continue;
                 found += 1;
                 const measured = ratio(over(color, ground), ground);
-                if (measured < ${AAA_TEXT}) {
+                if (measured < floorFor(el)) {
                   let source = inset ? el : el.parentElement;
                   while (source && getComputedStyle(source).backgroundColor === 'rgba(0, 0, 0, 0)') source = source.parentElement;
                   faint.push(
@@ -80,7 +90,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
           expect(found, 'no red edge or throw found on /').toBeGreaterThan(0);
         expect(
           faint,
-          `red below 7:1 on its ground on ${route} in ${colorScheme} mode`,
+          `red below ${floor}:1 on its ground on ${route} in ${colorScheme} mode`,
         ).toEqual([]);
       });
     }

@@ -145,12 +145,13 @@ once with no pause control and the cats still with no sleep control.
 
 ## 5. Focus indicator visibility
 
-The ring is 4px cyan at a 4px offset plus the element's shadow; `#131313` on
+The ring is 4px cyan at a 4px offset plus the element's shadow; `#030E19` on
 gold. The `/contact` bricks draw an ink ring inside the brick instead. The
-header logo has no ring: focused, it turns into an ink block with a gold name.
+header logo has no ring: focused, it turns into a block in the page's opposite
+color.
 Look, do not measure.
 
-- [ ] On `#0B0B0B`: header links, footer. → SC 1.4.11, 2.4.7
+- [ ] On `#030E19`: header links, footer. → SC 1.4.11, 2.4.7
 - [ ] On a gold and a light block: a link in a card. → SC 1.4.11, 2.4.7
 - [ ] Chips and footer tiles: the ring sits past the red shadow, follows the
       tilt, and never touches the next chip. → SC 1.4.11, 2.4.7
@@ -158,13 +159,13 @@ Look, do not measure.
       block. → SC 1.4.11, 2.4.7
 - [ ] `/contact` bricks: the ink ring sits inside the brick, reads against
       its fill and never crosses the next brick. → SC 1.4.11, 2.4.7
-- [ ] Header logo, dark and light: focused, the link is an ink block with a
-      gold name, the rabbit uncut. → SC 1.4.11, 2.4.7, 2.4.13
+- [ ] Header logo, dark and light: focused, the link is a light block in dark mode and
+      an ink block in light mode, the name readable, the rabbit uncut. → SC 1.4.11, 2.4.7, 2.4.13
 - [ ] Header logo in Windows High Contrast (forced colors): focused, a solid
       ring shows around the link. → SC 2.4.7
 - [ ] Gold skip link and "Get in Touch": the ring is on the page ground, never
       on gold. → SC 1.4.11
-- [ ] On a gold slab or band: the `#131313` ring is visible. → SC 1.4.11
+- [ ] On a gold slab or band: the `#030E19` ring is visible. → SC 1.4.11
 - [ ] No ring is clipped by a parent or hidden under the header. → SC 2.4.11
 - [ ] Focus is never shown by shadow alone. → SC 2.4.7
 - [ ] The Light theme on `<main>`, the header bar's page parts and the footer: the
