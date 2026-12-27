@@ -249,7 +249,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
   const { large, width, height, sun, text } = view;
   const setup: Setup = large ? LARGE : SMALL;
   const { groundTop, worldRadius, ridge, thin, edge } = setup;
-  const { night, gold, pink, light } = colors;
+  const { night, gold, pink, accent, light } = colors;
   const worldY = groundTop + worldRadius;
   const storm = stormTones(colors);
   const calm = calmTones(colors);
@@ -324,7 +324,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       speed: 150 + size * 13,
       phase: next() * TAU,
       size: size * leafing.size,
-      color: [gold, pink, light, gold][Math.floor(next() * 4)] ?? gold,
+      color: [gold, accent, light, gold][Math.floor(next() * 4)] ?? gold,
     };
   });
 

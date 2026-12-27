@@ -27,7 +27,7 @@ const themeNow = (): Theme =>
 
 /* Each theme downloads only its own drawing. */
 const loadScene = {
-  light: () => import('./hero-meadow'),
+  light: () => import('./hero-world'),
   dark: () => import('./hero-world'),
 } as const;
 

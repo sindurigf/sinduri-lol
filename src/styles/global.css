@@ -224,6 +224,9 @@
    * `hero-shadow`, the rabbit's ground shadow, which ink cannot show here.
    */
   /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
+  --color-hero-line: #030e19;
+  --color-hero-accent: var(--color-red);
+  --color-hero-figure: var(--color-text);
   --color-hero-fur: #ffffff;
   --color-hero-ear: #df1b64;
 

@@ -10,7 +10,7 @@
     display: none;
   }
 
-  :root:not(.light) {
+  :root {
     /* `cqw`, not `vw`: a scrollbar takes no part of it. */
     .v-column.gold-column {
       --hero-gutter: --spacing(4);
@@ -207,7 +207,7 @@
     }
 
     /* The canvas draws it from here on. */
-    [data-hero-drawn='dark'] .hero-sun {
+    [data-hero-drawn]:not([data-hero-drawn='']) .hero-sun {
       visibility: hidden;
     }
 
@@ -252,7 +252,7 @@
 
 /* Utilities, to beat the classes the light hero and its wall of taglines use. */
 @layer utilities {
-  :root:not(.light) {
+  :root {
     /*
      * The letters turn dark where they cross the sun. `color` keeps the page's
      * value for engines without `background-clip: text` and for forced colors.

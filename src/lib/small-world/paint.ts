@@ -25,7 +25,12 @@ type Point =
 export interface WorldColors {
   readonly night: string;
   readonly gold: string;
+  /** The sun's shadow. */
   readonly pink: string;
+  /** Buds, leaves and the second accent of a story thing. */
+  readonly accent: string;
+  /** The rabbit's outline. */
+  readonly line: string;
   readonly light: string;
   readonly fur: string;
   readonly ear: string;
@@ -48,7 +53,7 @@ export const stormTones = (c: WorldColors): Tones => ({
   f: c.light,
   k: c.night,
   a: c.gold,
-  b: c.pink,
+  b: c.accent,
   calm: false,
 });
 

@@ -34,6 +34,8 @@
     --color-gold-border: var(--color-light-ground);
     --color-gold-btn-label: var(--color-light-ink);
     --color-code-fill: var(--color-light-ground);
+    --color-hero-accent: var(--color-light-red);
+    --color-hero-figure: var(--color-light-red);
     --color-hero-stalk: var(--color-light-gold);
     --color-hero-fill: var(--color-light-gold);
     --color-hero-outline: var(--color-light-gold);

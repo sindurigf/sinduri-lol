@@ -55,7 +55,9 @@ export const createScene: CreateHeroScene = ({ host, back, mid, near }) => {
     night: '--color-background',
     gold: '--color-block-gold',
     pink: '--color-red',
-    light: '--color-text',
+    accent: '--color-hero-accent',
+    line: '--color-hero-line',
+    light: '--color-hero-figure',
     fur: '--color-hero-fur',
     ear: '--color-hero-ear',
   });
