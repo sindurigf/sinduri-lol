@@ -278,7 +278,8 @@
   /* 36px is still twice the 90px cap at 500% zoom (SC 1.4.4). */
   --text-hero-name-min: 2.25rem;
   --text-hero-name-cap: 5.625rem;
-  --text-hero-role-min: calc(0.875rem * var(--text-scale, 1));
+  /* 19px, the smallest a heading may be (tests/headings.spec.ts). */
+  --text-hero-role-min: max(1.1875rem, 0.875rem * var(--text-scale, 1));
   /*
    * Titles of Privacy and Accessibility. ACCES-SIBILITY breaks at its soft
    * hyphen at 305px.

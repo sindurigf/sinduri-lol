@@ -35,32 +35,29 @@
         (100svh - var(--hero-top)) / var(--hero-tall),
         100cqw / 390
       );
-      /* Widths in em: GUNTUPALLI at 900, and the longer role at 800 with its padding. */
+      /* GUNTUPALLI's width in em, with room to spare; its ink takes 6.56. */
       --hero-name-em: 7.05;
-      --hero-role-em: 16.65;
-      /* A capital's height. */
-      --hero-name-cap: 0.7;
+      --hero-name-least: min(
+        var(--text-hero-name-min),
+        (100cqw - var(--hero-gutter)) / 6.56
+      );
       --hero-name-line: 1.2;
       --hero-name: max(
-        var(--text-hero-name-min),
+        var(--hero-name-least),
         280 * var(--hero-u) / var(--hero-name-em)
       );
       --hero-cap: calc(16 * var(--hero-u));
-      --hero-base: calc(
-        var(--hero-cap) + var(--hero-name-cap) * var(--hero-name)
-      );
+      /* A capital is 0.7em tall. */
+      --hero-base: calc(var(--hero-cap) + 0.7 * var(--hero-name));
       --hero-r: calc(200 * var(--hero-u));
       /* The sun's gold line past its radius: half of `edge.rim` in small-world/world.ts. */
       --hero-rim: calc(3.5 * var(--hero-u));
       --hero-sun-x: 55cqw;
       --hero-sun-y: calc(var(--hero-base) + 9 * var(--hero-u) + var(--hero-r));
-      --hero-role: min(
-        max(14 * var(--hero-u), var(--text-hero-role-min)),
-        (100cqw - 2 * var(--hero-gutter) - 8 * var(--hero-u)) /
-          var(--hero-role-em)
-      );
-      --hero-role-x: calc(var(--hero-x) + 2 * var(--hero-u));
+      --hero-role: max(14 * var(--hero-u), var(--text-hero-role-min));
       --hero-role-y: calc(506 * var(--hero-u));
+      /* On a narrow phone each role takes two lines, past the hero's foot. */
+      --hero-role-room: max(0px, 7.4 * var(--hero-role) - 128 * var(--hero-u));
       /* LEPUS and RIDET: their type size, and the point both hang around. */
       --hero-sign: calc(34 * var(--hero-u));
       --hero-sign-x: calc(var(--hero-sun-x) - 6 * var(--hero-u));
@@ -80,7 +77,7 @@
       /* A desktop window at high zoom: the name fills the line, so it still reaches twice its size (SC 1.4.4). */
       @media (height < 30rem) {
         --hero-name: max(
-          var(--text-hero-name-min),
+          var(--hero-name-least),
           (100cqw - 2 * var(--hero-gutter)) / var(--hero-name-em)
         );
       }
@@ -102,11 +99,12 @@
         --hero-role: calc(
           max(19 * var(--hero-u), var(--text-hero-role-min)) + var(--hero-u)
         );
+        /* 16.65em: the longer role with its padding. */
         --hero-r: clamp(
           240 * var(--hero-u),
           (
-              var(--hero-end) - var(--hero-x) - var(--hero-role-em) *
-                var(--hero-role) - 24 * var(--hero-u)
+              var(--hero-end) - var(--hero-x) - 16.65 * var(--hero-role) - 24 *
+                var(--hero-u)
             ) /
             2,
           350 * var(--hero-u)
@@ -126,7 +124,7 @@
         --hero-sign-y: calc(
           var(--hero-sun-y) - var(--hero-r) + 1.05 * var(--hero-sign)
         );
-        --hero-role-x: calc(var(--hero-x) + 4 * var(--hero-u));
+        --hero-role-room: 0;
         --hero-role-y: calc(
           var(--hero-base) + var(--hero-name-line) * var(--hero-name) + 32 *
             var(--hero-u)
@@ -246,7 +244,8 @@
 
     .v-column section.hero + section {
       position: static;
-      margin: 0 calc(var(--hero-gutter) + var(--hero-rail-end)) 0 var(--hero-x);
+      margin: var(--hero-role-room)
+        calc(var(--hero-gutter) + var(--hero-rail-end)) 0 var(--hero-x);
     }
   }
 }
@@ -294,6 +293,7 @@
       display: block;
       inset: 0;
       width: auto;
+      white-space: nowrap;
 
       @media (forced-colors: active) {
         display: none;
@@ -343,11 +343,13 @@
       display: block;
       position: absolute;
       top: var(--hero-role-y);
-      left: var(--hero-role-x);
+      right: var(--hero-gutter);
+      left: calc(var(--hero-x) + 4 * var(--hero-u));
+      width: fit-content;
       margin: 0;
       padding: 0;
       font-size: var(--hero-role);
-      line-height: 1;
+      line-height: 1.1;
       letter-spacing: normal;
       text-transform: uppercase;
     }
@@ -364,13 +366,11 @@
       box-shadow: calc(4 * var(--hero-u)) calc(4 * var(--hero-u)) 0
         var(--hero-throw);
       font-weight: 800;
-      white-space: nowrap;
       translate: none;
       rotate: -0.6deg;
     }
 
     .home-tags > .home-tag:last-child {
-      margin-bottom: 0;
       rotate: 0.6deg;
     }
 
