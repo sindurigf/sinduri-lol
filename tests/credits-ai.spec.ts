@@ -24,7 +24,7 @@ test.describe('/credits Made with AI', () => {
       ).toHaveAttribute('href', '/');
       await expect(
         section.getByRole('link', {
-          name: 'The laughing bunny in the logo and site icons, and the leaping bunny in the footer and on page tops',
+          name: 'The laughing bunny in the logo and app icons, the running bunny in the tab icon, and the leaping bunny in the footer and on page tops',
         }),
       ).toHaveAttribute('href', '/brand/');
       await expect(

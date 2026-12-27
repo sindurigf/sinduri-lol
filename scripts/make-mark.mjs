@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /*
  * Writes the site's mark, the laughing rabbit on its gold tile, as dark mode's
- * logo, the share cards' logo and every favicon, and the leaping rabbit as dark
- * mode's roundel and footer stickers. From artwork/rabbit-open.json and
- * artwork/rabbit-leap.json: Canva AI, traced with Potrace.
+ * logo, the share cards' logo and the app icons, the leaping rabbit as dark
+ * mode's roundel and footer stickers, and the running rabbit as the tab icon.
+ * From artwork/rabbit-open.json and artwork/rabbit-leap.json, Canva AI traced
+ * with Potrace, and artwork/rabbit-run.json, a flat shape drawn after them.
  *
  *   npm run mark
  */
@@ -11,7 +12,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { cssColorToken } from '../src/lib/css-token.ts';
-import { FINE, compact, relative } from './svg-paths.mjs';
+import { relative } from './svg-paths.mjs';
 
 const INK = cssColorToken('--color-background');
 const GOLD = cssColorToken('--color-block-gold');
@@ -28,6 +29,7 @@ const short = (art) =>
   );
 const OPEN = trace('open');
 const LEAP = trace('leap');
+const RUN = trace('run');
 
 /* The header's tile in CSS px: `size-12`, `rounded-nav`, `--lift-mark`, `rotate-3`. */
 const TILE = { size: 48, radius: 14, lift: 8, turn: 3 };
@@ -81,9 +83,6 @@ const sized = (box, body, scale = 1) =>
 
 /* Trace units are tenths of the drawing's, tile px 0.013 of them. */
 const OPEN_POSE = { x: 24, y: 25.4, scale: 0.013 };
-/* A tab shows it at 16px: larger, with a thicker line. */
-const TAB_POSE = { x: 24, y: 25.4, scale: 0.0139 };
-const TAB_LINE = 1;
 const LEAP_POSE = { x: 24, y: 22.1, scale: 0.0113, turn: -10 };
 
 /*
@@ -122,24 +121,20 @@ writeFileSync(
   sized({ x: -11, y: -8, width: 75, height: 70 }, tilted(leapSticker)),
 );
 
-/* The tab icon's frame round the tile, its block and the ears. */
-const TAB_BOX = square(-4.5, -13.5, 73);
-const tab = (body) => svg(TAB_BOX, tilted(body));
-const tabFull = tab(
-  tile + inTile(rabbit(short(OPEN), placed(NOSE, TAB_POSE), TAB_LINE)),
+/* A tab shows it at 16px: one flat shape in a wide ink edge, with no tile. */
+const oval = ({ x, y, rx, ry, turn = 0 }, color) =>
+  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}"${turn ? ` transform="rotate(${turn} ${x} ${y})"` : ''}/>`;
+const tab = svg(
+  RUN.box,
+  path(RUN.body, INK, RUN.line) +
+    path(RUN.body, GOLD) +
+    oval(RUN.tail, WHITE) +
+    oval(RUN.ear, RED) +
+    oval(RUN.eye, INK) +
+    path(RUN.sparkle, WHITE) +
+    oval(RUN.glint, WHITE),
 );
-
-/* favicon.svg is the small copy: thinned curves on whole units. */
-const thinned = (d) => compact(d, placed(NOSE, TAB_POSE));
-writeFileSync(
-  'public/favicon.svg',
-  tab(
-    tile +
-      inTile(
-        `<g transform="scale(${1 / FINE})">${path(thinned(OPEN.ink), INK, 2 * TAB_LINE * FINE)}${path(thinned(OPEN.white), WHITE)}${path(thinned(OPEN.red), RED)}</g>`,
-      ),
-  ),
-);
+writeFileSync('public/favicon.svg', tab);
 
 /* Drawn at SUPERSAMPLE times its size and scaled down once. */
 const SUPERSAMPLE = 4;
@@ -155,14 +150,11 @@ const png = async (source, side, size) =>
 const TAB_FRAMES = [16, 32, 48];
 const frames = [];
 for (const size of TAB_FRAMES) {
-  const frame = await png(tabFull, TAB_BOX.width, size);
+  const frame = await png(tab, RUN.box.width, size);
   writeFileSync(`artwork/favicon-${size}x${size}.png`, frame);
   frames.push(frame);
 }
-writeFileSync(
-  'public/favicon-96x96.png',
-  await png(tabFull, TAB_BOX.width, 96),
-);
+writeFileSync('public/favicon-96x96.png', await png(tab, RUN.box.width, 96));
 
 /* App icons: the rabbit on full-bleed gold, standing on the icon's foot. */
 const APP = 100;
