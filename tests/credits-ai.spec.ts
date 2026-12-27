@@ -26,7 +26,7 @@ test.describe('/credits Made with AI', () => {
         section.getByRole('link', {
           name: 'The paper bunny in the logo and footer and the stitched bunny on page tops, in dark mode',
         }),
-      ).toHaveAttribute('href', '/');
+      ).toHaveAttribute('href', '/brand/');
       await expect(
         section.getByRole('link', {
           name: 'The About cats and their control and trick icons',
