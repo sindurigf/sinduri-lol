@@ -65,7 +65,7 @@ const scriptsFetched = async (
 };
 
 /* Gzipped bytes of each rabbit drawing; the logo and footer load on every page, so a regrown trace fails here. */
-const RABBIT_BUDGETS: Readonly<Record<string, number>> = {
+const RABBIT_SVG_BUDGETS: Readonly<Record<string, number>> = {
   'logo-rabbit.svg': 12_000,
   'logo-rabbit-moving.svg': 4_000,
   'roundel-rabbit.svg': 12_000,
@@ -73,11 +73,14 @@ const RABBIT_BUDGETS: Readonly<Record<string, number>> = {
   'bunny-footer-light.svg': 13_000,
   'lepus-rabbit.svg': 4_000,
   'hero-rabbit.svg': 48_000,
-  'hero-rabbit-poses.json': 52_000,
 };
+const RABBIT_POSES_BUDGET = 52_000;
 
 test.describe('rabbit artwork weight', NODE, () => {
-  for (const [file, budget] of Object.entries(RABBIT_BUDGETS))
+  for (const [file, budget] of Object.entries({
+    ...RABBIT_SVG_BUDGETS,
+    'hero-rabbit-poses.json': RABBIT_POSES_BUDGET,
+  }))
     test(`${file} stays within ${budget} gzipped bytes`, () => {
       const bytes = gzipSync(readFileSync(join('src/assets', file))).length;
       expect(
