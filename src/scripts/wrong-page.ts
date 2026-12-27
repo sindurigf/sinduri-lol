@@ -147,12 +147,16 @@ const drawMap = (width: number, height: number): HTMLDivElement => {
     background: 'var(--color-light-ground)',
     border: 'var(--border-width-thin) solid var(--color-light-ink)',
   });
-  const art = svg('svg', {
-    viewBox: `0 0 ${MAP_W} ${MAP_H}`,
-    width: '100%',
-    height: '100%',
-    preserveAspectRatio: 'none',
-  });
+  const art = svg(
+    'svg',
+    {
+      viewBox: `0 0 ${MAP_W} ${MAP_H}`,
+      width: '100%',
+      height: '100%',
+      preserveAspectRatio: 'none',
+    },
+    { 'forced-color-adjust': 'auto' },
+  );
   const fold = (x: number) =>
     svg(
       'path',
