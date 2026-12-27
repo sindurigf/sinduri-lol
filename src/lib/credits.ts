@@ -112,10 +112,9 @@ export const licensedCaption = ({
   ')',
 ];
 
-/** Where the colors were looked up; the tokens are in src/styles/global.css. */
+/** The books the colors were played with; the tokens are in src/styles/global.css. */
 export const COLOR_BOOKS = {
   author: 'Sanzo Wada',
-  publisher: 'Seigensha',
   volumes: [
     {
       title: 'A Dictionary of Color Combinations',
@@ -126,58 +125,29 @@ export const COLOR_BOOKS = {
       href: 'https://en.seigensha.com/books/978-4-86152-772-2/',
     },
   ],
-  used: [
-    {
-      role: "Dark mode's background and light mode's text",
-      color: 'Dark Tyrian Blue, made darker',
-    },
-    { role: 'Quieter text on dark', color: "Pale King's Blue" },
-    {
-      role: "Light mode's background",
-      color: "Pale King's Blue, made much lighter",
-    },
-  ],
-  compared: [
-    {
-      role: "dark mode's background",
-      colors: [
-        'Dull Violet Black',
-        'Deep Indigo',
-        "Vandar Poel's Blue",
-        'Dusky Madder Violet',
-      ],
-    },
-    {
-      role: "dark mode's gold",
-      colors: ['Yellow Ocher', 'Apricot Yellow', 'Yellow Orange'],
-    },
-    {
-      role: "dark mode's pink",
-      colors: [
-        'Indian Lake',
-        'Eupatorium Purple',
-        'Old Rose',
-        'Rosolanc Purple',
-        'Pomegranate Purple',
-        'Spinel Red',
-        'Eugenia Red',
-        'Spectrum Red',
-      ],
-    },
-    {
-      role: 'light mode, from volume 2',
-      colors: [
-        'Apricot Orange',
-        'Scarlet',
-        'Green Blue',
-        'Pale Cinnamon-Pink',
-        'English Red',
-        "Vandar Poel's Blue",
-        'Spectrum Red',
-        'Yellow Ocher',
-        'Diamine Green',
-      ],
-    },
+  used: "Dark Tyrian Blue, made darker, and Pale King's Blue",
+  tried: [
+    'Apricot Orange',
+    'Apricot Yellow',
+    'Deep Indigo',
+    'Diamine Green',
+    'Dull Violet Black',
+    'Dusky Madder Violet',
+    'English Red',
+    'Eugenia Red',
+    'Eupatorium Purple',
+    'Green Blue',
+    'Indian Lake',
+    'Old Rose',
+    'Pale Cinnamon-Pink',
+    'Pomegranate Purple',
+    'Rosolanc Purple',
+    'Scarlet',
+    'Spectrum Red',
+    'Spinel Red',
+    "Vandar Poel's Blue",
+    'Yellow Ocher',
+    'Yellow Orange',
   ],
 } as const;
 
