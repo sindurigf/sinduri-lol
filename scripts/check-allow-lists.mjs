@@ -28,7 +28,8 @@ export const AUDIT_EXCEPTIONS = new Map([]);
 export const SERVED_AS_IS = new Map([
   ...[
     'logo-rabbit.svg',
-    'bunny-footer.svg',
+    'bunny-footer-block.svg',
+    'bunny-footer-paper.svg',
     'lepus-rabbit.svg',
     'roundel-rabbit-light.svg',
     'bunny-footer-light.svg',
@@ -40,21 +41,22 @@ export const SERVED_AS_IS = new Map([
     name,
     'a vector from scripts/make-logo.mjs, scripts/make-mark.mjs or the rabbit trace, drawn sharp at every size as it is.',
   ]),
-  ...['minerva', 'rudra', 'hela'].map((cat) => [
-    `about-cats-${cat}.avif`,
-    'the About cats draw their frames from it with SVG <image>; it is an AVIF atlas already.',
-  ]),
+  ...['minerva', 'rudra', 'hela']
+    .flatMap((cat) => [
+      `about-cats-${cat}.avif`,
+      `about-cats-${cat}-light.avif`,
+    ])
+    .map((name) => [
+      name,
+      'the About cats draw their frames from it with SVG <image>; it is an AVIF atlas already.',
+    ]),
   ...['hero-rabbit-climb.webp', 'hero-rabbit-climb-light.webp'].map((name) => [
     name,
     "Let It Fall's climbing rabbit draws its poses from it by offset; a lossless WebP from scripts/make-climb-atlas.mjs already.",
   ]),
   [
-    'hero-rabbit-light.svg',
-    'the hero canvas rasterises the vector atlas at the size it draws the rabbit.',
-  ],
-  [
     'hero-rabbit-poses.json',
-    "dark mode's hero script fetches the rabbit's outlines from it.",
+    "the hero script fetches the rabbit's outlines from it.",
   ],
   [
     'logo-rabbit-moving.svg',

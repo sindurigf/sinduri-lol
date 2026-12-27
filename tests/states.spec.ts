@@ -187,7 +187,7 @@ for (const scheme of ['dark', 'light'] as const) {
 }
 
 for (const scheme of ['dark', 'light'] as const) {
-  test(`the contact submit's fill stands off its block, ${scheme} (SC 1.4.11)`, async ({
+  test(`the contact submit's fill or edge stands off its block, ${scheme} (SC 1.4.11)`, async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme: scheme });
@@ -196,16 +196,19 @@ for (const scheme of ['dark', 'light'] as const) {
     const against = (await page.evaluate(`(() => {
       ${PAGE_HELPERS}
       const button = document.querySelector('${CONTACT_SUBMIT}');
-      const fill = parse(getComputedStyle(button).backgroundColor);
+      const style = getComputedStyle(button);
       const block = compositeBackground(button.closest('.card'));
-      return fill && block ? ratio(over(fill, block), block) : null;
+      const sides = [style.backgroundColor, style.borderTopColor].map(parse);
+      return block && sides.every(Boolean)
+        ? Math.max(...sides.map((side) => ratio(over(side, block), block)))
+        : null;
     })()`)) as number | null;
     expect(against, 'the button or its block has no resolvable fill').not.toBe(
       null,
     );
     expect(
       against!,
-      'the button fill against the block it sits in',
+      'the button fill and edge against the block it sits in',
     ).toBeGreaterThanOrEqual(NON_TEXT);
   });
 }

@@ -25,9 +25,10 @@ const hexOf = (token: string): string =>
 const lightOf = (() => {
   const source = readFileSync(LIGHT_CSS, 'utf8');
   const swaps = new Map(
-    [
-      ...source.matchAll(/--color-([a-z-]+):\s*var\(--color-([a-z-]+)\)\s*;/g),
-    ].map(([, token, light]) => [token, light]),
+    [...source.matchAll(/--color-([a-z-]+):\s*var\(--color-([a-z-]+)\)\s*;/g)]
+      /* The page's values come first in the file; later rules are for one block. */
+      .reverse()
+      .map(([, token, light]) => [token, light]),
   );
   if (swaps.size === 0) fail(`${LIGHT_CSS} swaps no color token`);
   return (token: string): string => {
@@ -101,8 +102,7 @@ export const contrast = contrastRows(tokens).map((row) => ({
 
 /*
  * Light mode's pairings on its ground: the tokens STYLEGUIDE "Light mode"
- * tabulates, measured through light-mode.css. Gold text turns green by a class,
- * not a token, so that row has no pair here.
+ * tabulates, measured through light-mode.css.
  */
 const LIGHT_GROUND = 'background';
 const lightTable = tableAfter('Light mode').flatMap((cell) =>

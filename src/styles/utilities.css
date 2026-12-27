@@ -179,7 +179,7 @@
    * Utilities layer beats a tied rule (tests/gold-link.spec.ts).
    */
   .surface-gold a:not(.btn-gold-primary, .btn-gold-secondary, .chip):hover {
-    color: var(--color-gold);
+    color: var(--color-block-gold);
     background-color: var(--color-gold-link);
     box-shadow: 0 0 0 var(--gold-marker-pad) var(--color-gold-link);
   }

@@ -54,8 +54,12 @@ export const createScene: CreateHeroScene = ({ host, back, mid, near }) => {
   const colors = readColors(host, {
     night: '--color-background',
     gold: '--color-block-gold',
+    rim: '--color-hero-rim',
+    bud: '--color-hero-bud',
     pink: '--color-red',
     accent: '--color-hero-accent',
+    skyAccent: '--color-hero-sky-accent',
+    ridge: '--color-hero-ridge',
     line: '--color-hero-line',
     light: '--color-hero-figure',
     fur: '--color-hero-fur',

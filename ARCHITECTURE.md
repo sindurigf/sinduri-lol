@@ -119,18 +119,18 @@ Dark is the default. Colors and rules:
   when focus leaves.
 - Without JavaScript the page is dark and the switch hidden; without popovers
   the switch is hidden and the page follows the system.
-- The hero (`src/scripts/hero-field.ts`) runs one scene per theme and downloads
-  only the one shown: `hero-meadow.ts` in light mode, `hero-world.ts` in dark
-  mode, whose drawing is `src/lib/small-world/`. A `MutationObserver` on the
-  root's class swaps them. Each reads its palette from the hero's own element.
-- In dark mode CSS places the sun, the name and the roles
+- The hero (`src/scripts/hero-field.ts`) runs one scene, `hero-world.ts`, whose
+  drawing is `src/lib/small-world/`. It reads its palette from the hero's own
+  element, and a `MutationObserver` on the root's class redraws it in the
+  other theme's colors.
+- CSS places the sun, the name and the roles
   (`src/styles/components/home-dark.css`), and the canvas reads their boxes, so
   both agree at every size. All words are HTML text over the canvas. A
   `(resolution)` media query resizes its canvases
   when only the pixel ratio changes. In forced colors it is hidden
   (`tests/hero-media.spec.ts`).
 - The About cats (`src/scripts/about-cats.ts`) need neither: the cats are drawings with their outline
-  baked in, the same in both themes, and the toys' SVG parts carry classes
+  and shadow baked in, one sheet per mode, and the toys' SVG parts carry classes
   that `about-cats.css` maps to tokens.
 - `playwright.config.ts` sets `colorScheme: 'dark'`; specs that measure light
   set `colorScheme: 'light'` themselves.
@@ -488,21 +488,22 @@ in `wrangler.jsonc`).
   the logo's share-card copy).
   Nothing in it ships.
 
-| Path                                  | Artwork          | Goes on                                    | Used by                                      |
-| ------------------------------------- | ---------------- | ------------------------------------------ | -------------------------------------------- |
-| `src/assets/roundel-rabbit-light.svg` | Sticker          | Hero slab edge, light mode                 | `Roundel.astro`                              |
-| `src/assets/roundel-rabbit-leap.svg`  | Leap on the tile | Hero slab edge, dark mode                  | `Roundel.astro`                              |
-| `src/assets/logo-rabbit.svg`          | Sticker          | The logo tile, light mode                  | `light-mode.css`                             |
-| `src/assets/logo-rabbit-open.svg`     | Laughing rabbit  | The logo tile, dark mode                   | `Header.astro` logo tile                     |
-| `src/assets/logo-rabbit-moving.svg`   | Plain rabbit     | Moving copies of the logo, dark mode       | `src/lib/moving-rabbit.ts`                   |
-| `src/assets/lepus-rabbit.svg`         | Sticker          | The Lepus Ridet tile                       | `about.astro`                                |
-| `src/assets/hero-rabbit-light.svg`    | Atlas            | The hero, light mode                       | `src/scripts/hero-meadow.ts`                 |
-| `src/assets/hero-rabbit-poses.json`   | Outlines         | The hero, dark mode                        | `src/scripts/hero-world.ts`                  |
-| `src/assets/bunny-footer-light.svg`   | Sticker          | The footer name band, light mode           | `light-mode.css`                             |
-| `src/assets/bunny-footer-leap.svg`    | Leap on the tile | The footer name band, dark mode            | `Footer.astro`                               |
-| `src/assets/bunny-footer.svg`         | Sticker          | The paper card on the 404 page, light mode | `404.astro`                                  |
-| `public/images/og-default.png`        | Composite        | n/a                                        | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`              | Composite        | n/a                                        | `BaseLayout.astro`, every other page         |
+| Path                                  | Artwork          | Goes on                              | Used by                                      |
+| ------------------------------------- | ---------------- | ------------------------------------ | -------------------------------------------- |
+| `src/assets/roundel-rabbit-light.svg` | Sticker          | Hero slab edge, light mode           | `Roundel.astro`                              |
+| `src/assets/roundel-rabbit-leap.svg`  | Leap on the tile | Hero slab edge, dark mode            | `Roundel.astro`                              |
+| `src/assets/logo-rabbit.svg`          | Sticker          | The logo tile, light mode            | `light-mode.css`                             |
+| `src/assets/logo-rabbit-open.svg`     | Laughing rabbit  | The logo tile, dark mode             | `Header.astro` logo tile                     |
+| `src/assets/logo-rabbit-moving.svg`   | Plain rabbit     | Moving copies of the logo, dark mode | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/lepus-rabbit.svg`         | Sticker          | The Lepus Ridet tile                 | `about.astro`                                |
+| `src/assets/hero-rabbit-light.svg`    | Atlas            | The Let It Fall climb, light mode    | `scripts/make-climb-atlas.mjs`               |
+| `src/assets/hero-rabbit-poses.json`   | Outlines         | The hero                             | `src/scripts/hero-world.ts`                  |
+| `src/assets/bunny-footer-light.svg`   | Sticker          | The footer name band, light mode     | `light-mode.css`                             |
+| `src/assets/bunny-footer-leap.svg`    | Leap on the tile | The footer name band, dark mode      | `Footer.astro`                               |
+| `src/assets/bunny-footer-paper.svg`   | Sticker          | The White Rabbit's card, dark mode   | `404.astro`                                  |
+| `src/assets/bunny-footer-block.svg`   | Sticker          | The White Rabbit's card, light mode  | `404.astro`                                  |
+| `public/images/og-default.png`        | Composite        | n/a                                  | `BaseLayout.astro`, the homepage and the 404 |
+| `public/images/og/*.jpg`              | Composite        | n/a                                  | `BaseLayout.astro`, every other page         |
 
 - Each rabbit but the logo has a `-light.svg` twin in `--color-light-red`
   and `--color-light-ink`

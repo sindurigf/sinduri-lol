@@ -1,7 +1,7 @@
 @reference '../global.css';
 
 /*
- * Dark mode's hero: a sun and a round world across the whole window
+ * The hero: a sun and a round world across the whole window
  * (src/lib/small-world/), with the name and roles as text over them. Lengths
  * are drawing units, `n * var(--hero-u)`; the script reads the boxes set here.
  */
@@ -155,10 +155,6 @@
       inset: 0;
     }
 
-    .hero-ledge {
-      display: none;
-    }
-
     .hero-sun {
       @apply absolute block bg-block-gold;
 
@@ -250,11 +246,11 @@
   }
 }
 
-/* Utilities, to beat the classes the light hero and its wall of taglines use. */
+/* Utilities, to beat the classes of the words and the wall of taglines. */
 @layer utilities {
   :root {
     /*
-     * The letters turn dark where they cross the sun. `color` keeps the page's
+     * In dark mode the letters turn dark where they cross the sun. `color` keeps the page's
      * value for engines without `background-clip: text` and for forced colors.
      */
     .hero-plate h1 {
@@ -383,6 +379,48 @@
       .home-tags > .home-tag {
         border: var(--border-width-thin) solid CanvasText;
       }
+    }
+  }
+
+  :root.light {
+    .hero-field {
+      --color-hero-rim: var(--color-light-ink);
+      --color-hero-bud: var(--color-light-red);
+      --color-hero-accent: var(--color-light-bloom);
+      --color-hero-sky-accent: var(--color-light-ink);
+      --color-hero-ridge: var(--color-light-bloom);
+      --color-hero-figure: var(--color-light-ink);
+      --color-hero-line: var(--color-light-ink);
+      --color-hero-ear: var(--color-light-red);
+    }
+
+    .hero-sun {
+      box-shadow:
+        0 0 0 var(--hero-rim) var(--color-light-ink),
+        0 0 0 calc(2 * var(--hero-rim)) var(--color-background),
+        calc(2.5 * var(--hero-rim)) calc(2.5 * var(--hero-rim)) 0 0
+          var(--color-red);
+    }
+
+    /* The name and the sun's rim are one color: a die-cut edge keeps them apart. */
+    .hero-plate h1 {
+      @media (forced-colors: none) {
+        background-image: none;
+        -webkit-text-fill-color: var(--color-text);
+        -webkit-text-stroke: var(--stroke-die-cut) var(--color-background);
+        paint-order: stroke fill;
+      }
+    }
+
+    .home-tag,
+    .hero-sticker:first-child {
+      --color-block-ink: var(--color-light-block-ink);
+    }
+
+    /* Ridet is white under dark words. */
+    .hero-marks > .hero-sticker:last-child {
+      --color-block-ink: var(--color-light-block-ink);
+      --color-block-gold: var(--color-light-ink);
     }
   }
 }

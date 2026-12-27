@@ -1,4 +1,4 @@
-/** What moves in the hero: the meadow in light mode, the small world in dark mode. hero-field.ts runs it. */
+/** What moves in the hero. hero-field.ts runs it. */
 export interface HeroScene {
   /** The moment shown under reduced motion, in seconds. */
   still(): number;
@@ -6,8 +6,6 @@ export interface HeroScene {
   /** Fits the canvases to the hero, CSS pixels. The caller draws next. */
   layout(width: number, height: number): void;
   draw(seconds: number, delta: number): void;
-  /** Moves the rabbit to `x`, CSS pixels; `animate` false places it at once. */
-  hopTo?(x: number, seconds: number, animate: boolean): void;
   /** Undoes what the scene set on the page, before the other theme draws. */
   leave?(): void;
   /** Loads the rabbit when the page is idle, then asks for a new layout. */

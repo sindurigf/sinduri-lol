@@ -6,7 +6,6 @@ import { NON_TEXT, PAGE_HELPERS } from './contrast';
 // 200% text-only zoom is a by-hand check (docs/MANUAL_TESTING.md section 7):
 // Playwright's zoom scales `svh` with it.
 
-/** Each theme has its own hero layout. */
 const THEMES = ['dark', 'light'] as const;
 
 /** [width, height]: 305x568 is the tightest sticker gap on a phone; landscape phones have least room above the fold. */
@@ -66,7 +65,7 @@ const HERO_PARTS = `
     };
 `;
 
-/** Reduced motion holds dark mode's laugh, the one moment LEPUS and RIDET show. */
+/** Reduced motion holds the laugh, the one moment LEPUS and RIDET show. */
 const openHeroWithWords = async (page: Page): Promise<void> => {
   test.slow();
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -79,10 +78,6 @@ const openHeroWithWords = async (page: Page): Promise<void> => {
   );
 };
 
-/**
- * In light mode the name is centered on the window's top rule, so half of it sits above the
- * section's box and can slide under the 104px sticky header.
- */
 const HIGHEST_EDGE = `
     const highestEdge = () => {
       const { plate } = heroParts();
@@ -214,7 +209,6 @@ interface ControlProbe {
   missed: number;
   offScreen: boolean;
   overName: boolean;
-  aboveWindow: boolean;
   edge: number;
   ring: number;
 }
@@ -264,7 +258,6 @@ const probeControl = (page: Page) =>
             text.top < box.bottom &&
             box.top < text.bottom,
         ),
-        aboveWindow: box.bottom <= windowEl.getBoundingClientRect().top,
         edge: against(style.borderTopColor),
         ring: against(style.outlineColor),
       };
@@ -302,11 +295,6 @@ test.describe('the pause control is in reach', () => {
           'the pause control is off the first screen',
         ).toBe(false);
         expect(probe.overName, 'the pause control covers the name').toBe(false);
-        if (theme === 'light')
-          expect(
-            probe.aboveWindow,
-            'the pause control is not in the strip above the window',
-          ).toBe(true);
         expect(
           probe.edge,
           "the pause control's edge is under 3:1 against its ground",
@@ -317,91 +305,6 @@ test.describe('the pause control is in reach', () => {
         ).toBeGreaterThanOrEqual(NON_TEXT);
       });
     }
-  }
-});
-
-/*
- * `translateY(-50%)` puts the break on the rule only while the name is exactly two
- * lines; a third line puts one line on a ground at 1.00 or 1.27 contrast.
- */
-test.describe('the name breaks on the column rule in light mode', () => {
-  test.use({ colorScheme: 'light' });
-
-  for (const [width, height] of VIEWPORTS) {
-    test(`the name is two lines at ${width}x${height}`, async ({ page }) => {
-      await page.setViewportSize({ width, height });
-      await openHero(page);
-
-      const measured = await page.evaluate(
-        `(() => {
-          ${HERO_PARTS}
-          const { plate } = heroParts();
-          const column = document.querySelector('.v-column');
-          const spans = [...plate.querySelectorAll('span')];
-          const style = getComputedStyle(spans[1]);
-          const size = parseFloat(style.fontSize);
-          const lineHeight = parseFloat(style.lineHeight);
-          const top = column.getBoundingClientRect().top;
-          const ring = Number(
-            getComputedStyle(column).boxShadow.match(/(-?[\\d.]+)px/g)[3].slice(0, -2),
-          );
-          const band = {
-            top: top - ring,
-            bottom: top + parseFloat(getComputedStyle(column).borderTopWidth),
-          };
-          const ink = document.createElement('canvas').getContext('2d');
-          ink.font = style.fontWeight + ' ' + size + 'px ' + style.fontFamily;
-          const metrics = spans.map((s) => ink.measureText(s.textContent.toUpperCase()));
-          const baseline = (box, m) =>
-            box.top +
-            (lineHeight - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 +
-            m.fontBoundingBoxAscent;
-          const [first, second] = spans.map((s) => s.getBoundingClientRect());
-          return {
-            lines: spans.map((s) =>
-              Math.round(s.getBoundingClientRect().height / lineHeight),
-            ),
-            firstOffColumn: first.bottom <= top,
-            secondInColumn: second.top >= top,
-            inkAbove:
-              band.top -
-              (baseline(first, metrics[0]) + metrics[0].actualBoundingBoxDescent),
-            inkBelow:
-              baseline(second, metrics[1]) -
-              metrics[1].actualBoundingBoxAscent -
-              band.bottom,
-          };
-        })()`,
-      );
-
-      const { lines, firstOffColumn, secondInColumn, inkAbove, inkBelow } =
-        measured as {
-          lines: number[];
-          firstOffColumn: boolean;
-          secondInColumn: boolean;
-          inkAbove: number;
-          inkBelow: number;
-        };
-
-      expect(
-        lines,
-        `the name wraps (${lines.join(' and ')} lines) at ${width}x${height}, onto a ground its color fails against.`,
-      ).toEqual([1, 1]);
-      // The column paints gold under its own border, so SINDURI's box ends above the
-      // column's outer edge, or a box-based read (tests/contrast.ts) finds 1.27 on gold.
-      expect(
-        [firstOffColumn, secondInColumn],
-        `SINDURI's line box should end above the column and GUNTUPALLI's start ` +
-          `inside it at ${width}x${height}.`,
-      ).toEqual([true, true]);
-      // The rule is a band (edge plus shadow ring). Letters are measured from font
-      // metrics: line-box leading hides a band cutting the glyphs.
-      expect(
-        Math.min(inkAbove, inkBelow),
-        `a letter of the name is inside the rule at ${width}x${height}: ` +
-          `${inkAbove.toFixed(1)}px above it and ${inkBelow.toFixed(1)}px below it.`,
-      ).toBeGreaterThanOrEqual(0);
-    });
   }
 });
 
@@ -443,8 +346,6 @@ test.describe('the name reaches twice its size by zoom (SC 1.4.4)', () => {
       });
 });
 
-// Light mode's marks sit in `--hero-marks-reserve` at the window's top right,
-// which the name stops short of; below `sm` they drop under its second line.
 for (const theme of THEMES)
   test.describe(`the marks on the window do not collide in ${theme} mode`, () => {
     test.use({ colorScheme: theme });

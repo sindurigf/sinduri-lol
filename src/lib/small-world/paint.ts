@@ -24,12 +24,21 @@ type Point =
 /** The site's colors, read from `--color-*`: check-tokens.mjs forbids raw hex here. */
 export interface WorldColors {
   readonly night: string;
+  /** The sun, and cut lines inside it. */
   readonly gold: string;
-  /** The sun's shadow. */
+  /** The sun's rim, the land's edge and every stem. */
+  readonly rim: string;
+  /** Most buds and leaves, and the first accent of a story thing. */
+  readonly bud: string;
+  /** The sun's shadow, and the second accent of a story thing. */
   readonly pink: string;
-  /** Buds, leaves and the second accent of a story thing. */
+  /** Other buds on the land. */
   readonly accent: string;
-  /** The rabbit's outline. */
+  /** Other buds and leaves against the sky. */
+  readonly skyAccent: string;
+  /** The edge of the nearer ridge. */
+  readonly ridge: string;
+  /** The rabbit's outline, and everything inside the sun. */
   readonly line: string;
   readonly light: string;
   readonly fur: string;
@@ -52,16 +61,16 @@ export interface Tones {
 export const stormTones = (c: WorldColors): Tones => ({
   f: c.light,
   k: c.night,
-  a: c.gold,
-  b: c.accent,
+  a: c.bud,
+  b: c.pink,
   calm: false,
 });
 
 export const calmTones = (c: WorldColors): Tones => ({
-  f: c.night,
+  f: c.line,
   k: c.gold,
-  a: c.night,
-  b: c.night,
+  a: c.line,
+  b: c.line,
   calm: true,
 });
 

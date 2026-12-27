@@ -175,22 +175,25 @@
    * here so each color exists once: src/lib/css-token.ts fails on a second
    * definition.
    */
-  --color-light-ground: #f1f8fb;
-  --color-light-ink: #030e19;
-  --color-light-subtle: #40525f;
-  --color-light-focus: #00566e;
-  /* Everything gold in dark mode: fills, edges, the meadow. White on it is 7.27. */
-  --color-light-gold: #00643c;
-  /* The same green as text, a shade darker to reach 7:1 on the page ground. */
-  --color-light-gold-text: #005f39;
-  /* Words on the green and on the dark blocks. */
+  --color-light-ground: #fdfaf0;
+  /* Words, edges and the dark blocks. */
+  --color-light-ink: #0b3448;
+  --color-light-subtle: #3a5361;
+  --color-light-focus: #005780;
+  /* Every gold fill in dark mode, and the hero's sun. A fill only: 1.76 on the page. */
+  --color-light-gold: #74c9f5;
+  /* The same blue, dark enough for flowers on the page. */
+  --color-light-bloom: #0070a3;
+  /* Words on the dark blocks. */
   --color-light-block-ink: #ffffff;
   /* Quiet words on a dark block. */
   --color-light-block-subtle: #a7d4e4;
   /* Throws only, never text or a fill. */
-  --color-light-red: #c2185b;
+  --color-light-red: #d00f1c;
+  /* A rabbit's throw on dark mode's light card, where `red` is under 4.5. */
+  --color-paper-red: #c2185b;
   /* Error words. */
-  --color-light-red-text: #8f0a2b;
+  --color-light-red-text: #9c0b15;
   /* A code block's edge in a post, kept gray so the gold label is the only gold. */
   --color-code-edge: #64757f;
   /* A code block's fill. */
@@ -218,17 +221,20 @@
    */
   --color-gold-link: #0f1b26;
 
-  /*
-   * The homepage canvas on the page ground: stalks and buds (12.78), the
-   * buds without an outline. Light mode sets them green, and
-   * `hero-shadow`, the rabbit's ground shadow, which ink cannot show here.
-   */
-  /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
+  /* The homepage canvas (src/lib/small-world/); light mode's values are in home-dark.css. */
+  /* The rabbit's outline and everything inside the sun. */
   --color-hero-line: #030e19;
+  /* The sun's rim, the land's edge and every stem. */
+  --color-hero-rim: var(--color-gold);
+  --color-hero-bud: var(--color-gold);
   --color-hero-accent: var(--color-red);
+  --color-hero-sky-accent: var(--color-red);
+  --color-hero-ridge: var(--color-gold);
   --color-hero-figure: var(--color-text);
   --color-hero-fur: #ffffff;
   --color-hero-ear: #df1b64;
+  /* Light mode's page-colored edge around the name; half of it shows. */
+  --stroke-die-cut: 0.12em;
 
   /*
    * Family name from @fontsource-variable/lexend: one wght axis file, latin
@@ -272,9 +278,8 @@
    * or line height changes.
    */
   --hero-name-ink-foot: 0.0831;
-  --hero-name-ink-head: 0.1188;
   /*
-   * Dark mode's hero (components/home-dark.css). A drawing unit on a phone of
+   * The homepage hero (components/home-dark.css). A drawing unit on a phone of
    * 390px: less only where the phone is narrower.
    */
   --hero-u-phone: 1px;
@@ -354,8 +359,6 @@
   --text-slide-number: clamp(4.5rem, 16svh, 10rem);
   --text-slide-number--line-height: 1;
   /* Height-aware, so the stickers shrink on a short window. */
-  --text-hero-sticker: clamp(1rem, min(1.4vw, 2.4svh), 1.25rem);
-  --text-hero-sticker--line-height: 1.02;
   --text-menu: clamp(2.125rem, 8vw, 3.5rem);
   /* Under 20px: WAVE reads any short paragraph at 20px+ as a possible heading. */
   --text-body: calc(1.2475rem * var(--text-scale, 1));
@@ -567,12 +570,9 @@
   --gold-marker-pad: 4px;
 
   /*
-   * Homepage hero padding, gap and inset. `--hero-pad-block` also spaces a
-   * page's opening slab below the header (layout.css).
+   * `--hero-pad-block` spaces a page's opening slab below the header (layout.css).
    */
   --hero-pad-block: clamp(12px, 3svh, 144px);
-  --hero-gap: clamp(10px, 2.2svh, 40px);
-  --hero-inset: clamp(8px, 3vw, 56px);
 
   /*
    * 48px from the screen edge to the extrusion tip, plus the column's shadow.
@@ -580,20 +580,6 @@
   --hero-column-screen-clear: calc(48px + var(--hard-throw));
 
   --hero-column-pad-inline: clamp(20px, 3.5vw, 64px);
-
-  --hero-rule: var(--block-edge);
-  /*
-   * At least SINDURI's leading under its letters (0.0831em, 7px at 84px), or
-   * its line box reaches the gold at 1.27. tests/hero-fit.spec.ts.
-   */
-  --hero-name-clearance: 8px;
-
-  /*
-   * Reserved for the two sticker words at the top right, since `max-width` on
-   * the name cannot see them. Holds the widest sticker plus border, padding,
-   * shadow and tilt.
-   */
-  --hero-marks-reserve: clamp(9rem, 14vw, 13rem);
 
   /*
    * Footer profile tiles (48px, 56px from `lg`, each past SC 2.5.5's 44px),
@@ -656,10 +642,6 @@
   --spacing-target: 44px;
   /* Room above post code for the Copy button and its label, so neither sits on a line. */
   --spacing-code-head: calc(var(--spacing-target) + 8px);
-
-  /* Homepage hero (components/home.css): the shelf of bricks the meadow stands on, below `md` and from it. */
-  --size-home-ledge-h-phone: 24px;
-  --size-home-ledge-h: 36px;
 
   /*
    * Menu bars in a 24x16 box; they end at 17px, so they are absolutely

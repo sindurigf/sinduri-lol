@@ -16,20 +16,42 @@ const LIGHT_ART_RED = '--color-light-red';
 const DARK_ART_INK = '--color-block-ink';
 const LIGHT_ART_INK = '--color-light-ink';
 
-/* The inner ear keeps its own red in both modes. */
-const EAR_MARK = 'data-ear';
+const ART_EAR = '--color-ear';
+const LIGHT_BLOCK_THROW = '--color-light-gold';
+const PAPER_THROW = '--color-paper-red';
 
 export const lightArtPath = (dark: string): string =>
   dark.replace(/\.svg$/, '-light.svg');
+
+/** The art's ink, reds and ear in light mode's colors; `throwToken` is the back face. */
+export const inLightColors = (
+  svg: string,
+  throwToken = LIGHT_ART_RED,
+): string =>
+  svg
+    .replaceAll(cssColorToken(DARK_ART_INK), cssColorToken(LIGHT_ART_INK))
+    .replaceAll(cssColorToken(ART_EAR), cssColorToken(LIGHT_ART_RED))
+    .replaceAll(cssColorToken(DARK_ART_RED), cssColorToken(throwToken));
 
 export const lightArt = (svg: string): string => {
   const dark = cssColorToken(DARK_ART_RED);
   if (!svg.includes(dark))
     throw new Error(`rabbit-modes: the art has no ${dark}; was it redrawn?`);
-  const light = cssColorToken(LIGHT_ART_RED);
-  return svg
-    .replaceAll(cssColorToken(DARK_ART_INK), cssColorToken(LIGHT_ART_INK))
-    .replace(/<[^>]+>/g, (tag) =>
-      tag.includes(EAR_MARK) ? tag : tag.replaceAll(dark, light),
-    );
+  return inLightColors(svg);
 };
+
+/** The footer rabbit on a card (404.astro), where each mode's red is under 4.5:1. */
+export const CARD_RABBIT = 'src/assets/bunny-footer.svg';
+export const CARD_COPIES = [
+  {
+    /* Dark mode's light card. */
+    file: 'src/assets/bunny-footer-paper.svg',
+    draw: (svg: string): string =>
+      svg.replaceAll(cssColorToken(DARK_ART_RED), cssColorToken(PAPER_THROW)),
+  },
+  {
+    /* Light mode's dark card. */
+    file: 'src/assets/bunny-footer-block.svg',
+    draw: (svg: string): string => inLightColors(svg, LIGHT_BLOCK_THROW),
+  },
+] as const;

@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { shipped } from './svg-paths.mjs';
 import { cssColorToken } from '../src/lib/css-token.ts';
+import { inLightColors } from '../src/lib/rabbit-modes.ts';
 
 const INK = cssColorToken('--color-block-ink');
 const RED = cssColorToken('--color-red');
@@ -251,10 +252,12 @@ const box = {
 };
 writeFileSync(
   'src/assets/logo-rabbit.svg',
-  shipped(
-    svg(`${box.left} ${box.top} ${box.width} ${box.height}`, sticker()).replace(
-      '<svg ',
-      `<svg width="${box.width}" height="${box.height}" `,
+  inLightColors(
+    shipped(
+      svg(
+        `${box.left} ${box.top} ${box.width} ${box.height}`,
+        sticker(),
+      ).replace('<svg ', `<svg width="${box.width}" height="${box.height}" `),
     ),
   ),
 );

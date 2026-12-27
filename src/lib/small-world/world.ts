@@ -249,7 +249,8 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
   const { large, width, height, sun, text } = view;
   const setup: Setup = large ? LARGE : SMALL;
   const { groundTop, worldRadius, ridge, thin, edge } = setup;
-  const { night, gold, pink, accent, light } = colors;
+  const { night, gold, rim, bud, pink, skyAccent, light, line } = colors;
+  const skyColors = { ...colors, accent: skyAccent };
   const worldY = groundTop + worldRadius;
   const storm = stormTones(colors);
   const calm = calmTones(colors);
@@ -324,7 +325,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       speed: 150 + size * 13,
       phase: next() * TAU,
       size: size * leafing.size,
-      color: [gold, accent, light, gold][Math.floor(next() * 4)] ?? gold,
+      color: [bud, skyAccent, light, bud][Math.floor(next() * 4)] ?? bud,
     };
   });
 
@@ -336,6 +337,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     turn: number,
     t: number,
     thick: number,
+    palette: WorldColors,
     color?: string,
   ): void => {
     const m = stormAt(x);
@@ -345,7 +347,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       0.2 * Math.sin(t * 4.6 + phase);
     const quiet = Math.sin(t * 0.9 + phase) * 0.05 + (k - 0.5) * 0.14 + turn;
     bed.stem(x, y, h, h * clamp(lerp(quiet, gust, m), -0.9, 0.92), thick, {
-      ...plantAt(k, colors),
+      ...plantAt(k, palette),
       ...(color ? { color, bud: color } : {}),
       nod: Math.sin(t * 7 + phase) * 0.24 * m,
     });
@@ -356,13 +358,14 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     t: number,
     scroll: number,
     deep: number,
+    palette: WorldColors,
     color?: string,
   ): void => {
     const bed = createBed(g);
     for (const seed of seedRow) {
       const [x, y, turn] = spot(seed.x, scroll, deep);
       if (x > -STALK_OFF_STAGE && x < width + STALK_OFF_STAGE)
-        plantStalk(bed, seed, x, y + 2, turn, t, thin, color);
+        plantStalk(bed, seed, x, y + 2, turn, t, thin, palette, color);
     }
     bed.flush();
   };
@@ -370,7 +373,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     const bed = createBed(g);
     for (const seed of near) {
       const x = wrap(seed.x - scroll * NEAR_SPEED, frontRow) - STALK_OFF_STAGE;
-      plantStalk(bed, seed, x, height + 2, 0, t, FRONT.thick);
+      plantStalk(bed, seed, x, height + 2, 0, t, FRONT.thick, colors);
     }
     bed.flush();
   };
@@ -449,8 +452,12 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     shape(g, gold, sunDisc, edge.sun, night);
     shape(g, gold, sunDisc);
     clip(g, sunDisc, inside);
-    ink(g, gold, edge.rim, sunDisc);
+    ink(g, rim, edge.rim, sunDisc);
   };
+
+  /** Buds in another color than the sun's are under 4.5:1 on it, so they stay on the land. */
+  const offTheSun = (g: Ctx, drawing: () => void): void =>
+    bud === gold ? drawing() : clip(g, land(), drawing);
 
   const aboveLand: Path = (p) => {
     p.rect(-50, -50, width + 100, height + 100);
@@ -467,7 +474,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       const laugh = laughing(step);
 
       drawLeaves(g, t);
-      drawRow(g, far, t, scroll, 0);
+      drawRow(g, far, t, scroll, 0, skyColors);
       drawCast(g, storm, t, scroll, laugh);
       shape(g, night, land());
       clip(
@@ -475,16 +482,16 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
         aboveLand,
         () =>
           drawSun(g, () => {
-            drawRow(g, far, t, scroll, 0, night);
+            drawRow(g, far, t, scroll, 0, skyColors, line);
             drawCast(g, calm, t, scroll, laugh);
           }),
         'evenodd',
       );
-      ink(g, gold, edge.land, land());
-      drawRow(g, mid, t, scroll, ridge);
+      ink(g, rim, edge.land, land());
+      offTheSun(g, () => drawRow(g, mid, t, scroll, ridge, colors));
       shape(g, night, land(ridge));
-      ink(g, gold, edge.ridge, land(ridge));
-      drawFront(g, t, scroll);
+      ink(g, colors.ridge, edge.ridge, land(ridge));
+      offTheSun(g, () => drawFront(g, t, scroll));
 
       drawRabbit?.(
         g,

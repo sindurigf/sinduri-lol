@@ -25,11 +25,7 @@ type Theme = 'light' | 'dark';
 const themeNow = (): Theme =>
   document.documentElement.classList.contains('light') ? 'light' : 'dark';
 
-/* Each theme downloads only its own drawing. */
-const loadScene = {
-  light: () => import('./hero-world'),
-  dark: () => import('./hero-world'),
-} as const;
+const loadScene = () => import('./hero-world');
 
 const setUp = (host: HTMLElement): void => {
   const [back, mid, near] = host.querySelectorAll<HTMLCanvasElement>(
@@ -136,7 +132,7 @@ const setUp = (host: HTMLElement): void => {
     const wanted = themeNow();
     if (theme === wanted) return;
     theme = wanted;
-    const { createScene } = await loadScene[wanted]();
+    const { createScene } = await loadScene();
     if (theme !== wanted) return;
     const made = createScene({ host, back, mid, near });
     scene?.leave?.();
@@ -156,27 +152,6 @@ const setUp = (host: HTMLElement): void => {
       console.error('The hero did not load.', error);
     });
   };
-
-  /*
-   * The field takes no pointer events, so the window listens and skips presses
-   * on controls. Paused or reduced, the rabbit is placed without moving.
-   */
-  const onPress = (event: MouseEvent): void => {
-    if (!scene?.hopTo || boxWidth < 1) return;
-    if (event.target instanceof Element && event.target.closest('a, button'))
-      return;
-    if (document.getSelection()?.isCollapsed === false) return;
-    const box = host.getBoundingClientRect();
-    if (event.clientY < box.top || event.clientY > box.bottom) return;
-    const still = paused || loop.reducedMotion();
-    scene.hopTo(
-      Math.min(boxWidth, Math.max(0, event.clientX - box.left)),
-      elapsed,
-      !still,
-    );
-    if (still) draw(0);
-  };
-  host.parentElement?.addEventListener('click', onPress);
 
   button.addEventListener('click', () => {
     paused = !paused;
