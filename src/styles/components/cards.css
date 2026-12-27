@@ -29,13 +29,11 @@
     --color-red-text: var(--color-gold-link);
     --color-sticker-text: var(--color-gold-link);
     --color-border: var(--color-block-ink);
-    --color-card-edge: var(--color-block-ink);
-    /* Light mode's square before a gold label: ink on gold, gold elsewhere. */
-    --label-mark: var(--color-block-ink);
+    --color-card-edge: var(--color-fill-edge);
 
     position: relative;
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
     background-color: var(--color-block-gold);
     color: var(--color-text);
   }
@@ -53,7 +51,6 @@
   ):not(.surface-gold, .surface-gold *, .card-ground) {
     --color-background: var(--color-block-light);
     --color-surface: var(--color-block-light);
-    --label-mark: var(--color-block-gold);
     --color-subtle: var(--color-block-subtle);
 
     background-color: var(--color-block-light);
@@ -94,7 +91,7 @@
   /* A gold card or column keeps its own colors and takes the block edge. */
   :is(.card, .gold-column).surface-gold:not(.surface-gold *) {
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
   }
 
   /*
@@ -270,7 +267,6 @@
    * A whole-brick link in a wall (/contact): it holds still, fills under the
    * pointer and draws its ring inside, so it never crosses the next brick.
    */
-  /* Cyan in dark mode; light mode fills ink instead (light-mode.css). */
   /* Weighted to beat the light block's fill on every second brick. */
   .card-block .card.contact-brick:hover {
     background-color: var(--dark-cyan);
@@ -285,7 +281,7 @@
   /* Ring and children take the brick's hover text color, in either mode. */
   .contact-brick:hover {
     outline-color: currentColor;
-    color: var(--color-block-ink);
+    color: var(--dark-block-ink);
   }
 
   .contact-brick:hover * {

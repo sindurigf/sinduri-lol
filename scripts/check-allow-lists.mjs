@@ -28,6 +28,7 @@ export const AUDIT_EXCEPTIONS = new Map([]);
 export const SERVED_AS_IS = new Map([
   ...[
     'logo-rabbit.svg',
+    'bunny-footer.svg',
     'lepus-rabbit.svg',
     'roundel-rabbit-light.svg',
     'bunny-footer-light.svg',

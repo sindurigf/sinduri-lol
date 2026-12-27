@@ -93,7 +93,7 @@ Dark is the default. Colors and rules:
   which no other page loads.
 - The whole `<body>` changes; the header bar takes the page's
   ground in both modes. The no-JS nav stays dark.
-- The logo tile is `block-gold` in dark mode and `block-cyan` in light mode, with an 8px `red` shadow.
+- The logo tile is `block-gold`, with an 8px `red` shadow.
 - An inline script in `BaseLayout.astro`'s `<head>` sets `data-theme` from the
   saved choice or `prefers-color-scheme` before the body parses (a
   `MutationObserver` keeps the `light` class in step with it), rereads it on
@@ -488,22 +488,23 @@ in `wrangler.jsonc`).
   the logo's share-card copy).
   Nothing in it ships.
 
-| Path                                   | Artwork        | Goes on                              | Used by                                      |
-| -------------------------------------- | -------------- | ------------------------------------ | -------------------------------------------- |
-| `src/assets/roundel-rabbit-light.svg`  | Sticker        | Hero slab edge, light mode           | `Roundel.astro`                              |
-| `src/assets/roundel-rabbit-patch.webp` | Stitched patch | Hero slab edge, dark mode            | `Roundel.astro`                              |
-| `src/assets/logo-rabbit.svg`           | Sticker        | The logo tile, light mode            | `light-mode.css`                             |
-| `src/assets/logo-rabbit-paper.webp`    | Cut paper      | The logo tile, dark mode             | `Header.astro` logo tile                     |
-| `src/assets/logo-rabbit-moving.svg`    | Plain rabbit   | Moving copies of the logo, dark mode | `src/lib/moving-rabbit.ts`                   |
-| `src/assets/lepus-rabbit.svg`          | Sticker        | The Lepus Ridet tile                 | `about.astro`                                |
-| `src/assets/hero-rabbit-light.svg`     | Atlas          | The hero, light mode                 | `src/scripts/hero-meadow.ts`                 |
-| `src/assets/hero-rabbit-poses.json`    | Outlines       | The hero, dark mode                  | `src/scripts/hero-world.ts`                  |
-| `src/assets/bunny-footer-light.svg`    | Sticker        | The footer name band, light mode     | `light-mode.css`                             |
-| `src/assets/bunny-footer-paper.webp`   | Cut paper      | The footer name band, dark mode      | `Footer.astro`                               |
-| `public/images/og-default.png`         | Composite      | n/a                                  | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`               | Composite      | n/a                                  | `BaseLayout.astro`, every other page         |
+| Path                                   | Artwork        | Goes on                                    | Used by                                      |
+| -------------------------------------- | -------------- | ------------------------------------------ | -------------------------------------------- |
+| `src/assets/roundel-rabbit-light.svg`  | Sticker        | Hero slab edge, light mode                 | `Roundel.astro`                              |
+| `src/assets/roundel-rabbit-patch.webp` | Stitched patch | Hero slab edge, dark mode                  | `Roundel.astro`                              |
+| `src/assets/logo-rabbit.svg`           | Sticker        | The logo tile, light mode                  | `light-mode.css`                             |
+| `src/assets/logo-rabbit-paper.webp`    | Cut paper      | The logo tile, dark mode                   | `Header.astro` logo tile                     |
+| `src/assets/logo-rabbit-moving.svg`    | Plain rabbit   | Moving copies of the logo, dark mode       | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/lepus-rabbit.svg`          | Sticker        | The Lepus Ridet tile                       | `about.astro`                                |
+| `src/assets/hero-rabbit-light.svg`     | Atlas          | The hero, light mode                       | `src/scripts/hero-meadow.ts`                 |
+| `src/assets/hero-rabbit-poses.json`    | Outlines       | The hero, dark mode                        | `src/scripts/hero-world.ts`                  |
+| `src/assets/bunny-footer-light.svg`    | Sticker        | The footer name band, light mode           | `light-mode.css`                             |
+| `src/assets/bunny-footer-paper.webp`   | Cut paper      | The footer name band, dark mode            | `Footer.astro`                               |
+| `src/assets/bunny-footer.svg`          | Sticker        | The paper card on the 404 page, light mode | `404.astro`                                  |
+| `public/images/og-default.png`         | Composite      | n/a                                        | `BaseLayout.astro`, the homepage and the 404 |
+| `public/images/og/*.jpg`               | Composite      | n/a                                        | `BaseLayout.astro`, every other page         |
 
-- Each rabbit but the logo has a `-light.svg` twin in `--color-light-red-text`
+- Each rabbit but the logo has a `-light.svg` twin in `--color-light-red`
   and `--color-light-ink`
   (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`); `ModeArt.astro` and
   light-mode.css show the one for the mode. The logo and the

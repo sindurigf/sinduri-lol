@@ -27,15 +27,15 @@
     color: var(--color-gold-text);
   }
 
-  /* No red on gold: every throw cast on it is ink. A ground card is not gold. */
+  /* No red on gold: every throw cast on it takes the block edge. A ground card is not gold. */
   :is(.surface-gold, .card:not(.card-ground), .bg-block-gold) * {
-    --color-red: var(--color-block-ink);
+    --color-red: var(--color-fill-edge);
   }
 
   /* A wall on gold: light blocks with the ink edge; each casts the throw. */
   .surface-gold .card-block > * {
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
     background-color: var(--color-block-light);
   }
 

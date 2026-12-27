@@ -147,11 +147,8 @@
   --color-block-ink: #030e19;
   /* Quiet text on a light block. */
   --color-block-subtle: #1d3444;
-  /* The header and menu links' fill, and the throw they cast. */
+  /* The header and menu links' fill. */
   --color-brick: #e5e2e1;
-  --color-brick-throw: #e8246c;
-  /* The light mode header slab: ink on it is 9.4. */
-  --color-block-cyan: #1fc8f0;
   --color-subtle: #a7d4e4;
   --color-gold: #ffcb1f;
   --color-cyan: #00dcfd;
@@ -178,17 +175,25 @@
    * here so each color exists once: src/lib/css-token.ts fails on a second
    * definition.
    */
-  --color-light-ground: #ffffff;
-  --color-light-ink: #131313;
-  --color-light-subtle: #3f4650;
-  --color-light-focus: #0047b3;
-  --color-light-red-text: #560000;
-  --color-light-gold-link: #1e0d16;
+  --color-light-ground: #f1f8fb;
+  --color-light-ink: #030e19;
+  --color-light-subtle: #40525f;
+  --color-light-focus: #00566e;
+  /* Everything gold in dark mode: fills, edges, the meadow. White on it is 7.27. */
+  --color-light-gold: #00643c;
+  /* The same green as text, a shade darker to reach 7:1 on the page ground. */
+  --color-light-gold-text: #005f39;
+  /* Words on the green and on the dark blocks. */
+  --color-light-block-ink: #ffffff;
+  /* Quiet words on a dark block. */
+  --color-light-block-subtle: #a7d4e4;
+  /* Throws only, never text or a fill. */
+  --color-light-red: #c2185b;
+  /* Error words. */
+  --color-light-red-text: #8f0a2b;
   /* A code block's edge in a post, kept gray so the gold label is the only gold. */
   --color-code-edge: #64757f;
-  /* Its light mode value. */
-  --color-light-code-edge: #767676;
-  /* A code block's fill: the surface in dark mode, the light block fill in light mode, so it reads as a block on white. */
+  /* A code block's fill. */
   --color-code-fill: var(--color-surface);
 
   /*
@@ -215,7 +220,7 @@
 
   /*
    * The homepage canvas on the page ground: stalks and buds (12.78), the
-   * buds without an outline. Light mode sets ink stalks and outlines, cyan buds and
+   * buds without an outline. Light mode sets them green, and
    * `hero-shadow`, the rabbit's ground shadow, which ink cannot show here.
    */
   /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
@@ -426,8 +431,7 @@
   --hairline: 1px;
   --shadow-hard-red-4: var(--control-throw) var(--control-throw) 0
     var(--color-red);
-  --shadow-brick: var(--brick-throw) var(--brick-throw) 0
-    var(--color-brick-throw);
+  --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
   --shadow-hard-red-object: var(--hard-throw) var(--hard-throw) 0
     var(--color-red);
   --shadow-hard-bunny-4: var(--control-throw) var(--control-throw) 0
@@ -441,7 +445,9 @@
    * Inner half of .btn-gold-primary's two-tone focus ring, visible against the
    * dark fill (SC 1.4.11). A shadow because an element has one outline.
    */
-  --inset-shadow-gold-btn-ring: inset 0 0 0 3px var(--color-gold-btn-label);
+  --gold-btn-ring: 3px;
+  --inset-shadow-gold-btn-ring: inset 0 0 0 var(--gold-btn-ring)
+    var(--color-gold-btn-label);
 
   /*
    * Current-page ring on a gold nav brick and .nav-cta: ink, 12.78 on gold, so
