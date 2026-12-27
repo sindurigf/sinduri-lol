@@ -31,7 +31,8 @@ blur, uppercase headings, tilted marks.
 
 - `cyan` is what you are touching: hover and focus, never at rest. Inside a
   block that job goes to `gold-link` (11.46 on gold, 13.52 on light): cyan is
-  1.09 on gold.
+  1.09 on gold. A hovered link there, and a hovered card's title, fills with
+  `gold-link` and takes the block's color; post contents links underline.
 - `red` is depth and error: hard shadows, the invalid edge.
 - `border` is boundary. `text` is words.
 - Gold is the single accent, held by a register rather than one job. A review
@@ -645,7 +646,7 @@ file per area.
 | `.actions`                              | Button row; its 32px row gap clears shadow and ring when buttons wrap                                                                                                                                                                                                                          |
 | `.card`                                 | A gold block: `block-gold`, 4px `block-ink` edge, red 8px shadow, padding 24px, 40px from `sm`                                                                                                                                                                                                 |
 | `.card-title`                           | Every card heading, `text-h3` 700                                                                                                                                                                                                                                                              |
-| `.card-link`                            | Title link; a short press on the card follows it, text stays selectable (`card-click.ts`); inline-block, 44px min; card hover turns title and shadow cyan                                                                                                                                      |
+| `.card-link`                            | Title link; a short press on the card follows it, text stays selectable (`card-click.ts`); inline-block, 44px min; card hover fills the title with `gold-link` and turns the shadow cyan                                                                                                       |
 | `.card-solid`                           | A light block outside a `.card-block`, where alternation does not reach it                                                                                                                                                                                                                     |
 | `.card-block`                           | A wall: blocks share 4px walls, alternate gold and light (light first with `.card-block-paper-first`, /talks), and step up to the right (`card-rise-*`, `card-step-*` from `src/lib/wall.ts`); each brick casts the throw, the next covers it                                                  |
 | `.lead`                                 | Paragraph under a section heading, `text-lead` 400, 24px under it                                                                                                                                                                                                                              |
