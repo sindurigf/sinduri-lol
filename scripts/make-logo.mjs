@@ -21,8 +21,8 @@ const INK = cssColorToken('--color-block-ink');
 const GOLD = cssColorToken('--color-block-gold');
 const RED = cssColorToken('--color-red');
 const EAR = cssColorToken('--color-ear');
-const WHITE = cssColorToken('--color-light-ground');
-const LIGHT_RED = cssColorToken('--color-light-red-text');
+const WHITE = cssColorToken('--color-light-block-ink');
+const LIGHT_RED = cssColorToken('--color-light-red');
 
 /** A Potrace path in relative commands on whole trace units, a twentieth of a pixel at the roundel's largest: a third of the bytes. */
 const relative = (d) => {

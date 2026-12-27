@@ -63,7 +63,7 @@
       @apply mt-0 flex min-w-0 flex-col wrap-anywhere;
 
       margin: 0 0 calc(var(--block-edge) * -1) calc(var(--block-edge) * -1);
-      border: var(--block-edge) solid var(--color-block-ink);
+      border: var(--block-edge) solid var(--color-fill-edge);
       background-color: var(--color-block-light);
       color: var(--color-block-ink);
       box-shadow: var(--hard-throw) var(--hard-throw) 0 var(--color-red);
@@ -73,7 +73,7 @@
       @apply flex min-h-target items-center text-label font-bold uppercase tracking-label;
 
       padding: var(--pillar-pad);
-      border-bottom: var(--block-edge) solid var(--color-block-ink);
+      border-bottom: var(--block-edge) solid var(--color-fill-edge);
       background-color: var(--color-block-gold);
       color: var(--color-block-ink);
     }

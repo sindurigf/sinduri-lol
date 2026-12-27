@@ -12,11 +12,11 @@ export const RABBIT_ART = [
 ] as const;
 
 const DARK_ART_RED = '--color-red';
-const LIGHT_ART_RED = '--color-light-red-text';
+const LIGHT_ART_RED = '--color-light-red';
 const DARK_ART_INK = '--color-block-ink';
 const LIGHT_ART_INK = '--color-light-ink';
 
-/* The inner ear keeps its own red: #560000 inside the art reads as black. */
+/* The inner ear keeps its own red in both modes. */
 const EAR_MARK = 'data-ear';
 
 export const lightArtPath = (dark: string): string =>
