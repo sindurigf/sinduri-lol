@@ -57,12 +57,10 @@ const RISE_FRAMES: Frames = [
 
 /* Mirror to look the other way; the logo rabbit faces right. */
 const FLIP_FRAMES: Frames = [
-  { offset: 0, scale: '1 1' },
   { offset: 0.22, scale: '1 1', easing: 'ease-in-out' },
   { offset: 0.226, scale: '-1 1' },
   { offset: 0.3, scale: '-1 1', easing: 'ease-in-out' },
   { offset: 0.306, scale: '1 1' },
-  { offset: 1, scale: '1 1' },
 ];
 
 const BODY_FRAMES: Frames = [
