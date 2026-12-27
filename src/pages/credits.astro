@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '../lib/contact';
 import {
+  COLOR_BOOK,
   LICENSED_PHOTOS,
   NAME_INSPIRATION,
   PHOTOGRAPHERS,
@@ -62,7 +63,15 @@ const DESIGNED_WITH = [
     href: 'https://potrace.sourceforge.net/',
     role: 'For tracing the rabbit',
   },
+  {
+    name: 'Unslop',
+    href: 'https://github.com/heydamir/unslop',
+    role: 'For design reviews, by Damir Sokolovsky',
+  },
 ] as const;
+
+/* British, for no comma before "and", as in the page's other lists. */
+const colorNames = new Intl.ListFormat('en-GB');
 
 const GUIDES = [
   {
@@ -178,6 +187,14 @@ const GUIDES = [
 /* Keep in step with AI_DISCLOSURE.md "Made with AI". */
 const MADE_WITH_AI = [
   { name: 'The hopping bunny on the homepage', href: '/' },
+  {
+    name: 'The sun, the meadow and everything standing in it on the homepage in dark mode',
+    href: '/',
+  },
+  {
+    name: 'The paper bunny in the logo and footer and the stitched bunny on page tops, in dark mode',
+    href: '/',
+  },
   { name: 'The About cats and their control and trick icons', href: '/about/' },
   {
     name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny in the logo, roundel, site icons and share images',
@@ -209,8 +226,8 @@ const NAMED_ENTRY = 'min-w-0 bg-background p-card-tight wrap-anywhere';
 const GUIDE_ROW = 'lg:grid lg:grid-cols-12 lg:gap-x-grid';
 
 const PEOPLE_WALL = wallClasses({}, 2);
-/* Design Tools, Built and Tested With, The 404 Page, The Rabbit Hole, Made with AI. */
-const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
+/* Design Tools, Built and Tested With, Colors, The Homepage Meadow, The 404 Page, Alice in Wonderland, Made with AI. */
+const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5], [6]] }, 7);
 ---
 
 <BaseLayout
@@ -389,8 +406,82 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
       </div>
 
       <div
-        id="not-found"
+        id="colors"
         class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[2]]}
+      >
+        <h2 class={CARD_HEADING}>Colors</h2>
+        <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
+          The dark mode colors started with{' '}
+          <a href={COLOR_BOOK.href}>
+            <cite>{COLOR_BOOK.title}</cite>
+          </a>{' '}
+          by {COLOR_BOOK.author}, published by {COLOR_BOOK.publisher}.
+        </p>
+        <ul class="bullet-list mt-6 text-body text-text">
+          {COLOR_BOOK.used.map(({ role, color }) => (
+            <li>
+              {role}: {color}
+            </li>
+          ))}
+          {COLOR_BOOK.compared.map(({ role, colors }) => (
+            <li>
+              Compared for {role}: {colorNames.format(colors)}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 max-w-measure text-body text-text text-pretty">
+          The gold and the pink that were picked are not in the book.
+        </p>
+        <p class="mt-6 max-w-measure text-body text-text text-pretty">
+          The screen values of the book's colors come from the data{' '}
+          <a href="https://github.com/dblodorn/sanzo-wada">
+            Dain M. Blodorn Kim
+          </a>{' '}
+          compiled for an online version, and from{' '}
+          <a href="https://github.com/mattdesl/dictionary-of-colour-combinations">
+            Matt DesLauriers
+          </a>
+          , who corrected it. Thank you both for sharing it.
+        </p>
+        <p class="mt-6 max-w-measure text-body text-text text-pretty">
+          How the colors look to color blind people was checked with{' '}
+          <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html">
+            the color vision model
+          </a>{' '}
+          by Gustavo Machado, Manuel Oliveira and Leandro Fernandes.
+        </p>
+      </div>
+
+      <div
+        id="meadow"
+        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[3]]}
+      >
+        <h2 class={CARD_HEADING}>The Homepage Meadow</h2>
+        <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
+          In dark mode, the homepage nods to <cite>The Lord of the Rings</cite>{' '}
+          by J. R. R. Tolkien and <cite>One Piece</cite> by Eiichiro Oda.
+        </p>
+        <ul class="bullet-list mt-6 text-body text-text">
+          <li>
+            For <cite>The Lord of the Rings</cite>: the hill with a round door,
+            the broken sword, the star door, the star in a bottle and the war
+            elephant.
+          </li>
+          <li>
+            For <cite>One Piece</cite>: the snail phone, the three swords, the
+            sea train, the compass in a glass ball, the straw hat and the stone
+            with old letters.
+          </li>
+        </ul>
+        <p class="mt-6 max-w-measure text-body text-text text-pretty">
+          This site has no connection to either author, their estates or their
+          publishers.
+        </p>
+      </div>
+
+      <div
+        id="not-found"
+        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[4]]}
       >
         <h2 class={CARD_HEADING}>The 404 Page</h2>
         <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
@@ -406,7 +497,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
 
       <div
         id="alice"
-        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[3]]}
+        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[5]]}
       >
         <h2 class={CARD_HEADING}>Alice in Wonderland</h2>
         <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
@@ -426,7 +517,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
 
       <div
         id="ai"
-        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[4]]}
+        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[6]]}
       >
         <h2 class={CARD_HEADING}>
           Made with <Abbr short="AI" long="artificial intelligence" />

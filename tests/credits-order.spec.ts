@@ -10,6 +10,8 @@ const SECTIONS = [
   { heading: 'Photos' },
   { heading: 'Design Tools' },
   { heading: 'Built and Tested With' },
+  { heading: 'Colors', id: 'colors' },
+  { heading: 'The Homepage Meadow', id: 'meadow' },
   { heading: 'The 404 Page', id: 'not-found' },
   { heading: 'Alice in Wonderland', id: 'alice' },
   { heading: 'Made with AI', id: 'ai' },

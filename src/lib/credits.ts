@@ -112,6 +112,46 @@ export const licensedCaption = ({
   ')',
 ];
 
+/** Where the dark mode colors were looked up; the tokens are in src/styles/global.css. */
+export const COLOR_BOOK = {
+  title: 'A Dictionary of Color Combinations',
+  author: 'Sanzo Wada',
+  publisher: 'Seigensha',
+  href: 'https://en.seigensha.com/books/978-4-86152-247-5/',
+  used: [
+    { role: 'Background', color: 'Dark Tyrian Blue, made darker' },
+    { role: 'Quieter text', color: "Pale King's Blue" },
+  ],
+  compared: [
+    {
+      role: 'the background',
+      colors: [
+        'Dull Violet Black',
+        'Deep Indigo',
+        "Vandar Poel's Blue",
+        'Dusky Madder Violet',
+      ],
+    },
+    {
+      role: 'the gold',
+      colors: ['Yellow Ocher', 'Apricot Yellow', 'Yellow Orange'],
+    },
+    {
+      role: 'the pink',
+      colors: [
+        'Indian Lake',
+        'Eupatorium Purple',
+        'Old Rose',
+        'Rosolanc Purple',
+        'Pomegranate Purple',
+        'Spinel Red',
+        'Eugenia Red',
+        'Spectrum Red',
+      ],
+    },
+  ],
+} as const;
+
 /** The site's name and email address are borrowed from norman.lol. */
 export const NAME_INSPIRATION = {
   name: 'Norman Kämper-Leymann',

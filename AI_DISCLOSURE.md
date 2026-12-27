@@ -2,11 +2,11 @@
 
 How AI tooling was used to build this site.
 
-| Item  | Detail                                                                                                                                                                                                                                |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model | Claude (Anthropic)                                                                                                                                                                                                                    |
-| Tools | Claude Code; Stitch (Google) and Claude Design (Anthropic) for design; Canva AI for the rabbit and cat drawings and the logo                                                                                                          |
-| Scope | Code, tests, docs, functional microcopy, the `/accessibility` and `/privacy` text, the About cat drawings, the homepage hero bunny, the footer bunny, the /about/ tile rabbit, the logo and site icons, and editing my editorial copy |
+| Item  | Detail                                                                                                                                                                                                                                                                    |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model | Claude (Anthropic)                                                                                                                                                                                                                                                        |
+| Tools | Claude Code; Stitch (Google) and Claude Design (Anthropic) for design; Canva AI for the rabbit and cat drawings and the logo                                                                                                                                              |
+| Scope | Code, tests, docs, functional microcopy, the `/accessibility` and `/privacy` text, the About cat drawings, the homepage hero in dark mode, the homepage hero bunnies, the footer bunnies, the /about/ tile rabbit, the logo and site icons, and editing my editorial copy |
 
 ## Review
 
@@ -36,10 +36,18 @@ How AI tooling was used to build this site.
 
 Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
 
-- the hopping bunny in the homepage hero, drawn with Canva AI and traced
-  with Potrace (`src/assets/hero-rabbit.svg`, `src/lib/rabbit-atlas.ts`),
-  its stills shown without JavaScript (`src/assets/hero-still-*.webp`) and
-  its raster for the Let It Fall climb (`src/assets/hero-rabbit-climb.webp`);
+- the hopping bunny in the homepage hero in light mode, drawn with Canva AI
+  and traced with Potrace (`src/assets/hero-rabbit.svg`,
+  `src/lib/rabbit-atlas.ts`), and its raster for the Let It Fall climb (`src/assets/hero-rabbit-climb.webp`);
+- the hopping bunny in the homepage hero in dark mode, drawn with Canva AI and
+  traced with Potrace (`src/assets/hero-rabbit-poses.json`), and its moving copy in the
+  logo's animations (`src/assets/logo-rabbit-moving.svg`);
+- the rest of that hero, the sun, the meadow and the story drawings, written as
+  code by Claude (`src/lib/small-world/`), and its stills shown without
+  JavaScript (`src/assets/hero-still-*.webp`);
+- the paper bunny in the logo and footer and the stitched bunny on page tops, in
+  dark mode, drawn with Canva AI (`artwork/rabbit-paper.webp`,
+  `artwork/rabbit-patch.webp`, `scripts/make-dark-stills.mjs`);
 - the sticker bunny in the footer and on the 404 page, drawn with Canva AI and
   traced with Potrace (`src/assets/bunny-footer.svg`);
 - the jumping bunny in the header logo, the hero roundel, every favicon and
