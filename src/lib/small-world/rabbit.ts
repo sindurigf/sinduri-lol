@@ -293,8 +293,8 @@ export const createRabbit = (
     const forward = ties[`${from} ${to}`];
     const pairs = forward ?? ties[`${to} ${from}`];
     if (!pairs) return undefined;
-    const bendFrom = bender(pose(from).at, at);
-    const bendTo = bender(pose(to).at, at);
+    const bendFrom = bender(pose(from).at, at, `${from} to ${to}`);
+    const bendTo = bender(pose(to).at, at, `${to} from ${from}`);
     const u = ease(share);
     return pull(
       pairs.flatMap(([x0, y0, x1, y1]) => {
@@ -317,7 +317,7 @@ export const createRabbit = (
     at: Spots,
     tug: Bend | undefined,
   ): void => {
-    const first = bender(pose(name).at, at);
+    const first = bender(pose(name).at, at, name);
     const bend: Bend = tug ? (x, y) => tug(...first(x, y)) : first;
     for (const { fill, lines } of outlines.get(name) ?? []) {
       g.beginPath();

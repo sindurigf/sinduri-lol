@@ -74,51 +74,86 @@ const weigh = (
   });
 };
 
-export const bender = (from: Marks, to: Marks): Bend => {
-  const names = Object.keys(to).filter((name) => from[name] && to[name]);
-  const n = names.length;
-  const source = Float64Array.from(names.flatMap((name) => [...from[name]!]));
-  const target = Float64Array.from(names.flatMap((name) => [...to[name]!]));
+/** What the marks count at one point: its offset from their middle, their spread, then a share and a weighted offset for each mark. */
+type Learned = Float64Array;
+const HEAD_SIZE = 3;
+const PER_MARK = 3;
+
+const learn = (
+  source: Float64Array,
+  part: readonly number[],
+  x: number,
+  y: number,
+): Learned => {
+  const n = part.length;
   const weights = new Float64Array(n);
+  weigh(source, part, x, y, weights);
+  let sum = 0;
+  let px = 0;
+  let py = 0;
+  for (let i = 0; i < n; i += 1) {
+    const v = weights[i]!;
+    sum += v;
+    px += v * source[i * 2]!;
+    py += v * source[i * 2 + 1]!;
+  }
+  px /= sum;
+  py /= sum;
+  const learned = new Float64Array(HEAD_SIZE + n * PER_MARK);
+  let spread = 0;
+  for (let i = 0; i < n; i += 1) {
+    const share = weights[i]! / sum;
+    const dx = source[i * 2]! - px;
+    const dy = source[i * 2 + 1]! - py;
+    spread += share * (dx * dx + dy * dy);
+    learned.set([share, share * dx, share * dy], HEAD_SIZE + i * PER_MARK);
+  }
+  learned.set([x - px, y - py, spread]);
+  return learned;
+};
+
+const kept = new Map<string, Learned[]>();
+
+/**
+ * `memo` names a fixed list of points that is always asked for in the same
+ * order: a drawing's points never move, so each is learned once.
+ */
+export const bender = (from: Marks, to: Marks, memo: string): Bend => {
+  const names = Object.keys(to).filter((name) => from[name] && to[name]);
+  const flat = (marks: Marks): Float64Array =>
+    Float64Array.from(names.flatMap((name) => [...marks[name]!]));
+  const source = flat(from);
+  const target = flat(to);
   const part = names.map(partOf);
+  const id = `${memo} ${names.join()}`;
+  const points = kept.get(id) ?? [];
+  kept.set(id, points);
+  let turn = 0;
 
   return (x, y) => {
-    weigh(source, part, x, y, weights);
-    let sum = 0;
-    let px = 0;
-    let py = 0;
+    const learned = (points[turn] ??= learn(source, part, x, y));
+    turn += 1;
     let qx = 0;
     let qy = 0;
-    for (let i = 0; i < n; i += 1) {
-      const v = weights[i]!;
-      sum += v;
-      px += v * source[i * 2]!;
-      py += v * source[i * 2 + 1]!;
-      qx += v * target[i * 2]!;
-      qy += v * target[i * 2 + 1]!;
-    }
-    px /= sum;
-    py /= sum;
-    qx /= sum;
-    qy /= sum;
     let a = 0;
     let b = 0;
-    let spread = 0;
-    for (let i = 0; i < n; i += 1) {
-      const v = weights[i]!;
-      const dx = source[i * 2]! - px;
-      const dy = source[i * 2 + 1]! - py;
-      const ex = target[i * 2]! - qx;
-      const ey = target[i * 2 + 1]! - qy;
-      a += v * (dx * ex + dy * ey);
-      b += v * (dx * ey - dy * ex);
-      spread += v * (dx * dx + dy * dy);
+    for (let i = 0; i < part.length; i += 1) {
+      const at = HEAD_SIZE + i * PER_MARK;
+      const tx = target[i * 2]!;
+      const ty = target[i * 2 + 1]!;
+      const dx = learned[at + 1]!;
+      const dy = learned[at + 2]!;
+      qx += learned[at]! * tx;
+      qy += learned[at]! * ty;
+      a += dx * tx + dy * ty;
+      b += dx * ty - dy * tx;
     }
-    const length = Math.hypot(a, b) || 1;
-    const grow = Math.sqrt(length / spread);
-    const c = (a / length) * grow;
-    const s = (b / length) * grow;
-    return [qx + c * (x - px) - s * (y - py), qy + s * (x - px) + c * (y - py)];
+    const grow = 1 / Math.sqrt((Math.hypot(a, b) || 1) * learned[2]!);
+    const c = a * grow;
+    const s = b * grow;
+    const ox = learned[0]!;
+    const oy = learned[1]!;
+    return [qx + c * ox - s * oy, qy + s * ox + c * oy];
   };
 };
 
