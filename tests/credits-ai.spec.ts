@@ -19,7 +19,7 @@ test.describe('/credits Made with AI', () => {
       ).toHaveAttribute('href', '/');
       await expect(
         section.getByRole('link', {
-          name: 'The sun, the meadow and everything standing in it on the homepage in dark mode',
+          name: 'The sun, the meadow and everything standing in it on the homepage',
         }),
       ).toHaveAttribute('href', '/');
       await expect(
