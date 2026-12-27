@@ -12,7 +12,7 @@
   /*
    * Blocks: every card, the plain hero slab and the post contents, gold with
    * an ink edge. The color tokens are remapped inside, so `text-text` and
-   * `text-gold` read on the fill (ink 12.50, muted 11.21) and what fills with
+   * `text-gold` read on the fill (ink 12.78, muted 11.46) and what fills with
    * `text` on `background`, a badge, inverts to ink. Gold fills use the fixed
    * `block-gold`, so they stay gold.
    */

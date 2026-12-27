@@ -33,7 +33,7 @@
     @apply border-red bg-background inset-shadow-invalid;
   }
 
-  /* In a block the field shares the block's fill, so only its ink edge passes 3:1 (red on gold is 2.76); the red ring stays inside it. */
+  /* In a block the field shares the block's fill, so only its ink edge passes 3:1 (red on gold is 2.82); the red ring stays inside it. */
   :is(.card, .plain-slab, .post-contents):not(
       .surface-gold,
       .surface-gold *,

@@ -277,7 +277,7 @@ CSS and `tests/contrast-table.spec.ts` fails when it drifts.
 
 A full or thin PageHero slab, the closing band on `/contact`, the kindness
 quote on `/about`, the close row card and any
-`Section surface="gold"` are `#FFC800`. Every dark
+`Section surface="gold"` are `#FFCB1F`. Every dark
 token fails on it, so `.surface-gold` swaps in a near-black set, links stay
 underlined (SC 1.4.1) and the dark buttons are replaced by gold ones:
 [Gold surface](docs/STYLEGUIDE.md#gold-surface).
