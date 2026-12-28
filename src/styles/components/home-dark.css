@@ -418,9 +418,8 @@
     .hero-field {
       --color-hero-rim: var(--color-light-ink);
       --color-hero-bud: var(--color-light-red);
-      --color-hero-accent: var(--color-light-bloom);
-      --color-hero-sky-accent: var(--color-light-ink);
-      --color-hero-ridge: var(--color-light-bloom);
+      --color-hero-accent: var(--color-light-ink);
+      --color-hero-root: var(--color-light-bloom);
       --color-hero-figure: var(--color-light-ink);
       --color-hero-line: var(--color-light-ink);
       --color-hero-ear: var(--color-light-red);
