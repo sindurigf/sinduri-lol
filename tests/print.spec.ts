@@ -145,3 +145,36 @@ for (const colorScheme of ['dark', 'light'] as const)
       ).toBeGreaterThanOrEqual(AA_TEXT);
     }
   });
+
+/* A printer drops fills unless told to keep them, and light words then stand on white paper. */
+for (const route of ['/', '/career'])
+  test(`${route} keeps the fill under words too light for paper in light mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await gotoSettled(page, route);
+    await page.emulateMedia({ colorScheme: 'light', media: 'print' });
+    const words = await page.evaluate<
+      { text: string; ratio: number; keepsFill: boolean }[]
+    >(`(() => {
+    ${PAGE_HELPERS}
+    const paper = { r: 255, g: 255, b: 255 };
+    return [...document.querySelectorAll('main *')]
+      .filter((el) =>
+        el.checkVisibility() &&
+        [...el.childNodes].some((node) => node.nodeType === 3 && node.data.trim()))
+      .map((el) => {
+        const style = getComputedStyle(el);
+        return {
+          text: el.textContent.trim().slice(0, 40),
+          ratio: ratio(parse(style.color), paper),
+          keepsFill: style.printColorAdjust === 'exact',
+        };
+      });
+  })()`);
+    expect(words.length, `no words found on ${route}`).toBeGreaterThan(0);
+    expect(
+      words.filter((word) => word.ratio < AA_TEXT && !word.keepsFill),
+      'light words lose the dark fill under them in print',
+    ).toEqual([]);
+  });

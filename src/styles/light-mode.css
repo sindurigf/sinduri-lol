@@ -82,6 +82,9 @@
     --color-gold-muted: var(--color-light-block-subtle);
     --color-gold-border: var(--color-light-ground);
     --color-gold-btn-label: var(--color-light-ink);
+
+    /* Printers drop the fill by default, which leaves the white words on paper. */
+    print-color-adjust: exact;
   }
 
   /* A blue fill inside a dark block goes back to dark words. */
