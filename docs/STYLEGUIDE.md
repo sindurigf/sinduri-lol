@@ -375,7 +375,8 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
   turns blue with dark words.
 - The homepage hero is dark mode's ([Hero](#hero)) in these colors: a blue sun
   with a dark rim on the page's ground, dark stems, red and blue buds on the
-  land, red and dark ones against the sky. Red and blue stay off the sun.
+  land, red and dark ones against the sky. Red and blue stay off the sun,
+  except the red throws of LEPUS and RIDET, which a dark line rings.
 - The header bar takes the page's ground, as in dark mode
   ([Navigation](#navigation)).
 - The report band, the text size tab and the footer take the ground too; the

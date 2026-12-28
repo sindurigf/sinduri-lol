@@ -461,8 +461,20 @@
       --color-block-ink: var(--color-light-block-ink);
     }
 
+    /* Each block's edge is its own fill. Red is 3.03 on the sun's blue, so a dark line rings the throw. */
+    .hero-marks > .hero-sticker {
+      --fill: var(--color-light-ink);
+
+      box-shadow:
+        0 0 0 var(--edge) var(--fill),
+        var(--throw) var(--throw) 0 var(--edge) var(--hero-throw),
+        var(--throw) var(--throw) 0 calc(1.4 * var(--edge))
+          var(--color-light-ink);
+    }
+
     /* Ridet is white under dark words. */
     .hero-marks > .hero-sticker:last-child {
+      --fill: var(--color-light-block-ink);
       --color-block-ink: var(--color-light-block-ink);
       --color-block-gold: var(--color-light-ink);
     }
