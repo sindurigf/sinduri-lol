@@ -2,11 +2,11 @@
 
 How AI tooling was used to build this site.
 
-| Item  | Detail                                                                                                                                                                                                                                                                    |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model | Claude (Anthropic)                                                                                                                                                                                                                                                        |
-| Tools | Claude Code; Stitch (Google) and Claude Design (Anthropic) for design; Canva AI for the rabbit and cat drawings and the logo                                                                                                                                              |
-| Scope | Code, tests, docs, functional microcopy, the `/accessibility` and `/privacy` text, the About cat drawings, the homepage hero in dark mode, the homepage hero bunnies, the footer bunnies, the /about/ tile rabbit, the logo and site icons, and editing my editorial copy |
+| Item  | Detail                                                                                                                                                                                                                                          |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model | Claude (Anthropic)                                                                                                                                                                                                                              |
+| Tools | Claude Code; Stitch (Google) and Claude Design (Anthropic) for design; Canva AI for the rabbit and cat drawings and the logo                                                                                                                    |
+| Scope | Code, tests, docs, functional microcopy, the `/accessibility` and `/privacy` text, the About cat drawings, the homepage hero and its bunny, the footer bunnies, the /about/ tile rabbit, the logo and site icons, and editing my editorial copy |
 
 ## Review
 
@@ -34,7 +34,8 @@ How AI tooling was used to build this site.
 
 ## Made with AI
 
-Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
+Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai),
+except the climbing bunny:
 
 - the climbing bunny in Let It Fall, drawn with Canva AI and traced with
   Potrace (`src/assets/hero-rabbit.svg`, `src/lib/rabbit-atlas.ts`,
@@ -65,7 +66,7 @@ Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
 ## Keeping this current
 
 Update this file in the same commit when the tools, scope, review or runtime
-use change. AI-made drawings and animation are also listed on `/credits/`.
+use change. New AI-made drawings and animation also go on `/credits/`.
 Realistic AI images, video or audio (deep fakes, EU AI Act Art. 50(4)), and any
 editorial text I have not approved line by line, are labeled on the page that
 shows them.

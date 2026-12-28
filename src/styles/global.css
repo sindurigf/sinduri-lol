@@ -96,7 +96,7 @@
 @source not inline('blur filter capitalize container');
 
 /*
- * Dark tokens; light mode overrides a subset on <main> at the end of this file.
+ * Dark tokens; light mode overrides a subset on <body> in light-mode.css.
  * `static` emits every token, used or not, so a `var()` never resolves to
  * nothing.
  */
@@ -183,7 +183,7 @@
   --color-cat-cardboard: #b0773a;
   --color-cat-cardboard-line: #6b4520;
   /*
-   * Light mode's values, swapped in on <main> at the end of this file. Defined
+   * Light mode's values, swapped in on <body> by light-mode.css. Defined
    * here so each color exists once: src/lib/css-token.ts fails on a second
    * definition.
    */
@@ -194,7 +194,7 @@
   --color-light-focus: #005780;
   /* Every gold fill in dark mode, and the hero's sun. A fill only: 1.76 on the page. */
   --color-light-gold: #74c9f5;
-  /* The same blue, dark enough for flowers on the page. */
+  /* The same blue, dark enough for the hero's roots and burrow on the page. */
   --color-light-bloom: #0070a3;
   /* Words on the dark blocks. */
   --color-light-block-ink: #ffffff;
