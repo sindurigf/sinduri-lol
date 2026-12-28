@@ -27,7 +27,6 @@ export const AUDIT_EXCEPTIONS = new Map([]);
  */
 export const SERVED_AS_IS = new Map([
   ...[
-    'logo-rabbit.svg',
     'bunny-footer-block.svg',
     'bunny-footer-paper.svg',
     'lepus-rabbit.svg',
@@ -35,6 +34,7 @@ export const SERVED_AS_IS = new Map([
     'bunny-footer-light.svg',
     'lepus-rabbit-light.svg',
     'logo-rabbit-open.svg',
+    'logo-rabbit-open-light.svg',
     'roundel-rabbit-leap.svg',
     'bunny-footer-leap.svg',
   ].map((name) => [
@@ -58,10 +58,10 @@ export const SERVED_AS_IS = new Map([
     'hero-rabbit-poses.json',
     "the hero script fetches the rabbit's outlines from it.",
   ],
-  [
-    'logo-rabbit-moving.svg',
-    'src/lib/moving-rabbit.ts draws the moving copies of the logo from it in dark mode.',
-  ],
+  ...['logo-rabbit-moving.svg', 'logo-rabbit-moving-light.svg'].map((name) => [
+    name,
+    'src/lib/moving-rabbit.ts draws the moving copies of the logo from it.',
+  ]),
   [
     'hero-still-tall.webp',
     'home-dark.css links it as the hero background under `scripting: none`; ' +

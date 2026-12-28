@@ -1004,9 +1004,8 @@ text-gold-muted` under the standfirst. Color
 
 - The header is a bar on the hero's column, 12px below the top, with the
   logo tile at its left end, and from 48rem its name too ([Navigation](#navigation)).
-- The logo tile keeps its `red` shadow. Dark mode's laughing rabbit looks out of
-  it: `.logo-clip` cuts it at the tile's foot and leaves its ears free. Light
-  mode's die-cut rabbit jumps its top-right corner and casts an ink throw, so the corner never doubles the red.
+- The logo tile keeps its `red` shadow. The laughing rabbit looks out of
+  it: `.logo-clip` cuts it at the tile's foot and leaves its ears free.
 - The tile is the rabbit's springboard: hovered, the rabbit rises 3px; pressed,
   the tile drops into its shadow and the rabbit crouches with it; released, the
   rabbit springs past its spot and settles (`--ease-spring`). Not under

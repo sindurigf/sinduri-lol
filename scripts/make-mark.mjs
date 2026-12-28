@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * Writes the site's mark, the laughing rabbit on its gold tile, as dark mode's
+ * Writes the site's mark, the laughing rabbit on its gold tile, as the
  * logo, the share cards' logo and the app icons, the leaping rabbit as dark
  * mode's roundel and footer stickers, and the running rabbit as the tab icon.
  * From artwork/rabbit-open.json and artwork/rabbit-leap.json, Canva AI traced
  * with Potrace, and artwork/rabbit-run.json, a flat shape drawn after them.
  *
- *   npm run mark
+ *   npm run mark && npm run rabbit-light
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -87,7 +87,7 @@ const LEAP_POSE = { x: 24, y: 22.1, scale: 0.0113, turn: -10 };
 
 /*
  * The header draws the tile, so the logo is the rabbit alone; `.logo-clip` cuts
- * it at the tile's foot. Its corner is `--logo-dark-inset`.
+ * it at the tile's foot. Its corner is `--logo-inset`.
  */
 const LOGO_BOX = { x: -3, y: -25, width: 61, height: 83 };
 const logo = sized(LOGO_BOX, rabbit(short(OPEN), placed(NOSE, OPEN_POSE)));

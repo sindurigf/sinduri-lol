@@ -1,6 +1,6 @@
 ---
-import logoRabbit from '../assets/logo-rabbit.svg';
 import logoRabbitMoving from '../assets/logo-rabbit-moving.svg';
+import logoRabbitMovingLight from '../assets/logo-rabbit-moving-light.svg';
 import logoRabbitOpen from '../assets/logo-rabbit-open.svg';
 import {
   CTA,
@@ -17,12 +17,6 @@ import ThemeSwitch from './ThemeSwitch.astro';
 import TextSizeButton from './TextSizeButton.astro';
 import { isDeckPath } from '../lib/paths';
 import hareLaughs from '../scripts/hare-laughs.ts?worker&url';
-
-/* The rabbit's drawn height in px: `--logo-rabbit-height`, as scripts/make-logo.mjs prints it. */
-const RABBIT_HEIGHT = 64;
-const RABBIT_WIDTH = Math.round(
-  (logoRabbit.width * RABBIT_HEIGHT) / logoRabbit.height,
-);
 
 const currentPath = Astro.url.pathname;
 
@@ -88,13 +82,13 @@ const onHome = currentPath === HOME_HREF;
           <img
             src={logoRabbitOpen.src}
             alt=""
-            width={RABBIT_WIDTH}
-            height={RABBIT_HEIGHT}
+            width={logoRabbitOpen.width}
+            height={logoRabbitOpen.height}
             loading="eager"
             decoding="async"
             class="logo-rabbit"
             data-dark={logoRabbitMoving.src}
-            data-light={logoRabbit.src}
+            data-light={logoRabbitMovingLight.src}
           />
         </span>
       </span>

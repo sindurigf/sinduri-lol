@@ -167,7 +167,7 @@
 
   /* The logo's and the footer's rabbits stay one element each, as scripts move them. */
   :root.light .logo-rabbit {
-    content: url('../assets/logo-rabbit.svg');
+    content: url('../assets/logo-rabbit-open-light.svg');
   }
 
   :root.light .footer-rabbit {

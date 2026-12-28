@@ -1,21 +1,17 @@
 #!/usr/bin/env node
 /*
- * Renders light mode's logo rabbit and the roundel rabbit from
- * artwork/rabbit-jump.json (the jumping rabbit, Canva AI traced with
- * Potrace), and the laughing rabbit on /about's Lepus Ridet tile from
- * artwork/rabbit-laugh.json, in Chromium with the site tokens.
+ * Renders the roundel rabbit from artwork/rabbit-jump.json (the jumping
+ * rabbit, Canva AI traced with Potrace), and the laughing rabbit on /about's
+ * Lepus Ridet tile from artwork/rabbit-laugh.json, in Chromium with the site
+ * tokens.
  *
  *   node scripts/make-logo.mjs
- *
- * Prints the rabbit's box in the logo tile; `--logo-rabbit-*` in
- * src/styles/global.css must match it.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { shipped } from './svg-paths.mjs';
 import { cssColorToken } from '../src/lib/css-token.ts';
-import { inLightColors } from '../src/lib/rabbit-modes.ts';
 
 const INK = cssColorToken('--color-block-ink');
 const RED = cssColorToken('--color-red');
@@ -24,14 +20,6 @@ const WHITE = cssColorToken('--color-light-block-ink');
 
 /* Two outlines, `cut` and `sil`: ARCHITECTURE.md#the-favicon-set. */
 const TRACE = JSON.parse(readFileSync('artwork/rabbit-jump.json', 'utf8'));
-/* The header tile, Header.astro: 48px, `edge-block`, `rounded-nav`. */
-const TILE = 48;
-const BORDER = 4;
-/* In tile px, inside the border: the rabbit's height, tilt and where its box sits. */
-const LOGO_POSE = { h: 52, rotate: -12, left: 10, bottom: 36 };
-/* Hairline die-cut: ink edge, white rim, ink rim edge, ink throw. */
-const STICKER = { edge: 1, rim: 1.2, rimEdge: 1, throw: 3, line: 0.2 };
-
 /* The hero roundel in a 100-unit box: a die-cut rim, then a red block behind the rabbit whose back face has an ink edge. */
 const ROUNDEL = {
   h: 86,
@@ -88,22 +76,12 @@ const area = (d) => {
   return (b.x1 - b.x0) * (b.y1 - b.y0);
 };
 const largest = (d) => subpaths(d).sort((a, b) => area(b) - area(a))[0];
-/* Specks under SPECK trace units are under half a pixel in the header. */
 const line = subpaths(TRACE.line)
   .filter((p) => {
     const b = bbox(p);
     return Math.max(b.x1 - b.x0, b.y1 - b.y0) > SPECK;
   })
   .join(' ');
-
-/** Mirrored to face right, scaled to `h`, turned, its box at (left, bottom). */
-const placement = ({ h, rotate, left, bottom }) => {
-  const b = bbox(TRACE.cut);
-  const k = h / (b.y1 - b.y0);
-  const w = (b.x1 - b.x0) * k;
-  const transform = `translate(${left + w / 2} ${bottom - h / 2}) rotate(${rotate}) scale(${-k} ${k}) translate(${-(b.x0 + b.x1) / 2} ${-(b.y0 + b.y1) / 2})`;
-  return { k, transform };
-};
 
 const fill = (d, color, stroke = 0) =>
   `<path d="${d}" fill="${color}"${stroke ? ` stroke="${color}" stroke-width="${stroke}" stroke-linejoin="round"` : ''}/>`;
@@ -167,22 +145,6 @@ function lepusArt() {
 ${fill(LAUGH.sil, WHITE)}${ear(LAUGH.pink)}${fill(LAUGH.line, INK, LEPUS.line * u)}</g>`;
 }
 
-function sticker() {
-  const { k, transform } = placement({
-    ...LOGO_POSE,
-    left: LOGO_POSE.left + BORDER,
-    bottom: LOGO_POSE.bottom + BORDER,
-  });
-  const u = 1 / k;
-  const outer = (STICKER.edge + 2 * STICKER.rim + 2 * STICKER.rimEdge) * u;
-  const use = (ref, color, stroke = 0, offset = 0) =>
-    `<use href="#${ref}"${offset ? ` x="${offset.toFixed(2)}" y="${offset.toFixed(2)}"` : ''} fill="${color}"${stroke ? ` stroke="${color}" stroke-width="${stroke.toFixed(2)}" stroke-linejoin="round"` : ''}/>`;
-  return `<defs><path id="cut" d="${TRACE.cut}"/><path id="sil" d="${TRACE.sil}"/></defs><g transform="${transform}">
-${use('cut', INK, outer, STICKER.throw * u)}
-${use('cut', INK, outer)}${use('cut', WHITE, (STICKER.edge + 2 * STICKER.rim) * u)}${use('sil', INK, STICKER.edge * u)}${use('sil', WHITE)}
-${ear(TRACE.pink)}${fill(line, INK, STICKER.line * u)}${fill(TRACE.eye, INK)}${fill(TRACE.shine, WHITE)}</g>`;
-}
-
 const svg = (viewBox, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${body}</svg>\n`;
 
@@ -215,51 +177,6 @@ const raster = (source, width, height) =>
     { source, width, height },
   );
 
-/** The px box of every pixel with any alpha in a `width`-wide raster. */
-const alphaBox = (alpha, width) => {
-  let [x0, y0, x1, y1] = [width, alpha.length / width, 0, 0];
-  alpha.forEach((a, i) => {
-    if (!a) return;
-    const [x, y] = [i % width, Math.floor(i / width)];
-    [x0, y0, x1, y1] = [
-      Math.min(x0, x),
-      Math.min(y0, y),
-      Math.max(x1, x + 1),
-      Math.max(y1, y + 1),
-    ];
-  });
-  return [x0, y0, x1, y1];
-};
-
-/* Logo rabbit: find its box in tile px around the tile, then render that box. */
-const REACH = 40;
-const span = TILE + 2 * REACH;
-const probe = await raster(
-  svg(`${-REACH} ${-REACH} ${span} ${span}`, sticker()),
-  span,
-  span,
-);
-const [x0, y0, x1, y1] = alphaBox(probe.alpha, span);
-if (x0 === 0 || y0 === 0 || x1 === span || y1 === span) {
-  throw new Error('The logo rabbit reaches the probe edge; raise REACH.');
-}
-const box = {
-  left: x0 - REACH,
-  top: y0 - REACH,
-  width: x1 - x0,
-  height: y1 - y0,
-};
-writeFileSync(
-  'src/assets/logo-rabbit.svg',
-  inLightColors(
-    shipped(
-      svg(
-        `${box.left} ${box.top} ${box.width} ${box.height}`,
-        sticker(),
-      ).replace('<svg ', `<svg width="${box.width}" height="${box.height}" `),
-    ),
-  ),
-);
 const roundelSide = 100 + 2 * ROUNDEL_BLEED;
 const roundel = await raster(
   svg(
@@ -313,13 +230,3 @@ writeFileSync(
 }
 
 await browser.close();
-
-/* The box as `--logo-rabbit-*`: offsets from the tile's padding box. */
-console.log(
-  JSON.stringify({
-    left: box.left - BORDER,
-    top: box.top - BORDER,
-    width: box.width,
-    height: box.height,
-  }),
-);

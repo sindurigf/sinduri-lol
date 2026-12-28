@@ -34,7 +34,7 @@ test.describe('/credits Made with AI', () => {
       ).toHaveAttribute('href', '/about/');
       await expect(
         section.getByRole('link', {
-          name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny in the logo and roundel, in light mode',
+          name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny in the roundel, in light mode',
         }),
       ).toHaveAttribute('href', '/');
       await expect(

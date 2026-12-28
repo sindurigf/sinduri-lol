@@ -45,7 +45,7 @@ Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
 - the rest of that hero, the sun, the meadow and the story drawings, written as
   code by Claude (`src/lib/small-world/`), and its stills shown without
   JavaScript (`src/assets/hero-still-*.webp`);
-- the laughing bunny in dark mode's header logo, every app icon and
+- the laughing bunny in the header logo, every app icon and
   the share images, and the leaping bunny in dark mode's footer and hero
   roundel, drawn with Canva AI and traced with Potrace
   (`artwork/rabbit-open.json`, `artwork/rabbit-leap.json`,
@@ -54,7 +54,7 @@ Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
   the Canva AI drawings (`artwork/rabbit-run.json`);
 - the sticker bunny in the footer and on the 404 page, drawn with Canva AI and
   traced with Potrace (`src/assets/bunny-footer.svg`);
-- the jumping bunny in light mode's header logo and hero roundel, the same
+- the jumping bunny in light mode's hero roundel, the same
   Canva AI rabbit traced with Potrace (`artwork/rabbit-jump.json`,
   `scripts/make-logo.mjs`);
 - the laughing bunny on the `/about/` tile, drawn with Canva AI and traced with

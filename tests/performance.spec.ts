@@ -66,9 +66,10 @@ const scriptsFetched = async (
 
 /* Gzipped bytes of each rabbit drawing; the logo and footer load on every page, so a regrown trace fails here. */
 const RABBIT_SVG_BUDGETS: Readonly<Record<string, number>> = {
-  'logo-rabbit.svg': 12_000,
   'logo-rabbit-moving.svg': 4_000,
+  'logo-rabbit-moving-light.svg': 4_000,
   'logo-rabbit-open.svg': 4_000,
+  'logo-rabbit-open-light.svg': 4_000,
   'roundel-rabbit-leap.svg': 4_000,
   'bunny-footer-leap.svg': 4_000,
   'roundel-rabbit.svg': 12_000,

@@ -9,6 +9,8 @@ export const RABBIT_ART = [
   'src/assets/bunny-footer.svg',
   'src/assets/lepus-rabbit.svg',
   'src/assets/hero-rabbit.svg',
+  'src/assets/logo-rabbit-open.svg',
+  'src/assets/logo-rabbit-moving.svg',
 ] as const;
 
 const DARK_ART_RED = '--color-red';
@@ -34,9 +36,11 @@ export const inLightColors = (
     .replaceAll(cssColorToken(DARK_ART_RED), cssColorToken(throwToken));
 
 export const lightArt = (svg: string): string => {
-  const dark = cssColorToken(DARK_ART_RED);
-  if (!svg.includes(dark))
-    throw new Error(`rabbit-modes: the art has no ${dark}; was it redrawn?`);
+  const reds = [DARK_ART_RED, ART_EAR].map((token) => cssColorToken(token));
+  if (!reds.some((red) => svg.includes(red)))
+    throw new Error(
+      `rabbit-modes: the art has no ${reds.join(' or ')}; was it redrawn?`,
+    );
   return inLightColors(svg);
 };
 
