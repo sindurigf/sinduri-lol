@@ -65,8 +65,7 @@ blur, uppercase headings, tilted marks.
   structure there (11.76 or more on both dark grounds), and inside gold every edge
   is ink.
 - 11 closes every page with the site's own name in ink on gold.
-- 12 lets the block rise into the hero, so the field meets one fill;
-  gold on the dark page is 12.78.
+- 12 is the picture the page opens on; gold on the dark page is 12.78.
 - 13 belongs to the theme switch it hangs from (10) and the rabbit that pulls
   it (3); it shows for about 2.5 seconds after a pick.
 - 4a's lead-in terms and links make a projected slide's key words readable at
@@ -621,15 +620,15 @@ with a comment beside it.
   fringe; when they match, the fill runs under the edge, or the ground shows
   between them as a seam (`tests/tilt.spec.ts`, every route, both modes).
 
-| Utility                   | Casts it                                                                                                                                                          |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shadow-hard-red-object`  | Cards, post contents, gold areas, popovers, slide cards; `--hard-throw` (8px)                                                                                     |
-| `shadow-hard-red-4`       | The PageHero photo, `.btn-primary`, `.btn-secondary`, link chips, footer stickers, slide cards; `--control-throw` (4px)                                           |
-| `shadow-brick`            | The header's brick rows, the menu's links, call to action and Close; `--brick-throw` (6px) in the mode's `red`                                                    |
-| `shadow-hard-cyan-object` | A hovered linked card, in place of red; a contact link brick fills instead, `#00DCFD` under `#030E19` in both modes (11.71), its ring inside in the label's color |
-| `shadow-hard-bunny-4`     | `.sticker`, `.btn-gold-primary`                                                                                                                                   |
-| `shadow-hard-bunny-8`     | The homepage stickers, the laughing rabbit tile on `/about` below `lg`, the logo tile                                                                             |
-| `shadow-hard-bunny-12`    | The laughing rabbit tile on `/about` from `lg`                                                                                                                    |
+| Utility                   | Casts it                                                                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shadow-hard-red-object`  | Cards, post contents, gold areas, popovers, slide cards; `--hard-throw` (8px)                                                                                                   |
+| `shadow-hard-red-4`       | The PageHero photo, `.btn-primary`, `.btn-secondary`, link chips, footer stickers, slide cards; `--control-throw` (4px)                                                         |
+| `shadow-brick`            | The header's brick rows, the menu's links, call to action and Close; `--brick-throw` (6px) in the mode's `red`                                                                  |
+| `shadow-hard-cyan-object` | A hovered linked card, in place of red; a contact link brick fills with `--brick-hover` instead, cyan in dark mode and blue in light mode, its ring inside in the label's color |
+| `shadow-hard-bunny-4`     | `.sticker`, `.btn-gold-primary`                                                                                                                                                 |
+| `shadow-hard-bunny-8`     | The laughing rabbit tile on `/about` below `lg`, the logo tile                                                                                                                  |
+| `shadow-hard-bunny-12`    | The laughing rabbit tile on `/about` from `lg`                                                                                                                                  |
 
 - Anything focusable with a shadow sets its lift: [Focus](#focus).
 - Radius is 0 everywhere (base layer). `rounded-nav` (14px): the logo tile
@@ -675,7 +674,7 @@ file per area.
 ### Control states
 
 - Hover: `.btn-primary`, `.btn-secondary` and the menu's `.nav-cta` fill cyan with a
-  `background` label (11.71). On gold, see [Buttons on gold](#buttons-on-gold).
+  `background` label (11.71); in light mode the fills [swap](#light-mode). On gold, see [Buttons on gold](#buttons-on-gold).
 - Lifted: under a hovering pointer the same controls rise `--press-lift` (2px)
   off their shadow, which grows by as much, so its far corner stays put. Not
   on touch screens, where hover sticks after a tap, and not under reduced
@@ -1023,10 +1022,11 @@ text-gold-muted` under the standfirst. Color
 None. Gold buttons lift and press like every control
 ([Control states](#control-states)). The roundel's tilt is static.
 
-### The dark homepage hero
+### The homepage hero
 
-Dark mode only (`src/styles/components/home-dark.css`,
-`src/lib/small-world/`). Lengths are drawing units, `--hero-u`.
+One drawing in both modes (`src/styles/components/home-dark.css`,
+`src/lib/small-world/`); this list names dark mode's colors, and
+[Light mode](#light-mode) the others. Lengths are drawing units, `--hero-u`.
 
 - A `block-gold` sun stands still, a round world turns under the rabbit and
   leaves flow around the sun. In the sun everything is ink; outside it, gold,
@@ -1507,7 +1507,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   ("Play the hero animation" / "Pause the hero animation"), no `aria-pressed`.
   Without JavaScript the page is dark and shows that frame as a WebP
   (`npm run hero-still` after a change to `src/lib/small-world/`).
-- One frame loop (`src/scripts/motion-loop.ts`) at most 30 frames a second,
+- One frame loop (`src/scripts/motion-loop.ts`), the hero at most 60 frames a second,
   stopped while paused, while the tab is hidden and while the field is off
   screen.
 - The About cats (`src/components/AboutCats.astro`, `src/scripts/about-cats.ts`) wake when their band is

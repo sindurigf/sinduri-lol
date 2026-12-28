@@ -108,7 +108,6 @@ const placement = ({ h, rotate, left, bottom }) => {
 const fill = (d, color, stroke = 0) =>
   `<path d="${d}" fill="${color}"${stroke ? ` stroke="${color}" stroke-width="${stroke}" stroke-linejoin="round"` : ''}/>`;
 
-/* The inner ear is one color in both modes; src/lib/rabbit-modes.ts skips `data-ear`. */
 const ear = (d) => `<path d="${d}" fill="${EAR}" data-ear=""/>`;
 
 const inside = (d, b) => {
