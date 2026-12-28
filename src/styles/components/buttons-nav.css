@@ -449,27 +449,14 @@
       }
     }
 
-    & :is(.nav-cta, .theme-switch, [aria-current]):focus-visible {
-      outline-color: var(--color-gold-text);
-    }
-
-    /* A hovered ring takes the hover label's ink; a current brick has no hover fill. */
-    & :focus-visible:hover:not([aria-current], .theme-menu *) {
-      outline-color: var(--hover-label, var(--color-background));
-    }
-
-    & :is(.theme-switch, .menu-brick):focus-visible:hover {
+    & .menu-brick:focus-visible:hover {
       outline-color: var(--hover-label, var(--color-background));
     }
   }
 
-  /* The call to action's ring takes its label's color. */
-  .header-actions > * > .nav-cta:focus-visible {
-    outline-color: var(--color-gold-text);
-
-    &:hover:not([aria-current]) {
-      outline-color: var(--hover-label, var(--color-background));
-    }
+  /* The ring takes the label's color, so it reads on whichever fill the brick has. */
+  .header-slab :is(.nav-cta, .theme-switch, .nav-sticker):focus-visible {
+    outline-color: currentColor;
   }
 
   /* The menu button is a brick like the links; hovered, its bars take the label's ink. */
@@ -499,11 +486,6 @@
     border-color: var(--color-fill-edge);
     background-color: var(--color-brick);
     color: var(--color-block-ink);
-  }
-
-  /* The ring takes the label's color, so it reads on whichever fill the brick has. */
-  .header-bricks .nav-sticker:focus-visible {
-    outline-color: currentColor;
   }
 
   .nav-sticker-large {
@@ -556,6 +538,12 @@
     --lift: 0px;
 
     box-shadow: var(--inset-shadow-current);
+  }
+
+  /* The current mark lies where the ring goes, so focus swaps the brick's fill and label. */
+  .header-slab :is(.nav-cta, .nav-sticker)[aria-current]:focus-visible {
+    background-color: var(--color-gold-text);
+    color: var(--color-block-gold);
   }
 
   /*
