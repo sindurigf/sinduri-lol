@@ -21,16 +21,13 @@ const HERO_STOP_TIMEOUT_MS = 5_000;
 const HERO_PUMP_HZ = 60;
 const HERO_PUMP_FRAMES = 60;
 
-/** `maxFrameRate` of each theme's scene, with the rate of a screen fast enough to show the cap. */
+/** The scene's `maxFrameRate`, with the rate of a screen fast enough to show the cap. */
 const HERO_CAPS = [
-  { theme: 'light', cap: 30, hz: HERO_PUMP_HZ },
+  { theme: 'light', cap: 60, hz: 120 },
   { theme: 'dark', cap: 60, hz: 120 },
 ] as const;
 
 /** Both put the control inside the content column's box; at 1440px it sits outside and proves nothing. */
-/** A press in the meadow: share of the field box across and down, below the name and clear of the pause control. */
-const MEADOW_PRESS = { x: 0.4, y: 0.8 } as const;
-
 const POINTER_VIEWPORTS = [
   { ...PHONE_VIEWPORT, note: 'phone' },
   { width: 1280, height: 720, note: 'desktop' },
@@ -42,9 +39,8 @@ const POINTER_VIEWPORTS = [
  */
 const fieldFingerprint = (page: Page) =>
   page.evaluate(() => {
-    const layers =
-      document.querySelectorAll<HTMLCanvasElement>('.hero-field-layer');
-    const canvas = layers[1];
+    const canvas =
+      document.querySelector<HTMLCanvasElement>('.hero-field-layer');
     if (!canvas) return null;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
@@ -127,8 +123,8 @@ const countDrawnFrames = (
       const pump = (window as unknown as { pumpFrame: (now: number) => void })
         .pumpFrame;
       const canvas =
-        document.querySelectorAll<HTMLCanvasElement>('.hero-field-layer')[1];
-      if (!canvas) throw new Error('The hero field has no middle layer.');
+        document.querySelector<HTMLCanvasElement>('.hero-field-layer');
+      if (!canvas) throw new Error('The hero field has no canvas.');
       const ctx = canvas.getContext('2d')!;
       const top = Math.floor(canvas.height * 0.55);
       const rows = Math.min(48, canvas.height - top);
@@ -171,7 +167,7 @@ const expectFieldHeld = async (page: Page, because: string) => {
 /* Every "held" assertion would also pass against a field that never drew. */
 const expectFieldPainted = async (page: Page, because: string) => {
   const painted = await fieldFingerprint(page);
-  expect(painted, 'the hero field canvases are not in the page').not.toBeNull();
+  expect(painted, 'the hero field canvas is not in the page').not.toBeNull();
   expect(painted!.ink, because).toBeGreaterThan(0);
 };
 
@@ -216,7 +212,7 @@ test.describe('the hero field on /', () => {
 
     const field = page.locator('.hero-field');
     await expect(field).toHaveAttribute('data-hero-motion', 'running');
-    await expectFieldPainted(page, 'the middle canvas is empty');
+    await expectFieldPainted(page, 'the canvas is empty');
     await expectFieldDrawing(
       page,
       'the field was not animating before the pause, so a stop proves nothing',
@@ -437,64 +433,6 @@ test.describe('the hero field on /', () => {
     await expect(
       page.getByRole('button', { name: /the hero animation/i }),
     ).toHaveCount(0);
-  });
-
-  /* Light mode only: src/scripts/hero-meadow.ts places the rabbit at a pressed spot without moving it when the field is still. */
-  const pressMeadow = async (page: Page) => {
-    const box = await page.locator('.hero-field').boundingBox();
-    expect(box, 'the hero field has no box').not.toBeNull();
-    await page.mouse.click(
-      box!.x + box!.width * MEADOW_PRESS.x,
-      box!.y + box!.height * MEADOW_PRESS.y,
-    );
-  };
-
-  test('a press in the meadow under reduced motion moves nothing', async ({
-    page,
-  }) => {
-    await page.emulateMedia({ colorScheme: 'light' });
-    await installFramePump(page);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await gotoSettled(page, HERO_ROUTE);
-
-    await pressMeadow(page);
-
-    await expect(page.locator('.hero-field')).toHaveAttribute(
-      'data-hero-motion',
-      'paused',
-    );
-    await expectFieldPainted(
-      page,
-      'the field was cleared by a press in the meadow under reduced motion',
-    );
-    await expectFieldHeld(
-      page,
-      'a press in the meadow started motion under prefers-reduced-motion',
-    );
-  });
-
-  test('a press in the meadow while paused keeps the field paused', async ({
-    page,
-  }) => {
-    await page.emulateMedia({ colorScheme: 'light' });
-    await installFramePump(page);
-    await gotoSettled(page, HERO_ROUTE);
-    await page.getByRole('button', { name: HERO_PAUSE_NAME }).press('Enter');
-    await expect(page.locator('.hero-field')).toHaveAttribute(
-      'data-hero-motion',
-      'paused',
-    );
-
-    await pressMeadow(page);
-
-    await expect(
-      page.getByRole('button', { name: HERO_PLAY_NAME }),
-      'a press in the meadow changed the pause control.',
-    ).toBeVisible();
-    await expectFieldHeld(
-      page,
-      'a press in the meadow restarted the field after it was paused',
-    );
   });
 
   test('reduced motion coming on while the pause control has focus keeps focus in the page (SC 2.4.3)', async ({

@@ -4,6 +4,8 @@
  * (public/_redirects).
  */
 
+import { EDGE_HEX } from './brand-roles';
+
 export const BRAND_PATH = '/brand/';
 
 type BrandGroup = 'Foundations' | 'Components' | 'Resources';
@@ -106,7 +108,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'shadows',
     title: 'Borders and Shadows',
     group: 'Foundations',
-    lead: 'Borders are gold on the dark page and green on the light one. Cards and blocks have a 4px edge in the page color. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.',
+    lead: `Borders are gold ${EDGE_HEX.dark} in dark mode and dark blue ${EDGE_HEX.light} in light mode. Cards and blocks have a 4px edge. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.`,
     rule: 'Hard shadows, no blur, square cards.',
     description:
       'Borders, hard shadows and square corners: the width of each edge, every shadow and what casts it.',

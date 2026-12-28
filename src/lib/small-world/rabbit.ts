@@ -221,7 +221,7 @@ export const createRabbit = (
     return found;
   };
   const fills: Readonly<Record<InkName, string>> = {
-    night: colors.night,
+    night: colors.line,
     white: colors.fur,
     rose: colors.ear,
   };

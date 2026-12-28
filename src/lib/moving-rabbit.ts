@@ -1,4 +1,4 @@
-/** The logo rabbit for an animation: in dark mode without the still one's paper edge. */
+/** The logo rabbit's plain, whole copy for an animation: the tile cuts the still one. */
 export const movingRabbit = (logo: HTMLImageElement): HTMLImageElement => {
   const { dataset } = logo;
   const copy = new Image(logo.width, logo.height);

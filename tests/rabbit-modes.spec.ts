@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from './test';
 import { NODE } from './tags';
-import { RABBIT_ART, lightArt, lightArtPath } from '../src/lib/rabbit-modes';
+import {
+  CARD_COPIES,
+  CARD_RABBIT,
+  RABBIT_ART,
+  lightArt,
+  lightArtPath,
+} from '../src/lib/rabbit-modes';
 
 /* Build correctness: each light rabbit is its dark twin with the light-mode red (npm run rabbit-light). */
 test.describe('the rabbit art in both modes', NODE, () => {
@@ -11,6 +17,15 @@ test.describe('the rabbit art in both modes', NODE, () => {
         readFileSync(lightArtPath(dark), 'utf8'),
         `${lightArtPath(dark)} is stale: run npm run rabbit-light`,
       ).toBe(lightArt(readFileSync(dark, 'utf8')));
+    });
+  }
+
+  for (const { file, draw } of CARD_COPIES) {
+    test(`${file} is redrawn from ${CARD_RABBIT}`, () => {
+      expect(
+        readFileSync(file, 'utf8'),
+        `${file} is stale: run npm run rabbit-light`,
+      ).toBe(draw(readFileSync(CARD_RABBIT, 'utf8')));
     });
   }
 });

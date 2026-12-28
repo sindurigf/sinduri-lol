@@ -257,13 +257,13 @@ export const createBed = (g: Ctx): Bed => {
 /** The mix of a meadow: mostly budded stalks, some wheat, a few leaves and seed heads. `pick` is 0 to 1. */
 export const plantAt = (
   pick: number,
-  { gold, pink, light }: WorldColors,
+  { rim, bud, accent, light }: WorldColors,
 ): PlantStyle => {
-  if (pick < 0.42) return { color: gold, bud: gold };
-  if (pick < 0.58) return { color: gold, bud: pink };
-  if (pick < 0.8) return { color: gold, bud: gold, kind: 'wheat' };
-  if (pick < 0.9) return { color: gold, bud: pink, kind: 'leaf' };
-  return { color: gold, bud: light, kind: 'umbel' };
+  if (pick < 0.42) return { color: rim, bud };
+  if (pick < 0.58) return { color: rim, bud: accent };
+  if (pick < 0.8) return { color: rim, bud: rim, kind: 'wheat' };
+  if (pick < 0.9) return { color: rim, bud: accent, kind: 'leaf' };
+  return { color: rim, bud: light, kind: 'umbel' };
 };
 
 /** x, height, lean when it is calm. */

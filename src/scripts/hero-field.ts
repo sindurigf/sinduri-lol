@@ -25,18 +25,10 @@ type Theme = 'light' | 'dark';
 const themeNow = (): Theme =>
   document.documentElement.classList.contains('light') ? 'light' : 'dark';
 
-/* Each theme downloads only its own drawing. */
-const loadScene = {
-  light: () => import('./hero-meadow'),
-  dark: () => import('./hero-world'),
-} as const;
+const loadScene = () => import('./hero-world');
 
 const setUp = (host: HTMLElement): void => {
-  const [back, mid, near] = host.querySelectorAll<HTMLCanvasElement>(
-    'canvas.hero-field-layer',
-  );
-  if (!back || !mid || !near)
-    throw new Error('hero-field: three canvas.hero-field-layer are missing.');
+  const canvas = required(host, '.hero-field-layer', HTMLCanvasElement);
   const button = required(host, '.hero-motion-toggle', HTMLButtonElement);
   const glyph = required(button, '[aria-hidden="true"]', HTMLSpanElement);
   const label = required(button, '.sr-only', HTMLSpanElement);
@@ -136,9 +128,9 @@ const setUp = (host: HTMLElement): void => {
     const wanted = themeNow();
     if (theme === wanted) return;
     theme = wanted;
-    const { createScene } = await loadScene[wanted]();
+    const { createScene } = await loadScene();
     if (theme !== wanted) return;
-    const made = createScene({ host, back, mid, near });
+    const made = createScene({ host, canvas });
     scene?.leave?.();
     scene = made;
     host.dataset.heroDrawn = made ? wanted : '';
@@ -157,27 +149,6 @@ const setUp = (host: HTMLElement): void => {
     });
   };
 
-  /*
-   * The field takes no pointer events, so the window listens and skips presses
-   * on controls. Paused or reduced, the rabbit is placed without moving.
-   */
-  const onPress = (event: MouseEvent): void => {
-    if (!scene?.hopTo || boxWidth < 1) return;
-    if (event.target instanceof Element && event.target.closest('a, button'))
-      return;
-    if (document.getSelection()?.isCollapsed === false) return;
-    const box = host.getBoundingClientRect();
-    if (event.clientY < box.top || event.clientY > box.bottom) return;
-    const still = paused || loop.reducedMotion();
-    scene.hopTo(
-      Math.min(boxWidth, Math.max(0, event.clientX - box.left)),
-      elapsed,
-      !still,
-    );
-    if (still) draw(0);
-  };
-  host.parentElement?.addEventListener('click', onPress);
-
   button.addEventListener('click', () => {
     paused = !paused;
     showState(loop.reducedMotion());
@@ -189,7 +160,7 @@ const setUp = (host: HTMLElement): void => {
   new ResizeObserver(onResize).observe(host);
   loop.observe([host], { rootMargin: VIEW_MARGIN, assumeOnScreen: true });
   watchRatio();
-  mid.addEventListener('contextrestored', relayout);
+  canvas.addEventListener('contextrestored', relayout);
   new MutationObserver(followTheme).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['class'],

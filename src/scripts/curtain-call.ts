@@ -184,7 +184,7 @@ const run = (slide: HTMLElement): void => {
     display: 'grid',
     placeItems: 'center',
     boxSizing: 'border-box',
-    background: 'var(--color-gold)',
+    background: 'var(--color-block-gold)',
     color: 'var(--color-gold-text)',
     border: 'var(--block-edge) solid var(--color-gold-border)',
     boxShadow: 'var(--shadow-brick)',

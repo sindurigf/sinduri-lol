@@ -145,6 +145,8 @@ const STALK_OFF_STAGE = 80;
 const LEAF_TOP = 36;
 /** Room at the right edge for the Text Size tab. */
 const TAB_ROOM = 70;
+/** Room above a stalk for its flower. */
+const FLOWER_ROOM = 16;
 /** The front row, on large screens only: units between stalks, the tallest, their width. */
 const FRONT = { apart: 10, tall: 84, thick: 0.36 } as const;
 
@@ -249,7 +251,8 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
   const { large, width, height, sun, text } = view;
   const setup: Setup = large ? LARGE : SMALL;
   const { groundTop, worldRadius, ridge, thin, edge } = setup;
-  const { night, gold, pink, light } = colors;
+  const { night, gold, rim, bud, pink, skyAccent, light, line } = colors;
+  const skyColors = { ...colors, accent: skyAccent };
   const worldY = groundTop + worldRadius;
   const storm = stormTones(colors);
   const calm = calmTones(colors);
@@ -304,7 +307,12 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     }));
   };
   const far = row(setup.far).filter(open);
-  const mid = row(setup.mid);
+  /* Buds in another color than the sun's are under 4.5:1 on it, so they end below the land's edge. */
+  const tallest = bud === gold ? Infinity : ridge - FLOWER_ROOM;
+  const mid = row(setup.mid).map((seed) => ({
+    ...seed,
+    h: Math.min(seed.h, tallest),
+  }));
   const frontRow = width + 2 * STALK_OFF_STAGE;
   const near = large
     ? seeds(Math.round(width / FRONT.apart), frontRow, FRONT.tall)
@@ -324,7 +332,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       speed: 150 + size * 13,
       phase: next() * TAU,
       size: size * leafing.size,
-      color: [gold, pink, light, gold][Math.floor(next() * 4)] ?? gold,
+      color: [bud, skyAccent, light, bud][Math.floor(next() * 4)] ?? bud,
     };
   });
 
@@ -336,6 +344,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     turn: number,
     t: number,
     thick: number,
+    palette: WorldColors,
     color?: string,
   ): void => {
     const m = stormAt(x);
@@ -345,7 +354,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       0.2 * Math.sin(t * 4.6 + phase);
     const quiet = Math.sin(t * 0.9 + phase) * 0.05 + (k - 0.5) * 0.14 + turn;
     bed.stem(x, y, h, h * clamp(lerp(quiet, gust, m), -0.9, 0.92), thick, {
-      ...plantAt(k, colors),
+      ...plantAt(k, palette),
       ...(color ? { color, bud: color } : {}),
       nod: Math.sin(t * 7 + phase) * 0.24 * m,
     });
@@ -356,13 +365,14 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     t: number,
     scroll: number,
     deep: number,
+    palette: WorldColors,
     color?: string,
   ): void => {
     const bed = createBed(g);
     for (const seed of seedRow) {
       const [x, y, turn] = spot(seed.x, scroll, deep);
       if (x > -STALK_OFF_STAGE && x < width + STALK_OFF_STAGE)
-        plantStalk(bed, seed, x, y + 2, turn, t, thin, color);
+        plantStalk(bed, seed, x, y + 2, turn, t, thin, palette, color);
     }
     bed.flush();
   };
@@ -370,7 +380,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     const bed = createBed(g);
     for (const seed of near) {
       const x = wrap(seed.x - scroll * NEAR_SPEED, frontRow) - STALK_OFF_STAGE;
-      plantStalk(bed, seed, x, height + 2, 0, t, FRONT.thick);
+      plantStalk(bed, seed, x, height + 2, 0, t, FRONT.thick, colors);
     }
     bed.flush();
   };
@@ -449,7 +459,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     shape(g, gold, sunDisc, edge.sun, night);
     shape(g, gold, sunDisc);
     clip(g, sunDisc, inside);
-    ink(g, gold, edge.rim, sunDisc);
+    ink(g, rim, edge.rim, sunDisc);
   };
 
   const aboveLand: Path = (p) => {
@@ -467,7 +477,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       const laugh = laughing(step);
 
       drawLeaves(g, t);
-      drawRow(g, far, t, scroll, 0);
+      drawRow(g, far, t, scroll, 0, skyColors);
       drawCast(g, storm, t, scroll, laugh);
       shape(g, night, land());
       clip(
@@ -475,15 +485,15 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
         aboveLand,
         () =>
           drawSun(g, () => {
-            drawRow(g, far, t, scroll, 0, night);
+            drawRow(g, far, t, scroll, 0, skyColors, line);
             drawCast(g, calm, t, scroll, laugh);
           }),
         'evenodd',
       );
-      ink(g, gold, edge.land, land());
-      drawRow(g, mid, t, scroll, ridge);
+      ink(g, rim, edge.land, land());
+      drawRow(g, mid, t, scroll, ridge, colors);
       shape(g, night, land(ridge));
-      ink(g, gold, edge.ridge, land(ridge));
+      ink(g, colors.ridge, edge.ridge, land(ridge));
       drawFront(g, t, scroll);
 
       drawRabbit?.(

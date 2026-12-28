@@ -1,7 +1,7 @@
 @reference '../global.css';
 
 /*
- * Dark mode's hero: a sun and a round world across the whole window
+ * The hero: a sun and a round world across the whole window
  * (src/lib/small-world/), with the name and roles as text over them. Lengths
  * are drawing units, `n * var(--hero-u)`; the script reads the boxes set here.
  */
@@ -10,7 +10,7 @@
     display: none;
   }
 
-  :root:not(.light) {
+  :root {
     /* `cqw`, not `vw`: a scrollbar takes no part of it. */
     .v-column.gold-column {
       --hero-gutter: --spacing(4);
@@ -53,7 +53,7 @@
       /* From the first line box's top down to that line's foot. */
       --hero-lead: calc(
         (
-            var(--hero-name-line) / 2 + var(--text-hero-h1--line-height) / 2 -
+            var(--hero-name-line) / 2 + var(--hero-name-box) / 2 -
               var(--hero-name-ink-foot)
           ) *
           var(--hero-name)
@@ -73,7 +73,7 @@
       --hero-sign-y: calc(
         var(--hero-base) +
           (
-            1.5 * var(--hero-name-line) - var(--text-hero-h1--line-height) / 2 +
+            1.5 * var(--hero-name-line) - var(--hero-name-box) / 2 +
               var(--hero-name-ink-foot)
           ) *
           var(--hero-name) + var(--hero-sign)
@@ -191,10 +191,6 @@
       inset: 0;
     }
 
-    .hero-ledge {
-      display: none;
-    }
-
     .hero-sun {
       @apply absolute block bg-block-gold;
 
@@ -243,7 +239,7 @@
     }
 
     /* The canvas draws it from here on. */
-    [data-hero-drawn='dark'] .hero-sun {
+    [data-hero-drawn]:not([data-hero-drawn='']) .hero-sun {
       visibility: hidden;
     }
 
@@ -285,12 +281,12 @@
   }
 }
 
-/* Utilities, to beat the classes the light hero and its wall of taglines use. */
+/* Utilities, to beat the classes of the words and the wall of taglines. */
 @layer utilities {
-  :root:not(.light) {
+  :root {
     /*
-     * The letters turn dark where they cross the sun. `color` serves forced
-     * colors and print, which drops the gradient.
+     * In dark mode the letters turn dark where they cross the sun. `color` serves
+     * forced colors and print, which drops the gradient.
      */
     .hero-plate h1 {
       font-size: var(--hero-name);
@@ -415,6 +411,72 @@
       .home-tags > .home-tag {
         border: var(--border-width-thin) solid CanvasText;
       }
+    }
+  }
+
+  :root.light {
+    .hero-field {
+      --color-hero-rim: var(--color-light-ink);
+      --color-hero-bud: var(--color-light-red);
+      --color-hero-accent: var(--color-light-bloom);
+      --color-hero-sky-accent: var(--color-light-ink);
+      --color-hero-ridge: var(--color-light-bloom);
+      --color-hero-figure: var(--color-light-ink);
+      --color-hero-line: var(--color-light-ink);
+      --color-hero-ear: var(--color-light-red);
+    }
+
+    .hero-window {
+      @media print {
+        print-color-adjust: exact;
+        background-color: var(--color-background);
+      }
+    }
+
+    .hero-sun {
+      box-shadow:
+        0 0 0 var(--hero-rim) var(--color-light-ink),
+        0 0 0 calc(2 * var(--hero-rim)) var(--color-background),
+        calc(2.5 * var(--hero-rim)) calc(2.5 * var(--hero-rim)) 0 0
+          var(--color-red);
+    }
+
+    /* The name and the sun's rim are one color: a die-cut edge keeps them apart. */
+    .hero-plate h1 {
+      @media (forced-colors: none) {
+        background-image: none;
+        -webkit-text-fill-color: var(--color-text);
+        -webkit-text-stroke: var(--stroke-die-cut) var(--color-background);
+        paint-order: stroke fill;
+
+        /* Browsers paint the edge over selected letters. */
+        & ::selection {
+          -webkit-text-stroke-width: 0;
+        }
+      }
+    }
+
+    .home-tag,
+    .hero-sticker:first-child {
+      --color-block-ink: var(--color-light-block-ink);
+    }
+
+    /* Each block's edge is its own fill. Red is 3.03 on the sun's blue, so a dark line rings the throw. */
+    .hero-marks > .hero-sticker {
+      --fill: var(--color-light-ink);
+
+      box-shadow:
+        0 0 0 var(--edge) var(--fill),
+        var(--throw) var(--throw) 0 var(--edge) var(--hero-throw),
+        var(--throw) var(--throw) 0 calc(1.4 * var(--edge))
+          var(--color-light-ink);
+    }
+
+    /* Ridet is white under dark words. */
+    .hero-marks > .hero-sticker:last-child {
+      --fill: var(--color-light-block-ink);
+      --color-block-ink: var(--color-light-block-ink);
+      --color-block-gold: var(--color-light-ink);
     }
   }
 }

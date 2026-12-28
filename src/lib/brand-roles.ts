@@ -34,7 +34,7 @@ const SWATCH: Record<string, Swatch> = {
   'code-edge': { paint: 'fill', cls: 'bg-code-edge' },
   text: { paint: 'glyph', cls: 'text-text' },
   subtle: { paint: 'glyph', cls: 'text-subtle' },
-  gold: { paint: 'fill', cls: 'bg-gold' },
+  gold: { paint: 'glyph', cls: 'text-gold' },
   cyan: { paint: 'empty', cls: '' },
   red: { paint: 'fill', cls: 'bg-red' },
   'red-text': { paint: 'glyph', cls: 'bg-error-fill text-red-text' },
@@ -72,6 +72,12 @@ const colorOf = (token: string) => {
 };
 const hexOf = (token: string, mode: Mode): string => colorOf(token)[mode];
 
+/** The page's edge color in each mode. */
+export const EDGE_HEX: Record<Mode, string> = {
+  dark: hexOf(PAGE_EDGE, 'dark'),
+  light: hexOf(PAGE_EDGE, 'light'),
+};
+
 interface Reading {
   fg: string;
   bg: string;
@@ -86,7 +92,6 @@ interface RoleToken {
 }
 
 interface RoleRead {
-  /** The pair's tokens as painted: light mode's gold words take the sticker text's shade. */
   fg: string;
   bg: string;
   kind: Kind;
@@ -103,10 +108,7 @@ export interface Role {
 }
 
 const measure = (reading: Reading, mode: Mode): RoleRead => {
-  const words =
-    mode === 'light' && reading.kind === 'text' && reading.fg === 'gold';
-  const fg = words ? 'sticker-text' : reading.fg;
-  const bg = reading.bg;
+  const { fg, bg } = reading;
   const value = ratio(hexOf(fg, mode), hexOf(bg, mode)) as number;
   if (value < NEEDS[reading.kind]) {
     throw new Error(
@@ -191,7 +193,7 @@ export const roles: Role[] = [
   role(
     'role-accent',
     'the one thing to notice.',
-    'Gold on the dark page, green on the light one.',
+    `Gold ${hexOf('gold', 'dark')} in dark mode, dark blue ${hexOf('gold', 'light')} in light mode.`,
     ['gold', 'fill-edge'],
     {
       fg: 'gold',
@@ -224,7 +226,7 @@ export const roles: Role[] = [
   role(
     'role-edges',
     'every boundary but table lines.',
-    'The edge is gold on the dark page and green on the light one.',
+    `The edge is gold ${EDGE_HEX.dark} in dark mode and dark blue ${EDGE_HEX.light} in light mode.`,
     [PAGE_EDGE],
     {
       fg: PAGE_EDGE,

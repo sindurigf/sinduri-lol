@@ -66,11 +66,11 @@ const waitForServer = async () => {
   );
 };
 
-const drawnFrame = () => {
-  const layers = [...document.querySelectorAll('.hero-field-layer')];
-  const [widest] = layers.toSorted((a, b) => b.width - a.width);
-  return widest.toDataURL('image/png').split(',')[1];
-};
+const drawnFrame = () =>
+  document
+    .querySelector('.hero-field-layer')
+    .toDataURL('image/png')
+    .split(',')[1];
 
 const server = spawn('node', ['scripts/preview-static.mjs'], {
   env: { ...process.env, PORT: String(PORT) },

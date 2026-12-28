@@ -196,7 +196,7 @@ test.describe('the gold surface exception', () => {
     });
   }
 
-  // The deck's gold card shows below lg only. Gold is dark mode's; light mode's green is light-mode.spec.ts's.
+  // The deck's gold card shows below lg only. Gold is dark mode's; light mode's blue is light-mode.spec.ts's.
   for (const route of TALK_ROUTES) {
     test(`text on gold reads at AAA on ${route} at ${NARROW_WIDTH}px`, async ({
       page,

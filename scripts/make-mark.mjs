@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * Writes the site's mark, the laughing rabbit on its gold tile, as dark mode's
- * logo, the share cards' logo and the app icons, the leaping rabbit as dark
- * mode's roundel and footer stickers, and the running rabbit as the tab icon.
+ * Writes the site's mark, the laughing rabbit on its gold tile, as the
+ * logo, the share cards' logo and the app icons, the leaping rabbit as the
+ * roundel and footer rabbit, and the running rabbit as the tab icon.
  * From artwork/rabbit-open.json and artwork/rabbit-leap.json, Canva AI traced
  * with Potrace, and artwork/rabbit-run.json, a flat shape drawn after them.
  *
- *   npm run mark
+ *   npm run mark && npm run rabbit-light
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -87,7 +87,7 @@ const LEAP_POSE = { x: 24, y: 22.1, scale: 0.0113, turn: -10 };
 
 /*
  * The header draws the tile, so the logo is the rabbit alone; `.logo-clip` cuts
- * it at the tile's foot. Its corner is `--logo-dark-inset`.
+ * it at the tile's foot. Its corner is `--logo-inset`.
  */
 const LOGO_BOX = { x: -3, y: -25, width: 61, height: 83 };
 const logo = sized(LOGO_BOX, rabbit(short(OPEN), placed(NOSE, OPEN_POSE)));
@@ -107,18 +107,18 @@ await sharp(
   .png()
   .toFile('artwork/logo-rabbit-og.png');
 
-/* The leaping stickers: an ink edge keeps the tile's shape on a gold block. */
-const STICKER_EDGE = 1.6;
-const leapSticker = `${tileRect(TILE.lift, INK, STICKER_EDGE)}${tileRect(0, INK, STICKER_EDGE)}${tileRect(TILE.lift, RED)}${tileRect(0, INK, STICKER_EDGE)}${tileRect(0, GOLD)}${rabbit(short(LEAP), placed(MIDDLE, LEAP_POSE), 0.7)}`;
+/* The leaping rabbit alone: its ink edge keeps its shape on a gold block and on a photo. */
+const LEAP_EDGE = 0.7;
+const leaping = rabbit(short(LEAP), placed(MIDDLE, LEAP_POSE), LEAP_EDGE);
 /* Roundel.astro tilts its box, bled an eighth past each side. */
 writeFileSync(
   'src/assets/roundel-rabbit-leap.svg',
-  sized(square(-9, -8, 72), leapSticker),
+  sized(square(-9, -8, 72), leaping),
 );
 /* `height` over `width` as --size-footer-rabbit; its foot is the block's. */
 writeFileSync(
   'src/assets/bunny-footer-leap.svg',
-  sized({ x: -11, y: -8, width: 75, height: 70 }, tilted(leapSticker)),
+  sized({ x: -11, y: -8, width: 75, height: 70 }, tilted(leaping)),
 );
 
 /* A tab shows it at 16px: one flat shape in a wide ink edge, with no tile. */

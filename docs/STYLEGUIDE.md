@@ -22,7 +22,7 @@ blur, uppercase headings, tilted marks.
 - `npm run check:classes` fails a built page that uses a class with no rule in
   the sheets it links: Tailwind writes nothing for a missing token.
 - A custom property one sheet needs (`--copy-reach` in `brand.css`,
-  `--hero-ledge-h` in `home.css`) is set in that sheet from `@theme` tokens.
+  `--hero-u` in `home-dark.css`) is set in that sheet from `@theme` tokens.
   The tables here list `@theme` only.
 
 ## Principles
@@ -65,12 +65,11 @@ blur, uppercase headings, tilted marks.
   structure there (11.76 or more on both dark grounds), and inside gold every edge
   is ink.
 - 11 closes every page with the site's own name in ink on gold.
-- 12 lets the block rise into the hero, so the field meets one fill;
-  gold on the dark page is 12.78.
+- 12 is the picture the page opens on; gold on the dark page is 12.78.
 - 13 belongs to the theme switch it hangs from (10) and the rabbit that pulls
   it (3); it shows for about 2.5 seconds after a pick.
 - 4a's lead-in terms and links make a projected slide's key words readable at
-  a glance; light mode turns them green.
+  a glance; light mode turns them dark.
 - A use with a replacement takes it: a `/career` date is `subtle`; the
   homepage stat numbers are ink on a wall of light blocks (gold on gold is
   1.00).
@@ -87,7 +86,7 @@ blur, uppercase headings, tilted marks.
 | Tension                             | Resolution                                                                                                                                                                                                                          |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Heavy uppercase, tight tracking     | Uppercase on headings, labels and buttons only. Tracking -0.05em on h1 and h2, -0.02em on h3 and titles; labels +0.1em. A heading word over 12 characters takes a soft hyphen.                                                      |
-| Loud accents against 4.5:1          | One red per mode for edges and throws: `#E8246C` dark, and `#C2185B` light, each 4.5:1 or more on the page ground. On gold its throws take the block edge ([Contrast](#contrast)).                                                  |
+| Loud accents against 4.5:1          | One red per mode for edges and throws: `#E8246C` dark, and `#D00F1C` light, each 4.5:1 or more on the page ground. On gold its throws take the block edge ([Contrast](#contrast)).                                                  |
 | Hard shadow looks like a focus ring | The ring is cyan, which appears only on interaction, offset past the element's shadow by `--lift`, so it only touches ground (11.71).                                                                                               |
 | Error signaled by color             | `red` against `border` or gold is 2.82. An error is a shape change (a 4px red inset ring inside the edge, which stays ink in a block), a ✕ mark and words, in a light box in dark mode.                                             |
 | Tilt hurts reading                  | Tilt only marks (tile, roundel, stickers), at 3deg, and the homepage portrait, at 2deg. Text and headings never rotate; a sticker's label of one to three words turns with it (close row eyebrow, post tags; `tests/tilt.spec.ts`). |
@@ -162,9 +161,10 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
   failing field take the page ground.
 - `red-text` is for error words. In dark mode they sit on `error-fill` (7.26),
   the heading and ✕ in `error-mark`; in light mode on the page, with no box.
-- `sticker-text` is for words on stickers: `gold` in dark mode, its green in
-  light mode.
-- `ear` is the rabbit's inner ear, one color in both modes, baked into the art.
+- `sticker-text` is for words on stickers: `gold` in dark mode, `text` in light
+  mode.
+- `ear` is the rabbit's inner ear, baked into the art; light mode's art takes
+  its `red`.
 - Utilities: `bg-red`, `border-red`, `text-red-text`, `text-sticker-text`.
 - A gold or light fill takes the `fill-edge`, never `border`: the fill is
   what meets the page. A dark fill (a `.sticker`, a chip, a disabled button)
@@ -180,7 +180,7 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
 
 1. Add it as a token in `@theme`.
 2. Measure it on `#030E19` and `#051927`, on `#FFCB1F` if it can appear on
-   gold, and its light value on `#F1F8FB`. A color with alpha is measured as
+   gold, and its light value on `#FDFAF0`. A color with alpha is measured as
    it paints: composite it over each ground first, then take the ratio.
 3. Meet 4.5:1 for text (7:1 where achievable), 3:1 for large text, borders,
    focus rings and icons.
@@ -231,12 +231,15 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `fill-edge` #030E19          | `text` #E5E2E1            | non-text   | Edge of a light fill                                      | 3.0   | 15.08 | pass       |
 | `code-edge` #64757F          | `background` #030E19      | non-text   | Post code frame edge on the page                          | 3.0   | 4.06  | pass       |
 | `code-edge` #64757F          | `surface` #051927         | non-text   | Post code frame edge on its fill                          | 3.0   | 3.74  | pass       |
-| `light-gold-text` #005F39    | `light-ground` #F1F8FB    | text       | Green words in light mode                                 | 7.0   | 7.26  | pass       |
-| `light-block-ink` #FFFFFF    | `light-gold` #00643C      | text       | Words on light mode green                                 | 7.0   | 7.27  | pass       |
-| `light-block-ink` #FFFFFF    | `light-ink` #030E19       | text       | Words on a dark block                                     | 7.0   | 19.43 | pass       |
-| `light-block-subtle` #A7D4E4 | `light-ink` #030E19       | text       | Quiet words on a dark block                               | 7.0   | 12.20 | pass       |
-| `light-gold` #00643C         | `light-ground` #F1F8FB    | non-text   | Light mode edges and fills                                | 3.0   | 6.77  | pass       |
-| `light-red` #C2185B          | `light-ground` #F1F8FB    | non-text   | Light mode throws                                         | 3.0   | 5.47  | pass       |
+| `light-ink` #0B3448          | `light-ground` #FDFAF0    | text       | Words in light mode                                       | 7.0   | 12.58 | pass       |
+| `light-subtle` #3A5361       | `light-ground` #FDFAF0    | text       | Quiet words in light mode                                 | 7.0   | 7.76  | pass       |
+| `light-focus` #005780        | `light-ground` #FDFAF0    | text       | Hover text and the focus ring in light mode               | 7.0   | 7.52  | pass       |
+| `light-ink` #0B3448          | `light-gold` #74C9F5      | text       | Words on light mode blue                                  | 7.0   | 7.14  | pass       |
+| `light-block-ink` #FFFFFF    | `light-ink` #0B3448       | text       | Words on a dark block                                     | 7.0   | 13.13 | pass       |
+| `light-block-subtle` #A7D4E4 | `light-ink` #0B3448       | text       | Quiet words on a dark block                               | 7.0   | 8.24  | pass       |
+| `light-ink` #0B3448          | `light-ground` #FDFAF0    | non-text   | Light mode edges                                          | 3.0   | 12.58 | pass       |
+| `light-red` #D00F1C          | `light-ground` #FDFAF0    | non-text   | Light mode throws                                         | 3.0   | 5.34  | pass       |
+| `light-bloom` #0070A3        | `light-ground` #FDFAF0    | decoration | Blue flowers in light mode                                | n/a   | 5.23  | decoration |
 | `surface` #051927            | `background` #030E19      | decoration | A surface; its edge sets it apart                         | n/a   | 1.09  | decoration |
 | `surface` #051927            | `gold` #FFCB1F            | non-text   | Chip fill on the hero slab                                | 3.0   | 11.76 | pass       |
 | `gold-btn-label` #FFFFFF     | `gold-text` #030E19       | text       | Label on the dark button on gold                          | 7.0   | 19.43 | pass       |
@@ -326,7 +329,7 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
 - `tests/states.spec.ts` measures the /brand paper sample at rest, hover, focus
   and press: label 7:1, edge and ring 3:1, dark and light.
 - The /brand form sample is `.btn-gold-primary` in a block. Its fill is 12.78
-  on a gold block, 7.27 on light mode's green block and 15.08 on a light one.
+  on a gold block, 7.14 on light mode's blue block and 15.08 on a light one.
 - The /contact submit sits on a ground card and is `.btn-primary`.
 - Both `text-button`, 700, 0.1em, uppercase, `px-8 py-4`. No underline on the
   label at rest. `.btn-gold-primary` underlines it under the pointer
@@ -343,36 +346,37 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 - A click, Enter or Space on a choice picks it, closes the menu and returns
   focus to the switch (SC 2.4.3). Arrow keys move the choice and keep it open.
 
-| Token                                      | Light     | on `#F1F8FB` |
+| Token                                      | Light     | on `#FDFAF0` |
 | ------------------------------------------ | --------- | ------------ |
-| `background`, `surface`, `fill-edge`       | `#F1F8FB` | ground       |
-| `text`, `block-light`, `brick`             | `#030E19` | 18.10        |
-| `gold`, `block-gold`, `border`, `hero-*`   | `#00643C` | 6.77         |
-| `sticker-text`; gold as text, `.text-gold` | `#005F39` | 7.26         |
-| `subtle`                                   | `#40525F` | 7.55         |
-| `red`                                      | `#C2185B` | 5.47         |
-| `red-text`, `error-mark`                   | `#8F0A2B` | 8.71         |
-| `code-edge`                                | `#64757F` | 4.45         |
-| `cyan` (focus ring and hover text)         | `#00566E` | 7.65         |
-| `gold-text`, `block-ink`                   | `#FFFFFF` | never there  |
+| `background`, `surface`                    | `#FDFAF0` | ground       |
+| `text`, `gold` (words and lines), `border` | `#0B3448` | 12.58        |
+| `block-light`, `brick`, `sticker-text`     | `#0B3448` | 12.58        |
+| `block-gold`, the hero's sun               | `#74C9F5` | 1.76         |
+| `subtle`                                   | `#3A5361` | 7.76         |
+| `red`                                      | `#D00F1C` | 5.34         |
+| `red-text`, `error-mark`                   | `#9C0B15` | 8.13         |
+| `code-edge`                                | `#64757F` | 4.58         |
+| `cyan` (focus ring and hover text)         | `#005780` | 7.52         |
+| `hero-accent`, the blue flowers            | `#0070A3` | 5.23         |
 | `block-subtle`                             | `#A7D4E4` | never there  |
 
 - Light values are `light-*` tokens in `global.css`, swapped in by
   `light-mode.css`.
-- Light mode mirrors dark mode: every gold part is green, `block-light` and
-  the header bricks are dark mode's page color, and `red` is only the throw.
-- Words on green are white (7.27); on a dark block white (19.43), quiet ones
-  `#A7D4E4` (12.20).
-- Green words are `#005F39`: the fill's `#00643C` is 6.77 on the ground, under
-  the 7:1 every text keeps.
-- A block's edge, and every throw cast on a block, is the page ground, as in
-  dark mode: 6.77 on green, 18.10 on a dark block.
-- Hover fills are dark mode's `#00DCFD` under `#030E19` (11.71).
-- The homepage hero stands on the page: both modes draw every stalk at full
-  strength and half width, no thinner than 0.55px or 1.5 device pixels
-  (thinner antialiases on a 1x screen). Stalks and buds are gold in dark mode
-  and green in light mode, the buds without an outline. The rabbit's ground
-  shadow is ink, so it shows in light mode only.
+- Light mode mirrors dark mode: every gold fill is sky blue, `block-light` and
+  the header bricks are the dark `#0B3448`, and `red` is only the throw.
+- `gold` is words and lines there, so it is the dark; a fill takes
+  `block-gold`, which is the blue.
+- Words on the blue are `#0B3448` (7.14); on a dark block white (13.13), quiet
+  ones `#A7D4E4` (8.24).
+- The blue is 1.76 on the ground, so every blue block has the dark edge. A
+  dark block's edge is the ground (12.58).
+- A throw cast on the blue is the dark (7.14); on the page it is `red`.
+- Hover swaps the two: a blue control turns dark with white words, a dark one
+  turns blue with dark words.
+- The homepage hero is dark mode's ([Hero](#hero)) in these colors: a blue sun
+  with a dark rim on the page's ground, dark stems, red and blue buds on the
+  land, red and dark ones against the sky. Red and blue stay off the sun,
+  except the red throws of LEPUS and RIDET, which a dark line rings.
 - The header bar takes the page's ground, as in dark mode
   ([Navigation](#navigation)).
 - The report band, the text size tab and the footer take the ground too; the
@@ -381,9 +385,8 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 - Bunny marks use `red`, `fill-edge` and `shadow-hard-bunny-*`, never
   `border`: the mode's red, the block edge on gold.
 - The label on a gold fill is `gold-text`, never `background`: the ground is
-  6.77 on green.
-- Ridet and every `.sticker` follow the tokens: ground fill, green edge and
-  label.
+  1.76 on the blue.
+- Every `.sticker` follows the tokens: ground fill, dark edge and label.
 - `tests/light-mode.spec.ts` scans every route in light at WCAG 2.2 AA.
 
 ## Type scale
@@ -396,7 +399,6 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 
 | Token                     | Min px | Max px | Line height | Weight | Use                                    |
 | ------------------------- | ------ | ------ | ----------- | ------ | -------------------------------------- |
-| `text-hero-h1`            | 36     | 88     | 0.94        | 900    | Homepage name only                     |
 | `text-h1`                 | 48     | 48     | 0.94        | 700    | Page title                             |
 | `text-deck-cover`         | 33     | 80     | 0.94        | 700    | Talk cover title                       |
 | `text-reading-h1`         | 40     | 40     | 0.94        | 700    | Privacy, Accessibility, Site Map title |
@@ -412,7 +414,6 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 | `text-code`               | 16     | none   | 1.5         | 400    | Code, `--font-mono`; tracks body       |
 | `text-button`             | 16     | 18     | 1.2         | 700    | Buttons; same as `text-label`          |
 | `text-label`              | 16     | 18     | 1.2         | 700    | Labels; 18 to 40rem, 16 at 48rem       |
-| `text-hero-sticker`       | 16     | 20     | 1.02        | 700    | Homepage hero stickers                 |
 | `text-menu`               | 34     | 56     | 1           | 700    | Mobile menu links                      |
 | `text-slide`              | 17     | 34     | 1.35        | 400    | Slide text: full screen, print         |
 | `text-slide-title`        | 26     | 65     | 1           | 700    | Talk slide title, its own case         |
@@ -464,10 +465,9 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 - Headings never skip levels; one `<h1>` per page. No heading is larger than
   the level above it (`tests/headings.spec.ts`); a /brand example, shown at
   another page's size, is exempt.
-- `text-hero-h1` runs from 36px to 88px with the window (`7.5vw`, and
-  `20svh - 2.25rem` on a short one). The homepage name stays two lines
-  (`tests/hero-fit.spec.ts`), in every layout and at every width. It is the one
-  heading that follows the window: 2x comes at 500% zoom.
+- The homepage name follows the window, `--hero-name` in `home-dark.css`, from
+  36px. It stays two lines (`tests/hero-fit.spec.ts`), in every layout and at
+  every width. It is the one heading that does: 2x comes at 500% zoom.
 - `text-reading-h1` is for the Privacy, Accessibility and Site Map titles only.
 - The talk cover keeps the fluid `text-deck-cover`; the deck has its own
   rule ([ACCESSIBILITY.md](../ACCESSIBILITY.md) gap 7).
@@ -488,7 +488,6 @@ longest word fits there; `tests/reflow.spec.ts` holds them.
 
 - `text-h1` 48px: `CREDITS` fits 273px.
 - `text-reading-h1` 40px: `ACCES-SIBILITY` breaks at its soft hyphen.
-- `text-hero-h1` 36px at its floor: `GUNTUPALLI` fits the name's 241px window.
 - `text-h2` 28px: `MAINTAINERS` fits. `text-h3` 22px, 0.8 of it.
 - `text-post-title` 32px: `Communities` fits.
 - A longer word in a heading fails `reflow.spec.ts`'s heading-word fit on
@@ -618,15 +617,15 @@ with a comment beside it.
   fringe; when they match, the fill runs under the edge, or the ground shows
   between them as a seam (`tests/tilt.spec.ts`, every route, both modes).
 
-| Utility                   | Casts it                                                                                                                                                          |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shadow-hard-red-object`  | Cards, post contents, gold areas, popovers, slide cards; `--hard-throw` (8px)                                                                                     |
-| `shadow-hard-red-4`       | The PageHero photo, `.btn-primary`, `.btn-secondary`, link chips, footer stickers, slide cards; `--control-throw` (4px)                                           |
-| `shadow-brick`            | The header's brick rows, the menu's links, call to action and Close; `--brick-throw` (6px) in the mode's `red`                                                    |
-| `shadow-hard-cyan-object` | A hovered linked card, in place of red; a contact link brick fills instead, `#00DCFD` under `#030E19` in both modes (11.71), its ring inside in the label's color |
-| `shadow-hard-bunny-4`     | `.sticker`, `.btn-gold-primary`                                                                                                                                   |
-| `shadow-hard-bunny-8`     | The homepage stickers, the laughing rabbit tile on `/about` below `lg`, the logo tile                                                                             |
-| `shadow-hard-bunny-12`    | The laughing rabbit tile on `/about` from `lg`                                                                                                                    |
+| Utility                   | Casts it                                                                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shadow-hard-red-object`  | Cards, post contents, gold areas, popovers, slide cards; `--hard-throw` (8px)                                                                                                   |
+| `shadow-hard-red-4`       | The PageHero photo, `.btn-primary`, `.btn-secondary`, link chips, footer stickers, slide cards; `--control-throw` (4px)                                                         |
+| `shadow-brick`            | The header's brick rows, the menu's links, call to action and Close; `--brick-throw` (6px) in the mode's `red`                                                                  |
+| `shadow-hard-cyan-object` | A hovered linked card, in place of red; a contact link brick fills with `--brick-hover` instead, cyan in dark mode and blue in light mode, its ring inside in the label's color |
+| `shadow-hard-bunny-4`     | `.sticker`, `.btn-gold-primary`                                                                                                                                                 |
+| `shadow-hard-bunny-8`     | The laughing rabbit tile on `/about` below `lg`, the logo tile                                                                                                                  |
+| `shadow-hard-bunny-12`    | The laughing rabbit tile on `/about` from `lg`                                                                                                                                  |
 
 - Anything focusable with a shadow sets its lift: [Focus](#focus).
 - Radius is 0 everywhere (base layer). `rounded-nav` (14px): the logo tile
@@ -672,7 +671,7 @@ file per area.
 ### Control states
 
 - Hover: `.btn-primary`, `.btn-secondary` and the menu's `.nav-cta` fill cyan with a
-  `background` label (11.71). On gold, see [Buttons on gold](#buttons-on-gold).
+  `background` label (11.71); in light mode the fills [swap](#light-mode). On gold, see [Buttons on gold](#buttons-on-gold).
 - Lifted: under a hovering pointer the same controls rise `--press-lift` (2px)
   off their shadow, which grows by as much, so its far corner stays put. Not
   on touch screens, where hover sticks after a tap, and not under reduced
@@ -707,7 +706,7 @@ file per area.
   [ACCESSIBILITY.md §9](../ACCESSIBILITY.md#9-contributor-checklist).
 - Photos: a 4px `border` frame, no shadow or tilt, except the PageHero photo
   (4px red shadow) and the homepage portrait (tilted -2deg from `lg`,
-  [The homepage shelf](#the-homepage-shelf)).
+  [The homepage below the hero](#the-homepage-below-the-hero)).
 - A block's focus ring is its remapped `cyan`, `gold-link` (11.46 on gold,
   13.52 on light); the block's own ring and hover throw keep the page's cyan.
   Focusable content sits far enough inside that its ring stays in the block
@@ -893,7 +892,7 @@ how important the page is.
 
 | Variant  | Where                                                        | Title                            | Column                             |
 | -------- | ------------------------------------------------------------ | -------------------------------- | ---------------------------------- |
-| Home     | `/` only                                                     | `text-hero-h1`, `.hero-plate`    | its own composition                |
+| Home     | `/` only                                                     | `--hero-name`, `.hero-plate`     | its own composition                |
 | Standard | About, Career, Contact, Credits, Brand, `/404`               | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
 | Reading  | Privacy, Accessibility, Site Map (`measure="reading"`)       | `text-reading-h1`                | `max-w-measure`, the prose column  |
 | Compact  | Blog, Talks (`slab="compact"`)                               | `text-h1`                        | `max-w-page`                       |
@@ -944,11 +943,9 @@ roundel.**
 - `PageHero` renders the roundel whenever it has no `image`. There is no prop.
 - About and every post have a photo, so no roundel.
 - The homepage is not a PageHero and has no roundel on its window.
-- The roundel is a rabbit with no disc, tilted 3deg. Dark mode's leaps
-  across the logo's gold tile, edged in ink so the tile keeps its shape on gold
-  (`scripts/make-mark.mjs`). Light mode's is the jumping rabbit, a
-  die-cut sticker (white rim, thin ink line) on a `red` block edged in ink,
-  drawn by `scripts/make-logo.mjs`. `variant="hero"` sizes its box by
+- The roundel is a rabbit with no disc, tilted 3deg. It leaps
+  with no tile behind it; its ink edge keeps its shape on a gold block and on a
+  photo (`scripts/make-mark.mjs`). `variant="hero"` sizes its box by
   `--spacing-roundel`; the page variant is 96px, 128px from `lg`.
 - Its center sits `--spacing(1)` above the slab's bottom edge; its right side
   on the column's text edge (`.hero-roundel`).
@@ -1005,9 +1002,8 @@ text-gold-muted` under the standfirst. Color
 
 - The header is a bar on the hero's column, 12px below the top, with the
   logo tile at its left end, and from 48rem its name too ([Navigation](#navigation)).
-- The logo tile keeps its `red` shadow. Dark mode's laughing rabbit looks out of
-  it: `.logo-clip` cuts it at the tile's foot and leaves its ears free. Light
-  mode's die-cut rabbit jumps its top-right corner and casts an ink throw, so the corner never doubles the red.
+- The logo tile keeps its `red` shadow. The laughing rabbit looks out of
+  it: `.logo-clip` cuts it at the tile's foot and leaves its ears free.
 - The tile is the rabbit's springboard: hovered, the rabbit rises 3px; pressed,
   the tile drops into its shadow and the rabbit crouches with it; released, the
   rabbit springs past its spot and settles (`--ease-spring`). Not under
@@ -1020,10 +1016,11 @@ text-gold-muted` under the standfirst. Color
 None. Gold buttons lift and press like every control
 ([Control states](#control-states)). The roundel's tilt is static.
 
-### The dark homepage hero
+### The homepage hero
 
-Dark mode only (`src/styles/components/home-dark.css`,
-`src/lib/small-world/`). Lengths are drawing units, `--hero-u`.
+One drawing in both modes (`src/styles/components/home-dark.css`,
+`src/lib/small-world/`); this list names dark mode's colors, and
+[Light mode](#light-mode) the others. Lengths are drawing units, `--hero-u`.
 
 - A `block-gold` sun stands still, a round world turns under the rabbit and
   leaves flow around the sun. In the sun everything is ink; outside it, gold,
@@ -1031,14 +1028,16 @@ Dark mode only (`src/styles/components/home-dark.css`,
 - The rabbit rests between two story things at a time, laughs, leaves with a
   binky (a twisting leap), then hops on. LEPUS and RIDET show only while it
   laughs.
-- Dark mode's rabbit never sits upright on straight front legs: it laughs on
+- The rabbit never sits upright on straight front legs: it laughs on
   its haunches with its paws up, and leaps in the footer and roundel.
-- The name turns ink where it crosses the sun, by a gradient clipped to the
-  letters. The roles are `block-light` stickers under it.
+- In dark mode the name turns ink where it crosses the sun, by a gradient
+  clipped to the letters; in light mode it is dark with a die-cut edge in the
+  page's color (`--stroke-die-cut`), which keeps it off the sun's dark rim. The
+  roles are `block-light` stickers under it.
 - Leaves fade out before they reach the text.
-- The rabbit in motion is plain. The gold tile is for still rabbits: laughing in
-  the logo and icons, leaping on the footer band and the roundel. The twisting
-  leap stays in the hero.
+- The gold tile is for the laughing rabbit in the logo and icons. The rabbit in
+  motion, on the footer band and in the roundel is plain. The twisting leap
+  stays in the hero.
 - On a phone the sun fills the first screen under the name, and the roles stand
   under the meadow.
 - On a short phone the sun shrinks, down to a unit of `--hero-u-phone`. Both
@@ -1048,34 +1047,17 @@ Dark mode only (`src/styles/components/home-dark.css`,
 
 ### The hero pause control
 
-- In dark mode: bottom right of the first screen; beside SINDURI on a phone.
-- In light mode: beside the first name at every size (`.hero-motion-toggle`): right edge on
-  the window's, `--spacing(4)` above its top rule. The window can be too low to
-  hold it clear of the name.
-- Its focus ring is the page's `cyan`, in dark mode on a band of the page's ground, so it
+- Bottom right of the first screen; beside SINDURI on a phone
+  (`.hero-motion-toggle`).
+- Its focus ring is the page's `cyan`, on a band of the page's ground, so it
   reads over the sun.
 - A first name long enough to reach it would sit under it:
   `tests/hero-fit.spec.ts` measures the letters against its box.
 - It is the first stop in `<main>` at every size.
 
-### The homepage shelf
+### The homepage below the hero
 
-The homepage's hero in light mode (`src/pages/index.astro`, `src/styles/components/home.css`).
-
-- The window fills the first screen: `min-height` of `100svh` less the header,
-  the name's overhang and the padding, so it grows at 400% zoom.
-- The hero stands on the page ground, with no edge, throw or fill of its own.
-- The window ends on a shelf: 11 joined `block-light` bricks (the first 5
-  below `sm`), as wide as the block below, with no throw. The field and the
-  marks stand on it. It is `aria-hidden`.
-- The gold block starts under the shelf: the first section draws the ink edge
-  and the red throw.
-- The two roles under the hero are light bricks in one `<h2>`, `text-h3`, a
-  short-step wall (`wallClasses(…, { short })`). From `sm` they sit at the
-  shelf's two ends, over it, the wall's top `--spacing(5)` above the shelf's.
-- Below `sm` each role is two lines; the first straddles the shelf at the left,
-  the second stands on it at the right. The window's floor leaves room for the
-  standing one at the SC 1.4.12 line height, so it never covers the name.
+- The first section draws the ink edge and the red throw; the hero has none.
 - From `lg` the intro is the 5/7 split: the portrait, tilted -2deg with its
   roundel; then the stats, welcome and button, with no card behind them.
 - Two topics take the 7/5 split at `lg`, the lead card wider; other counts
@@ -1440,9 +1422,10 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   Get in Touch is a gold brick with a `gold-text` label and its own
   `shadow-brick`.
 - Link bricks and the menu button take the `brick` fill with a `block-ink`
-  label: light in dark mode (15.08), dark in light mode (19.43). The current page is
+  label: light in dark mode (15.08), dark in light mode (13.13). The current page is
   gold with the 4px `--inset-shadow-current` ring.
-- Hover: every brick fills `#00DCFD` under `#030E19` in both modes (11.71).
+- Hover: every brick fills `#00DCFD` under `#030E19` in dark mode (11.71) and
+  `#74C9F5` under `#0B3448` in light mode (7.14).
   The ring sits
   inside each brick in its label color.
 - The bar takes `.gold-column`'s margins, so it starts and ends where the gold
@@ -1516,20 +1499,14 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   springs back and pops away (2.6s). Both copies are removed after. Without room
   beside the card text, or with the card below the fold, nothing plays. Under
   reduced motion nothing happens.
-- Pattern (`src/scripts/hero-field.ts`, the scenes in `src/lib/hero-field.ts` and
-  `src/lib/small-world/`):
+- Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/small-world/`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
   frame and keeps the button hidden. The state lives in the accessible name
   ("Play the hero animation" / "Pause the hero animation"), no `aria-pressed`.
   Without JavaScript the page is dark and shows that frame as a WebP
   (`npm run hero-still` after a change to `src/lib/small-world/`).
-- In light mode a click or tap in the hero field marks the spot with a fading ring in
-  `--color-hero-stalk`, and the rabbit hops there in one arc (1.1s) and sits.
-  Paused or under reduced motion it is placed there at once, with no ring. The
-  field keeps `pointer-events: none`; `.hero-window` listens and skips presses
-  on links and buttons. Pointer only: decoration, so no keyboard control.
-- One frame loop (`src/scripts/motion-loop.ts`) at most 30 frames a second,
+- One frame loop (`src/scripts/motion-loop.ts`), the hero at most 60 frames a second,
   stopped while paused, while the tab is hidden and while the field is off
   screen.
 - The About cats (`src/components/AboutCats.astro`, `src/scripts/about-cats.ts`) wake when their band is

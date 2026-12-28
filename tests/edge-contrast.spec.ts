@@ -63,6 +63,23 @@ for (const colorScheme of ['dark', 'light'] as const) {
         });
       }
 
+      test('a hovered menu link keeps an edge or fill that reads', async ({
+        page,
+      }) => {
+        await gotoSettled(page, '/about/');
+        const phone = viewport === PHONE_VIEWPORT;
+        if (phone) await page.getByRole('button', { name: 'Menu' }).click();
+        const menu = phone
+          ? page.getByRole('dialog', { name: 'Menu' })
+          : page.getByRole('banner');
+        await menu.getByRole('link', { name: 'Blog' }).hover();
+        await expect
+          .poll(() => lostEdges(page), {
+            message: `a hovered link's edge and fill are both under ${NON_TEXT}:1 against the ground`,
+          })
+          .toEqual([]);
+      });
+
       /* An invalid field keeps the card's fill, so its edge alone marks the field. */
       test('/contact/ with every field invalid', async ({ page }) => {
         await gotoSettled(page, '/contact/');
