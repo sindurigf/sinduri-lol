@@ -24,7 +24,6 @@
     --color-border: var(--color-light-ink);
     --color-cyan: var(--color-light-focus);
     --color-red: var(--color-light-red);
-    --footer-rabbit-rim: 0.09;
     --color-red-text: var(--color-light-red-text);
     --color-gold: var(--color-light-ink);
     --color-gold-text: var(--color-light-ink);
@@ -171,6 +170,6 @@
   }
 
   :root.light .footer-rabbit {
-    content: url('../assets/bunny-footer-light.svg');
+    content: url('../assets/bunny-footer-leap-light.svg');
   }
 }

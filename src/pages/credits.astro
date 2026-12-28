@@ -248,10 +248,8 @@ const MADE_WITH_AI = [
     href: '/',
   },
   { name: 'The About cats and their control and trick icons', href: '/about/' },
-  {
-    name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny at the top of pages, in light mode',
-    href: '/',
-  },
+  /* No link: the page answers 404. */
+  { name: 'The sticker bunny on the 404 page', href: undefined },
   {
     name: 'The laughing bunny on the /about/ tile',
     href: '/about/',
@@ -555,9 +553,13 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5]] }, 6);
         <ul class="bullet-list mt-6">
           {MADE_WITH_AI.map((item) => (
             <li>
-              <a href={item.href} class={LINK_ITEM}>
-                {item.name}
-              </a>
+              {item.href ? (
+                <a href={item.href} class={LINK_ITEM}>
+                  {item.name}
+                </a>
+              ) : (
+                item.name
+              )}
             </li>
           ))}
         </ul>

@@ -46,17 +46,14 @@ Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
   code by Claude (`src/lib/small-world/`), and its stills shown without
   JavaScript (`src/assets/hero-still-*.webp`);
 - the laughing bunny in the header logo, every app icon and
-  the share images, and the leaping bunny in dark mode's footer and hero
+  the share images, and the leaping bunny in the footer and hero
   roundel, drawn with Canva AI and traced with Potrace
   (`artwork/rabbit-open.json`, `artwork/rabbit-leap.json`,
   `scripts/make-mark.mjs`, `scripts/make-og.mjs`);
 - the running bunny in the tab icon, drawn as code by Claude after a pose from
   the Canva AI drawings (`artwork/rabbit-run.json`);
-- the sticker bunny in the footer and on the 404 page, drawn with Canva AI and
+- the sticker bunny on the 404 page, drawn with Canva AI and
   traced with Potrace (`src/assets/bunny-footer.svg`);
-- the jumping bunny in light mode's hero roundel, the same
-  Canva AI rabbit traced with Potrace (`artwork/rabbit-jump.json`,
-  `scripts/make-logo.mjs`);
 - the laughing bunny on the `/about/` tile, drawn with Canva AI and traced with
   Potrace (`artwork/rabbit-laugh.json`, `scripts/make-logo.mjs`);
 - the animated cats on `/about/`, drawn with Canva AI from the cats' photos

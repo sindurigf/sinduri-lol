@@ -71,10 +71,10 @@ const RABBIT_SVG_BUDGETS: Readonly<Record<string, number>> = {
   'logo-rabbit-open.svg': 4_000,
   'logo-rabbit-open-light.svg': 4_000,
   'roundel-rabbit-leap.svg': 4_000,
+  'roundel-rabbit-leap-light.svg': 4_000,
   'bunny-footer-leap.svg': 4_000,
-  'roundel-rabbit.svg': 12_000,
+  'bunny-footer-leap-light.svg': 4_000,
   'bunny-footer.svg': 13_000,
-  'bunny-footer-light.svg': 13_000,
   'lepus-rabbit.svg': 4_000,
   'hero-rabbit.svg': 48_000,
 };

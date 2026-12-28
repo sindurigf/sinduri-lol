@@ -488,34 +488,34 @@ in `wrangler.jsonc`).
   the logo's share-card copy).
   Nothing in it ships.
 
-| Path                                      | Artwork          | Goes on                               | Used by                                      |
-| ----------------------------------------- | ---------------- | ------------------------------------- | -------------------------------------------- |
-| `src/assets/roundel-rabbit-light.svg`     | Sticker          | Hero slab edge, light mode            | `Roundel.astro`                              |
-| `src/assets/roundel-rabbit-leap.svg`      | Leap on the tile | Hero slab edge, dark mode             | `Roundel.astro`                              |
-| `src/assets/logo-rabbit-open.svg`         | Laughing rabbit  | The logo tile, dark mode              | `Header.astro` logo tile                     |
-| `src/assets/logo-rabbit-open-light.svg`   | Laughing rabbit  | The logo tile, light mode             | `light-mode.css`                             |
-| `src/assets/logo-rabbit-moving.svg`       | Plain rabbit     | Moving copies of the logo, dark mode  | `src/lib/moving-rabbit.ts`                   |
-| `src/assets/logo-rabbit-moving-light.svg` | Plain rabbit     | Moving copies of the logo, light mode | `src/lib/moving-rabbit.ts`                   |
-| `src/assets/lepus-rabbit.svg`             | Sticker          | The Lepus Ridet tile                  | `about.astro`                                |
-| `src/assets/hero-rabbit-light.svg`        | Atlas            | The Let It Fall climb, light mode     | `scripts/make-climb-atlas.mjs`               |
-| `src/assets/hero-rabbit-poses.json`       | Outlines         | The hero                              | `src/scripts/hero-world.ts`                  |
-| `src/assets/bunny-footer-light.svg`       | Sticker          | The footer name band, light mode      | `light-mode.css`                             |
-| `src/assets/bunny-footer-leap.svg`        | Leap on the tile | The footer name band, dark mode       | `Footer.astro`                               |
-| `src/assets/bunny-footer-paper.svg`       | Sticker          | The White Rabbit's card, dark mode    | `404.astro`                                  |
-| `src/assets/bunny-footer-block.svg`       | Sticker          | The White Rabbit's card, light mode   | `404.astro`                                  |
-| `public/images/og-default.png`            | Composite        | n/a                                   | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`                  | Composite        | n/a                                   | `BaseLayout.astro`, every other page         |
+| Path                                       | Artwork          | Goes on                               | Used by                                      |
+| ------------------------------------------ | ---------------- | ------------------------------------- | -------------------------------------------- |
+| `src/assets/roundel-rabbit-leap.svg`       | Leap on the tile | Hero slab edge, dark mode             | `Roundel.astro`                              |
+| `src/assets/roundel-rabbit-leap-light.svg` | Leap on the tile | Hero slab edge, light mode            | `Roundel.astro`                              |
+| `src/assets/logo-rabbit-open.svg`          | Laughing rabbit  | The logo tile, dark mode              | `Header.astro` logo tile                     |
+| `src/assets/logo-rabbit-open-light.svg`    | Laughing rabbit  | The logo tile, light mode             | `light-mode.css`                             |
+| `src/assets/logo-rabbit-moving.svg`        | Plain rabbit     | Moving copies of the logo, dark mode  | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/logo-rabbit-moving-light.svg`  | Plain rabbit     | Moving copies of the logo, light mode | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/lepus-rabbit.svg`              | Sticker          | The Lepus Ridet tile                  | `about.astro`                                |
+| `src/assets/hero-rabbit-light.svg`         | Atlas            | The Let It Fall climb, light mode     | `scripts/make-climb-atlas.mjs`               |
+| `src/assets/hero-rabbit-poses.json`        | Outlines         | The hero                              | `src/scripts/hero-world.ts`                  |
+| `src/assets/bunny-footer-leap.svg`         | Leap on the tile | The footer name band, dark mode       | `Footer.astro`                               |
+| `src/assets/bunny-footer-leap-light.svg`   | Leap on the tile | The footer name band, light mode      | `light-mode.css`                             |
+| `src/assets/bunny-footer-paper.svg`        | Sticker          | The White Rabbit's card, dark mode    | `404.astro`                                  |
+| `src/assets/bunny-footer-block.svg`        | Sticker          | The White Rabbit's card, light mode   | `404.astro`                                  |
+| `public/images/og-default.png`             | Composite        | n/a                                   | `BaseLayout.astro`, the homepage and the 404 |
+| `public/images/og/*.jpg`                   | Composite        | n/a                                   | `BaseLayout.astro`, every other page         |
 
 `hero-rabbit-poses.json` and `logo-rabbit-moving.svg` were made outside the
 repository; no script here writes them.
 
-- Each rabbit but the leaping stickers has a `-light.svg` twin in `--color-light-red`
-  and `--color-light-ink`
+- Each rabbit has a `-light.svg` twin in `--color-light-red`, `--color-light-ink`
+  and `--color-light-gold`
   (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`); `ModeArt.astro` and
   light-mode.css show the one for the mode. The logo and the
   footer rabbit are one element each, since scripts move them: `light-mode.css`
   swaps their picture with `content`.
-- The logo and dark mode's other still rabbits come from `artwork/rabbit-open.json` and
+- The logo, footer and roundel rabbits come from `artwork/rabbit-open.json` and
   `artwork/rabbit-leap.json` (`npm run mark`), as SVG: `/contact/send` renders
   in the Worker, which has no image service.
 - `og-default.png`: 1200x630, in the dark mode colors: the name in gold on the
@@ -600,17 +600,16 @@ repository; no script here writes them.
 
 ### The favicon set
 
-- `scripts/make-mark.mjs` (`npm run mark`) draws every icon, the logo, dark mode's
+- `scripts/make-mark.mjs` (`npm run mark`) draws every icon, the logo, the
   roundel and footer rabbits and the share cards' logo from
   `artwork/rabbit-open.json` (laughing), `artwork/rabbit-leap.json` (leaping)
   and `artwork/rabbit-run.json` (running).
-- `scripts/make-logo.mjs` draws light mode's roundel rabbit from
-  `artwork/rabbit-jump.json` and the `/about` tile rabbit from
-  `artwork/rabbit-laugh.json`, in Chromium.
-- The traces of `make-logo.mjs` hold two outlines, both the smoothed silhouette.
+- `scripts/make-logo.mjs` draws the `/about` tile rabbit from
+  `artwork/rabbit-laugh.json`.
+- Its trace holds two outlines, both the smoothed silhouette.
   `cut` places the rabbit and draws the rim, block and throw; `sil` takes the
   white fill and the thin ink edge.
-- The Lepus Ridet rabbit and light mode's roundel, footer and hero rabbits ship as SVG, with the rim and
+- The Lepus Ridet rabbit and the 404 page's sticker ship as SVG, with the rim and
   block as strokes of one shared outline (`<use>`), so their lines stay sharp
   at every size and zoom. The hero canvas rasterises its atlas at the size it
   draws the rabbit (`atlasDensity`), off the animation frame, so the rabbit is
@@ -645,7 +644,7 @@ repository; no script here writes them.
 
 ```sh
 npm run mark                 # rewrites the logo, leaping stickers and every icon
-node scripts/make-logo.mjs   # rewrites the roundel and Lepus Ridet rabbits
+node scripts/make-logo.mjs   # rewrites the Lepus Ridet rabbit
 npm run rabbit-light         # rewrites their light mode twins
 ```
 

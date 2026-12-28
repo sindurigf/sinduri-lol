@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
  * Writes the site's mark, the laughing rabbit on its gold tile, as the
- * logo, the share cards' logo and the app icons, the leaping rabbit as dark
- * mode's roundel and footer stickers, and the running rabbit as the tab icon.
+ * logo, the share cards' logo and the app icons, the leaping rabbit as the
+ * roundel and footer stickers, and the running rabbit as the tab icon.
  * From artwork/rabbit-open.json and artwork/rabbit-leap.json, Canva AI traced
  * with Potrace, and artwork/rabbit-run.json, a flat shape drawn after them.
  *

@@ -943,11 +943,9 @@ roundel.**
 - `PageHero` renders the roundel whenever it has no `image`. There is no prop.
 - About and every post have a photo, so no roundel.
 - The homepage is not a PageHero and has no roundel on its window.
-- The roundel is a rabbit with no disc, tilted 3deg. Dark mode's leaps
-  across the logo's gold tile, edged in ink so the tile keeps its shape on gold
-  (`scripts/make-mark.mjs`). Light mode's is the jumping rabbit, a
-  die-cut sticker (white rim, thin ink line) on a `red` block edged in ink,
-  drawn by `scripts/make-logo.mjs`. `variant="hero"` sizes its box by
+- The roundel is a rabbit with no disc, tilted 3deg. It leaps
+  across the logo's `block-gold` tile, edged in ink so the tile keeps its shape
+  on a gold block (`scripts/make-mark.mjs`). `variant="hero"` sizes its box by
   `--spacing-roundel`; the page variant is 96px, 128px from `lg`.
 - Its center sits `--spacing(1)` above the slab's bottom edge; its right side
   on the column's text edge (`.hero-roundel`).
