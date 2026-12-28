@@ -1,7 +1,7 @@
 import { expect, test } from './test';
 import { gotoSettled } from './settle';
 
-/* The hero canvases follow forced colors switched on and off, a media change that resizes nothing. */
+/* The hero canvas follows forced colors switched on and off, a media change that resizes nothing. */
 const HERO_ROUTE = '/';
 const VIEWPORT = { width: 1280, height: 720 } as const;
 

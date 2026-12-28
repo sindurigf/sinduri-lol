@@ -126,7 +126,7 @@ Dark is the default. Colors and rules:
 - CSS places the sun, the name and the roles
   (`src/styles/components/home-dark.css`), and the canvas reads their boxes, so
   both agree at every size. All words are HTML text over the canvas. A
-  `(resolution)` media query resizes its canvases
+  `(resolution)` media query resizes its canvas
   when only the pixel ratio changes. In forced colors it is hidden
   (`tests/hero-media.spec.ts`).
 - The About cats (`src/scripts/about-cats.ts`) need neither: the cats are drawings with their outline

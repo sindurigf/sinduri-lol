@@ -39,9 +39,8 @@ const POINTER_VIEWPORTS = [
  */
 const fieldFingerprint = (page: Page) =>
   page.evaluate(() => {
-    const layers =
-      document.querySelectorAll<HTMLCanvasElement>('.hero-field-layer');
-    const canvas = layers[1];
+    const canvas =
+      document.querySelector<HTMLCanvasElement>('.hero-field-layer');
     if (!canvas) return null;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
@@ -124,8 +123,8 @@ const countDrawnFrames = (
       const pump = (window as unknown as { pumpFrame: (now: number) => void })
         .pumpFrame;
       const canvas =
-        document.querySelectorAll<HTMLCanvasElement>('.hero-field-layer')[1];
-      if (!canvas) throw new Error('The hero field has no middle layer.');
+        document.querySelector<HTMLCanvasElement>('.hero-field-layer');
+      if (!canvas) throw new Error('The hero field has no canvas.');
       const ctx = canvas.getContext('2d')!;
       const top = Math.floor(canvas.height * 0.55);
       const rows = Math.min(48, canvas.height - top);
@@ -168,7 +167,7 @@ const expectFieldHeld = async (page: Page, because: string) => {
 /* Every "held" assertion would also pass against a field that never drew. */
 const expectFieldPainted = async (page: Page, because: string) => {
   const painted = await fieldFingerprint(page);
-  expect(painted, 'the hero field canvases are not in the page').not.toBeNull();
+  expect(painted, 'the hero field canvas is not in the page').not.toBeNull();
   expect(painted!.ink, because).toBeGreaterThan(0);
 };
 
@@ -213,7 +212,7 @@ test.describe('the hero field on /', () => {
 
     const field = page.locator('.hero-field');
     await expect(field).toHaveAttribute('data-hero-motion', 'running');
-    await expectFieldPainted(page, 'the middle canvas is empty');
+    await expectFieldPainted(page, 'the canvas is empty');
     await expectFieldDrawing(
       page,
       'the field was not animating before the pause, so a stop proves nothing',

@@ -28,11 +28,7 @@ const themeNow = (): Theme =>
 const loadScene = () => import('./hero-world');
 
 const setUp = (host: HTMLElement): void => {
-  const [back, mid, near] = host.querySelectorAll<HTMLCanvasElement>(
-    'canvas.hero-field-layer',
-  );
-  if (!back || !mid || !near)
-    throw new Error('hero-field: three canvas.hero-field-layer are missing.');
+  const canvas = required(host, '.hero-field-layer', HTMLCanvasElement);
   const button = required(host, '.hero-motion-toggle', HTMLButtonElement);
   const glyph = required(button, '[aria-hidden="true"]', HTMLSpanElement);
   const label = required(button, '.sr-only', HTMLSpanElement);
@@ -134,7 +130,7 @@ const setUp = (host: HTMLElement): void => {
     theme = wanted;
     const { createScene } = await loadScene();
     if (theme !== wanted) return;
-    const made = createScene({ host, back, mid, near });
+    const made = createScene({ host, canvas });
     scene?.leave?.();
     scene = made;
     host.dataset.heroDrawn = made ? wanted : '';
