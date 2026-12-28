@@ -108,8 +108,10 @@
     --hover-label: var(--color-light-ink);
   }
 
-  :root.light .header-slab .menu-brick:hover {
+  :root.light .header-slab :is(.menu-brick, .nav-sticker):hover {
     --menu-ring: var(--color-light-ink);
+
+    border-color: var(--color-light-ink);
   }
 
   :root.light .header-slab :is(.nav-cta, .theme-switch) {
