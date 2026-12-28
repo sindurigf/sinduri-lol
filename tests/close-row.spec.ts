@@ -5,7 +5,8 @@ import { NODE } from './tags';
 
 /*
  * The close row's eyebrow sticker sits across the row's top edge; it must never
- * cover the row's text. The row's colors are walked by tests/gold-surface.spec.ts.
+ * cover the row's text, and its rabbit no text at all. The row's colors are
+ * walked by tests/gold-surface.spec.ts.
  */
 
 /** Every route whose page ends on a CloseRow; the census below keeps it honest. */
@@ -52,6 +53,43 @@ test.describe("the close row's sticker", () => {
           gap!,
           `the sticker on ${route} at ${width}px runs ${(-gap!).toFixed(1)}px into the text`,
         ).toBeGreaterThanOrEqual(0);
+
+        const covered = await page.evaluate(() => {
+          const sticker = document.querySelector('[data-close-row]');
+          const rabbit = [...(sticker?.querySelectorAll('img') ?? [])].find(
+            (img) => img.getClientRects().length > 0,
+          );
+          if (!rabbit) return null;
+          const art = rabbit.getBoundingClientRect();
+          const walker = document.createTreeWalker(
+            document.querySelector('main')!,
+            NodeFilter.SHOW_TEXT,
+          );
+          const hits: string[] = [];
+          while (walker.nextNode()) {
+            const text = walker.currentNode.textContent?.trim();
+            /* A closed details box still reports rects for its hidden text. */
+            const shown = walker.currentNode.parentElement?.checkVisibility();
+            if (!text || !shown) continue;
+            const range = document.createRange();
+            range.selectNodeContents(walker.currentNode);
+            const over = [...range.getClientRects()].some(
+              (line) =>
+                line.width > 1 &&
+                line.left < art.right &&
+                line.right > art.left &&
+                line.top < art.bottom &&
+                line.bottom > art.top,
+            );
+            if (over) hits.push(text);
+          }
+          return hits;
+        });
+        expect(covered, `${route} has no close row rabbit`).not.toBeNull();
+        expect(
+          covered,
+          `the close row's rabbit rests on text on ${route} at ${width}px`,
+        ).toEqual([]);
       }
     });
   }
