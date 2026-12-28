@@ -194,7 +194,7 @@
   --color-light-focus: #005780;
   /* Every gold fill in dark mode, and the hero's sun. A fill only: 1.76 on the page. */
   --color-light-gold: #74c9f5;
-  /* The same blue, dark enough for flowers on the page. */
+  /* The same blue, dark enough for the hero's roots and burrow on the page. */
   --color-light-bloom: #0070a3;
   /* Words on the dark blocks. */
   --color-light-block-ink: #ffffff;
@@ -238,8 +238,8 @@
   --color-hero-rim: var(--color-gold);
   --color-hero-bud: var(--color-gold);
   --color-hero-accent: var(--color-red);
-  --color-hero-sky-accent: var(--color-red);
-  --color-hero-ridge: var(--color-gold);
+  /* Gold at 58% over the ground, 4.79 on it. */
+  --color-hero-root: #957c1c;
   --color-hero-figure: var(--color-text);
   /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
   --color-hero-fur: #ffffff;

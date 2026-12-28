@@ -57,7 +57,7 @@ blur, uppercase headings, tilted marks.
 | 9   | Edges in dark mode: `border` on fields, controls, chips and rules                                                                 | every route                             |
 | 10  | The header bar's marks: the current-page brick, theme switch, text size brick and call to action, gold on the page ground (12.78) | every route                             |
 | 11  | The footer name band: "Lepus Ridet" in ink on a `block-gold` band at every page's end, the rabbit leaping over it                 | every route                             |
-| 12  | The homepage hero in dark mode: the sun, the land's edge, stalks and leaves                                                       | `/`                                     |
+| 12  | The homepage hero in dark mode: the sun, the land's edge, stalks, leaves and lanterns                                             | `/`                                     |
 | 13  | The theme pull cord's knob, a gold dot on a `text` cord, only while the rabbit pulls it after a theme pick                        | every route, after a pick               |
 
 - 9 is the edge because the only two colors are ink and gold: an ink edge
@@ -95,27 +95,27 @@ blur, uppercase headings, tilted marks.
 
 ## Color tokens
 
-| Token          | Hex          | Job                                                   |
-| -------------- | ------------ | ----------------------------------------------------- |
-| `background`   | `#030E19`    | Page ground; header, footer, bands                    |
-| `surface`      | `#051927`    | Inputs and controls off a block                       |
-| `border`       | `#FFCB1F`    | Every boundary but table lines: the gold edge         |
-| `card-edge`    | none         | Card and plain slab edge                              |
-| `fill-edge`    | `#030E19`    | Edge of a gold or light fill: buttons                 |
-| `code-edge`    | `#64757F`    | Post code frame edge                                  |
-| `code-fill`    | `surface`    | Post code fill                                        |
-| `text`         | `#E5E2E1`    | Words and table lines                                 |
-| `subtle`       | `#A7D4E4`    | Captions, meta, helper text                           |
-| `gold`         | `#FFCB1F`    | The accent, only where the style guide allows         |
-| `cyan`         | `#00DCFD`    | Hover and focus only                                  |
-| `red`          | `#E8246C`    | Depth and error edges, shadows; ink on gold           |
-| `red-text`     | `#8F0A2B`    | Error words, on `error-fill`                          |
-| `error-fill`   | `#E5E2E1`    | The box behind error words                            |
-| `sticker-text` | `#FFCB1F`    | Words on stickers and the Ridet tag                   |
-| `brick`        | `#E5E2E1`    | Header and menu links                                 |
-| `button-text`  | `ButtonText` | Forced colors only: bars on the button face           |
-| `cat-*`        | 2 fills      | About cat props; decoration, never a boundary         |
-| `hero-*`       | 9 values     | Homepage canvas plants, things and rabbit; decoration |
+| Token          | Hex          | Job                                           |
+| -------------- | ------------ | --------------------------------------------- |
+| `background`   | `#030E19`    | Page ground; header, footer, bands            |
+| `surface`      | `#051927`    | Inputs and controls off a block               |
+| `border`       | `#FFCB1F`    | Every boundary but table lines: the gold edge |
+| `card-edge`    | none         | Card and plain slab edge                      |
+| `fill-edge`    | `#030E19`    | Edge of a gold or light fill: buttons         |
+| `code-edge`    | `#64757F`    | Post code frame edge                          |
+| `code-fill`    | `surface`    | Post code fill                                |
+| `text`         | `#E5E2E1`    | Words and table lines                         |
+| `subtle`       | `#A7D4E4`    | Captions, meta, helper text                   |
+| `gold`         | `#FFCB1F`    | The accent, only where the style guide allows |
+| `cyan`         | `#00DCFD`    | Hover and focus only                          |
+| `red`          | `#E8246C`    | Depth and error edges, shadows; ink on gold   |
+| `red-text`     | `#8F0A2B`    | Error words, on `error-fill`                  |
+| `error-fill`   | `#E5E2E1`    | The box behind error words                    |
+| `sticker-text` | `#FFCB1F`    | Words on stickers and the Ridet tag           |
+| `brick`        | `#E5E2E1`    | Header and menu links                         |
+| `button-text`  | `ButtonText` | Forced colors only: bars on the button face   |
+| `cat-*`        | 2 fills      | About cat props; decoration, never a boundary |
+| `hero-*`       | 8 values     | The homepage drawing; decoration              |
 
 The gold-ground set is in [Gold surface](#gold-surface), light values in
 [Light mode](#light-mode).
@@ -240,11 +240,12 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `light-block-subtle` #A7D4E4 | `light-ink` #0B3448       | text       | Quiet words on a dark block                               | 7.0   | 8.24  | pass       |
 | `light-ink` #0B3448          | `light-ground` #FDFAF0    | non-text   | Light mode edges                                          | 3.0   | 12.58 | pass       |
 | `light-red` #D00F1C          | `light-ground` #FDFAF0    | non-text   | Light mode throws                                         | 3.0   | 5.34  | pass       |
-| `light-bloom` #0070A3        | `light-ground` #FDFAF0    | decoration | Blue flowers in light mode                                | n/a   | 5.23  | decoration |
+| `light-bloom` #0070A3        | `light-ground` #FDFAF0    | decoration | Hero roots and burrow in light mode                       | n/a   | 5.23  | decoration |
 | `surface` #051927            | `background` #030E19      | decoration | A surface; its edge sets it apart                         | n/a   | 1.09  | decoration |
 | `surface` #051927            | `gold` #FFCB1F            | non-text   | Chip fill on the hero slab                                | 3.0   | 11.76 | pass       |
 | `gold-btn-label` #FFFFFF     | `gold-text` #030E19       | text       | Label on the dark button on gold                          | 7.0   | 19.43 | pass       |
 | `gold` #FFCB1F               | `background` #030E19      | decoration | Object shadow; the canvas stalks                          | n/a   | 12.78 | decoration |
+| `hero-root` #957C1C          | `background` #030E19      | decoration | Hero roots and burrow in dark mode                        | n/a   | 4.79  | decoration |
 | `cyan` #00DCFD               | `background` #030E19      | decoration | Hovered card shadow                                       | n/a   | 11.71 | decoration |
 | `light-block-ink` #FFFFFF    | `background` #030E19      | non-text   | About cat outline, baked into the drawings: its white rim | 3.0   | 19.43 | pass       |
 | `light-block-ink` #FFFFFF    | `surface` #051927         | non-text   | About cat outline on a card: its white rim                | 3.0   | 17.88 | pass       |
@@ -359,7 +360,7 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 | `red-text`, `error-mark`                   | `#9C0B15` | 8.13         |
 | `code-edge`                                | `#64757F` | 4.58         |
 | `cyan` (focus ring and hover text)         | `#005780` | 7.52         |
-| `hero-accent`, the blue flowers            | `#0070A3` | 5.23         |
+| `hero-root`, the hero's roots and burrow   | `#0070A3` | 5.23         |
 | `block-subtle`                             | `#A7D4E4` | never there  |
 
 - Light values are `light-*` tokens in `global.css`, swapped in by
@@ -377,8 +378,8 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 - Hover swaps the two: a blue control turns dark with white words, a dark one
   turns blue with dark words.
 - The homepage hero is dark mode's ([Hero](#hero)) in these colors: a blue sun
-  with a dark rim on the page's ground, dark stems, red and blue buds on the
-  land, red and dark ones against the sky. Red and blue stay off the sun,
+  with a dark rim on the page's ground, dark stems, red and dark buds, blue
+  roots and a blue burrow. Red stays off the sun,
   except the red throws of LEPUS and RIDET, which a dark line rings.
 - The header bar takes the page's ground, as in dark mode
   ([Navigation](#navigation)).
@@ -1036,6 +1037,14 @@ One drawing in both modes (`src/styles/components/home-dark.css`,
 - A `block-gold` sun stands still, a round world turns under the rabbit and
   leaves flow around the sun. In the sun everything is ink; outside it, gold,
   `red` and `text`.
+- Every stalk has its own root right under it (`hero-root`), by kind: a fan
+  for wheat, a carrot for seed heads, branches for the rest. `hero-root` is
+  quieter than the stalks and 4.5:1 or more.
+- Under the ground is one `hero-root` tunnel with lanterns, and a room under
+  each rest. On a phone it ends above the roles.
+- A room has one picture on the page's ground, in the colors of a story thing
+  outside the sun, its distance in `hero-root`. The rooms take turns: Vienna,
+  _The Lord of the Rings_, _One Piece_. Roots stop short of them.
 - The rabbit rests between two story things, or beside one, laughs, leaves with a
   binky (a twisting leap), then hops on. LEPUS and RIDET show only while it
   laughs.

@@ -15,7 +15,7 @@ const TALL = { large: 676, small: 634 } as const;
 const LARGE = '(width >= 40rem)';
 
 /** The most pixels in one frame above a pixel ratio of 1, so a large sharp screen keeps a steady pace. */
-const MOST_PIXELS = 3_400_000;
+const MOST_PIXELS = 2_500_000;
 
 /** A faster screen gains nothing here and costs battery. */
 const MAX_FRAME_RATE = 60;
@@ -58,12 +58,11 @@ export const createScene: CreateHeroScene = ({ host, canvas }) => {
     bud: '--color-hero-bud',
     pink: '--color-red',
     accent: '--color-hero-accent',
-    skyAccent: '--color-hero-sky-accent',
-    ridge: '--color-hero-ridge',
     line: '--color-hero-line',
     light: '--color-hero-figure',
     fur: '--color-hero-fur',
     ear: '--color-hero-ear',
+    root: '--color-hero-root',
   });
   if (!colors) return null;
   if (!canvas.getContext('2d')) {

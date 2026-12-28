@@ -26,23 +26,21 @@ export interface WorldColors {
   readonly night: string;
   /** The sun, and cut lines inside it. */
   readonly gold: string;
-  /** The sun's rim, the land's edge and every stem. */
+  /** The sun's rim, the edge of the land, and every stem. */
   readonly rim: string;
   /** Most buds and leaves, and the first accent of a story thing. */
   readonly bud: string;
   /** The sun's shadow, and the second accent of a story thing. */
   readonly pink: string;
-  /** Other buds on the land. */
+  /** Other buds and leaves. */
   readonly accent: string;
-  /** Other buds and leaves against the sky. */
-  readonly skyAccent: string;
-  /** The edge of the nearer ridge. */
-  readonly ridge: string;
   /** The rabbit's outline, and everything inside the sun. */
   readonly line: string;
   readonly light: string;
   readonly fur: string;
   readonly ear: string;
+  /** The roots and the burrow, quieter than the gold above them. */
+  readonly root: string;
 }
 
 /** What one story thing is drawn in. */
