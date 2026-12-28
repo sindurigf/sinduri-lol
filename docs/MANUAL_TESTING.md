@@ -71,10 +71,10 @@ Setup: Chrome, 1280px, `/`, focus in the address bar.
 - [ ] First Tab lands on "Skip to Main Content", visible at top left. → SC 2.4.1, 2.4.7
 - [ ] Enter on it: focus moves to main, which shows a cyan outline. → SC 2.4.1
 - [ ] Next Tab reaches the first control in the page (the hero pause control on `/`), not the header. → SC 2.4.1
-- [ ] Reload and Tab through: skip link, Report an Accessibility Problem, logo, About, Career, Blog, the
-      "Theme and Text Size" button, Get in Touch, the "Aa Text Size" tab at 86rem and up, the page, footer Social (GitHub, LinkedIn,
+- [ ] Reload and Tab through: skip link, Report an Accessibility Problem, logo, About, Career, Blog, Get in Touch, the
+      "Theme and Text Size" button ("Theme" at 86rem and up), the "Aa Text Size" tab at 86rem and up, the page, footer Social (GitHub, LinkedIn,
       Instagram, Bluesky, Mastodon, Drupal, Email), Site (Home, About, Career,
-      Blog), About This Site (in the order of `POLICY_LINKS` in
+      Blog, Talks), About This Site (in the order of `POLICY_LINKS` in
       `Footer.astro`), Let It Fall. Re-read `Footer.astro` when a footer
       control changes. → SC 2.4.3
 - [ ] Enter on Let It Fall: the blocks drop, Put It Back rises to the top
@@ -84,7 +84,8 @@ Setup: Chrome, 1280px, `/`, focus in the address bar.
       back. → SC 2.1.1, 2.4.11
 - [ ] With a mouse, click any link in the heap: it opens its page. The
       rabbit covers no link. → SC 2.5.8
-- [ ] Every stop shows a cyan ring with a visible gap. → SC 2.4.7
+- [ ] Every stop shows a ring, outside the control or inside its edge; the
+      header logo turns into a block instead. → SC 2.4.7
 - [ ] Shift+Tab back out: the order reverses exactly. → SC 2.1.2
 - [ ] No stop swallows Tab, Escape or arrow keys. → SC 2.1.2
 - [ ] The footer bunny is never a tab stop. → SC 1.1.1
@@ -137,7 +138,7 @@ Setup: `gsettings set org.gnome.desktop.interface enable-animations false`.
 `tests/motion.spec.ts` and `tests/about-cats.spec.ts` cover the hero field drawn
 once with no pause control and the cats still with no sleep control.
 
-- [ ] Press and hold a primary button, a `/blog` chip, a footer sticker and
+- [ ] Press and hold a primary button, a post's tag chip, a footer sticker and
       the logo: each loses its shadow but does not move. → SC 2.3.3
 - [ ] Nothing else moves, fades or slides. → SC 2.3.3
 - [ ] `/`: the hero field's still frame reads as a picture. → SC 2.3.3
@@ -145,31 +146,32 @@ once with no pause control and the cats still with no sleep control.
 
 ## 5. Focus indicator visibility
 
-The ring is 4px cyan at a 4px offset plus the element's shadow; `#030E19` on
-gold. The `/contact` bricks draw an ink ring inside the brick instead. The
-header logo has no ring: focused, it turns into a block in the page's opposite
+In dark mode the ring is 4px cyan at a 4px offset plus the element's shadow;
+`#030E19` on gold. Header bricks, Get in Touch in the header and `/blog` chips
+draw it inside, in the label's color. `/contact` bricks draw it inside in cyan,
+or in the label's color while hovered. The header logo has no ring: focused, it turns into a block in the page's opposite
 color.
 Look, do not measure.
 
-- [ ] On `#030E19`: header links, footer. → SC 1.4.11, 2.4.7
+- [ ] On `#030E19`: footer. On its own brick: each header link. → SC 1.4.11, 2.4.7
 - [ ] On a gold and a light block: a link in a card. → SC 1.4.11, 2.4.7
-- [ ] Chips and footer tiles: the ring sits past the red shadow, follows the
-      tilt, and never touches the next chip. → SC 1.4.11, 2.4.7
-- [ ] Current nav item and current chip: the ring reads as separate from the
-      block. → SC 1.4.11, 2.4.7
-- [ ] `/contact` bricks: the ink ring sits inside the brick, reads against
-      its fill and never crosses the next brick. → SC 1.4.11, 2.4.7
+- [ ] A post's tag chips: the ring sits past the red shadow, follows the tilt,
+      and never touches the next chip. Footer tiles: the tile straightens and the
+      ring sits past the shadow. `/blog` chips: the ring sits inside the brick. → SC 1.4.11, 2.4.7
+- [ ] Current nav item: focused, its fill and label swap and the ring reads
+      inside it. Current chip: the ring reads inside it. → SC 1.4.11, 2.4.7
+- [ ] `/contact` bricks: the ring sits inside the brick, reads against its fill and never crosses the next brick. → SC 1.4.11, 2.4.7
 - [ ] Header logo, dark and light: focused, the link is a light block in dark mode and
-      an ink block in light mode, the name readable, the rabbit uncut. → SC 1.4.11, 2.4.7, 2.4.13
+      a dark block in light mode, the name readable, the rabbit uncut. → SC 1.4.11, 2.4.7, 2.4.13
 - [ ] Header logo in Windows High Contrast (forced colors): focused, a solid
       ring shows around the link. → SC 2.4.7
-- [ ] Gold skip link and "Get in Touch": the ring is on the page ground, never
-      on gold. → SC 1.4.11
+- [ ] Gold skip link: the ring is on the page ground, never on gold. "Get in
+      Touch" in the header: the ring is inside the brick, in the label's color. → SC 1.4.11
 - [ ] On a gold slab or band: the `#030E19` ring is visible. → SC 1.4.11
 - [ ] No ring is clipped by a parent or hidden under the header. → SC 2.4.11
 - [ ] Focus is never shown by shadow alone. → SC 2.4.7
-- [ ] The Light theme on `<main>`, the header bar's page parts and the footer: the
-      ring is `--color-light-focus` (`#005780`) on the page ground. See §5b. → SC 1.4.11, 2.4.7
+- [ ] The Light theme on the page ground in `<main>` and the footer: the ring
+      is `--color-light-focus` (`#005780`). Header bricks use their label's color. See §5b. → SC 1.4.11, 2.4.7
 
 ## 5a. Header height, roundel and hero edge
 
@@ -213,12 +215,12 @@ reload and `/career`, System removing the key and following the device live,
 its place at 320 and 1280px, its ring, forced colors, the theme set before
 `<body>`, and no switch without JavaScript. These checks are the rest.
 
-- [ ] By ear: the button is announced "Theme and Text Size", "button", collapsed or
-      expanded; open, the group "Theme" and each radio, "System", "Light",
+- [ ] By ear: the button is announced "Theme and Text Size" from 48rem to
+      86rem and "Theme" at other widths, "button", collapsed or expanded; open, the group "Theme" and each radio, "System", "Light",
       "Dark", with its checked state. → SC 4.1.2
-- [ ] In light, Tab through `<main>`: every ring reads against the page and
-      against its control (`#005780`). → SC 1.4.11, 2.4.7
-- [ ] A focused tag chip, the current chip, the current nav link in the dark
+- [ ] In light, Tab through `<main>`: every ring reads against its ground and
+      its control: `#005780` on the page, `#0B3448` on sky blue, white on dark blue. → SC 1.4.11, 2.4.7
+- [ ] A focused tag chip, the current chip, the current nav link in the
       header and a primary button: each ring is separate from its block. → SC 1.4.11, 2.4.7
 - [ ] Hover and press a button, a chip and a link: text and edge stay readable
       in each state. → SC 1.4.3, 1.4.11
@@ -875,10 +877,10 @@ From the Accessible Astro checklist and
 
 - **Automated:** heading hierarchy and one `h1`, content in landmarks, skip
   link, page titles, forced colors, reduced motion, focus contrast, duplicate
-  IDs (`duplicate-id-aria` runs under `wcag2a`).
+  IDs (`duplicate-id-aria` runs under `wcag2a`), consistent help
+  (`tests/report-band.spec.ts`).
 - **Not applicable:** new-tab links (no `target=`), captions and audio
-  description (no published video), dragging, authentication, redundant entry,
-  consistent help.
+  description (no published video), dragging, authentication, redundant entry.
 - **By construction:** content behind the menu is inert (native `<dialog>`
   with `showModal()`).
 - **Rejected:** "do not link the logo on the homepage" (no WCAG basis).
@@ -888,7 +890,8 @@ From the Accessible Astro checklist and
 - Contact form criteria (SC 1.3.5, 3.3.1, 3.3.2, 3.3.3, 4.1.3) by a person:
   ACCESSIBILITY.md §7 gap 1.
 - Plain language: gap 5.
-- Routes with no check of their own: `/contact/sent`, the tag listings, and
+- Routes with no check of their own: `/contact/sent`, `/talks`, `/site-map`,
+  the tag listings, and
   the category listing beyond §3. `/accessibility`, `/credits` and `/brand`
   are read only in §9a; `/privacy` also in §6.4 and §6.12.1a.
 
@@ -924,7 +927,7 @@ page numbers or running headers read as content, decoration announced.
 "Image", a file name or a repeated caption is a failure a validator passes.
 
 - [ ] CV: the portrait is not announced; it is decoration.
-- [ ] Deck: same.
+- [ ] Deck: both images, the portrait included, are read by their alt text.
 
 ### 13.4 Headings and tables
 

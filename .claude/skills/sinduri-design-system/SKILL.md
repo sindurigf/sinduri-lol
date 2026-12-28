@@ -14,7 +14,8 @@ before changing anything it covers.
 - An arbitrary value: no raw hex, `text-[32px]` or `shadow-[8px_8px_0]`. Add a
   token to `@theme` instead ([Tokens only](../../../docs/STYLEGUIDE.md#tokens-only)).
 - `red` as text, `red-text` as a border, shadow or fill, or any red on
-  gold: throws on gold are `fill-edge`. `red` sits on `background` only, 4.5:1
+  gold: throws on gold are `fill-edge`, except LEPUS and RIDET on the homepage
+  sun, whose red throw a dark line rings. `red` sits on `background` only, 4.5:1
   or more, and in dark mode `red-text` on `error-fill` only.
 - `cyan` at rest. It is hover and focus only; inside a block, hover and focus
   are `gold-link`. A still state sample on `/brand` may show its hover color.
