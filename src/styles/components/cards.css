@@ -11,7 +11,7 @@
 
   /*
    * Blocks: every card, the plain hero slab and the post contents, gold with
-   * an ink edge. The color tokens are remapped inside, so `text-text` and
+   * an edge in the page's color. The color tokens are remapped inside, so `text-text` and
    * `text-gold` read on the fill (ink 12.78, muted 11.46) and what fills with
    * `text` on `background`, a badge, inverts to ink. Gold fills use the fixed
    * `block-gold`, so they stay gold.
@@ -33,14 +33,14 @@
 
     position: relative;
     border-width: var(--block-edge);
-    border-color: var(--color-fill-edge);
+    border-color: var(--color-outer-edge);
     background-color: var(--color-block-gold);
     color: var(--color-text);
   }
 
   /*
    * Light: odd cards in `.card-block-paper-first`, else even ones; `.card-solid`
-   * and the post contents. Ink 15.08, subtle 10.02 on the fill.
+   * and the post contents. Ink 18.61, subtle 12.36 on the fill.
    */
   :is(
     .card-solid,
@@ -88,10 +88,10 @@
     background-color: var(--color-background);
   }
 
-  /* A gold card or column keeps its own colors and takes the block edge. */
+  /* A gold card or column keeps its own colors and takes the outer edge. */
   :is(.card, .gold-column).surface-gold:not(.surface-gold *) {
     border-width: var(--block-edge);
-    border-color: var(--color-fill-edge);
+    border-color: var(--color-outer-edge);
   }
 
   /*

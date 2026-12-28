@@ -287,9 +287,10 @@ underlined (SC 1.4.1) and the dark buttons are replaced by gold ones:
 ### Blocks
 
 Cards (except `.card-ground`), the post contents and the plain hero slab are
-filled blocks with a 4px edge: gold or light gray in dark mode, sky blue or
-dark blue in light mode. Inside, the color tokens are remapped, so text is 7:1
-or more and the focus ring is `gold-link`, white on the dark blue (`tests/blocks.spec.ts`,
+filled blocks: gold or ivory in dark mode, sky blue or near-black in light
+mode. Their 4px edge has the page's color, so none shows until forced colors
+draw it. Each block's fill or red throw is 3:1 or more on the page. Inside, the color tokens are remapped, so text is 7:1
+or more and the focus ring is `gold-link`, ivory on the dark one (`tests/blocks.spec.ts`,
 [Colors](docs/STYLEGUIDE.md#color-tokens)).
 
 ### Light mode
@@ -476,7 +477,7 @@ links. Not automated:
    | ---------------------------------------------------- | ---------------------------------------------------- |
    | every string on a gold ground                        | nothing below 7:1                                    |
    | every control in `.surface-gold`                     | its fill differs from gold, or its border clears 3:1 |
-   | `/contact`'s `.btn-gold-primary` focus ring at 305px | inner `#FFFFFF` ring at 3:1 or more against its fill |
+   | `/contact`'s `.btn-gold-primary` focus ring at 305px | inner `#FDFAF0` ring at 3:1 or more against its fill |
 
    Nobody has tabbed, zoomed or listened to a gold band.
    [MANUAL_TESTING.md](docs/MANUAL_TESTING.md) §5 checks the ring on gold by

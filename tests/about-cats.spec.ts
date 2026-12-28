@@ -2580,7 +2580,7 @@ test.describe('About cats', () => {
       /* scripts/make-about-cats.mjs bakes these two tokens into every frame's outline. */
       const outline = [
         cssColorToken('--color-gold-text'),
-        cssColorToken('--color-light-block-ink'),
+        cssColorToken('--color-hero-fur'),
       ].map((hex) => {
         const n = parseInt(hex.slice(1), 16);
         return `rgb(${n >> 16}, ${(n >> 8) & 255}, ${n & 255})`;

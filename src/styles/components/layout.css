@@ -157,7 +157,7 @@
   /*
    * Every whole-section gold area: starts at the rail, ends
    * --hero-column-screen-clear from the screen edge or at the rail, whichever
-   * is further out. Drawn like a block: the 4px ink edge and the red throw.
+   * is further out. Drawn like a block: the 4px page edge and the red throw.
    * `.header-slab` repeats these margins so the header ends where the hero does.
    */
   .gold-column {
@@ -169,7 +169,7 @@
       );
     padding-inline: 0;
     border-width: var(--block-edge);
-    border-color: var(--color-fill-edge);
+    border-color: var(--color-outer-edge);
 
     /*
      * The utility, not `var(--shadow-hard-red-object)`: the token resolves on

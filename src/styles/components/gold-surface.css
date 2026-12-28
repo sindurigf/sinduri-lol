@@ -72,8 +72,8 @@
   }
 
   /*
-   * Two-tone ring, since the fill equals the ring color: #FFFFFF inside
-   * (19.43), #030E19 outside (12.78). The inner half rides in the press rule's
+   * Two-tone ring, since the fill equals the ring color: #FDFAF0 inside
+   * (18.61), #030E19 outside (12.78). The inner half rides in the press rule's
    * `box-shadow` (buttons-nav.css), so the throw stays beside it.
    */
   :is(.surface-gold, .card) .btn-gold-primary:focus-visible {

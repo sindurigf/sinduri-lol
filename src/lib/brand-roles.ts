@@ -193,7 +193,7 @@ export const roles: Role[] = [
   role(
     'role-accent',
     'the one thing to notice.',
-    `Gold ${hexOf('gold', 'dark')} in dark mode, dark blue ${hexOf('gold', 'light')} in light mode.`,
+    `Gold ${hexOf('gold', 'dark')} in dark mode, near-black ${hexOf('gold', 'light')} in light mode.`,
     ['gold', 'fill-edge'],
     {
       fg: 'gold',
@@ -226,7 +226,7 @@ export const roles: Role[] = [
   role(
     'role-edges',
     'every boundary but table lines.',
-    `The edge is gold ${EDGE_HEX.dark} in dark mode and dark blue ${EDGE_HEX.light} in light mode.`,
+    `The edge is gold ${EDGE_HEX.dark} in dark mode and near-black ${EDGE_HEX.light} in light mode.`,
     [PAGE_EDGE],
     {
       fg: PAGE_EDGE,
