@@ -38,10 +38,6 @@
     background-clip: padding-box;
   }
 
-  .surface-gold :is(.rotate-3, .-rotate-3).sticker {
-    background-clip: var(--sticker-clip, border-box);
-  }
-
   /* The rabbit looks out of the tile and moves with it: cut at the tile's foot, free above it. */
   .logo-clip {
     clip-path: inset(-100% 0 0 round var(--radius-nav));
