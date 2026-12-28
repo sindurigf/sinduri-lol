@@ -196,15 +196,23 @@ const placeFigures = (large: boolean, side: number, gap: number) => {
   return { cast, stops, long: x - gap / 2 };
 };
 
-/** Averages a path over 1.5 s, so the world turns evenly under the hops. */
-const SMOOTH_SAMPLES = 11;
-const SMOOTH_STEP = 0.15;
+/** Averages a path over 1.8 s, the middle most, so the world speeds up and slows down gently. */
+const SMOOTH_SAMPLES = 15;
+const SMOOTH_STEP = 0.12;
+const SMOOTH_WEIGHTS = times(
+  SMOOTH_SAMPLES,
+  (i) =>
+    (1 - Math.cos(((i + 1) / (SMOOTH_SAMPLES + 1)) * TAU)) /
+    (SMOOTH_SAMPLES + 1),
+);
 const smooth =
   (path: (t: number) => number) =>
   (t: number): number =>
-    times(SMOOTH_SAMPLES, (i) =>
-      path(t + (i - (SMOOTH_SAMPLES - 1) / 2) * SMOOTH_STEP),
-    ).reduce((sum, x) => sum + x, 0) / SMOOTH_SAMPLES;
+    SMOOTH_WEIGHTS.reduce(
+      (sum, weight, i) =>
+        sum + weight * path(t + (i - (SMOOTH_SAMPLES - 1) / 2) * SMOOTH_STEP),
+      0,
+    );
 
 const laughing = ({ since }: Step): number =>
   since === null || since > REST

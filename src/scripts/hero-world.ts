@@ -15,7 +15,7 @@ const TALL = { large: 676, small: 634 } as const;
 const LARGE = '(width >= 40rem)';
 
 /** The most pixels in one frame above a pixel ratio of 1, so a large sharp screen keeps a steady pace. */
-const MOST_PIXELS = 3_400_000;
+const MOST_PIXELS = 2_500_000;
 
 /** A faster screen gains nothing here and costs battery. */
 const MAX_FRAME_RATE = 60;
