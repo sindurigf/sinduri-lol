@@ -145,6 +145,8 @@ const STALK_OFF_STAGE = 80;
 const LEAF_TOP = 36;
 /** Room at the right edge for the Text Size tab. */
 const TAB_ROOM = 70;
+/** Room above a stalk for its flower. */
+const FLOWER_ROOM = 16;
 /** The front row, on large screens only: units between stalks, the tallest, their width. */
 const FRONT = { apart: 10, tall: 84, thick: 0.36 } as const;
 
@@ -305,7 +307,12 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     }));
   };
   const far = row(setup.far).filter(open);
-  const mid = row(setup.mid);
+  /* Buds in another color than the sun's are under 4.5:1 on it, so they end below the land's edge. */
+  const tallest = bud === gold ? Infinity : ridge - FLOWER_ROOM;
+  const mid = row(setup.mid).map((seed) => ({
+    ...seed,
+    h: Math.min(seed.h, tallest),
+  }));
   const frontRow = width + 2 * STALK_OFF_STAGE;
   const near = large
     ? seeds(Math.round(width / FRONT.apart), frontRow, FRONT.tall)
@@ -455,10 +462,6 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     ink(g, rim, edge.rim, sunDisc);
   };
 
-  /** Buds in another color than the sun's are under 4.5:1 on it, so they stay on the land. */
-  const offTheSun = (g: Ctx, drawing: () => void): void =>
-    bud === gold ? drawing() : clip(g, land(), drawing);
-
   const aboveLand: Path = (p) => {
     p.rect(-50, -50, width + 100, height + 100);
     land()(p);
@@ -488,10 +491,10 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
         'evenodd',
       );
       ink(g, rim, edge.land, land());
-      offTheSun(g, () => drawRow(g, mid, t, scroll, ridge, colors));
+      drawRow(g, mid, t, scroll, ridge, colors);
       shape(g, night, land(ridge));
       ink(g, colors.ridge, edge.ridge, land(ridge));
-      offTheSun(g, () => drawFront(g, t, scroll));
+      drawFront(g, t, scroll);
 
       drawRabbit?.(
         g,
