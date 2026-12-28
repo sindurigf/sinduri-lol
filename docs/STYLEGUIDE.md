@@ -1048,7 +1048,8 @@ Dark mode only (`src/styles/components/home-dark.css`,
 - In light mode: beside the first name at every size (`.hero-motion-toggle`): right edge on
   the window's, `--spacing(4)` above its top rule. The window can be too low to
   hold it clear of the name.
-- Its focus ring is the page's `cyan`.
+- Its focus ring is the page's `cyan`, in dark mode on a band of the page's ground, so it
+  reads over the sun.
 - A first name long enough to reach it would sit under it:
   `tests/hero-fit.spec.ts` measures the letters against its box.
 - It is the first stop in `<main>` at every size.

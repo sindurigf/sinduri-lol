@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { test, expect, type Page } from './test';
 import { HYDRATION_TIMEOUT, fontsSettled, waitForHydration } from './settle';
 import { TEXT_SPACING_OVERRIDE } from './wcag';
@@ -319,6 +320,89 @@ test.describe('the pause control is in reach', () => {
     }
   }
 });
+
+/** A phone upright, a phone on its side and a desktop at 200% zoom: the drawing and the window's edge meet the ring, which computed styles cannot see. */
+const ON_THE_DRAWING = [
+  [390, 844],
+  [640, 360],
+  [844, 390],
+] as const;
+
+/** Points measured along each side of the ring. */
+const RING_POINTS = 9;
+
+/** The least contrast between the focus ring of the pause control and the pixels on both sides of it. */
+const ringContrast = async (page: Page): Promise<number> => {
+  const at = await page.locator('.hero-motion-toggle').evaluate((control) => {
+    const style = getComputedStyle(control);
+    const width = parseFloat(style.outlineWidth);
+    const gap = parseFloat(style.outlineOffset);
+    const { x, y, width: wide, height: high } = control.getBoundingClientRect();
+    return { width, gap, x, y, wide, high };
+  });
+  const reach = Math.ceil(at.gap + 2 * at.width);
+  const { data, info } = await sharp(
+    await page.screenshot({
+      clip: {
+        x: at.x - reach,
+        y: at.y - reach,
+        width: at.wide + 2 * reach,
+        height: at.high + 2 * reach,
+      },
+      scale: 'css',
+    }),
+  )
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const color = (x: number, y: number): readonly number[] => {
+    const start = (Math.round(y) * info.width + Math.round(x)) * info.channels;
+    return [...data.subarray(start, start + info.channels)];
+  };
+  const inside = reach - at.gap / 2;
+  const ring = reach - at.gap - at.width / 2;
+  const outside = reach - at.gap - at.width * 1.5;
+  const pairs = Array.from({ length: RING_POINTS }, (_, i) => {
+    const along = (side: number): number =>
+      reach + (side * (i + 0.5)) / RING_POINTS;
+    return [inside, outside].flatMap((beside) => [
+      [color(along(at.wide), ring), color(along(at.wide), beside)],
+      [
+        color(along(at.wide), info.height - 1 - ring),
+        color(along(at.wide), info.height - 1 - beside),
+      ],
+      [color(ring, along(at.high)), color(beside, along(at.high))],
+      [
+        color(info.width - 1 - ring, along(at.high)),
+        color(info.width - 1 - beside, along(at.high)),
+      ],
+    ]);
+  }).flat();
+  return page.evaluate(`(() => {
+    ${PAGE_HELPERS}
+    const paint = ([r, g, b]) => ({ r, g, b, a: 1 });
+    return Math.min(...${JSON.stringify(pairs)}.map(([a, b]) => ratio(paint(a), paint(b))));
+  })()`);
+};
+
+for (const [width, height] of ON_THE_DRAWING)
+  test(`the pause control's focus ring is whole and reads on the drawing at ${width}x${height} in dark mode (SC 1.4.11)`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.setViewportSize({ width, height });
+    await openHero(page);
+    const control = page.locator('.hero-motion-toggle');
+    await control.click();
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    await expect(control).toBeFocused();
+    expect(
+      await ringContrast(page),
+      'the focus ring is under 3:1 against the pixels beside it',
+    ).toBeGreaterThanOrEqual(NON_TEXT);
+  });
 
 /*
  * `translateY(-50%)` puts the break on the rule only while the name is exactly two
