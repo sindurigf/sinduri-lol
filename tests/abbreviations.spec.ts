@@ -102,6 +102,11 @@ const FIRST_USES: readonly {
     expansion: 'artificial intelligence',
   },
   {
+    route: '/credits',
+    abbreviation: 'GDPR',
+    expansion: 'General Data Protection Regulation',
+  },
+  {
     route: '/brand',
     abbreviation: 'WCAG',
     expansion: 'Web Content Accessibility Guidelines',

@@ -55,7 +55,15 @@ const BUILT_WITH = [
   {
     name: 'Plausible Analytics',
     href: 'https://plausible.io/',
-    role: 'Cookie-free, GDPR-friendly visitor statistics',
+    role: {
+      before: 'Cookie-free,',
+      abbreviation: {
+        short: 'GDPR',
+        long: 'General Data Protection Regulation',
+        after: '-',
+      },
+      after: 'friendly visitor statistics',
+    },
   },
   {
     name: 'Playwright',
@@ -453,7 +461,16 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5]] }, 6);
                   {tool.name}
                 </a>
               </dt>
-              <dd class="mt-1 text-body text-text">{tool.role}</dd>
+              <dd class="mt-1 text-body text-text">
+                {typeof tool.role === 'string' ? (
+                  tool.role
+                ) : (
+                  <>
+                    {tool.role.before} <Abbr {...tool.role.abbreviation} />
+                    {tool.role.after}
+                  </>
+                )}
+              </dd>
             </div>
           ))}
         </dl>
