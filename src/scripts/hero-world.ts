@@ -14,7 +14,7 @@ const TALL = { large: 676, small: 634 } as const;
 /** `sm`, where home-dark.css changes the layout. */
 const LARGE = '(width >= 40rem)';
 
-/** The most pixels in one frame, so a large sharp screen keeps a steady pace. */
+/** The most pixels in one frame above a pixel ratio of 1, so a large sharp screen keeps a steady pace. */
 const MOST_PIXELS = 3_400_000;
 
 /** A faster screen gains nothing here and costs battery. */
@@ -59,7 +59,9 @@ export const createScene: CreateHeroScene = ({ host, back, mid, near }) => {
     fur: '--color-hero-fur',
     ear: '--color-hero-ear',
   });
-  if (!colors) return null;
+  const g = mid.getContext('2d');
+  if (!g) console.error('Hero not drawn: the canvas has no 2D context.');
+  if (!colors || !g) return null;
   const sun = required(document, '.hero-sun', HTMLElement);
   const name = required(document, '.hero-plate', HTMLElement);
   const lastLine = required(name, 'span:last-child', HTMLElement);
@@ -123,8 +125,7 @@ export const createScene: CreateHeroScene = ({ host, back, mid, near }) => {
       }
     },
     draw: (seconds) => {
-      const g = mid.getContext('2d');
-      if (!g || !world) return;
+      if (!world) return;
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, mid.width, mid.height);
       g.setTransform(scale, 0, 0, scale, 0, 0);
@@ -144,6 +145,7 @@ export const createScene: CreateHeroScene = ({ host, back, mid, near }) => {
       }
     },
     loadRabbit: (relayout) => {
+      /* Not debounced: the letters' dark part must stay on the sun while a window is dragged. */
       nameWatch = new ResizeObserver(relayout);
       nameWatch.observe(name);
       whenIdle(() => {
