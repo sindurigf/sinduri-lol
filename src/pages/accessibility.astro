@@ -133,8 +133,8 @@ const FULL_RECORD =
             the switch is hidden.
           </p>
           <p>
-            You can read the main content in dark or light colors. It follows
-            your device, or the choice you make in the Theme menu at the top.
+            You can read the whole page in dark or light colors. It follows your
+            device, or the choice you make in the Theme menu at the top.
           </p>
           <p>
             Learn more:{' '}
@@ -173,10 +173,11 @@ const FULL_RECORD =
             (AA) and 2.4.12 (Enhanced) (AAA). On every page, with category and
             tag listings sampled, Tab and Shift+Tab at 305 and 1280px reach
             every visible focusable element with no trap. Each stop shows a
-            ring, and no part of it sits under the sticky header. Every stop in
-            the open cat card, photo viewer and menu is wholly uncovered. A skip
-            link moves focus to the main content. The next stop on every page is
-            the link to report an accessibility problem.
+            ring, except the header logo, which changes color instead. No part
+            of the ring sits under the sticky header. Every stop in the open cat
+            card, photo viewer and menu is wholly uncovered. A skip link moves
+            focus to the main content. The next stop on every page is the link
+            to report an accessibility problem.
           </p>
           <p>
             You can reach every link and button with the Tab key, and the page
@@ -203,15 +204,15 @@ const FULL_RECORD =
             under them with no controls. A pressed button does not move, and the
             photo strip scrolls without smooth scrolling. Let It Fall in the
             footer moves the page at once, without animation, and the rabbit at
-            the end of a post stays where it stands, and typing "bunny" sends no
-            rabbits. Three quick presses on the logo on the homepage do not roll
-            it. Nothing else animates.
+            the end of a post stays where it stands, and typing "bunny" brings
+            no rabbit. Three quick presses on the logo on the homepage do not
+            roll it. Nothing else animates.
           </p>
           <p>
             SC 2.1.4 Character Key Shortcuts (A): typing the letters of "bunny"
-            outside a form field sends three rabbits along the bottom of the
-            window. Keyboard Surprises in the Theme menu turns this off, and the
-            choice is remembered.
+            outside a form field sends one rabbit along a block near the bottom
+            of the window. It then drops out of view. Keyboard Surprises in the
+            Theme menu turns this off, and the choice is remembered.
           </p>
           <p>
             You can pause the moving pictures. If your device asks for less
@@ -348,11 +349,12 @@ const FULL_RECORD =
             mode, at 390 and 1280px, every drawn edge reaches 3:1 against the
             ground it sits on. This is not required when the element's own
             opaque fill already reaches 3:1 against that ground. A gold fill's
-            edge also reaches 3:1 against the fill. Cards are gold or light
-            blocks whose fill or 4px ink edge reaches 3:1 against the page;
-            forced colors keep the edge. Every <dfn>focus ring</dfn>, the
-            outline on the control you are on, reaches 3:1 against the ground it
-            paints over, on every page with listings sampled.
+            edge also reaches 3:1 against the fill. Cards are gold or light gray
+            in dark mode, and blue or dark blue in light mode. Some have the
+            page color. The fill or 4px edge of every card reaches 3:1 against
+            the page; forced colors keep the edge. Every <dfn>focus ring</dfn>,
+            the outline on the control you are on, reaches 3:1 against the
+            ground it paints over, on every page with listings sampled.
           </p>
           <p>
             Buttons and fields have outlines that stand out clearly from the
@@ -443,11 +445,11 @@ const FULL_RECORD =
           <p>
             Chrome and Edge 120, Firefox 128 and Safari 17 or later, on desktop
             and mobile. The site uses three features that need these versions.{' '}
-            <code>popover</code> is used for the cat trick lists and
-            abbreviations (Chrome 114, Firefox 125, Safari 17).{' '}
-            <code>@media (scripting: none)</code> shows the navigation and the
-            hero still when JavaScript is off (Chrome 120, Safari 17). Tailwind
-            4 needs Firefox 128.
+            <code>popover</code> is used for the Theme menu, the text size
+            panel, the cat trick lists and abbreviations (Chrome 114, Firefox
+            125, Safari 17). <code>@media (scripting: none)</code> shows the
+            navigation and the hero still when JavaScript is off (Chrome 120,
+            Safari 17). Tailwind 4 needs Firefox 128.
           </p>
           <p>
             It works in Chrome, Edge, Firefox and Safari versions from mid-2024
@@ -637,8 +639,8 @@ const FULL_RECORD =
             A second checker, AccessLint, runs its own WCAG 2.2 A, AA and
             best-practice rules in dark mode at 1280 and 320px. It scans every
             page, with category and tag listings sampled to one per group
-            showing the same posts. Three results it gets wrong are dropped,
-            each only on the elements it was checked on.
+            showing the same posts. Two results it gets wrong are dropped, each
+            only on the elements it was checked on.
           </p>
           <p>
             A second free checking tool, with its own rules, scans the pages
