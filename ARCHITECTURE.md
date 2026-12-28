@@ -488,21 +488,21 @@ in `wrangler.jsonc`).
   the logo's share-card copy).
   Nothing in it ships.
 
-| Path                                  | Artwork          | Goes on                                    | Used by                                      |
-| ------------------------------------- | ---------------- | ------------------------------------------ | -------------------------------------------- |
-| `src/assets/roundel-rabbit-light.svg` | Sticker          | Hero slab edge, light mode                 | `Roundel.astro`                              |
-| `src/assets/roundel-rabbit-leap.svg`  | Leap on the tile | Hero slab edge, dark mode                  | `Roundel.astro`                              |
-| `src/assets/logo-rabbit.svg`          | Sticker          | The logo tile, light mode                  | `light-mode.css`                             |
-| `src/assets/logo-rabbit-open.svg`     | Laughing rabbit  | The logo tile, dark mode                   | `Header.astro` logo tile                     |
-| `src/assets/logo-rabbit-moving.svg`   | Plain rabbit     | Moving copies of the logo, dark mode       | `src/lib/moving-rabbit.ts`                   |
-| `src/assets/lepus-rabbit.svg`         | Sticker          | The Lepus Ridet tile                       | `about.astro`                                |
-| `src/assets/hero-rabbit-light.svg`    | Atlas            | The hero, light mode                       | `src/scripts/hero-meadow.ts`                 |
-| `src/assets/hero-rabbit-poses.json`   | Outlines         | The hero, dark mode                        | `src/scripts/hero-world.ts`                  |
-| `src/assets/bunny-footer-light.svg`   | Sticker          | The footer name band, light mode           | `light-mode.css`                             |
-| `src/assets/bunny-footer-leap.svg`    | Leap on the tile | The footer name band, dark mode            | `Footer.astro`                               |
-| `src/assets/bunny-footer.svg`         | Sticker          | The paper card on the 404 page, light mode | `404.astro`                                  |
-| `public/images/og-default.png`        | Composite        | n/a                                        | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`              | Composite        | n/a                                        | `BaseLayout.astro`, every other page         |
+| Path                                  | Artwork         | Goes on                                    | Used by                                      |
+| ------------------------------------- | --------------- | ------------------------------------------ | -------------------------------------------- |
+| `src/assets/roundel-rabbit-light.svg` | Sticker         | Hero slab edge, light mode                 | `Roundel.astro`                              |
+| `src/assets/roundel-rabbit-leap.svg`  | Plain leap      | Hero slab edge, dark mode                  | `Roundel.astro`                              |
+| `src/assets/logo-rabbit.svg`          | Sticker         | The logo tile, light mode                  | `light-mode.css`                             |
+| `src/assets/logo-rabbit-open.svg`     | Laughing rabbit | The logo tile, dark mode                   | `Header.astro` logo tile                     |
+| `src/assets/logo-rabbit-moving.svg`   | Plain rabbit    | Moving copies of the logo, dark mode       | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/lepus-rabbit.svg`         | Sticker         | The Lepus Ridet tile                       | `about.astro`                                |
+| `src/assets/hero-rabbit-light.svg`    | Atlas           | The hero, light mode                       | `src/scripts/hero-meadow.ts`                 |
+| `src/assets/hero-rabbit-poses.json`   | Outlines        | The hero, dark mode                        | `src/scripts/hero-world.ts`                  |
+| `src/assets/bunny-footer-light.svg`   | Sticker         | The footer name band, light mode           | `light-mode.css`                             |
+| `src/assets/bunny-footer-leap.svg`    | Plain leap      | The footer name band, dark mode            | `Footer.astro`                               |
+| `src/assets/bunny-footer.svg`         | Sticker         | The paper card on the 404 page, light mode | `404.astro`                                  |
+| `public/images/og-default.png`        | Composite       | n/a                                        | `BaseLayout.astro`, the homepage and the 404 |
+| `public/images/og/*.jpg`              | Composite       | n/a                                        | `BaseLayout.astro`, every other page         |
 
 `hero-rabbit-poses.json` and `logo-rabbit-moving.svg` were made outside the
 repository; no script here writes them.
