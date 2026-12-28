@@ -3,7 +3,7 @@
  * rabbit. In the sun it is calm; the storm flows around it. Lengths are drawing
  * units, times are seconds, x 0 y 0 is the hero's top left corner.
  */
-import { ROOM, drawRoom } from './burrow';
+import { createBurrow } from './burrow';
 import {
   compass,
   hatPeek,
@@ -36,6 +36,7 @@ import {
 } from './paint';
 import { createBed, plantAt, type Bed } from './plants';
 import type { DrawRabbit } from './rabbit';
+import { createRootBed } from './roots';
 import { createWalk, type Step, type Stop } from './walk';
 
 /** Where the page puts the sun and its text (home-dark.css). */
@@ -105,8 +106,18 @@ const LARGE = {
   meadow: { count: 112, tall: 92 },
   usual: 3250,
   thin: 0.3,
-  /** The room under a rest: ground over it, and its size. */
-  room: { roof: 22, size: 1 },
+  /** Roots: the depth over the height of the stalk, and the strokes. */
+  root: { depth: 1.05, thick: 1 },
+  dig: {
+    roof: 25,
+    room: 1,
+    tunnel: 25,
+    climb: 20,
+    grip: 8,
+    lamps: 5,
+    lampGap: 115,
+    lamp: 1,
+  },
   leaves: { count: 150, lanes: 7, lane: 70, apart: 44, size: 1 },
   edge: { sun: 21, rim: 11, land: 6, shadow: 14 },
 } as const;
@@ -128,7 +139,17 @@ const SMALL: Setup = {
   meadow: { count: 66, tall: 56 },
   usual: 1587,
   thin: 0.25,
-  room: { roof: 13, size: 0.7 },
+  root: { depth: 0.9, thick: 0.72 },
+  dig: {
+    roof: 14,
+    room: 0.58,
+    tunnel: 15,
+    climb: 11,
+    grip: 4,
+    lamps: 3,
+    lampGap: 62,
+    lamp: 0.68,
+  },
   leaves: { count: 56, lanes: 6, lane: 44, apart: 30, size: 0.8 },
   edge: { sun: 14, rim: 7, land: 4, shadow: 9 },
 };
@@ -143,12 +164,8 @@ const STALK_OFF_STAGE = 80;
 const LEAF_TOP = 36;
 /** Room at the right edge for the Text Size tab. */
 const TAB_ROOM = 70;
-/** Depth of a root over the height of its stalk. */
-const ROOT_SHARE = 0.56;
-/** Ground between a root and the roof of a room. */
-const ROOT_AIR = 7;
-/** How far a root reaches to its side. */
-const ROOT_SPREAD = 14;
+/** One long root, then shorter ones, so the long ones have room. */
+const ROOT_LENGTHS = [1.25, 0.34, 0.62, 0.3] as const;
 
 /* Hops of about `step` between rests; a rest or an end is never a hop's middle. */
 const hopStops = (
@@ -258,7 +275,7 @@ const LEAF_SIZES = [8, 12, 17, 24] as const;
 export const createWorld = (view: WorldView, colors: WorldColors): World => {
   const { large, width, height, sun, text } = view;
   const setup: Setup = large ? LARGE : SMALL;
-  const { groundTop, worldRadius, room, thin, edge } = setup;
+  const { groundTop, worldRadius, thin, edge } = setup;
   const { night, gold, rim, bud, pink, accent, light, line } = colors;
   const worldY = groundTop + worldRadius;
   const storm = stormTones(colors);
@@ -313,25 +330,26 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       x: ((i + 0.5 + (seed.x / long - 0.5) * 0.6) * long) / all,
     }));
   };
-  /** How deep a root can go at `x` and stay clear of the rooms. */
-  const freeDepth = (x: number): number => {
-    const away = Math.min(
-      ...stops.map((stop) => {
-        const d = Math.abs(x - stop);
-        return Math.min(d, long - d);
-      }),
-    );
-    const share =
-      Math.max(0, away - ROOT_SPREAD) / (ROOM.half * room.size + ROOT_AIR);
-    if (share >= 1) return Infinity;
-    const fall = 1 - Math.sqrt(1 - share * share);
-    return room.roof + fall * ROOM.high * room.size - ROOT_AIR;
-  };
+  const burrow = createBurrow({
+    dig: setup.dig,
+    colors,
+    stops,
+    long,
+    width,
+    sunX: sun.x,
+    radius: worldRadius,
+    spot,
+  });
   const meadow = row(setup.meadow)
     .filter(open)
-    .map((seed) => ({
+    .map((seed, i) => ({
       ...seed,
-      root: Math.min(seed.h * ROOT_SHARE, freeDepth(seed.x)),
+      root: Math.min(
+        seed.h *
+          setup.root.depth *
+          (ROOT_LENGTHS[i % ROOT_LENGTHS.length] ?? 1),
+        burrow.freeDepth(seed.x),
+      ),
     }));
 
   const { leaves: leafing } = setup;
@@ -389,23 +407,21 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
   };
   /** Each stalk's own root, straight under it. */
   const drawRoots = (g: Ctx, scroll: number): void => {
-    const bed = createBed(g);
-    for (const { x: along, k, root } of meadow) {
+    const bed = createRootBed(g, colors.root, setup.root.thick);
+    for (const { x: along, k, phase, root } of meadow) {
       const [x, y, turn] = spot(along, scroll, edge.land / 2);
       if (x > -STALK_OFF_STAGE && x < width + STALK_OFF_STAGE)
-        bed.root(x, y, root, turn, colors.root, plantAt(k, colors).kind);
+        bed.add({
+          x,
+          y,
+          turn,
+          depth: root,
+          pick: k,
+          phase,
+          kind: plantAt(k, colors).kind,
+        });
     }
     bed.flush();
-  };
-  const drawRooms = (g: Ctx, t: number, scroll: number): void => {
-    const floor = room.roof + ROOM.high * room.size;
-    stops.forEach((stop, i) => {
-      const [x, y, turn] = spot(stop, scroll, floor);
-      if (x < -OFF_STAGE || x > width + OFF_STAGE) return;
-      at(g, x, y, turn, room.size, () =>
-        drawRoom(g, colors, i, (worldRadius - floor) / room.size, t),
-      );
-    });
   };
 
   /** The lowest y at which a leaf at `x` is on the page's text. */
@@ -515,7 +531,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       );
       ink(g, rim, edge.land, land);
       drawRoots(g, scroll);
-      drawRooms(g, t, scroll);
+      burrow.draw(g, t, scroll);
 
       drawRabbit?.(
         g,

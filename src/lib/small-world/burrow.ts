@@ -1,194 +1,217 @@
-/* Small lit rooms under the rabbit's rests. 0 0 is the middle of a room's floor. */
-import { times } from './math';
+/*
+ * The burrow under the meadow: a tunnel with lanterns, and a room with a
+ * picture under each of the rabbit's rests.
+ */
+import { ease, times, wrap } from './math';
 import {
   at,
-  circle,
   clip,
   closed,
   curve,
   ink,
   roundBox,
   shape,
+  stormTones,
   type Ctx,
   type Path,
   type WorldColors,
 } from './paint';
+import { VIEWS, type View, type ViewTones } from './views';
 
-export const ROOM = { half: 106, high: 76 } as const;
-
-type DrawThing = (g: Ctx, c: WorldColors, t: number) => void;
-
-const CUT = 3;
-const RIM = 5;
-
-const barrel: DrawThing = (g, { line, gold }) => {
-  shape(g, line, closed([-30, 1], [-18, -16], [18, -16], [30, 1]));
-  shape(g, line, circle(0, -34, 32));
-  ink(g, gold, CUT, circle(0, -34, 24));
-  clip(g, circle(0, -34, 23), () => {
-    for (const x of [-9, 9]) ink(g, gold, CUT, curve([x, -60], [x, -8]));
-  });
-  shape(g, gold, circle(0, -19, 4));
-};
-
-const APPLES = [
-  [-22, -40],
-  [0, -40],
-  [22, -40],
-  [-11, -54],
-  [11, -54],
-] as const;
-
-const crate: DrawThing = (g, { line, gold }) => {
-  for (const [x, y] of APPLES) shape(g, line, circle(x, y, 12));
-  for (const x of [-11, 11])
-    ink(g, line, CUT, curve([x, -64], [x + 1, -70, x + 7, -71]));
-  shape(g, line, closed([-42, -40], [42, -40], [36, 1], [-36, 1]));
-  ink(g, gold, CUT, curve([-39, -27], [39, -27]));
-  ink(g, gold, CUT, curve([-37, -13], [37, -13]));
-};
-
-const QUILT = closed(
-  [-22, -26],
-  [-14, -64, 26, -58],
-  [50, -48, 76, -50, 76, -26],
-);
-
-const bed: DrawThing = (g, { line, gold }) => {
-  shape(g, line, roundBox(-86, -84, 13, 85, 6));
-  shape(g, line, roundBox(76, -54, 12, 55, 6));
-  shape(g, line, roundBox(-80, -26, 160, 16, 3));
-  shape(g, line, closed([-70, -26], [-70, -50, -28, -52, -26, -26]));
-  shape(g, line, QUILT);
-  clip(g, QUILT, () => {
-    times(8, (i) => {
-      const x = i * 21 - 44;
-      ink(g, gold, CUT, curve([x, -22], [x + 42, -68]));
-      ink(g, gold, CUT, curve([x, -68], [x + 42, -22]));
-    });
-  });
-};
-
-/** Hangs from 0 0. */
-const lantern: DrawThing = (g, { line, gold }, t) => {
-  g.rotate(Math.sin(t * 1.1) * 0.05);
-  ink(g, line, CUT, curve([0, -4], [0, 14]));
-  shape(g, line, closed([-12, 22], [0, 9, 12, 22]));
-  shape(g, line, roundBox(-14, 21, 28, 34, 5));
-  shape(g, gold, roundBox(-9, 26, 18, 24, 4));
-  const flame = 16 + Math.sin(t * 6) * 1.2;
-  shape(g, line, closed([0, 47], [-7, 42, 0, 47 - flame], [7, 42, 0, 47]));
-};
-
-const COINS = 7;
-
-const chest: DrawThing = (g, { line, gold }) => {
-  shape(
-    g,
-    line,
-    closed([-50, -46], [-56, -98, 38, -104, 50, -66], [50, -52], [-36, -42]),
-  );
-  ink(g, gold, CUT, curve([-36, -53], [-32, -84, 26, -86, 38, -63]));
-  times(COINS, (i) => {
-    const heap = Math.sin((i / (COINS - 1)) * Math.PI) * 11;
-    shape(g, line, circle(i * 13 - 39, -44 - heap, 9.5));
-  });
-  for (const [x, y] of [
-    [-21, -50],
-    [0, -55],
-    [20, -50],
-  ] as const)
-    ink(g, gold, CUT, circle(x, y, 4.6));
-  shape(g, line, roundBox(-52, -40, 104, 41, 4));
-  ink(g, gold, CUT, curve([-52, -26], [52, -26]));
-  shape(g, gold, roundBox(-9, -33, 18, 19, 3));
-  shape(g, line, circle(0, -23, 3.6));
-};
-
-/** Hangs around 0 0: an island, a trail and a cross. */
-const map: DrawThing = (g, { line, gold }) => {
-  shape(
-    g,
-    line,
-    closed(
-      [-62, -36],
-      [-20, -30, 16, -42],
-      [40, -36, 62, -40],
-      [60, 34],
-      [20, 28, -16, 38],
-      [-40, 34, -60, 38],
-    ),
-  );
-  ink(
-    g,
-    gold,
-    CUT,
-    closed(
-      [-46, -2],
-      [-44, -24, -18, -20],
-      [0, -14, -12, 4],
-      [-26, 14, -46, -2],
-    ),
-  );
-  for (const [x, y] of [
-    [-2, 8],
-    [8, 3],
-    [17, -3],
-  ] as const)
-    shape(g, gold, circle(x, y, 2.4));
-  ink(g, gold, 5, curve([26, -20], [44, 0]));
-  ink(g, gold, 5, curve([44, -20], [26, 0]));
-};
-
-/** What is in a room: where, how large, and how high it hangs if it does not stand. */
-interface Placed {
-  readonly draw: DrawThing;
-  readonly x: number;
-  readonly s: number;
-  readonly hangs?: number;
+/** One layout's burrow, in drawing units. */
+export interface Dig {
+  /** Ground over a room. */
+  readonly roof: number;
+  /** A room's scale. */
+  readonly room: number;
+  /** How high the tunnel is, and how far it climbs between two rooms. */
+  readonly tunnel: number;
+  readonly climb: number;
+  /** How far a root reaches into the tunnel's roof. */
+  readonly grip: number;
+  /** Lanterns between two rooms, the way from one to the next, and their scale. */
+  readonly lamps: number;
+  readonly lampGap: number;
+  readonly lamp: number;
 }
 
-/** A pantry, a bedroom and a treasure room, in turn. */
-const ROOMS: readonly (readonly Placed[])[] = [
-  [
-    { draw: barrel, x: -42, s: 0.74 },
-    { draw: crate, x: 40, s: 0.68 },
-  ],
-  [
-    { draw: bed, x: -14, s: 0.6 },
-    { draw: lantern, x: 58, s: 0.6, hangs: 66 },
-  ],
-  [
-    { draw: chest, x: -42, s: 0.56 },
-    { draw: map, x: 40, s: 0.54, hangs: 32 },
-  ],
-];
+interface Ground {
+  readonly dig: Dig;
+  readonly colors: WorldColors;
+  readonly stops: readonly number[];
+  readonly long: number;
+  readonly width: number;
+  readonly sunX: number;
+  readonly radius: number;
+  /** A place on the turning world: x, y, turn. */
+  readonly spot: (
+    x: number,
+    scroll: number,
+    deep: number,
+  ) => readonly [number, number, number];
+}
 
-/** A dome whose floor follows the world's curve, which falls `drop` from the middle to its ends. */
-const dome = (drop: number): Path => {
+interface Burrow {
+  /** How deep a root can go at `x`. */
+  freeDepth(x: number): number;
+  draw(g: Ctx, t: number, scroll: number): void;
+}
+
+const ROOM = { half: 150, high: 84 } as const;
+const WALL = 10;
+/** The part of a room's canvas around 0 0. */
+const FRAME = { half: 164, high: 98, low: 28 } as const;
+/** Canvas pixels of a room over the pixels it is shown at: it is drawn turned. */
+const SHARPNESS = 1.25;
+/** The way the tunnel takes to climb from a room's floor. */
+const BEND = 170;
+const TUNNEL_STEP = 14;
+const TUNNEL_SPARE = 60;
+const LAMP_OFF_STAGE = 40;
+/** Ground between a root and the roof of a room. */
+const ROOT_AIR = 6;
+const ROOT_SPREAD = 14;
+
+/** A low dome whose floor follows the world's curve. `reach` is the world's radius in the room's own units. */
+const shell = (reach: number): Path => {
   const { half: h, high } = ROOM;
+  const drop = h ** 2 / (2 * reach);
+  const r = 13;
   return closed(
-    [-h + 12, drop + 3],
-    [-h - 3, drop + 4, -h, drop - 14],
-    [-h + 4, -high * 0.72, -h * 0.62, -high + 1, 0, -high],
-    [h * 0.62, -high + 1, h - 4, -high * 0.72, h, drop - 14],
-    [h + 3, drop + 4, h - 12, drop + 3],
-    [0, 1 - drop, 12 - h, drop + 3],
+    [r - h, drop + 1],
+    [-h, drop, -h, drop - r],
+    [-h, -high * 0.66, -h * 0.82, -high, -h * 0.4, -high],
+    [h * 0.4, -high],
+    [h * 0.82, -high, h, -high * 0.66, h, drop - r],
+    [h, drop, h - r, drop + 1],
+    [0, 1 - drop, r - h, drop + 1],
   );
 };
 
-/** `reach` is the world's radius in the room's own units. */
-export const drawRoom = (
-  g: Ctx,
-  colors: WorldColors,
-  which: number,
-  reach: number,
-  t: number,
-): void => {
-  shape(g, colors.gold, dome(ROOM.half ** 2 / (2 * reach)), RIM, colors.rim);
-  for (const { draw, x, s, hangs } of ROOMS[which % ROOMS.length] ?? []) {
-    const turn = x / reach;
-    const y = hangs === undefined ? (1 - Math.cos(turn)) * reach + 1 : -hangs;
-    at(g, x, y, hangs === undefined ? turn : 0, s, () => draw(g, colors, t));
-  }
+const drawLamp = (g: Ctx, { night, bud }: WorldColors): void => {
+  ink(g, night, 2, curve([0, -1], [0, 5]));
+  shape(g, night, closed([-6.5, 9], [0, 0, 6.5, 9]));
+  shape(g, bud, roundBox(-5, 8, 10, 10.5, 3), 2, night);
+};
+
+export const createBurrow = ({
+  dig,
+  colors,
+  stops,
+  long,
+  width,
+  sunX,
+  radius,
+  spot,
+}: Ground): Burrow => {
+  const { roof, room, tunnel, climb, grip, lamps, lampGap, lamp } = dig;
+  const { night, root } = colors;
+  const half = ROOM.half * room;
+  const high = ROOM.high * room;
+  const floor = roof + high;
+  const walls = shell((radius - floor) / room);
+  const tones: ViewTones = { ...stormTones(colors), far: root };
+
+  const fromRoom = (x: number): number =>
+    Math.min(
+      ...stops.map((stop) =>
+        Math.abs(wrap(x - stop + long / 2, long) - long / 2),
+      ),
+    );
+  const lump = (x: number): number => Math.sin(x * 0.041 + 1) * 1.8 * room;
+  const floorAt = (x: number): number =>
+    floor - ease((fromRoom(x) - half) / BEND) * climb;
+  const tunnelRoof = (x: number): number => floorAt(x) - tunnel + lump(x);
+
+  const lampPlaces = stops.flatMap((stop, i) => {
+    const next = stops[i + 1] ?? (stops[0] ?? 0) + long;
+    return times(lamps, (j) =>
+      wrap((stop + next) / 2 + (j - (lamps - 1) / 2) * lampGap, long),
+    );
+  });
+
+  const drawTunnel = (g: Ctx, scroll: number): void => {
+    const from = scroll - sunX - TUNNEL_SPARE;
+    const steps = Math.ceil((width + TUNNEL_SPARE * 2) / TUNNEL_STEP) + 1;
+    const along = (deep: (x: number) => number) =>
+      times(steps, (i) => {
+        const x = wrap(from + i * TUNNEL_STEP, long);
+        return spot(x, scroll, deep(x));
+      });
+    shape(g, root, (p) => {
+      const top = along(tunnelRoof);
+      const bottom = along((x) => floorAt(x) + lump(x) * 0.3).reverse();
+      for (const [i, [x, y]] of [...top, ...bottom].entries())
+        p[i ? 'lineTo' : 'moveTo'](x, y);
+      p.closePath();
+    });
+  };
+
+  const drawLamps = (g: Ctx, t: number, scroll: number): void => {
+    for (const [i, place] of lampPlaces.entries()) {
+      const [x, y, turn] = spot(place, scroll, tunnelRoof(place));
+      if (x > -LAMP_OFF_STAGE && x < width + LAMP_OFF_STAGE)
+        at(g, x, y, turn + Math.sin(t * 1.1 + i) * 0.07, lamp, () =>
+          drawLamp(g, colors),
+        );
+    }
+  };
+
+  const drawStill = (g: Ctx, view: View): void => {
+    ink(g, root, WALL * 2, walls);
+    clip(g, walls, () => {
+      shape(g, night, walls);
+      view.still(g, tones);
+    });
+  };
+
+  const painted = new Map<View, HTMLCanvasElement>();
+  /** The still part of a room, painted once; null where the browser has no canvas left. */
+  const paintedRoom = (g: Ctx, view: View): HTMLCanvasElement | null => {
+    const found = painted.get(view);
+    if (found) return found;
+    const { a, b } = g.getTransform();
+    const scale = Math.hypot(a, b) * SHARPNESS;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(FRAME.half * 2 * scale);
+    canvas.height = Math.ceil((FRAME.high + FRAME.low) * scale);
+    const paper = canvas.getContext('2d');
+    if (!paper) return null;
+    paper.scale(scale, scale);
+    paper.translate(FRAME.half, FRAME.high);
+    drawStill(paper, view);
+    painted.set(view, canvas);
+    return canvas;
+  };
+
+  const drawRoom = (g: Ctx, view: View, t: number): void => {
+    const { half: side, high: top, low } = FRAME;
+    const picture = paintedRoom(g, view);
+    if (picture) g.drawImage(picture, -side, -top, side * 2, top + low);
+    else drawStill(g, view);
+    clip(g, walls, () => view.moving(g, tones, t));
+  };
+
+  return {
+    freeDepth: (x) => {
+      const away = fromRoom(x);
+      const share = away / half;
+      const top =
+        share >= 1
+          ? tunnelRoof(x)
+          : roof + (1 - Math.sqrt(1 - share ** 3)) * high * 0.8;
+      return top + (away < half + ROOT_SPREAD ? -ROOT_AIR : grip);
+    },
+    draw: (g, t, scroll) => {
+      drawTunnel(g, scroll);
+      drawLamps(g, t, scroll);
+      for (const [i, stop] of stops.entries()) {
+        const view = VIEWS[i % VIEWS.length];
+        const [x, y, turn] = spot(stop, scroll, floor);
+        const side = FRAME.half * room;
+        if (view && x > -side && x < width + side)
+          at(g, x, y, turn, room, () => drawRoom(g, view, t));
+      }
+    },
+  };
 };

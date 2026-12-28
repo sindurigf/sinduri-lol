@@ -232,7 +232,7 @@
   --color-gold-link: #0f1b26;
 
   /* The homepage canvas (src/lib/small-world/); light mode's values are in home-dark.css. */
-  /* The rabbit's outline and everything inside the sun and the rooms. */
+  /* The rabbit's outline and everything inside the sun. */
   --color-hero-line: #030e19;
   /* The sun's rim, the land's edge and every stem. */
   --color-hero-rim: var(--color-gold);
