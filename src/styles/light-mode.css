@@ -108,10 +108,18 @@
     --hover-label: var(--color-light-ink);
   }
 
-  :root.light .header-slab :is(.menu-brick, .nav-sticker):hover {
+  :root.light
+    .header-slab
+    :is(.menu-brick, .nav-sticker:not([aria-current])):hover {
     --menu-ring: var(--color-light-ink);
 
     border-color: var(--color-light-ink);
+  }
+
+  /* The current brick's dark ring stays inside it, clear of the dark brick beside it. */
+  :root.light .header-bricks .nav-sticker[aria-current] {
+    border-color: transparent;
+    background-clip: padding-box;
   }
 
   :root.light .header-slab :is(.nav-cta, .theme-switch) {

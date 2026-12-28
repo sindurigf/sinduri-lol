@@ -325,9 +325,13 @@ for (const scheme of ['dark', 'light'] as const) {
         const fill = (el) => over(parse(getComputedStyle(el).backgroundColor), ground);
         const own = fill(current);
         const style = getComputedStyle(current);
-        const edge = parseFloat(style.borderTopWidth) > 0
-          ? ratio(over(parse(style.borderTopColor), ground), ground)
-          : 1;
+        /* The edge is a border or an inset ring: "rgb(…) 0px 0px 0px 4px inset". */
+        const ring = /^(rgba?\\([^)]*\\)) 0px 0px 0px [1-9][\\d.]*px inset/.exec(style.boxShadow);
+        const edges = [
+          parseFloat(style.borderTopWidth) > 0 && style.borderTopColor,
+          ring && ring[1],
+        ].filter(Boolean);
+        const edge = Math.max(1, ...edges.map((color) => ratio(over(parse(color), ground), ground)));
         return {
           fromSibling: ratio(own, fill(sibling)),
           boundary: Math.max(ratio(own, ground), edge),
