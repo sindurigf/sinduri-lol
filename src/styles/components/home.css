@@ -76,8 +76,7 @@
     margin: 0 calc(var(--block-edge) * -1) calc(var(--block-edge) * -1);
     padding-inline: 0;
     border: var(--block-edge) solid var(--color-fill-edge);
-
-    @apply shadow-hard-red-object;
+    box-shadow: var(--hard-throw) var(--hard-throw) 0 var(--color-red);
 
     /*
      * From `md` the taglines stand on the field's lowest strip, so both show in
