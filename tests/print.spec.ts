@@ -98,7 +98,7 @@ test('a pillar wall prints flat, with text and no split bricks', async ({
 });
 
 /* Browsers drop backgrounds on paper, so letters painted by one would print as nothing. */
-test('the homepage name prints as letters, not as a clipped background', async ({
+test("dark mode's homepage name prints as letters, not as a clipped background", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -116,7 +116,16 @@ test('the homepage name prints as letters, not as a clipped background', async (
   expect(await nameFill(), 'the name prints transparent').not.toBe(
     'rgba(0, 0, 0, 0)',
   );
-  const ratios = await page.evaluate<Record<string, number>>(`(() => {
+});
+
+for (const colorScheme of ['dark', 'light'] as const)
+  test(`the homepage name prints in ink that reads in ${colorScheme} mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await gotoSettled(page, '/');
+    await page.emulateMedia({ colorScheme, media: 'print' });
+    const ratios = await page.evaluate<Record<string, number>>(`(() => {
     ${PAGE_HELPERS}
     const paint = (selector, property) =>
       parse(getComputedStyle(document.querySelector(selector))[property]);
@@ -129,10 +138,43 @@ test('the homepage name prints as letters, not as a clipped background', async (
       sun: ratio(name, over(paint('.hero-sun', 'backgroundColor'), paper)),
     };
   })()`);
-  for (const [ground, value] of Object.entries(ratios)) {
+    for (const [ground, value] of Object.entries(ratios)) {
+      expect(
+        value,
+        `the printed name is too faint on the ${ground}`,
+      ).toBeGreaterThanOrEqual(AA_TEXT);
+    }
+  });
+
+/* A printer drops fills unless told to keep them, and light words then stand on white paper. */
+for (const route of ['/', '/career'])
+  test(`${route} keeps the fill under words too light for paper in light mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await gotoSettled(page, route);
+    await page.emulateMedia({ colorScheme: 'light', media: 'print' });
+    const words = await page.evaluate<
+      { text: string; ratio: number; keepsFill: boolean }[]
+    >(`(() => {
+    ${PAGE_HELPERS}
+    const paper = { r: 255, g: 255, b: 255 };
+    return [...document.querySelectorAll('main *')]
+      .filter((el) =>
+        el.checkVisibility() &&
+        [...el.childNodes].some((node) => node.nodeType === 3 && node.data.trim()))
+      .map((el) => {
+        const style = getComputedStyle(el);
+        return {
+          text: el.textContent.trim().slice(0, 40),
+          ratio: ratio(parse(style.color), paper),
+          keepsFill: style.printColorAdjust === 'exact',
+        };
+      });
+  })()`);
+    expect(words.length, `no words found on ${route}`).toBeGreaterThan(0);
     expect(
-      value,
-      `the printed name is too faint on the ${ground}`,
-    ).toBeGreaterThanOrEqual(AA_TEXT);
-  }
-});
+      words.filter((word) => word.ratio < AA_TEXT && !word.keepsFill),
+      'light words lose the dark fill under them in print',
+    ).toEqual([]);
+  });

@@ -1,28 +1,24 @@
-/** What moves in the hero: the meadow in light mode, the small world in dark mode. hero-field.ts runs it. */
+/** What moves in the hero. hero-field.ts runs it. */
 export interface HeroScene {
   /** The moment shown under reduced motion, in seconds. */
   still(): number;
   readonly maxFrameRate: number;
-  /** Fits the canvases to the hero, CSS pixels. The caller draws next. */
+  /** Fits the canvas to the hero, CSS pixels. The caller draws next. */
   layout(width: number, height: number): void;
   draw(seconds: number, delta: number): void;
-  /** Moves the rabbit to `x`, CSS pixels; `animate` false places it at once. */
-  hopTo?(x: number, seconds: number, animate: boolean): void;
   /** Undoes what the scene set on the page, before the other theme draws. */
   leave?(): void;
   /** Loads the rabbit when the page is idle, then asks for a new layout. */
   loadRabbit(relayout: () => void): void;
 }
 
-export interface HeroCanvases {
+export interface HeroStage {
   readonly host: HTMLElement;
-  readonly back: HTMLCanvasElement;
-  readonly mid: HTMLCanvasElement;
-  readonly near: HTMLCanvasElement;
+  readonly canvas: HTMLCanvasElement;
 }
 
 /** Null when a color is missing: draw nothing rather than black on black. */
-export type CreateHeroScene = (canvases: HeroCanvases) => HeroScene | null;
+export type CreateHeroScene = (stage: HeroStage) => HeroScene | null;
 
 /** Longest wait for an idle moment before the rabbit joins the hero. */
 const IDLE_MS = 1000;

@@ -50,18 +50,22 @@ const loadPoses = async (): Promise<RabbitPoses> => {
   return poses;
 };
 
-export const createScene: CreateHeroScene = ({ host, back, mid, near }) => {
+export const createScene: CreateHeroScene = ({ host, canvas }) => {
   const colors = readColors(host, {
     night: '--color-background',
     gold: '--color-block-gold',
+    rim: '--color-hero-rim',
+    bud: '--color-hero-bud',
     pink: '--color-red',
-    light: '--color-text',
+    accent: '--color-hero-accent',
+    line: '--color-hero-line',
+    light: '--color-hero-figure',
     fur: '--color-hero-fur',
     ear: '--color-hero-ear',
     root: '--color-hero-root',
   });
   if (!colors) return null;
-  if (!mid.getContext('2d')) {
+  if (!canvas.getContext('2d')) {
     console.error('Hero not drawn: the canvas has no 2D context.');
     return null;
   }
@@ -119,19 +123,14 @@ export const createScene: CreateHeroScene = ({ host, back, mid, near }) => {
         colors,
       );
       scale = unit * ratio;
-      mid.width = Math.max(1, Math.round(width * ratio));
-      mid.height = Math.max(1, Math.round(height * ratio));
-      near.style.filter = '';
-      for (const unused of [back, near]) {
-        unused.width = 1;
-        unused.height = 1;
-      }
+      canvas.width = Math.max(1, Math.round(width * ratio));
+      canvas.height = Math.max(1, Math.round(height * ratio));
     },
     draw: (seconds) => {
-      const g = mid.getContext('2d');
+      const g = canvas.getContext('2d');
       if (!g || !world) return;
       g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, mid.width, mid.height);
+      g.clearRect(0, 0, canvas.width, canvas.height);
       g.setTransform(scale, 0, 0, scale, 0, 0);
       world.draw(g, seconds, rabbit);
       const pops = crowded ? [] : world.pops(seconds);

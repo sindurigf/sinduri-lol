@@ -39,17 +39,18 @@
   }
 
   .surface-gold :is(.rotate-3, .-rotate-3).sticker {
-    background-clip: border-box;
+    background-clip: var(--sticker-clip, border-box);
   }
 
-  /* The rabbit jumps the tile's top-right corner, so it overflows the tile and moves with it. */
+  /* The rabbit looks out of the tile and moves with it: cut at the tile's foot, free above it. */
+  .logo-clip {
+    clip-path: inset(-100% 0 0 round var(--radius-nav));
+  }
+
   .logo-tile .logo-rabbit {
     position: absolute;
-    top: var(--logo-rabbit-top);
-    left: var(--logo-rabbit-left);
-    width: var(--logo-rabbit-width);
+    inset: var(--logo-inset);
     max-width: none;
-    height: var(--logo-rabbit-height);
     transform-origin: 50% 100%;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -117,17 +118,6 @@
     box-shadow: 0 0 0 var(--color-red);
   }
 
-  /* Dark mode's rabbit looks out of the tile: cut at the tile's foot, free above it. */
-  :root:not(.light) .logo-clip {
-    clip-path: inset(-100% 0 0 round var(--radius-nav));
-  }
-
-  :root:not(.light) .logo-rabbit {
-    inset: var(--logo-dark-inset);
-    width: auto;
-    height: auto;
-  }
-
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     .logo-link:hover:not(:active) .logo-tile {
       translate: calc(var(--press-lift) * -1) calc(var(--press-lift) * -1);
@@ -179,7 +169,7 @@
    * Utilities layer beats a tied rule (tests/gold-link.spec.ts).
    */
   .surface-gold a:not(.btn-gold-primary, .btn-gold-secondary, .chip):hover {
-    color: var(--color-gold);
+    color: var(--color-block-gold);
     background-color: var(--color-gold-link);
     box-shadow: 0 0 0 var(--gold-marker-pad) var(--color-gold-link);
   }

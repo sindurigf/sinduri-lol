@@ -5,7 +5,7 @@
    * tests/gold-surface.spec.ts measures every gold section.
    */
   .surface-gold {
-    @apply bg-gold text-gold-text;
+    @apply bg-block-gold text-gold-text;
   }
 
   .surface-gold *,

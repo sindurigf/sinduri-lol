@@ -259,7 +259,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
   const { large, width, height, sun, text } = view;
   const setup: Setup = large ? LARGE : SMALL;
   const { groundTop, worldRadius, room, thin, edge } = setup;
-  const { night, gold, pink, light } = colors;
+  const { night, gold, rim, bud, pink, accent, light, line } = colors;
   const worldY = groundTop + worldRadius;
   const storm = stormTones(colors);
   const calm = calmTones(colors);
@@ -348,7 +348,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       speed: 150 + size * 13,
       phase: next() * TAU,
       size: size * leafing.size,
-      color: [gold, pink, light, gold][Math.floor(next() * 4)] ?? gold,
+      color: [bud, accent, light, bud][Math.floor(next() * 4)] ?? bud,
     };
   });
 
@@ -482,7 +482,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     shape(g, gold, sunDisc, edge.sun, night);
     shape(g, gold, sunDisc);
     clip(g, sunDisc, inside);
-    ink(g, gold, edge.rim, sunDisc);
+    ink(g, rim, edge.rim, sunDisc);
   };
 
   const aboveLand: Path = (p) => {
@@ -508,12 +508,12 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
         aboveLand,
         () =>
           drawSun(g, () => {
-            drawMeadow(g, t, scroll, night);
+            drawMeadow(g, t, scroll, line);
             drawCast(g, calm, t, scroll, laugh);
           }),
         'evenodd',
       );
-      ink(g, gold, edge.land, land);
+      ink(g, rim, edge.land, land);
       drawRoots(g, scroll);
       drawRooms(g, t, scroll);
 

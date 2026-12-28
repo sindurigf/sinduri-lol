@@ -95,16 +95,9 @@ const TAGLINES = [
   ['Open Source', 'Enthusiast'],
   ['Positivity', 'Advocate'],
 ] as const;
-/*
- * From `sm` at the shelf's two ends, the second a third of the Step higher.
- * Below `sm` the second stands on the shelf, out of the wall (home.css).
- */
 const tagWall = wallClasses({ base: [[0]], sm: [[0, 1]] }, TAGLINES.length, {
   short: true,
 });
-
-/* Bricks in the shelf under the meadow; a phone shows the first five (home.css). */
-const LEDGE_BRICKS = 11;
 
 const STATS = [
   {
@@ -131,10 +124,8 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
       <div class="hero-window">
         {/* The pause control shows once motion can run (src/scripts/hero-field.ts). */}
         <div class="hero-field" data-hero-field data-hero-motion="paused">
-          {/* Dark mode's sun: drawn here until the canvas takes over, which reads its box. */}
+          {/* The sun: drawn here until the canvas takes over, which reads its box. */}
           <div aria-hidden="true" class="hero-sun"></div>
-          <canvas aria-hidden="true" class="hero-field-layer"></canvas>
-          <canvas aria-hidden="true" class="hero-field-layer"></canvas>
           <canvas aria-hidden="true" class="hero-field-layer"></canvas>
 
           <button type="button" class="motion-toggle hero-motion-toggle" hidden>
@@ -143,12 +134,6 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
             </span>
             <span class="sr-only">Pause the hero animation</span>
           </button>
-        </div>
-
-        <div class="hero-ledge" aria-hidden="true">
-          {Array.from({ length: LEDGE_BRICKS }, () => (
-            <span />
-          ))}
         </div>
 
         {/* Spans, not <p>: WAVE reads short bold paragraphs as headings. */}
@@ -167,7 +152,7 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
         `w-full` lets reflow tests measure the real box; `{' '}` keeps the words apart.
       */}
         <div class="hero-plate">
-          <h1 class="w-full text-hero-h1 font-black">
+          <h1 class="w-full font-black">
             <span class="block text-text">Sinduri</span>{' '}
             <span class="block text-text">Guntupalli</span>
           </h1>

@@ -12,7 +12,7 @@ import { NODE } from './tags';
  */
 
 const MANIFEST_ROUTE = '/site.webmanifest';
-/* Every page links favicon.svg; scripts/make-logo.mjs thins its curves to stay under this. */
+/* Every page links favicon.svg, drawn by scripts/make-mark.mjs. */
 const FAVICON_SVG_BYTES = 4096;
 
 interface Size {
@@ -151,7 +151,7 @@ test.describe('the favicon set', NODE, () => {
     const bytes = statSync(distFile('/favicon.svg')).size;
     expect(
       bytes,
-      `favicon.svg is ${bytes} B, over ${FAVICON_SVG_BYTES}: thin its paths in scripts/make-logo.mjs.`,
+      `favicon.svg is ${bytes} B, over ${FAVICON_SVG_BYTES}: thin its paths in artwork/rabbit-run.json.`,
     ).toBeLessThanOrEqual(FAVICON_SVG_BYTES);
   });
 
