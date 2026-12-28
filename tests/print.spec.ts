@@ -120,11 +120,13 @@ test('the homepage name prints as letters, not as a clipped background', async (
     ${PAGE_HELPERS}
     const paint = (selector, property) =>
       parse(getComputedStyle(document.querySelector(selector))[property]);
+    /* Firefox prints in light mode, where the window and sun have no fill. */
+    const paper = { r: 255, g: 255, b: 255, a: 1 };
     const name = paint('.hero-plate span:last-child', 'webkitTextFillColor');
     return {
-      paper: ratio(name, { r: 255, g: 255, b: 255 }),
-      window: ratio(name, paint('.hero-window', 'backgroundColor')),
-      sun: ratio(name, paint('.hero-sun', 'backgroundColor')),
+      paper: ratio(name, paper),
+      window: ratio(name, over(paint('.hero-window', 'backgroundColor'), paper)),
+      sun: ratio(name, over(paint('.hero-sun', 'backgroundColor'), paper)),
     };
   })()`);
   for (const [ground, value] of Object.entries(ratios)) {
