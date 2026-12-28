@@ -218,14 +218,9 @@
    */
   --color-gold-link: #0f1b26;
 
-  /*
-   * The homepage canvas on the page ground: stalks and buds (12.78), the
-   * buds without an outline. Light mode sets them green, and
-   * `hero-shadow`, the rabbit's ground shadow, which ink cannot show here.
-   */
-  --color-hero-stalk: var(--color-block-gold);
-  --color-hero-fill: var(--color-block-gold);
-  --color-hero-outline: var(--color-block-gold);
+  /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
+  --color-hero-fur: #ffffff;
+  --color-hero-ear: #df1b64;
 
   /*
    * Family name from @fontsource-variable/lexend: one wght axis file, latin
@@ -270,6 +265,16 @@
    */
   --hero-name-ink-foot: 0.0831;
   --hero-name-ink-head: 0.1188;
+  /*
+   * Dark mode's hero (components/home-dark.css). The least drawing unit on a
+   * phone: a short screen shrinks the sun to it, so the roles show without a scroll.
+   */
+  --hero-u-phone: 0.75px;
+  /* 36px is still twice the 90px cap at 500% zoom (SC 1.4.4). */
+  --text-hero-name-min: 2.25rem;
+  --text-hero-name-cap: 5.625rem;
+  /* 19px, the smallest a heading may be (tests/headings.spec.ts). */
+  --text-hero-role-min: max(1.1875rem, 0.875rem * var(--text-scale, 1));
   /*
    * Titles of Privacy and Accessibility. ACCES-SIBILITY breaks at its soft
    * hyphen at 305px.
@@ -512,6 +517,8 @@
   --logo-rabbit-top: -19px;
   --logo-rabbit-width: 47px;
   --logo-rabbit-height: 64px;
+  /* Dark mode's corner, LOGO_BOX in scripts/make-mark.mjs; its size is the SVG's own. */
+  --logo-dark-inset: -25px auto auto -3px;
   /* The laughing rabbit's box in /about's Lepus Ridet tile, as shares of the tile inside its border: it bursts out over the border and the bunny shadow. */
   --lepus-rabbit-left: 12%;
   --lepus-rabbit-rise: 0.42;
@@ -523,7 +530,6 @@
   /* The logo rabbit: rises when hovered; crouches with the pressed tile, then springs past its spot on release. */
   --logo-rabbit-hover-hop: 3px;
   --logo-rabbit-crouch: 4px;
-  --logo-rabbit-squash: 0.88;
   --logo-rabbit-crouch-time: 60ms;
   --logo-rabbit-spring-time: 320ms;
   /* Let It Fall: how long a block takes to drop into the pile or climb back. */
@@ -596,8 +602,9 @@
   /* The post code frame, and light mode's edge on post modules and code labels: the full edge reads too heavy on white. */
   --border-width-thin: 2px;
   --size-footer-rabbit: clamp(96px, 12vw, 160px);
-  /* How far the rabbit's box drops below the type's top: the cap gap (0.04em) and the image's rim and throw (9%). */
-  --footer-rabbit-sink: calc(0.04em + var(--size-footer-rabbit) * 0.09);
+  /* How far the rabbit's box drops below the type's top: the cap gap, then the share of the image under its feet. */
+  --footer-rabbit-cap-gap: 0.04em;
+  --footer-rabbit-rim: 0.04;
   /* A post module's Steps toggle: "STEPS" and its marker with padding, grown with Text Size like the label. */
   --size-module-toggle: calc(8.5rem * var(--text-scale, 1));
   /*

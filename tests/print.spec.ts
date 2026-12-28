@@ -1,4 +1,5 @@
 import { expect, test } from './test';
+import { AA_TEXT, PAGE_HELPERS } from './contrast';
 import { gotoSettled } from './settle';
 import { CONTENTS_POST_ROUTE, TALK_ROUTES } from './routes';
 import { CHROMIUM_ONLY } from './tags';
@@ -93,5 +94,45 @@ test('a pillar wall prints flat, with text and no split bricks', async ({
   for (const brick of wall.bricks) {
     expect(brick.translate, 'a brick stays raised on paper').toBe('none');
     expect(brick.breakInside, 'a brick can split across pages').toBe('avoid');
+  }
+});
+
+/* Browsers drop backgrounds on paper, so letters painted by one would print as nothing. */
+test('the homepage name prints as letters, not as a clipped background', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await gotoSettled(page, '/');
+  const nameFill = () =>
+    page
+      .getByRole('heading', { level: 1 })
+      .evaluate((name) =>
+        getComputedStyle(name).getPropertyValue('-webkit-text-fill-color'),
+      );
+  expect(await nameFill(), 'the name has no clipped background').toBe(
+    'rgba(0, 0, 0, 0)',
+  );
+  await page.emulateMedia({ media: 'print' });
+  expect(await nameFill(), 'the name prints transparent').not.toBe(
+    'rgba(0, 0, 0, 0)',
+  );
+  const ratios = await page.evaluate<Record<string, number>>(`(() => {
+    ${PAGE_HELPERS}
+    const paint = (selector, property) =>
+      parse(getComputedStyle(document.querySelector(selector))[property]);
+    /* Firefox prints in light mode, where the window and sun have no fill. */
+    const paper = { r: 255, g: 255, b: 255, a: 1 };
+    const name = paint('.hero-plate span:last-child', 'webkitTextFillColor');
+    return {
+      paper: ratio(name, paper),
+      window: ratio(name, over(paint('.hero-window', 'backgroundColor'), paper)),
+      sun: ratio(name, over(paint('.hero-sun', 'backgroundColor'), paper)),
+    };
+  })()`);
+  for (const [ground, value] of Object.entries(ratios)) {
+    expect(
+      value,
+      `the printed name is too faint on the ${ground}`,
+    ).toBeGreaterThanOrEqual(AA_TEXT);
   }
 });

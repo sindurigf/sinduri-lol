@@ -1,5 +1,7 @@
 ---
 import logoRabbit from '../assets/logo-rabbit.svg';
+import logoRabbitMoving from '../assets/logo-rabbit-moving.svg';
+import logoRabbitOpen from '../assets/logo-rabbit-open.svg';
 import {
   CTA,
   HEADER_LINKS,
@@ -18,6 +20,9 @@ import hareLaughs from '../scripts/hare-laughs.ts?worker&url';
 
 /* The rabbit's drawn height in px: `--logo-rabbit-height`, as scripts/make-logo.mjs prints it. */
 const RABBIT_HEIGHT = 64;
+const RABBIT_WIDTH = Math.round(
+  (logoRabbit.width * RABBIT_HEIGHT) / logoRabbit.height,
+);
 
 const currentPath = Astro.url.pathname;
 
@@ -77,18 +82,21 @@ const onHome = currentPath === HOME_HREF;
       data-on-demand={onHome ? hareLaughs : undefined}
       class="logo-link flex min-w-0 items-center gap-4 max-xs:gap-2 lg:min-w-auto lg:justify-self-start"
     >
+      {/* One element, as scripts copy and hide it; light-mode.css swaps in its own. `data-*`: each mode's copy (src/lib/moving-rabbit.ts). */}
       <span class="logo-tile relative flex h-12 w-12 rotate-3 items-center justify-center rounded-nav bg-block-gold">
-        <img
-          src={logoRabbit.src}
-          alt=""
-          width={Math.round(
-            (logoRabbit.width * RABBIT_HEIGHT) / logoRabbit.height,
-          )}
-          height={RABBIT_HEIGHT}
-          loading="eager"
-          decoding="async"
-          class="logo-rabbit"
-        />
+        <span class="logo-clip absolute inset-0">
+          <img
+            src={logoRabbitOpen.src}
+            alt=""
+            width={RABBIT_WIDTH}
+            height={RABBIT_HEIGHT}
+            loading="eager"
+            decoding="async"
+            class="logo-rabbit"
+            data-dark={logoRabbitMoving.src}
+            data-light={logoRabbit.src}
+          />
+        </span>
       </span>
       {/*
         Drawn from `md`; below it only the tile shows, which leaves room for the

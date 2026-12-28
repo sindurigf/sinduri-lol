@@ -25,6 +25,7 @@
     --color-border: var(--color-light-gold);
     --color-cyan: var(--color-light-focus);
     --color-red: var(--color-light-red);
+    --footer-rabbit-rim: 0.09;
     --color-red-text: var(--color-light-red-text);
     --color-gold: var(--color-light-gold);
     --color-gold-text: var(--color-light-block-ink);
@@ -140,7 +141,11 @@
     display: none;
   }
 
-  /* Footer.astro's rabbit stays one element, as Let It Fall moves it. */
+  /* The logo's and the footer's rabbits stay one element each, as scripts move them. */
+  :root.light .logo-rabbit {
+    content: url('../assets/logo-rabbit.svg');
+  }
+
   :root.light .footer-rabbit {
     content: url('../assets/bunny-footer-light.svg');
   }
