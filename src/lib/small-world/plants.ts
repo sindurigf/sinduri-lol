@@ -70,7 +70,7 @@ const addSeed = (
 ): void => {
   p.moveTo(x + rx * Math.cos(turn), y + rx * Math.sin(turn));
   /* The way round `addLeaf` goes: against it, an overlap of the two is a hole. */
-  p.ellipse(x, y, rx, ry, turn, 0, TAU, true);
+  p.ellipse(x, y, rx, ry, turn, TAU, 0, true);
 };
 
 /** A pointed leaf from x y toward `turn` (0 is up), its tip pushed sideways by `bend`. */

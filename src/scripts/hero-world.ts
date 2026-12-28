@@ -65,9 +65,11 @@ export const createScene: CreateHeroScene = ({ host, canvas }) => {
     fur: '--color-hero-fur',
     ear: '--color-hero-ear',
   });
-  const g = canvas.getContext('2d');
-  if (!g) console.error('Hero not drawn: the canvas has no 2D context.');
-  if (!colors || !g) return null;
+  if (!colors) return null;
+  if (!canvas.getContext('2d')) {
+    console.error('Hero not drawn: the canvas has no 2D context.');
+    return null;
+  }
   const sun = required(document, '.hero-sun', HTMLElement);
   const name = required(document, '.hero-plate', HTMLElement);
   const lastLine = required(name, 'span:last-child', HTMLElement);
@@ -126,7 +128,8 @@ export const createScene: CreateHeroScene = ({ host, canvas }) => {
       canvas.height = Math.max(1, Math.round(height * ratio));
     },
     draw: (seconds) => {
-      if (!world) return;
+      const g = canvas.getContext('2d');
+      if (!g || !world) return;
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, canvas.width, canvas.height);
       g.setTransform(scale, 0, 0, scale, 0, 0);

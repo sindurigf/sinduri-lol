@@ -1,4 +1,5 @@
 import { expect, test } from './test';
+import { AA_TEXT, PAGE_HELPERS } from './contrast';
 import { gotoSettled } from './settle';
 import { CONTENTS_POST_ROUTE, TALK_ROUTES } from './routes';
 import { CHROMIUM_ONLY } from './tags';
@@ -116,3 +117,29 @@ test("dark mode's homepage name prints as letters, not as a clipped background",
     'rgba(0, 0, 0, 0)',
   );
 });
+
+for (const colorScheme of ['dark', 'light'] as const)
+  test(`the homepage name prints in ink that reads in ${colorScheme} mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await gotoSettled(page, '/');
+    await page.emulateMedia({ colorScheme, media: 'print' });
+    const ratios = await page.evaluate<Record<string, number>>(`(() => {
+    ${PAGE_HELPERS}
+    const paint = (selector, property) =>
+      parse(getComputedStyle(document.querySelector(selector))[property]);
+    const name = paint('.hero-plate span:last-child', 'webkitTextFillColor');
+    return {
+      paper: ratio(name, { r: 255, g: 255, b: 255 }),
+      window: ratio(name, paint('.hero-window', 'backgroundColor')),
+      sun: ratio(name, paint('.hero-sun', 'backgroundColor')),
+    };
+  })()`);
+    for (const [ground, value] of Object.entries(ratios)) {
+      expect(
+        value,
+        `the printed name is too faint on the ${ground}`,
+      ).toBeGreaterThanOrEqual(AA_TEXT);
+    }
+  });

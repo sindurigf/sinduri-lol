@@ -175,7 +175,15 @@
       overflow: clip;
 
       @media (forced-colors: active) {
-        height: calc(var(--hero-role-y) + 7.4 * var(--hero-role));
+        height: calc(
+          var(--hero-role-y) + 7.4 * var(--hero-role) + 4 *
+            var(--border-width-thin)
+        );
+      }
+
+      /* An empty canvas pixel prints white, so the ground is light with and without it. */
+      @media print {
+        background-color: var(--color-block-light);
       }
     }
 
@@ -277,8 +285,8 @@
 @layer utilities {
   :root {
     /*
-     * In dark mode the letters turn dark where they cross the sun. `color` keeps the page's
-     * value for forced colors and for print, which drops the gradient.
+     * In dark mode the letters turn dark where they cross the sun. `color` serves
+     * forced colors and print, which drops the gradient.
      */
     .hero-plate h1 {
       font-size: var(--hero-name);
@@ -303,6 +311,10 @@
       height: calc(var(--hero-name-line) * var(--hero-name));
       margin: 0;
       white-space: nowrap;
+
+      @media print {
+        color: var(--color-block-ink);
+      }
     }
 
     .hero-marks {
@@ -412,6 +424,12 @@
       --color-hero-figure: var(--color-light-ink);
       --color-hero-line: var(--color-light-ink);
       --color-hero-ear: var(--color-light-red);
+    }
+
+    .hero-window {
+      @media print {
+        background-color: var(--color-background);
+      }
     }
 
     .hero-sun {
