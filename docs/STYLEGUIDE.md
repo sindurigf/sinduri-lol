@@ -83,15 +83,15 @@ blur, uppercase headings, tilted marks.
 
 ### Where brutalism and accessibility pull apart
 
-| Tension                             | Resolution                                                                                                                                                                                                                                                                 |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Heavy uppercase, tight tracking     | Uppercase on headings, labels and buttons only. Tracking -0.05em on h1 and h2, -0.02em on h3 and titles; labels +0.1em. A heading word over 12 characters takes a soft hyphen.                                                                                             |
-| Loud accents against 4.5:1          | One red per mode for edges and throws: `#E8246C` dark, and `#D00F1C` light, each 4.5:1 or more on the page ground. On gold its throws take the block edge ([Contrast](#contrast)).                                                                                         |
-| Hard shadow looks like a focus ring | The ring appears only on interaction. It is cyan, offset past the element's shadow by `--lift`, so it only touches ground (11.71), or the label's color inside a joined brick.                                                                                             |
-| Error signaled by color             | `red` against `border` or gold is 2.82. An error is a shape change (a 4px red inset ring inside the edge, which stays ink in a block), a ✕ mark and words, in a light box in dark mode.                                                                                    |
-| Tilt hurts reading                  | Tilt only marks (tile, roundel, stickers), at 3deg, LEPUS and RIDET, the homepage portrait, at 2deg, and the homepage roles, at 0.6deg. Reading text never rotates; a tilted label has one to three words (close row eyebrow, post tags, the roles; `tests/tilt.spec.ts`). |
-| Grayed-out disabled fails SC 1.4.11 | Dashed edge, no shadow. Label stays 12.20; control stays focusable (`aria-disabled`).                                                                                                                                                                                      |
-| Density against 320px reflow        | Spacing tokens are fluid; every border is counted in the 288px content box before any heading floor changes.                                                                                                                                                               |
+| Tension                             | Resolution                                                                                                                                                                                                                                                                               |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Heavy uppercase, tight tracking     | Uppercase on headings, labels and buttons only. Tracking -0.05em on h1 and h2, -0.02em on h3 and titles; labels +0.1em. A heading word over 12 characters takes a soft hyphen.                                                                                                           |
+| Loud accents against 4.5:1          | One red per mode for edges and throws: `#E8246C` dark, and `#D00F1C` light, each 4.5:1 or more on the page ground. On gold its throws take the block edge ([Contrast](#contrast)).                                                                                                       |
+| Hard shadow looks like a focus ring | The ring appears only on interaction. It is cyan, offset past the element's shadow by `--lift`, so it only touches ground (11.71), or the label's color inside a joined brick.                                                                                                           |
+| Error signaled by color             | `red` against `border` or gold is 2.82. An error is a shape change (a 4px red inset ring inside the edge, which stays ink in a block), a ✕ mark and words, in a light box in dark mode.                                                                                                  |
+| Tilt hurts reading                  | Tilt only marks (tile, roundel, stickers), at 3deg, LEPUS and RIDET, at 3 to 4deg, the homepage portrait, at 2deg, and the homepage roles, at 0.6deg. Reading text never rotates; a tilted label has one to three words (close row eyebrow, post tags, the roles; `tests/tilt.spec.ts`). |
+| Grayed-out disabled fails SC 1.4.11 | Dashed edge, no shadow. Label stays 12.20; control stays focusable (`aria-disabled`).                                                                                                                                                                                                    |
+| Density against 320px reflow        | Spacing tokens are fluid; every border is counted in the 288px content box before any heading floor changes.                                                                                                                                                                             |
 
 ## Color tokens
 
@@ -302,6 +302,7 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
   Below `gold-muted`, hierarchy is weight and size.
 - No `cyan`, `red` or `red-text` on gold, not even a shadow: `.surface-gold`
   turns `red` to `fill-edge`, so no red is cast on gold. A `.sticker` carries its own `surface` fill.
+  Exception: LEPUS and RIDET on the homepage sun cast red, ringed by a dark line.
 - A utility written inside a gold section (`border-border`, `text-subtle`)
   beats the subtree default and is a bug. axe misses it;
   `tests/gold-surface.spec.ts` catches it.
@@ -364,8 +365,8 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 - Light values are `light-*` tokens in `global.css`, swapped in by
   `light-mode.css`.
 - Light mode mirrors dark mode: every gold fill is sky blue, `block-light` and
-  the header bricks are the dark `#0B3448`, and `red` is the throw, a failing
-  field's edge and the hero's red buds and inner ear.
+  the header bricks are the dark `#0B3448`, and `red` is the throw, the edge
+  of a failing field and the error summary, and the hero's red buds and inner ear.
 - `gold` is words and lines there, so it is the dark; a fill takes
   `block-gold`, which is the blue.
 - Words on the blue are `#0B3448` (7.14); on a dark block white (13.13), quiet
@@ -460,8 +461,8 @@ copyright and the contents list are fixed; other sizes are `clamp()` tokens, and
 - 400 for reading text; 700 for headings, card titles, labels, buttons, names
   and quoted text; 900 for the homepage name, LEPUS and RIDET, and the
   footer name; 800 for the homepage roles. Never 300.
-- Every size is a token. No breakpoint steps, except the post title's at `sm`
-  and the footer name's at 48rem.
+- Every size is a token. No breakpoint steps, except the post title's at `sm`,
+  the homepage hero's at 40rem and the footer name's at 48rem.
 - A fluid `clamp()` size has rem bounds and a max at most 2.5 times its min,
   so 500% zoom still doubles it (SC 1.4.4). `npm run check:tokens` enforces
   both.
@@ -600,7 +601,7 @@ with a comment beside it.
 - Two main edge weights, by choice. `--block-edge` (4px) is the edge of every
   card, panel, hero slab and the post contents (`cards.css`). `--edge` (6px) is
   the width of the theme menu and abbreviation popovers, form fields, the error
-  summary, section title bricks, topic tiles, post modules, the `/accessibility`
+  summary, section title bricks, homepage stat bricks, topic tiles, post modules, the `/accessibility`
   fact-strip rules, a prose `hr` and blockquote: the
   `edge`, `edge-t`, `edge-b` and `edge-l` utilities. Photos, controls, chips,
   the theme switch, the code label and footer stickers take `edge-block`
@@ -829,7 +830,7 @@ Kept by review: no spec compares instances across pages.
 | About                            | Hero, Open, Open, Open, Open, Open, Close                                   |
 | Career                           | Hero, In Short box, Panel, Open, Open (with the gold block), Surface, Close |
 | Contact                          | Hero, Open, Surface                                                         |
-| Contact sent                     | Hero, Panel, Close                                                          |
+| Contact sent                     | Hero, ground card, Close                                                    |
 | Credits                          | Hero, Open (panels) x4, Close                                               |
 | Privacy, Accessibility, Site Map | Hero (reading measure), Reading                                             |
 | Blog index                       | Hero, Listing, Close                                                        |
@@ -973,11 +974,11 @@ roundel.**
 
 | What                        | Color on ground                 | Ratio | Needs      |
 | --------------------------- | ------------------------------- | ----- | ---------- |
-| Title, standfirst, body     | `gold-text` on gold             | 12.78 | 4.5        |
-| Breadcrumb separators       | `gold-muted` on gold            | 11.46 | 4.5        |
-| Links (breadcrumbs, mailto) | `gold-link` on gold, underlined | 11.46 | 4.5        |
+| Title, standfirst, body     | `gold-text` on gold             | 12.78 | 7          |
+| Breadcrumb separators       | `gold-muted` on gold            | 11.46 | 7          |
+| Links (breadcrumbs, mailto) | `gold-link` on gold, underlined | 11.46 | 7          |
 | Chip fill against the slab  | `surface` on gold               | 11.76 | 3          |
-| Chip label                  | `text` on `surface`             | 13.87 | 4.5        |
+| Chip label                  | `text` on `surface`             | 13.87 | 7          |
 | Focus ring                  | `gold-text` on gold             | 12.78 | 3          |
 | Photo border                | `gold-text` on gold             | 12.78 | decoration |
 | Roundel rabbit edge         | `block-ink` on gold             | 12.78 | decoration |

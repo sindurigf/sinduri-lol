@@ -66,7 +66,7 @@ except the climbing bunny:
 ## Keeping this current
 
 Update this file in the same commit when the tools, scope, review or runtime
-use change. AI-made drawings and animation are also listed on `/credits/`.
+use change. New AI-made drawings and animation also go on `/credits/`.
 Realistic AI images, video or audio (deep fakes, EU AI Act Art. 50(4)), and any
 editorial text I have not approved line by line, are labeled on the page that
 shows them.
