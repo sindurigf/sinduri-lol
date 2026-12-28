@@ -173,7 +173,7 @@
 
     /*
      * The utility, not `var(--shadow-hard-red-object)`: the token resolves on
-     * :root, where light mode's <main> colors do not reach.
+     * :root, where light mode's <body> colors do not reach.
      */
     @apply shadow-hard-red-object;
   }

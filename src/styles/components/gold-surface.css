@@ -14,7 +14,7 @@
     border-color: var(--color-gold-border);
   }
 
-  /* The outer edge meets the page, so it takes the page's `border`. */
+  /* A bare gold area's outer edge meets the page, so it takes the page's `border`. */
   .surface-gold:not(.surface-gold *) {
     border-color: var(--color-border);
   }
