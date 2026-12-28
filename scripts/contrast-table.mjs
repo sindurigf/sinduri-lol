@@ -70,11 +70,22 @@ const PAIRS = [
   ['light-block-subtle', 'light-ink', 'text', 'Quiet words on a dark block'],
   ['light-ink', 'light-ground', 'non-text', 'Light mode edges'],
   ['light-red', 'light-ground', 'non-text', 'Light mode throws'],
-  ['light-bloom', 'light-ground', 'decoration', 'Blue flowers in light mode'],
+  [
+    'light-bloom',
+    'light-ground',
+    'decoration',
+    'Hero roots and burrow in light mode',
+  ],
   ['surface', 'background', 'decoration', 'A surface; its edge sets it apart'],
   ['surface', 'gold', 'non-text', 'Chip fill on the hero slab'],
   ['gold-btn-label', 'gold-text', 'text', 'Label on the dark button on gold'],
   ['gold', 'background', 'decoration', 'Object shadow; the canvas stalks'],
+  [
+    'hero-root',
+    'background',
+    'decoration',
+    'Hero roots and burrow in dark mode',
+  ],
   ['cyan', 'background', 'decoration', 'Hovered card shadow'],
   [
     'light-block-ink',

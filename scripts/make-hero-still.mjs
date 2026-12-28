@@ -21,7 +21,7 @@ const SETTLE_MS = 1500;
 const WEBP_QUALITY = 60;
 const WEBP_EFFORT = 6;
 
-/* Drawing units, one CSS px each here. `sunX` and `width` must agree with home-dark.css. */
+/* Drawing units, one CSS px each here. `sunX` and `width` must agree with home-dark.css, and `scale` must keep a frame under MOST_PIXELS in hero-world.ts. */
 const FRAMES = [
   {
     file: 'src/assets/hero-still-wide.webp',
@@ -29,7 +29,7 @@ const FRAMES = [
     height: 676,
     sunX: 1400,
     radius: 350,
-    scale: 1.5,
+    scale: 1.25,
   },
   {
     file: 'src/assets/hero-still-tall.webp',

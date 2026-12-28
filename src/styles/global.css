@@ -238,8 +238,8 @@
   --color-hero-rim: var(--color-gold);
   --color-hero-bud: var(--color-gold);
   --color-hero-accent: var(--color-red);
-  --color-hero-sky-accent: var(--color-red);
-  --color-hero-ridge: var(--color-gold);
+  /* Gold at 58% over the ground, 4.79 on it. */
+  --color-hero-root: #957c1c;
   --color-hero-figure: var(--color-text);
   /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
   --color-hero-fur: #ffffff;

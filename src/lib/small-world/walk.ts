@@ -101,6 +101,10 @@ const posesFor = (rest: number, hop: number, long: boolean): readonly Key[] => [
   [rest + hop + (long ? 0.15 : rest), 'push'],
 ];
 
+/** Seconds a landing before a rest runs out, and a jump after one builds up. */
+const RUN_OUT = 0.3;
+const RUN_UP = 0.14;
+
 const GATHER = 0.07;
 const GATHER_LANDING = 0.05;
 
@@ -111,13 +115,49 @@ const gather = (u: number, rest: number, long: boolean): number =>
       Math.sin(clamp((u - rest + 0.34) / 0.34) * Math.PI) * GATHER
     : Math.sin((u / rest) * Math.PI) * GATHER;
 
+const isRest = ({ rest }: Stop): boolean => rest > LONG_REST;
+
+/** Seconds from one landing to the next between two short stops, and the units it covers. */
+const strideOf = (a: Stop, b: Stop, pace: number) => {
+  const far = Math.hypot(b.x - a.x, b.y - a.y);
+  return { far, seconds: a.rest + HOP_BASE + far / pace };
+};
+
+/** Speed along the ground in a run of hops, the same in the air and on the paws. */
+const runSpeed = (stops: readonly Stop[], pace: number): number => {
+  const strides = stops
+    .slice(0, -1)
+    .flatMap((a, i) => (isRest(a) ? [] : [strideOf(a, stops[i + 1]!, pace)]));
+  const sum = (of: 'far' | 'seconds'): number =>
+    strides.reduce((all, stride) => all + stride[of], 0);
+  return sum('far') / sum('seconds');
+};
+
 /** `pace` is units per second in the air. */
 export const createWalk = (stops: readonly Stop[], pace: number): Walk => {
+  const speed = runSpeed(stops, pace);
+  /** Where it lands before a stop and leaves after it: the body never halts between two hops. */
+  const landsAt = (stop: Stop): number =>
+    stop.x - (speed * (isRest(stop) ? RUN_OUT : stop.rest)) / 2;
+  const leavesAt = (stop: Stop): number =>
+    stop.x + (speed * (isRest(stop) ? RUN_UP : stop.rest)) / 2;
+  const onPaws = (stop: Stop, u: number): number => {
+    const { x, rest } = stop;
+    if (!isRest(stop)) return lerp(landsAt(stop), leavesAt(stop), u / rest);
+    const landing = 1 - clamp(u / RUN_OUT);
+    const leaving = clamp((u - rest + RUN_UP) / RUN_UP);
+    return (
+      x -
+      (x - landsAt(stop)) * landing * landing +
+      (leavesAt(stop) - x) * leaving * leaving
+    );
+  };
+
   let total = 0;
   const legs = stops.slice(0, -1).map((a, i) => {
     const b = stops[i + 1]!;
     const far = Math.hypot(b.x - a.x, b.y - a.y);
-    const long = a.rest > LONG_REST;
+    const long = isRest(a);
     const hop = HOP_BASE + far / pace + (long ? BINKY_LONGER : 0);
     const leg = {
       a,
@@ -145,7 +185,7 @@ export const createWalk = (stops: readonly Stop[], pace: number): Walk => {
       if (u >= rest) {
         const f = (u - rest) / hop;
         return {
-          x: lerp(a.x, b.x, f),
+          x: lerp(leavesAt(a), landsAt(b), f),
           y: lerp(a.y, b.y, f) - 4 * f * (1 - f) * high,
           face,
           keys,
@@ -165,7 +205,7 @@ export const createWalk = (stops: readonly Stop[], pace: number): Walk => {
       const breath = Math.sin(t * 2.6) * 0.007 * idle;
       const bounce = -Math.sin(u * 13) * Math.exp(-u * 4) * 16;
       return {
-        x: a.x,
+        x: onPaws(a, u),
         y: a.y,
         face,
         keys,
