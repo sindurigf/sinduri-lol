@@ -429,6 +429,11 @@
         -webkit-text-fill-color: var(--color-text);
         -webkit-text-stroke: var(--stroke-die-cut) var(--color-background);
         paint-order: stroke fill;
+
+        /* Browsers paint the edge over selected letters. */
+        & ::selection {
+          -webkit-text-stroke-width: 0;
+        }
       }
     }
 
