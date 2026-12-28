@@ -1041,6 +1041,10 @@ Dark mode only (`src/styles/components/home-dark.css`,
   leap stays in the hero.
 - On a phone the sun fills the first screen under the name, and the roles stand
   under the meadow.
+- On a short phone the sun shrinks (`--hero-u-phone` is the least unit), so both
+  roles show without a scroll.
+- From `sm` the sun stands no further right than the name reaches, so the two
+  always meet.
 
 ### The hero pause control
 

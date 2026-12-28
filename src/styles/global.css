@@ -266,10 +266,10 @@
   --hero-name-ink-foot: 0.0831;
   --hero-name-ink-head: 0.1188;
   /*
-   * Dark mode's hero (components/home-dark.css). A drawing unit on a phone of
-   * 390px: less only where the phone is narrower.
+   * Dark mode's hero (components/home-dark.css). The least drawing unit on a
+   * phone: a short screen shrinks the sun to it, so the roles show without a scroll.
    */
-  --hero-u-phone: 1px;
+  --hero-u-phone: 0.75px;
   /* 36px is still twice the 90px cap at 500% zoom (SC 1.4.4). */
   --text-hero-name-min: 2.25rem;
   --text-hero-name-cap: 5.625rem;

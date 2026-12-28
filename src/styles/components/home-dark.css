@@ -110,7 +110,7 @@
         );
         /* 16.65em: the longer role with its padding. */
         --hero-r: clamp(
-          240 * var(--hero-u),
+          330 * var(--hero-u),
           (
               var(--hero-end) - var(--hero-x) - 16.65 * var(--hero-role) - 24 *
                 var(--hero-u)
@@ -118,14 +118,20 @@
             2,
           350 * var(--hero-u)
         );
-        --hero-sun-x: calc(var(--hero-end) - var(--hero-r));
+        --hero-name-most: max(var(--text-hero-name-cap), 6.5cqw);
+        /* No further right than the name reaches, so they always meet. */
+        --hero-sun-x: min(
+          var(--hero-end) - var(--hero-r),
+          var(--hero-x) + var(--hero-name-em) * var(--hero-name-most) + 0.42 *
+            var(--hero-r)
+        );
         --hero-sun-y: calc(32 * var(--hero-u) + var(--hero-r));
         --hero-name-line: 0.92;
         /* The name runs into the sun; the cap keeps twice its size within reach of page zoom (SC 1.4.4). */
         --hero-name: min(
           (var(--hero-sun-x) - 0.42 * var(--hero-r) - var(--hero-x)) /
             var(--hero-name-em),
-          max(var(--text-hero-name-cap), 6.5cqw)
+          var(--hero-name-most)
         );
         --hero-cap: calc(68 * var(--hero-u));
         --hero-sign: min(62 * var(--hero-u), 0.177 * var(--hero-r));
