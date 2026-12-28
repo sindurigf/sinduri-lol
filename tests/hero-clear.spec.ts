@@ -14,7 +14,7 @@ const NAME = '.hero-plate h1';
 const HERO_PAUSE_NAME = /pause the hero animation/i;
 const HERO_PLAY_NAME = /play the hero animation/i;
 
-/** `maxFrameRate` in src/scripts/hero-world.ts. */
+/** Pumped frames per second of page time, under `MAX_FRAME_RATE` in src/scripts/hero-world.ts so none is skipped. */
 const FRAME_RATE = 30;
 
 /** Two landscape phones, a desktop and a phone. */
