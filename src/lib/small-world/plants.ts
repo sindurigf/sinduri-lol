@@ -32,6 +32,15 @@ export interface Bed {
     width: number,
     turn: number,
   ): void;
+  /** What a plant of this kind has under the ground, `length` deep and straight down when `turn` is 0. */
+  root(
+    x: number,
+    y: number,
+    length: number,
+    turn: number,
+    color: string,
+    kind?: Kind,
+  ): void;
   /** Draws everything gathered so far. */
   flush(): void;
 }
@@ -51,6 +60,24 @@ const LEAF_PLACES = [
   [0.54, 1],
 ] as const;
 const SIDES = [-1, 1] as const;
+
+const ROOT_LINE = 1.8;
+/** Side roots of a budded stalk: share of the depth, side, length as a share of the depth. */
+const SIDE_ROOTS = [
+  [0.2, -1, 0.36],
+  [0.4, 1, 0.34],
+  [0.6, -1, 0.24],
+] as const;
+/** Wheat's fan of roots: radians off straight down, share of the depth. */
+const FAN = [
+  [-0.75, 0.6],
+  [-0.36, 0.88],
+  [0, 1],
+  [0.36, 0.84],
+  [0.75, 0.62],
+] as const;
+/** Hairs under a bulb, in radians off straight down. */
+const HAIRS = [-0.4, 0, 0.4] as const;
 
 /** A stalk leaning further than this share of its height would lie down. */
 const MOST_LEAN = 0.94;
@@ -231,6 +258,57 @@ export const createBed = (g: Ctx): Bed => {
         Math.max(1.7, k * 5.2),
         tip + nod,
       );
+    },
+    root: (x, y, length, turn, color, kind = 'bud') => {
+      const line = lineOf(color, ROOT_LINE);
+      /** A place `down` under the plant and `across` to its right. */
+      const under = (across: number, down: number): [number, number] => [
+        x + across * Math.cos(turn) - down * Math.sin(turn),
+        y + across * Math.sin(turn) + down * Math.cos(turn),
+      ];
+      const strand = (down: number, angle: number, reach: number): void => {
+        const out = Math.sin(angle) * reach;
+        const deep = Math.cos(angle) * reach;
+        line.moveTo(...under(0, down));
+        line.quadraticCurveTo(
+          ...under(out * 0.8, down + deep * 0.4),
+          ...under(out, down + deep),
+        );
+      };
+
+      if (kind === 'wheat' || kind === 'blade') {
+        for (const [angle, share] of FAN) strand(0, angle, length * share);
+        return;
+      }
+
+      const body = fillOf(color);
+      /* A wild carrot has these seed heads. */
+      if (kind === 'umbel') {
+        const half = length * 0.16;
+        const top = length * 0.1;
+        const tip = length * 0.8;
+        body.moveTo(...under(-half, top));
+        body.quadraticCurveTo(...under(-half, tip * 0.5), ...under(0, tip));
+        body.quadraticCurveTo(...under(half, tip * 0.5), ...under(half, top));
+        body.quadraticCurveTo(...under(0, -top), ...under(-half, top));
+        strand(tip * 0.95, 0, length * 0.24);
+        return;
+      }
+      if (kind === 'leaf') {
+        const r = length * 0.2;
+        addSeed(body, ...under(0, length * 0.32), r, r * 1.2, turn);
+        strand(0, 0, length * 0.2);
+        for (const angle of HAIRS) strand(length * 0.5, angle, length * 0.46);
+        return;
+      }
+      line.moveTo(...under(0, 0));
+      line.bezierCurveTo(
+        ...under(-length * 0.08, length * 0.35),
+        ...under(length * 0.1, length * 0.65),
+        ...under(0, length),
+      );
+      for (const [share, side, reach] of SIDE_ROOTS)
+        strand(length * share, side * 0.8, length * reach);
     },
     leaf: (color, x, y, length, width, turn) =>
       addLeaf(fillOf(color), x, y, length, width, turn),

@@ -221,6 +221,8 @@
   /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
   --color-hero-fur: #ffffff;
   --color-hero-ear: #df1b64;
+  /* Roots under the homepage meadow: gold at 58% over the ground, 4.79 on it. */
+  --color-hero-root: #957c1c;
 
   /*
    * Family name from @fontsource-variable/lexend: one wght axis file, latin

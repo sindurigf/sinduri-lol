@@ -58,6 +58,7 @@ export const createScene: CreateHeroScene = ({ host, back, mid, near }) => {
     light: '--color-text',
     fur: '--color-hero-fur',
     ear: '--color-hero-ear',
+    root: '--color-hero-root',
   });
   if (!colors) return null;
   if (!mid.getContext('2d')) {

@@ -3,6 +3,7 @@
  * rabbit. In the sun it is calm; the storm flows around it. Lengths are drawing
  * units, times are seconds, x 0 y 0 is the hero's top left corner.
  */
+import { ROOM, drawRoom } from './burrow';
 import {
   compass,
   hatPeek,
@@ -100,14 +101,14 @@ const LARGE = {
   gap: 300,
   hop: 140,
   pace: 420,
-  /** Stalks on the horizon and on the second ridge: how many over `usual`, and the tallest. */
-  far: { count: 112, tall: 92 },
-  mid: { count: 124, tall: 56 },
+  /** Stalks: how many over `usual`, and the tallest. */
+  meadow: { count: 112, tall: 92 },
   usual: 3250,
-  ridge: 60,
   thin: 0.3,
+  /** The room under a rest: ground over it, and its size. */
+  room: { roof: 22, size: 1 },
   leaves: { count: 150, lanes: 7, lane: 70, apart: 44, size: 1 },
-  edge: { sun: 21, rim: 11, land: 6, ridge: 3, shadow: 14 },
+  edge: { sun: 21, rim: 11, land: 6, shadow: 14 },
 } as const;
 
 type Setup = {
@@ -124,20 +125,17 @@ const SMALL: Setup = {
   gap: 190,
   hop: 78,
   pace: 250,
-  far: { count: 66, tall: 56 },
-  mid: { count: 72, tall: 42 },
+  meadow: { count: 66, tall: 56 },
   usual: 1587,
-  ridge: 56,
   thin: 0.25,
+  room: { roof: 13, size: 0.7 },
   leaves: { count: 56, lanes: 6, lane: 44, apart: 30, size: 0.8 },
-  edge: { sun: 14, rim: 7, land: 4, ridge: 2.5, shadow: 9 },
+  edge: { sun: 14, rim: 7, land: 4, shadow: 9 },
 };
 
 const SEED = 77;
 const REST = 4.3;
 const HOP_WAIT = 0.15;
-/** Speed of the front row against the ground. */
-const NEAR_SPEED = 1.25;
 /** Things further out than this are not drawn. */
 const OFF_STAGE = 190;
 const STALK_OFF_STAGE = 80;
@@ -145,8 +143,12 @@ const STALK_OFF_STAGE = 80;
 const LEAF_TOP = 36;
 /** Room at the right edge for the Text Size tab. */
 const TAB_ROOM = 70;
-/** The front row, on large screens only: units between stalks, the tallest, their width. */
-const FRONT = { apart: 10, tall: 84, thick: 0.36 } as const;
+/** Depth of a root over the height of its stalk. */
+const ROOT_SHARE = 0.56;
+/** Ground between a root and the roof of a room. */
+const ROOT_AIR = 7;
+/** How far a root reaches to its side. */
+const ROOT_SPREAD = 14;
 
 /* Hops of about `step` between rests; a rest or an end is never a hop's middle. */
 const hopStops = (
@@ -256,7 +258,7 @@ const LEAF_SIZES = [8, 12, 17, 24] as const;
 export const createWorld = (view: WorldView, colors: WorldColors): World => {
   const { large, width, height, sun, text } = view;
   const setup: Setup = large ? LARGE : SMALL;
-  const { groundTop, worldRadius, ridge, thin, edge } = setup;
+  const { groundTop, worldRadius, room, thin, edge } = setup;
   const { night, gold, pink, light } = colors;
   const worldY = groundTop + worldRadius;
   const storm = stormTones(colors);
@@ -289,7 +291,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
   };
   const stormAt = (x: number): number =>
     ease((Math.abs(x - sun.x) - sun.r * 0.66) / (sun.r * 0.55));
-  const land = (deep = 0): Path => circle(sun.x, worldY, worldRadius - deep);
+  const land = circle(sun.x, worldY, worldRadius);
   const open = ({ x }: Seed): boolean =>
     cast.every(({ figure, x: middle, s }) => {
       const away = Math.abs(x - middle);
@@ -311,12 +313,26 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       x: ((i + 0.5 + (seed.x / long - 0.5) * 0.6) * long) / all,
     }));
   };
-  const far = row(setup.far).filter(open);
-  const mid = row(setup.mid);
-  const frontRow = width + 2 * STALK_OFF_STAGE;
-  const near = large
-    ? seeds(Math.round(width / FRONT.apart), frontRow, FRONT.tall)
-    : [];
+  /** How deep a root can go at `x` and stay clear of the rooms. */
+  const freeDepth = (x: number): number => {
+    const away = Math.min(
+      ...stops.map((stop) => {
+        const d = Math.abs(x - stop);
+        return Math.min(d, long - d);
+      }),
+    );
+    const share =
+      Math.max(0, away - ROOT_SPREAD) / (ROOM.half * room.size + ROOT_AIR);
+    if (share >= 1) return Infinity;
+    const fall = 1 - Math.sqrt(1 - share * share);
+    return room.roof + fall * ROOM.high * room.size - ROOT_AIR;
+  };
+  const meadow = row(setup.meadow)
+    .filter(open)
+    .map((seed) => ({
+      ...seed,
+      root: Math.min(seed.h * ROOT_SHARE, freeDepth(seed.x)),
+    }));
 
   const { leaves: leafing } = setup;
   const leaves = times(leafing.count, (i) => {
@@ -343,7 +359,6 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
     y: number,
     turn: number,
     t: number,
-    thick: number,
     color?: string,
   ): void => {
     const m = stormAt(x);
@@ -352,35 +367,45 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       0.28 * Math.sin(t * 2.2 - x * 0.006) +
       0.2 * Math.sin(t * 4.6 + phase);
     const quiet = Math.sin(t * 0.9 + phase) * 0.05 + (k - 0.5) * 0.14 + turn;
-    bed.stem(x, y, h, h * clamp(lerp(quiet, gust, m), -0.9, 0.92), thick, {
+    bed.stem(x, y, h, h * clamp(lerp(quiet, gust, m), -0.9, 0.92), thin, {
       ...plantAt(k, colors),
       ...(color ? { color, bud: color } : {}),
       nod: Math.sin(t * 7 + phase) * 0.24 * m,
     });
   };
-  const drawRow = (
+  const drawMeadow = (
     g: Ctx,
-    seedRow: readonly Seed[],
     t: number,
     scroll: number,
-    deep: number,
     color?: string,
   ): void => {
     const bed = createBed(g);
-    for (const seed of seedRow) {
-      const [x, y, turn] = spot(seed.x, scroll, deep);
+    for (const seed of meadow) {
+      const [x, y, turn] = spot(seed.x, scroll);
       if (x > -STALK_OFF_STAGE && x < width + STALK_OFF_STAGE)
-        plantStalk(bed, seed, x, y + 2, turn, t, thin, color);
+        plantStalk(bed, seed, x, y + 2, turn, t, color);
     }
     bed.flush();
   };
-  const drawFront = (g: Ctx, t: number, scroll: number): void => {
+  /** Each stalk's own root, straight under it. */
+  const drawRoots = (g: Ctx, scroll: number): void => {
     const bed = createBed(g);
-    for (const seed of near) {
-      const x = wrap(seed.x - scroll * NEAR_SPEED, frontRow) - STALK_OFF_STAGE;
-      plantStalk(bed, seed, x, height + 2, 0, t, FRONT.thick);
+    for (const { x: along, k, root } of meadow) {
+      const [x, y, turn] = spot(along, scroll, edge.land / 2);
+      if (x > -STALK_OFF_STAGE && x < width + STALK_OFF_STAGE)
+        bed.root(x, y, root, turn, colors.root, plantAt(k, colors).kind);
     }
     bed.flush();
+  };
+  const drawRooms = (g: Ctx, t: number, scroll: number): void => {
+    const floor = room.roof + ROOM.high * room.size;
+    stops.forEach((stop, i) => {
+      const [x, y, turn] = spot(stop, scroll, floor);
+      if (x < -OFF_STAGE || x > width + OFF_STAGE) return;
+      at(g, x, y, turn, room.size, () =>
+        drawRoom(g, colors, i, (worldRadius - floor) / room.size, t),
+      );
+    });
   };
 
   /** The lowest y at which a leaf at `x` is on the page's text. */
@@ -462,7 +487,7 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
 
   const aboveLand: Path = (p) => {
     p.rect(-50, -50, width + 100, height + 100);
-    land()(p);
+    land(p);
   };
 
   return {
@@ -475,24 +500,22 @@ export const createWorld = (view: WorldView, colors: WorldColors): World => {
       const laugh = laughing(step);
 
       drawLeaves(g, t);
-      drawRow(g, far, t, scroll, 0);
+      drawMeadow(g, t, scroll);
       drawCast(g, storm, t, scroll, laugh);
-      shape(g, night, land());
+      shape(g, night, land);
       clip(
         g,
         aboveLand,
         () =>
           drawSun(g, () => {
-            drawRow(g, far, t, scroll, 0, night);
+            drawMeadow(g, t, scroll, night);
             drawCast(g, calm, t, scroll, laugh);
           }),
         'evenodd',
       );
-      ink(g, gold, edge.land, land());
-      drawRow(g, mid, t, scroll, ridge);
-      shape(g, night, land(ridge));
-      ink(g, gold, edge.ridge, land(ridge));
-      drawFront(g, t, scroll);
+      ink(g, gold, edge.land, land);
+      drawRoots(g, scroll);
+      drawRooms(g, t, scroll);
 
       drawRabbit?.(
         g,

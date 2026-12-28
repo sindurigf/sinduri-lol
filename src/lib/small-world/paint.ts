@@ -29,6 +29,8 @@ export interface WorldColors {
   readonly light: string;
   readonly fur: string;
   readonly ear: string;
+  /** Roots under the meadow, quieter than the gold above them. */
+  readonly root: string;
 }
 
 /** What one story thing is drawn in. */
