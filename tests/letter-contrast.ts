@@ -6,12 +6,16 @@ import { PAGE_HELPERS } from './contrast';
  * Contrast of letters painted by `background-clip: text` or with an outline, read from pixels:
  * neither axe nor computed styles know a letter's color or what a canvas draws
  * behind it. Three captures: as shown, letters in a marker color, no letters.
- * Outlined letters are read against their outline, spread over the whole letter.
+ * Outlined letters are read against their outline, which must be wide enough to
+ * part them from the scene (`LEAST_OUTLINE_PX`), spread over the whole letter.
  */
 const MARKER = [255, 0, 255] as const;
 
 /** Share of the letters allowed under the floor: the antialiased seam where they change color at the sun's edge. */
 export const SEAM_SHARE = 0.01;
+
+/** Least CSS pixels of an outline outside the letters: the width SC 2.4.13 asks of a ring. */
+const LEAST_OUTLINE_PX = 2;
 
 const PAINTS = {
   shown: null,
@@ -36,6 +40,15 @@ export const letterContrast = async (
   await target.scrollIntoViewIfNeeded();
   const clip = await target.boundingBox();
   if (!clip) throw new Error(`${selector} has no box to measure.`);
+  /* Half of a centered stroke lies outside the letter. */
+  const outline = await target.evaluate(
+    (element) =>
+      parseFloat(getComputedStyle(element).webkitTextStrokeWidth) / 2,
+  );
+  if (outline > 0)
+    expect
+      .soft(outline, `the outline of ${selector} is too thin to read against`)
+      .toBeGreaterThanOrEqual(LEAST_OUTLINE_PX);
   const capture = async (paint: keyof typeof PAINTS): Promise<Buffer> => {
     await target.evaluate(
       (element: HTMLElement, { name, image, marker }) => {
