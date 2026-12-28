@@ -9,7 +9,7 @@ import { DESKTOP_VIEWPORT, NARROW_WIDTH, PHONE_VIEWPORT } from './wcag';
 
 /**
  * Blocks (src/styles/components/cards.css): cards, the plain hero slab and the
- * post contents, gold or light with an ink edge, or a `.card-ground` on the page
+ * post contents, gold or light with a page-colored edge, or a `.card-ground` on the page
  * ground. Each is measured as a ground of its own.
  */
 /* A talk slide is no block, but it is an edged ground of its own, held to the same ratios. */
