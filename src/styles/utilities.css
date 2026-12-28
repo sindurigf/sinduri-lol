@@ -39,15 +39,24 @@
     .rotate-3,
     .-rotate-3,
     .card,
-    .plain-slab,
+    .card-block > *,
     .gold-column,
+    .hero + .band,
+    .post-contents,
     .pillar-wall > li,
     .btn-secondary,
-    .menu-brick,
     .nav-sticker,
     .chip-row a.chip
   ),
-  :root:not(.light) :is(.btn-primary, .nav-cta, .theme-switch, .section-brick) {
+  :is(:root:not(.light), .mode-dark)
+    :is(
+      .btn-primary,
+      .nav-cta,
+      .theme-switch,
+      .section-brick,
+      .menu-brick,
+      .footer-name
+    ):not(.mode-light *) {
     background-clip: padding-box;
   }
 
