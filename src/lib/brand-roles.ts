@@ -225,7 +225,7 @@ export const roles: Role[] = [
   ),
   role(
     'role-edges',
-    'every boundary but table lines.',
+    'every boundary but table lines and filled cards.',
     `The edge is gold ${EDGE_HEX.dark} in dark mode and near-black ${EDGE_HEX.light} in light mode.`,
     [PAGE_EDGE],
     {

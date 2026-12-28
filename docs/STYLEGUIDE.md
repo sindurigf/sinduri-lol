@@ -175,7 +175,8 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
   button) keeps `border` on the page, where an ink edge would vanish; on gold a
   sticker and a chip take the ink edge.
 - `tests/edge-contrast.spec.ts`: on every route, both modes, 390 and 1280px,
-  a drawn edge reaches 3:1 on its ground unless its fill does.
+  a drawn edge reaches 3:1 on its ground unless its fill does, or it is the
+  `outer-edge` of a filled block whose throw does.
 - `border` is the SC 1.4.11 floor and `subtle` is set by contrast:
   re-measure before changing either.
 - "Where you are" is a shape, not a color: see [Navigation](#states).
@@ -788,7 +789,7 @@ Kept by review: no spec compares instances across pages.
 - The only ground change is gold (hero slab and gold surface), 12.78 against
   the page, never color alone.
 - Panels and the closing row are cards with the 8px shadow; a panel's edge is
-  `border`, the closing row's `fill-edge`.
+  `border`, the closing row's `outer-edge`.
 - No rules or dividers between sections or before the footer.
 
 ### Section headers
