@@ -944,8 +944,8 @@ roundel.**
 - About and every post have a photo, so no roundel.
 - The homepage is not a PageHero and has no roundel on its window.
 - The roundel is a rabbit with no disc, tilted 3deg. It leaps
-  across the logo's `block-gold` tile, edged in ink so the tile keeps its shape
-  on a gold block (`scripts/make-mark.mjs`). `variant="hero"` sizes its box by
+  with no tile behind it; its ink edge keeps its shape on a gold block and on a
+  photo (`scripts/make-mark.mjs`). `variant="hero"` sizes its box by
   `--spacing-roundel`; the page variant is 96px, 128px from `lg`.
 - Its center sits `--spacing(1)` above the slab's bottom edge; its right side
   on the column's text edge (`.hero-roundel`).
@@ -1035,9 +1035,9 @@ One drawing in both modes (`src/styles/components/home-dark.css`,
   page's color (`--stroke-die-cut`), which keeps it off the sun's dark rim. The
   roles are `block-light` stickers under it.
 - Leaves fade out before they reach the text.
-- The rabbit in motion is plain. The gold tile is for still rabbits: laughing in
-  the logo and icons, leaping on the footer band and the roundel. The twisting
-  leap stays in the hero.
+- The gold tile is for the laughing rabbit in the logo and icons. The rabbit in
+  motion, on the footer band and in the roundel is plain. The twisting leap
+  stays in the hero.
 - On a phone the sun fills the first screen under the name, and the roles stand
   under the meadow.
 - On a short phone the sun shrinks, down to a unit of `--hero-u-phone`. Both

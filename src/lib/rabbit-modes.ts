@@ -19,15 +19,13 @@ const DARK_ART_INK = '--color-block-ink';
 const LIGHT_ART_INK = '--color-light-ink';
 
 const ART_EAR = '--color-ear';
-const DARK_ART_TILE = '--color-block-gold';
-const LIGHT_ART_TILE = '--color-light-gold';
 const LIGHT_BLOCK_THROW = '--color-light-gold';
 const PAPER_THROW = '--color-paper-red';
 
 export const lightArtPath = (dark: string): string =>
   dark.replace(/\.svg$/, '-light.svg');
 
-/** The art's ink, reds, ear and tile in light mode's colors; `throwToken` is the back face. */
+/** The art's ink, reds and ear in light mode's colors; `throwToken` is the back face. */
 export const inLightColors = (
   svg: string,
   throwToken = LIGHT_ART_RED,
@@ -35,7 +33,6 @@ export const inLightColors = (
   svg
     .replaceAll(cssColorToken(DARK_ART_INK), cssColorToken(LIGHT_ART_INK))
     .replaceAll(cssColorToken(ART_EAR), cssColorToken(LIGHT_ART_RED))
-    .replaceAll(cssColorToken(DARK_ART_TILE), cssColorToken(LIGHT_ART_TILE))
     .replaceAll(cssColorToken(DARK_ART_RED), cssColorToken(throwToken));
 
 export const lightArt = (svg: string): string => {
