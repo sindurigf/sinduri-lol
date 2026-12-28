@@ -3,6 +3,8 @@
  * Rabbit card; a copy of the logo rabbit pops out, looks both ways, reads a
  * map, does a double take at you, shrugs and sinks back. Decoration only.
  */
+import { movingRabbit } from '../lib/moving-rabbit';
+
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const START_DELAY_MS = 500;
 const TOTAL_MS = 4200;
@@ -55,12 +57,10 @@ const RISE_FRAMES: Frames = [
 
 /* Mirror to look the other way; the logo rabbit faces right. */
 const FLIP_FRAMES: Frames = [
-  { offset: 0, scale: '1 1' },
   { offset: 0.22, scale: '1 1', easing: 'ease-in-out' },
   { offset: 0.226, scale: '-1 1' },
   { offset: 0.3, scale: '-1 1', easing: 'ease-in-out' },
   { offset: 0.306, scale: '1 1' },
-  { offset: 1, scale: '1 1' },
 ];
 
 const BODY_FRAMES: Frames = [
@@ -270,8 +270,7 @@ const play = async (): Promise<void> => {
     height: `${spot.height}px`,
   });
   const flip = part({ inset: '0' });
-  const body = logo.cloneNode() as HTMLImageElement;
-  body.removeAttribute('class');
+  const body = movingRabbit(logo);
   Object.assign(body.style, {
     display: 'block',
     width: '100%',

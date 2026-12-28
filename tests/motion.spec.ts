@@ -21,8 +21,11 @@ const HERO_STOP_TIMEOUT_MS = 5_000;
 const HERO_PUMP_HZ = 60;
 const HERO_PUMP_FRAMES = 60;
 
-/** `MAX_FRAME_RATE` in src/scripts/hero-field.ts is 30; one over allows for where the first drawn frame falls. */
-const HERO_DRAWN_MAX = 31;
+/** `maxFrameRate` of each theme's scene, with the rate of a screen fast enough to show the cap. */
+const HERO_CAPS = [
+  { theme: 'light', cap: 30, hz: HERO_PUMP_HZ },
+  { theme: 'dark', cap: 60, hz: 120 },
+] as const;
 
 /** Both put the control inside the content column's box; at 1440px it sits outside and proves nothing. */
 /** A press in the meadow: share of the field box across and down, below the name and clear of the pause control. */
@@ -95,7 +98,30 @@ const drainPendingFrame = (page: Page) =>
     );
   });
 
-const countDrawnFrames = (page: Page) =>
+/** Counting before the browser reports the scroll draws a second of frames, which takes a busy machine seconds. */
+const reportedOffScreen = (page: Page) =>
+  page.locator('.hero-field').evaluate(
+    (field) =>
+      new Promise<void>((resolve) => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+            resolve();
+          },
+          { rootMargin: '120px' },
+        );
+        observer.observe(field);
+      }),
+  );
+
+const countDrawnFrames = (
+  page: Page,
+  { hz, frames }: { hz: number; frames: number } = {
+    hz: HERO_PUMP_HZ,
+    frames: HERO_PUMP_FRAMES,
+  },
+) =>
   page.evaluate(
     ({ hz, frames }) => {
       const pump = (window as unknown as { pumpFrame: (now: number) => void })
@@ -130,7 +156,7 @@ const countDrawnFrames = (page: Page) =>
       }
       return changes;
     },
-    { hz: HERO_PUMP_HZ, frames: HERO_PUMP_FRAMES },
+    { hz, frames },
   );
 
 const expectFieldDrawing = async (page: Page, because: string) => {
@@ -222,23 +248,28 @@ test.describe('the hero field on /', () => {
   });
 
   /* Frames are pumped at exact 60Hz: real frames under load cannot tell a cap from none. */
-  test('draws at most thirty frames a second', async ({ page }) => {
-    await installFramePump(page);
-    await page.goto(HERO_ROUTE);
-    await expect(page.locator('.hero-field')).toHaveAttribute(
-      'data-hero-motion',
-      'running',
-    );
+  for (const { theme, cap, hz } of HERO_CAPS)
+    test(`draws at most ${cap} frames a second in ${theme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await installFramePump(page);
+      await page.goto(HERO_ROUTE);
+      await expect(page.locator('.hero-field')).toHaveAttribute(
+        'data-hero-motion',
+        'running',
+      );
 
-    const drawn = await countDrawnFrames(page);
+      const drawn = await countDrawnFrames(page, { hz, frames: hz });
 
-    const said = `the field drew ${drawn} of ${HERO_PUMP_FRAMES} frames offered at ${HERO_PUMP_HZ}Hz`;
-    expect(drawn, `${said}, so it is not animating`).toBeGreaterThan(0);
-    expect(
-      drawn,
-      `${said}, so the frame cap is not working`,
-    ).toBeLessThanOrEqual(HERO_DRAWN_MAX);
-  });
+      const said = `the field drew ${drawn} of ${hz} frames offered at ${hz}Hz`;
+      expect(drawn, `${said}, so it is not animating`).toBeGreaterThan(0);
+      /* One over allows for where the first drawn frame falls. */
+      expect(
+        drawn,
+        `${said}, so the frame cap is not working`,
+      ).toBeLessThanOrEqual(cap + 1);
+    });
 
   /* Two viewports is well past the observer's `rootMargin: 120px`. */
   test('it stops drawing once it is scrolled out of view', async ({ page }) => {
@@ -254,6 +285,7 @@ test.describe('the hero field on /', () => {
     ).toBeGreaterThan(0);
 
     await page.evaluate(() => window.scrollTo(0, window.innerHeight * 2));
+    await reportedOffScreen(page);
     await expect
       .poll(
         async () => {
@@ -407,7 +439,7 @@ test.describe('the hero field on /', () => {
     ).toHaveCount(0);
   });
 
-  /* src/scripts/hero-field.ts places the rabbit at a pressed spot without moving it when the field is still. */
+  /* Light mode only: src/scripts/hero-meadow.ts places the rabbit at a pressed spot without moving it when the field is still. */
   const pressMeadow = async (page: Page) => {
     const box = await page.locator('.hero-field').boundingBox();
     expect(box, 'the hero field has no box').not.toBeNull();
@@ -420,6 +452,7 @@ test.describe('the hero field on /', () => {
   test('a press in the meadow under reduced motion moves nothing', async ({
     page,
   }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
     await installFramePump(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await gotoSettled(page, HERO_ROUTE);
@@ -443,6 +476,7 @@ test.describe('the hero field on /', () => {
   test('a press in the meadow while paused keeps the field paused', async ({
     page,
   }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
     await installFramePump(page);
     await gotoSettled(page, HERO_ROUTE);
     await page.getByRole('button', { name: HERO_PAUSE_NAME }).press('Enter');

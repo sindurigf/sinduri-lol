@@ -4,6 +4,8 @@
  * runs at it, goes flat against it and slides off. Decoration: aria-hidden,
  * no pointer, gone when done. Loaded by src/scripts/painted-tunnel-view.ts.
  */
+import { movingRabbit } from '../lib/moving-rabbit';
+
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const TOTAL_MS = 4500;
 /* ms from the start: when each beat ends. */
@@ -159,8 +161,7 @@ const play = (band: HTMLElement): void => {
     top: '0',
     scale: '-1 1',
   });
-  const body = logo.cloneNode() as HTMLImageElement;
-  body.removeAttribute('class');
+  const body = movingRabbit(logo);
   Object.assign(body.style, {
     position: 'absolute',
     left: `${-rabbitW / 2}px`,

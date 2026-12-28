@@ -202,7 +202,10 @@
   .footer-rabbit {
     position: absolute;
     right: 0;
-    bottom: calc(100% - var(--footer-rabbit-sink));
+    bottom: calc(
+      100% - var(--footer-rabbit-cap-gap) - var(--size-footer-rabbit) *
+        var(--footer-rabbit-rim)
+    );
     width: auto;
     height: var(--size-footer-rabbit);
     pointer-events: none;

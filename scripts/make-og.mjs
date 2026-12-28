@@ -30,7 +30,7 @@ const SITE_CARD = 'public/images/og-default.png';
 const DIST = 'dist/client';
 const FONT =
   'node_modules/@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2';
-/* scripts/make-logo.mjs renders it from the same box as the header's rabbit. */
+/* scripts/make-mark.mjs renders it from the same box as the header's rabbit. */
 const LOGO_RABBIT = 'artwork/logo-rabbit-og.png';
 const JPEG_QUALITY = 85;
 
@@ -49,19 +49,12 @@ const TILE = {
   radius: 14 * TILE_SCALE,
   shadow: 8 * TILE_SCALE,
 };
-/* The rabbit's box from the tile's padding box, as `--logo-rabbit-*` in global.css. */
-const pxToken = (name) => {
-  const found = new RegExp(`^\\s*${name}:\\s*(-?\\d+)px;`, 'm').exec(
-    readFileSync('src/styles/global.css', 'utf8'),
-  );
-  if (!found) throw new Error(`make-og: global.css defines no ${name} in px.`);
-  return Number(found[1]) * TILE_SCALE;
-};
+/* The rabbit's box in the tile, as LOGO_BOX in scripts/make-mark.mjs. */
 const RABBIT = {
-  left: pxToken('--logo-rabbit-left'),
-  top: pxToken('--logo-rabbit-top'),
-  width: pxToken('--logo-rabbit-width'),
-  height: pxToken('--logo-rabbit-height'),
+  left: -3 * TILE_SCALE - TILE.edge,
+  top: -25 * TILE_SCALE - TILE.edge,
+  width: 61 * TILE_SCALE,
+  height: 83 * TILE_SCALE,
 };
 /* The card's right part, where the logo or a photo sits. */
 const ART_LEFT = 700;
@@ -230,7 +223,7 @@ const cardFor = (route, html) => {
 
 const altFor = ({ title, photo, photoAlt }) =>
   photo === null
-    ? `${title}, ${SITE_NAME}, beside a drawing of a rabbit jumping over a gold tile.`
+    ? `${title}, ${SITE_NAME}, beside a drawing of a laughing rabbit on a gold tile.`
     : `${title}, ${SITE_NAME}${photoAlt ? `, beside a photo: ${photoAlt}` : `, beside a photo of ${PERSON_NAME}.`}`;
 
 const browser = await chromium.launch();

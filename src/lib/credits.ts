@@ -112,6 +112,20 @@ export const licensedCaption = ({
   ')',
 ];
 
+/** The books that inspired the colors in src/styles/global.css. */
+export const COLOR_BOOKS = [
+  {
+    title: 'A Dictionary of Color Combinations',
+    author: 'Sanzo Wada',
+    href: 'https://en.seigensha.com/books/978-4-86152-247-5/',
+  },
+  {
+    title: 'A Dictionary of Color Combinations Vol. 2',
+    author: 'Sanzo Wada',
+    href: 'https://en.seigensha.com/books/978-4-86152-772-2/',
+  },
+] as const;
+
 /** The site's name and email address are borrowed from norman.lol. */
 export const NAME_INSPIRATION = {
   name: 'Norman Kämper-Leymann',

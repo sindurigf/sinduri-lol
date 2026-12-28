@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '../lib/contact';
 import {
+  COLOR_BOOKS,
   LICENSED_PHOTOS,
   NAME_INSPIRATION,
   PHOTOGRAPHERS,
@@ -15,52 +16,112 @@ import { wallClasses } from '../lib/wall';
 
 /* Keep in step with package.json, wrangler.jsonc, src/assets/social-icons.svg and AI_DISCLOSURE.md. */
 const BUILT_WITH = [
-  { name: 'Astro', href: 'https://astro.build/' },
-  { name: 'Tailwind CSS', href: 'https://tailwindcss.com/' },
-  { name: 'Lexend', href: 'https://www.lexend.com/' },
-  { name: 'Fontsource', href: 'https://fontsource.org/' },
-  { name: 'Simple Icons', href: 'https://simpleicons.org/' },
-  { name: 'Cloudflare Workers', href: 'https://workers.cloudflare.com/' },
-  { name: 'Cloudflare D1', href: 'https://developers.cloudflare.com/d1/' },
+  {
+    name: 'Astro',
+    href: 'https://astro.build/',
+    role: 'Page building',
+  },
+  {
+    name: 'Tailwind CSS',
+    href: 'https://tailwindcss.com/',
+    role: 'Styles',
+  },
+  { name: 'Lexend', href: 'https://www.lexend.com/', role: 'Typeface' },
+  {
+    name: 'Fontsource',
+    href: 'https://fontsource.org/',
+    role: 'Font files',
+  },
+  {
+    name: 'Simple Icons',
+    href: 'https://simpleicons.org/',
+    role: 'Social icons',
+  },
+  {
+    name: 'Cloudflare Workers',
+    href: 'https://workers.cloudflare.com/',
+    role: 'Hosting',
+  },
+  {
+    name: 'Cloudflare D1',
+    href: 'https://developers.cloudflare.com/d1/',
+    role: 'Contact message storage',
+  },
   {
     name: 'Cloudflare Email Routing',
     href: 'https://developers.cloudflare.com/email-routing/',
+    role: 'Email',
   },
-  { name: 'Plausible Analytics', href: 'https://plausible.io/' },
-  { name: 'Playwright', href: 'https://playwright.dev/' },
+  {
+    name: 'Plausible Analytics',
+    href: 'https://plausible.io/',
+    role: {
+      before: 'Cookie-free,',
+      abbreviation: {
+        short: 'GDPR',
+        long: 'General Data Protection Regulation',
+        after: '-',
+      },
+      after: 'friendly visitor statistics',
+    },
+  },
+  {
+    name: 'Playwright',
+    href: 'https://playwright.dev/',
+    role: 'Browser tests',
+  },
   {
     name: 'Lighthouse',
     href: 'https://developer.chrome.com/docs/lighthouse/',
+    role: 'Speed tests',
   },
-  { name: 'axe-core', href: 'https://github.com/dequelabs/axe-core' },
-  { name: 'AccessLint', href: 'https://github.com/AccessLint/accesslint' },
+  {
+    name: 'axe-core',
+    href: 'https://github.com/dequelabs/axe-core',
+    role: 'Accessibility tests',
+  },
+  {
+    name: 'AccessLint',
+    href: 'https://github.com/AccessLint/accesslint',
+    role: 'Accessibility tests',
+  },
   {
     name: 'HTML_CodeSniffer',
     href: 'https://github.com/pa11y/HTML_CodeSniffer',
+    role: 'Accessibility tests',
   },
-  { name: 'Claude Code', href: 'https://claude.com/product/claude-code' },
+  {
+    name: 'Claude Code',
+    href: 'https://claude.com/product/claude-code',
+    role: 'Coding',
+  },
 ] as const;
 
 const DESIGNED_WITH = [
   {
     name: 'Stitch',
     href: 'https://stitch.withgoogle.com/',
-    role: 'For design',
+    role: 'Design',
   },
   {
     name: 'Claude Design',
     href: 'https://claude.com/product/design',
-    role: 'For refinement',
+    role: 'Refinement',
   },
   {
     name: 'Canva',
     href: 'https://www.canva.com/',
-    role: 'For the rabbit and cat drawings',
+    role: 'Rabbit and cat drawings',
   },
   {
     name: 'Potrace',
     href: 'https://potrace.sourceforge.net/',
-    role: 'For tracing the rabbit',
+    role: 'Rabbit tracing',
+  },
+  {
+    name: 'Unslop',
+    href: 'https://github.com/heydamir/unslop',
+    role: 'Design reviews, by Damir Sokolovsky',
   },
 ] as const;
 
@@ -178,9 +239,17 @@ const GUIDES = [
 /* Keep in step with AI_DISCLOSURE.md "Made with AI". */
 const MADE_WITH_AI = [
   { name: 'The hopping bunny on the homepage', href: '/' },
+  {
+    name: 'The laughing bunny in the logo and app icons, the running bunny in the tab icon, and the leaping bunny in the footer and on page tops',
+    href: '/brand/',
+  },
+  {
+    name: 'The sun, the meadow and everything standing in it on the homepage in dark mode',
+    href: '/',
+  },
   { name: 'The About cats and their control and trick icons', href: '/about/' },
   {
-    name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny in the logo, roundel, site icons and share images',
+    name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny in the logo and at the top of pages, in light mode',
     href: '/',
   },
   {
@@ -209,8 +278,8 @@ const NAMED_ENTRY = 'min-w-0 bg-background p-card-tight wrap-anywhere';
 const GUIDE_ROW = 'lg:grid lg:grid-cols-12 lg:gap-x-grid';
 
 const PEOPLE_WALL = wallClasses({}, 2);
-/* Design Tools, Built and Tested With, The 404 Page, The Rabbit Hole, Made with AI. */
-const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
+/* Design Tools, Built and Tested With, The Homepage Meadow, The 404 Page, Alice in Wonderland, Made with AI. */
+const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5]] }, 6);
 ---
 
 <BaseLayout
@@ -364,23 +433,47 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
           ))}
           <div class={NAMED_ENTRY}>
             <dt class="text-body font-bold text-text">Canva and Claude</dt>
-            <dd class="mt-1 text-body text-text">For the logo</dd>
+            <dd class="mt-1 text-body text-text">Logo</dd>
           </div>
+          {COLOR_BOOKS.map(({ title, href, author }) => (
+            <div class={NAMED_ENTRY}>
+              <dt class="text-body font-bold">
+                <a href={href} class={LINK_ITEM}>
+                  <cite>{title}</cite>
+                </a>
+              </dt>
+              <dd class="mt-1 text-body text-text">
+                Color inspiration, by {author}
+              </dd>
+            </div>
+          ))}
         </dl>
       </div>
 
       <div class:list={['card card-ground', TOOLS_WALL.bricks[1]]}>
         <h2 class={CARD_HEADING}>Built and Tested With</h2>
 
-        <ul class="bullet-list mt-6 wrap-anywhere gap-x-12 sm:grid sm:grid-cols-2 lg:grid-cols-3">
+        <dl class:list={[NAMED_LIST, 'sm:grid-cols-2']}>
           {BUILT_WITH.map((tool) => (
-            <li>
-              <a href={tool.href} class={LINK_ITEM}>
-                {tool.name}
-              </a>
-            </li>
+            <div class={NAMED_ENTRY}>
+              <dt class="text-body font-bold">
+                <a href={tool.href} class={LINK_ITEM}>
+                  {tool.name}
+                </a>
+              </dt>
+              <dd class="mt-1 text-body text-text">
+                {typeof tool.role === 'string' ? (
+                  tool.role
+                ) : (
+                  <>
+                    {tool.role.before} <Abbr {...tool.role.abbreviation} />
+                    {tool.role.after}
+                  </>
+                )}
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
 
         <p class="mt-6 text-body text-text text-pretty">
           The license of every package, script and font this site sends to your
@@ -389,8 +482,36 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
       </div>
 
       <div
-        id="not-found"
+        id="meadow"
         class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[2]]}
+      >
+        <h2 class={CARD_HEADING}>The Homepage Meadow</h2>
+        <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
+          In dark mode, the homepage meadow has drawings inspired by two
+          stories: <cite>The Lord of the Rings</cite> by J. R. R. Tolkien and{' '}
+          <cite>One Piece</cite> by Eiichiro Oda.
+        </p>
+        <ul class="bullet-list mt-6 text-body text-text">
+          <li>
+            For <cite>The Lord of the Rings</cite>: the hill with a round door,
+            the broken sword, the star door, the star in a bottle and the war
+            elephant.
+          </li>
+          <li>
+            For <cite>One Piece</cite>: the snail phone, the three swords, the
+            sea train, the compass in a glass ball, the straw hat and the stone
+            with old letters.
+          </li>
+        </ul>
+        <p class="mt-6 max-w-measure text-body text-text text-pretty">
+          This site has no connection to either author, their estates or their
+          publishers.
+        </p>
+      </div>
+
+      <div
+        id="not-found"
+        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[3]]}
       >
         <h2 class={CARD_HEADING}>The 404 Page</h2>
         <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
@@ -406,7 +527,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
 
       <div
         id="alice"
-        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[3]]}
+        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[4]]}
       >
         <h2 class={CARD_HEADING}>Alice in Wonderland</h2>
         <p class="mt-6 mb-paragraph max-w-4xl text-lead font-normal text-text text-pretty">
@@ -426,7 +547,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4]] }, 5);
 
       <div
         id="ai"
-        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[4]]}
+        class:list={['card card-ground lg:col-span-2', TOOLS_WALL.bricks[5]]}
       >
         <h2 class={CARD_HEADING}>
           Made with <Abbr short="AI" long="artificial intelligence" />

@@ -3,6 +3,8 @@
  * Send button, is pressed flat with it, springs back up and pops away. The
  * message is already sent; this is decoration, played once on load.
  */
+import { movingRabbit } from '../lib/moving-rabbit';
+
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const TOTAL_MS = 2600;
 const BUTTON_LABEL = 'Send Message';
@@ -100,8 +102,7 @@ const play = async (): Promise<void> => {
 
   const rabbitHeight = logo.getBoundingClientRect().height * RABBIT_SCALE;
   const rabbit = decorative(document.createElement('div'));
-  const body = logo.cloneNode() as HTMLImageElement;
-  body.removeAttribute('class');
+  const body = movingRabbit(logo);
   Object.assign(body.style, {
     display: 'block',
     height: `${rabbitHeight}px`,

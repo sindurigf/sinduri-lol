@@ -4,6 +4,8 @@
  * The picked theme shows once the pull bottoms out; a hop that ends early or
  * cannot start shows it in the next task, after the pick's change event.
  */
+import { movingRabbit } from '../lib/moving-rabbit';
+
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 const CORD_DROP_MS = 250;
 const CROUCH_MS = 150;
@@ -118,8 +120,7 @@ const hop = async (button: HTMLElement): Promise<void> => {
   copy.setAttribute('aria-hidden', 'true');
   copy.style.left = `${from.left}px`;
   copy.style.top = `${from.top}px`;
-  const body = logo.cloneNode() as HTMLImageElement;
-  body.removeAttribute('class');
+  const body = movingRabbit(logo);
   Object.assign(body.style, {
     display: 'block',
     height: `${from.height}px`,

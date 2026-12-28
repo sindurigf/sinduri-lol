@@ -4,6 +4,7 @@
  * drops on it, lifts, and the rabbit pops up dizzy and leaves. Decoration
  * only; slideshow.ts loads this file and dispatches the event on the slide.
  */
+import { movingRabbit } from '../lib/moving-rabbit';
 import { CURTAIN_CALL_EVENT } from '../lib/curtain-call';
 
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
@@ -161,9 +162,7 @@ const run = (slide: HTMLElement): void => {
     width: `${rabbitW}px`,
     height: `${rabbitH}px`,
   });
-  const body = logo.cloneNode() as HTMLImageElement;
-  body.removeAttribute('class');
-  body.alt = '';
+  const body = movingRabbit(logo);
   Object.assign(body.style, {
     display: 'block',
     width: '100%',

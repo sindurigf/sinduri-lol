@@ -7,6 +7,7 @@ import {
   LARGE_TEXT_PX,
   PAGE_HELPERS,
 } from './contrast';
+import { expectLettersReadable } from './letter-contrast';
 
 /*
  * The nodes axe leaves in `incomplete`, decided: contrast by walking the paint
@@ -29,6 +30,8 @@ type Decided = {
   foreground: string;
   background: string | null;
   blockedBy: string | null;
+  /** The element whose background paints these letters, measured from pixels. */
+  clipHost: string | null;
 };
 
 /** In-page source: the thresholds and a color formatter for the decider. */
@@ -38,13 +41,19 @@ const IN_PAGE_CONSTANTS = `
     const AA_TEXT = ${AA_TEXT};
     const AA_LARGE = ${AA_LARGE};
 
+    const selectorOf = (node) => {
+      const path = [];
+      for (let el = node; el && el !== document.documentElement; el = el.parentElement)
+        path.unshift(el.tagName.toLowerCase() + ':nth-child(' + ([...el.parentElement.children].indexOf(el) + 1) + ')');
+      return path.join(' > ');
+    };
     const rgb = (c) => (c === null ? null : 'rgb(' + Math.round(c.r) + ', ' + Math.round(c.g) + ', ' + Math.round(c.b) + ')');
 `;
 
 /** In-page source: decide one node axe could not score. */
 const DECIDE_NODE = `(selector) => {
       const element = document.querySelector(selector);
-      const base = { selector, text: '', ratio: null, floor: AA_TEXT, large: false, foreground: '', background: null, blockedBy: null };
+      const base = { selector, text: '', ratio: null, floor: AA_TEXT, large: false, foreground: '', background: null, blockedBy: null, clipHost: null };
       if (!element) return { ...base, blockedBy: 'element not found' };
 
       element.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -79,6 +88,10 @@ const DECIDE_NODE = `(selector) => {
         return c !== null && c.a > 0;
       });
       if (painting) return { ...head, blockedBy: describe(painting) };
+
+      let host = element;
+      while (host && getComputedStyle(host).backgroundClip !== 'text') host = host.parentElement;
+      if (host) return { ...head, clipHost: selectorOf(host) };
 
       const foreground = parse(style.color);
       const background = effectiveBackground(element);
@@ -180,8 +193,19 @@ export const expectIncompleteDecided = async (
   const selectors = selectorsFor(results, CONTRAST);
   if (selectors.length === 0) return;
 
-  const failures = (await decide(page, selectors)).filter(
-    (entry) => entry.ratio === null || entry.ratio < entry.floor,
+  const decided = await decide(page, selectors);
+  const clipped = new Map(
+    decided.flatMap(({ clipHost, floor }) =>
+      clipHost === null ? [] : [[clipHost, floor] as const],
+    ),
+  );
+  for (const [host, floor] of clipped)
+    await expectLettersReadable(page, host, floor, `on ${route}`);
+
+  const failures = decided.filter(
+    (entry) =>
+      entry.clipHost === null &&
+      (entry.ratio === null || entry.ratio < entry.floor),
   );
   expect.soft(failures, report(route, failures)).toEqual([]);
 };
