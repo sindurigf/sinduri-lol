@@ -37,6 +37,12 @@ const lightOf = (() => {
   };
 })();
 
+/** The hex a sentence on the page gives beside a color's name. */
+export const paintedHex = {
+  dark: hexOf,
+  light: lightOf,
+} as const;
+
 /** One table row: the trimmed cell at a column index, failing by name past the row's end. */
 type Row = (column: number) => string;
 

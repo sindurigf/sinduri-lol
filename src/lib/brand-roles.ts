@@ -72,6 +72,12 @@ const colorOf = (token: string) => {
 };
 const hexOf = (token: string, mode: Mode): string => colorOf(token)[mode];
 
+/** The page's edge color in each mode. */
+export const EDGE_HEX: Record<Mode, string> = {
+  dark: hexOf(PAGE_EDGE, 'dark'),
+  light: hexOf(PAGE_EDGE, 'light'),
+};
+
 interface Reading {
   fg: string;
   bg: string;
@@ -187,7 +193,7 @@ export const roles: Role[] = [
   role(
     'role-accent',
     'the one thing to notice.',
-    'Gold on the dark page, dark on the light one.',
+    `Gold ${hexOf('gold', 'dark')} in dark mode, dark blue ${hexOf('gold', 'light')} in light mode.`,
     ['gold', 'fill-edge'],
     {
       fg: 'gold',
@@ -220,7 +226,7 @@ export const roles: Role[] = [
   role(
     'role-edges',
     'every boundary but table lines.',
-    'The edge is gold on the dark page and dark on the light one.',
+    `The edge is gold ${EDGE_HEX.dark} in dark mode and dark blue ${EDGE_HEX.light} in light mode.`,
     [PAGE_EDGE],
     {
       fg: PAGE_EDGE,
