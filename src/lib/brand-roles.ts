@@ -187,7 +187,7 @@ export const roles: Role[] = [
   role(
     'role-accent',
     'the one thing to notice.',
-    'Gold words on the dark page, dark ones on the light page.',
+    'Gold on the dark page, dark on the light one.',
     ['gold', 'fill-edge'],
     {
       fg: 'gold',

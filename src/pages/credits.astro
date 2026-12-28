@@ -19,73 +19,73 @@ const BUILT_WITH = [
   {
     name: 'Astro',
     href: 'https://astro.build/',
-    role: 'For building the pages',
+    role: 'Page building',
   },
   {
     name: 'Tailwind CSS',
     href: 'https://tailwindcss.com/',
-    role: 'For the styles',
+    role: 'Styles',
   },
-  { name: 'Lexend', href: 'https://www.lexend.com/', role: 'For the typeface' },
+  { name: 'Lexend', href: 'https://www.lexend.com/', role: 'Typeface' },
   {
     name: 'Fontsource',
     href: 'https://fontsource.org/',
-    role: 'For the font files',
+    role: 'Font files',
   },
   {
     name: 'Simple Icons',
     href: 'https://simpleicons.org/',
-    role: 'For the social icons',
+    role: 'Social icons',
   },
   {
     name: 'Cloudflare Workers',
     href: 'https://workers.cloudflare.com/',
-    role: 'For hosting',
+    role: 'Hosting',
   },
   {
     name: 'Cloudflare D1',
     href: 'https://developers.cloudflare.com/d1/',
-    role: 'For contact messages',
+    role: 'Contact message storage',
   },
   {
     name: 'Cloudflare Email Routing',
     href: 'https://developers.cloudflare.com/email-routing/',
-    role: 'For email',
+    role: 'Email',
   },
   {
     name: 'Plausible Analytics',
     href: 'https://plausible.io/',
-    role: 'For visitor statistics',
+    role: 'Cookie-free, GDPR-friendly visitor statistics',
   },
   {
     name: 'Playwright',
     href: 'https://playwright.dev/',
-    role: 'For browser tests',
+    role: 'Browser tests',
   },
   {
     name: 'Lighthouse',
     href: 'https://developer.chrome.com/docs/lighthouse/',
-    role: 'For speed tests',
+    role: 'Speed tests',
   },
   {
     name: 'axe-core',
     href: 'https://github.com/dequelabs/axe-core',
-    role: 'For accessibility tests',
+    role: 'Accessibility tests',
   },
   {
     name: 'AccessLint',
     href: 'https://github.com/AccessLint/accesslint',
-    role: 'For accessibility tests',
+    role: 'Accessibility tests',
   },
   {
     name: 'HTML_CodeSniffer',
     href: 'https://github.com/pa11y/HTML_CodeSniffer',
-    role: 'For accessibility tests',
+    role: 'Accessibility tests',
   },
   {
     name: 'Claude Code',
     href: 'https://claude.com/product/claude-code',
-    role: 'For coding',
+    role: 'Coding',
   },
 ] as const;
 
@@ -93,27 +93,27 @@ const DESIGNED_WITH = [
   {
     name: 'Stitch',
     href: 'https://stitch.withgoogle.com/',
-    role: 'For design',
+    role: 'Design',
   },
   {
     name: 'Claude Design',
     href: 'https://claude.com/product/design',
-    role: 'For refinement',
+    role: 'Refinement',
   },
   {
     name: 'Canva',
     href: 'https://www.canva.com/',
-    role: 'For the rabbit and cat drawings',
+    role: 'Rabbit and cat drawings',
   },
   {
     name: 'Potrace',
     href: 'https://potrace.sourceforge.net/',
-    role: 'For tracing the rabbit',
+    role: 'Rabbit tracing',
   },
   {
     name: 'Unslop',
     href: 'https://github.com/heydamir/unslop',
-    role: 'For design reviews, by Damir Sokolovsky',
+    role: 'Design reviews, by Damir Sokolovsky',
   },
 ] as const;
 
@@ -241,7 +241,7 @@ const MADE_WITH_AI = [
   },
   { name: 'The About cats and their control and trick icons', href: '/about/' },
   {
-    name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny in the roundel, in light mode',
+    name: 'The sticker bunny in the footer and on the 404 page, and the jumping bunny at the top of pages, in light mode',
     href: '/',
   },
   {
@@ -425,7 +425,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5]] }, 6);
           ))}
           <div class={NAMED_ENTRY}>
             <dt class="text-body font-bold text-text">Canva and Claude</dt>
-            <dd class="mt-1 text-body text-text">For the logo</dd>
+            <dd class="mt-1 text-body text-text">Logo</dd>
           </div>
           {COLOR_BOOKS.map(({ title, href, author }) => (
             <div class={NAMED_ENTRY}>
@@ -435,7 +435,7 @@ const TOOLS_WALL = wallClasses({ lg: [[0, 1], [2], [3], [4], [5]] }, 6);
                 </a>
               </dt>
               <dd class="mt-1 text-body text-text">
-                For color inspiration, by {author}
+                Color inspiration, by {author}
               </dd>
             </div>
           ))}
