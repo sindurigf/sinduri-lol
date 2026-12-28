@@ -69,7 +69,7 @@ const readStop = `(() => {
     block: ratio(parse(s.backgroundColor), effectiveBackground(slab)),
     blockArea: box.width * box.height,
     perimeter: 4 * (box.width + box.height),
-    label: [...el.querySelectorAll('.label')].map((n) => ratio(parse(getComputedStyle(n).color), parse(s.backgroundColor)))[0] ?? 0,
+    label: [...el.querySelectorAll('.label, .meta')].map((n) => ratio(parse(getComputedStyle(n).color), parse(s.backgroundColor)))[0] ?? 0,
     brick: !el.classList.contains('logo-link'),
     onBar,
     inside: offset + width <= 0,

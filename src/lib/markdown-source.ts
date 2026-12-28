@@ -87,7 +87,7 @@ export const markdownSource = async (
   post: BlogPost,
   site: URL,
 ): Promise<string> => {
-  const { title, date, category, tags, teaser } = post.data;
+  const { title, date, category, tags, teaser, inShort } = post.data;
   const frontmatter = [
     '---',
     `title: ${yaml(title)}`,
@@ -98,5 +98,6 @@ export const markdownSource = async (
     `canonical: ${yaml(new URL(postHref(post.id), site).href)}`,
     '---',
   ].join('\n');
-  return `${frontmatter}\n\n${await rewriteBody(post.id, post.body ?? '', site)}`;
+  const summary = inShort ? `## In Short\n\n${inShort}\n\n` : '';
+  return `${frontmatter}\n\n${summary}${await rewriteBody(post.id, post.body ?? '', site)}`;
 };

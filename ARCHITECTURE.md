@@ -89,9 +89,11 @@ Dark is the default. Colors and rules:
 - `data-theme="light"` and the `light` class on `<html>`; light-mode CSS keys
   on `:root.light`, shorter than the attribute for the CSS budget.
   `src/styles/light-mode.css`, imported last, overrides a subset of tokens on `<body>` while it is set. No `dark:` variants.
-- The whole `<body>` changes; the header bar is ink in dark
-  mode and white in light mode. The no-JS nav stays dark.
-- The logo tile is `block-gold` in dark mode and `block-cyan` in light mode, with an 8px `red` shadow.
+- `/brand`'s `.mode-dark` samples take the dark values back in `brand.css`,
+  which no other page loads.
+- The whole `<body>` changes; the header bar takes the page's
+  ground in both modes. The no-JS nav stays dark.
+- The logo tile is `block-gold`, with an 8px `red` shadow.
 - An inline script in `BaseLayout.astro`'s `<head>` sets `data-theme` from the
   saved choice or `prefers-color-scheme` before the body parses (a
   `MutationObserver` keeps the `light` class in step with it), rereads it on
@@ -117,12 +119,18 @@ Dark is the default. Colors and rules:
   when focus leaves.
 - Without JavaScript the page is dark and the switch hidden; without popovers
   the switch is hidden and the page follows the system.
-- The hero field (`src/scripts/hero-field.ts`) reads its palette from its own
-  element and rebuilds when a `MutationObserver` sees `data-theme` change. A `(resolution)` media query resizes its canvases
+- The hero (`src/scripts/hero-field.ts`) runs one scene, `hero-world.ts`, whose
+  drawing is `src/lib/small-world/`. It reads its palette from the hero's own
+  element, and a `MutationObserver` on the root's class redraws it in the
+  other theme's colors.
+- CSS places the sun, the name and the roles
+  (`src/styles/components/home-dark.css`), and the canvas reads their boxes, so
+  both agree at every size. All words are HTML text over the canvas. A
+  `(resolution)` media query resizes its canvas
   when only the pixel ratio changes. In forced colors it is hidden
   (`tests/hero-media.spec.ts`).
 - The About cats (`src/scripts/about-cats.ts`) need neither: the cats are drawings with their outline
-  baked in, the same in both themes, and the toys' SVG parts carry classes
+  and shadow baked in, one sheet per mode, and the toys' SVG parts carry classes
   that `about-cats.css` maps to tokens.
 - `playwright.config.ts` sets `colorScheme: 'dark'`; specs that measure light
   set `colorScheme: 'light'` themselves.
@@ -139,7 +147,7 @@ Dark is the default. Colors and rules:
 - spacing utilities off the [Spacing scale](docs/STYLEGUIDE.md#spacing-scale)
 - border widths other than 0, 4, 8 (a bare `border` included)
 - a radius off [Borders, shadows and radius](docs/STYLEGUIDE.md#borders-shadows-and-radius)
-- weights other than `font-normal`, `font-black`; Tailwind's own sizes,
+- weights other than `font-normal`, `font-bold`, `font-black`; Tailwind's own sizes,
   leading or tracking (`leading-none`, `tracking-normal` allowed)
 - a removed outline
 - an inline `style` attribute in a component
@@ -186,6 +194,7 @@ Headings, alt text, focus rings and axe are checked on the rendered page by
 | `placeholder`    | boolean           | yes      |          |
 | `tags`           | slug[], see below | no       | `[]`     |
 | `teaser`         | string            | yes      |          |
+| `inShort`        | string            | no       |          |
 | `featured`       | boolean           | no       | `false`  |
 | `readingTime`    | number            | no       |          |
 | `seoTitle`       | string            | no       |          |
@@ -314,7 +323,7 @@ presenter view and a PDF. `/talks/` lists every deck by its cover title. Authori
   build.
 - **PDF.** `scripts/publish-talk.mjs` prints one slide per 1280x720 page,
   then `scripts/tag-pdf.py` fixes tags for PDF/UA-1. It prints with static
-  Lexend 400/900 from `@fontsource/lexend` (dev only): the variable font
+  Lexend 400/700 from `@fontsource/lexend` (dev only): the variable font
   becomes Type 3 and stalls veraPDF past CI's timeout. The PDF stores a
   SHA-256 of the deck; `tests/talk-pdf.spec.ts` fails on drift.
 - **Images.** `scripts/check-untransformed.mjs` covers deck images, symlinked
@@ -362,6 +371,13 @@ it stays out of the per-page script budgets (`tests/performance.spec.ts`).
   registry unhides it. Without JavaScript nothing shows. A trigger that takes
   room in the layout is drawn from first paint instead, so nothing moves when
   the registry runs: the Aa brick, hidden like Theme without `data-theme`.
+- Painted Tunnel's band carries `data-on-view="<feature file URL>"`.
+  `src/scripts/painted-tunnel-view.ts`, rendered only where the gag plays,
+  imports it, and it plays, the first time the band is fully on
+  screen; `on-demand.ts` stays as small as every page's budget needs.
+- The theme fieldset and theme button are triggers for the theme hop; they
+  work without the file, so they are not shipped hidden. The button loads it
+  before the first pick, so that pick waits for the cord pull too.
 - First click imports the file, then dispatches an `on-demand` event on the
   trigger; later clicks only dispatch. A failed import is reported with
   `reportError` and retried on the next click.
@@ -472,34 +488,48 @@ in `wrangler.jsonc`).
   the logo's share-card copy).
   Nothing in it ships.
 
-| Path                            | Artwork   | Goes on              | Used by                                      |
-| ------------------------------- | --------- | -------------------- | -------------------------------------------- |
-| `src/assets/roundel-rabbit.svg` | Sticker   | Hero slab edge       | `Roundel.astro`                              |
-| `src/assets/logo-rabbit.svg`    | Sticker   | The logo tile        | `Header.astro` logo tile                     |
-| `src/assets/lepus-rabbit.svg`   | Sticker   | The Lepus Ridet tile | `about.astro`                                |
-| `src/assets/hero-rabbit.svg`    | Atlas     | The hero field       | `src/scripts/hero-field.ts`                  |
-| `src/assets/bunny-footer.svg`   | Sticker   | The footer name band | `Footer.astro`                               |
-| `public/images/og-default.png`  | Composite | n/a                  | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`        | Composite | n/a                  | `BaseLayout.astro`, every other page         |
+| Path                                       | Artwork         | Goes on                               | Used by                                      |
+| ------------------------------------------ | --------------- | ------------------------------------- | -------------------------------------------- |
+| `src/assets/roundel-rabbit-leap.svg`       | Plain leap      | Hero slab edge, dark mode             | `Roundel.astro`                              |
+| `src/assets/roundel-rabbit-leap-light.svg` | Plain leap      | Hero slab edge, light mode            | `Roundel.astro`                              |
+| `src/assets/logo-rabbit-open.svg`          | Laughing rabbit | The logo tile, dark mode              | `Header.astro` logo tile                     |
+| `src/assets/logo-rabbit-open-light.svg`    | Laughing rabbit | The logo tile, light mode             | `light-mode.css`                             |
+| `src/assets/logo-rabbit-moving.svg`        | Plain rabbit    | Moving copies of the logo, dark mode  | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/logo-rabbit-moving-light.svg`  | Plain rabbit    | Moving copies of the logo, light mode | `src/lib/moving-rabbit.ts`                   |
+| `src/assets/lepus-rabbit.svg`              | Sticker         | The Lepus Ridet tile                  | `about.astro`                                |
+| `src/assets/hero-rabbit-light.svg`         | Atlas           | The Let It Fall climb, light mode     | `scripts/make-climb-atlas.mjs`               |
+| `src/assets/hero-rabbit-poses.json`        | Outlines        | The hero                              | `src/scripts/hero-world.ts`                  |
+| `src/assets/bunny-footer-leap.svg`         | Plain leap      | The footer name band, dark mode       | `Footer.astro`                               |
+| `src/assets/bunny-footer-leap-light.svg`   | Plain leap      | The footer name band, light mode      | `light-mode.css`                             |
+| `src/assets/bunny-footer-paper.svg`        | Sticker         | The White Rabbit's card, dark mode    | `404.astro`                                  |
+| `src/assets/bunny-footer-block.svg`        | Sticker         | The White Rabbit's card, light mode   | `404.astro`                                  |
+| `public/images/og-default.png`             | Composite       | n/a                                   | `BaseLayout.astro`, the homepage and the 404 |
+| `public/images/og/*.jpg`                   | Composite       | n/a                                   | `BaseLayout.astro`, every other page         |
 
-- Each rabbit but the logo has a `-light.svg` twin in `--color-light-red-text`
+`hero-rabbit-poses.json` and `logo-rabbit-moving.svg` were made outside the
+repository; no script here writes them.
+
+- Each rabbit has a `-light.svg` twin in `--color-light-red`, `--color-light-ink`
+  and `--color-light-gold`
   (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`); `ModeArt.astro` and
-  light-mode.css show the one for the mode. The footer rabbit swaps its `src`
-  in `theme-switch.ts`, as Let It Fall moves that element.
-- `favicon.svg` switches reds with `prefers-color-scheme`: a tab icon cannot
-  see `data-theme`.
-- `og-default.png`: 1200x630. All gold: the name, the joined Lepus Ridet
-  sticker and the tagline in two lines, and the header logo scaled 7x, whole
-  inside the card. `npm run og` (`scripts/make-og.mjs`) draws it in Chromium with
-  Lexend and the site tokens. PNG in `public/` because scrapers need a stable
-  URL and format.
+  light-mode.css show the one for the mode. The logo and the
+  footer rabbit are one element each, since scripts move them: `light-mode.css`
+  swaps their picture with `content`.
+- The logo, footer and roundel rabbits come from `artwork/rabbit-open.json` and
+  `artwork/rabbit-leap.json` (`npm run mark`), as SVG: `/contact/send` renders
+  in the Worker, which has no image service.
+- `og-default.png`: 1200x630, in the dark mode colors: the name in gold on the
+  blue ground, the joined Lepus Ridet sticker, the tagline in two lines, and the
+  header logo scaled 7x, whole inside the card, with `red` shadows.
+  `npm run og` (`scripts/make-og.mjs`) draws it in Chromium with Lexend and the
+  site tokens. PNG in `public/` because scrapers need a stable URL and format.
 - `public/images/og/<route>.jpg`: every other page's card, drawn by the same
-  script from the built page: the page title and the sticker on gold, and on
+  script from the built page: the page title in gold, the sticker, and on
   the right the first photo in `<main>`, whole, or the header logo when there
   is none. A title shrinks until it fits three lines and the sticker clears the
   domain line.
 - The logo's rabbit is `artwork/logo-rabbit-og.png`, which
-  `scripts/make-logo.mjs` renders from the header rabbit's box at 14x.
+  `scripts/make-mark.mjs` renders from the header rabbit's box at 14x.
   `OG_PHOTO_CHOICES` in `src/lib/og-cards.ts` overrides the photo for listed
   pages: a path names another photo, `null` keeps the logo. `cards.json` records
   each card's title, photo and alt; `tests/seo.spec.ts` fails when a page's
@@ -512,8 +542,7 @@ in `wrangler.jsonc`).
   at its drawn size with `DENSITIES` (1x, 2x).
 - Footer links: seven sticker tiles with Simple Icons (CC0) paths, one
   `<symbol>` per link label in `src/assets/social-icons.svg`. The footer rabbit
-  is `src/assets/bunny-footer.svg` with `alt=""`, standing on the name band:
-  the Looking Up pose of a Canva sheet, traced with Potrace and
+  has `alt=""` and stands on the name band. Light mode's is the Looking Up pose of a Canva sheet, traced with Potrace and
   exported as a vector die-cut sticker on a red block behind it, like the roundel;
   sources and scripts are kept outside the repo.
   The footer runs JavaScript only for features
@@ -571,33 +600,30 @@ in `wrangler.jsonc`).
 
 ### The favicon set
 
-- One source: `scripts/make-logo.mjs` renders the logo rabbit, the roundel
-  rabbit and every icon from `artwork/rabbit-jump.json` (the jumping rabbit,
-  traced) in Chromium, and the `/about` tile rabbit from
-  `artwork/rabbit-laugh.json` (the laughing rabbit, traced) with the roundel's
-  die-cut.
-- Each trace holds two outlines, both the smoothed silhouette. `cut` places the
-  rabbit, draws the rim, block and throw, and fills the tab icons; `sil` takes
-  the white fill and the thin ink edge.
-- The logo, roundel, Lepus Ridet, footer and hero rabbits ship as SVG, with the rim and
+- `scripts/make-mark.mjs` (`npm run mark`) draws every icon, the logo, the
+  roundel and footer rabbits and the share cards' logo from
+  `artwork/rabbit-open.json` (laughing), `artwork/rabbit-leap.json` (leaping)
+  and `artwork/rabbit-run.json` (running).
+- `scripts/make-logo.mjs` draws the `/about` tile rabbit from
+  `artwork/rabbit-laugh.json`.
+- Its trace holds two outlines, both the smoothed silhouette.
+  `cut` places the rabbit and draws the rim, block and throw; `sil` takes the
+  white fill and the thin ink edge.
+- The Lepus Ridet rabbit and the 404 page's sticker ship as SVG, with the rim and
   block as strokes of one shared outline (`<use>`), so their lines stay sharp
   at every size and zoom. The hero canvas rasterises its atlas at the size it
   draws the rabbit (`atlasDensity`), off the animation frame, so the rabbit is
   drawn at its own resolution rather than scaled from a fixed bitmap. The Let
   It Fall climb draws poses from a lossless raster of the atlas
   (`hero-rabbit-climb.webp`).
-- Logo (`src/assets/logo-rabbit.svg`): the hairline die-cut rabbit with an ink
-  throw, jumping the tile's top-right corner. The script prints its box;
-  `--logo-rabbit-*` in `global.css` must match.
-- Tab icons (`favicon.*`, `artwork/favicon-*`): the logo's jumping rabbit
-  alone, on a transparent ground: a gold body, a white ear, a thick ink rim,
-  then a `red` block behind the rabbit whose back face has an ink edge. Gold
-  reads on dark tabs, the ink rim on light tabs.
-- Each tab frame fits the whole sticker with a 1px clear border
-  (`TAB_BORDER`); `favicon.svg` is fitted as the 16px frame. The script
-  measures the sticker's reach and fails if a frame draws on its edge.
-- App icons (`apple-touch-icon`, `android-chrome-*`, `maskable-icon`): the same
-  artwork centered on a full-bleed `--color-block-gold` square.
+- Logo (`src/assets/logo-rabbit-open.svg`): the laughing rabbit, looking out of
+  the tile. `--logo-inset` in `global.css` must match `LOGO_BOX` in
+  `make-mark.mjs`.
+- Tab icons (`favicon.*`, `artwork/favicon-*`): a running rabbit as one flat
+  gold shape with a `red` inner ear, a white tail and an eye, on a transparent
+  ground. Its wide ink edge holds the shape on light tabs.
+- App icons (`apple-touch-icon`, `android-chrome-*`, `maskable-icon`): the
+  rabbit on a full-bleed `--color-block-gold` square, standing on its foot.
 
 | Path                                | Size         | Notes                                              |
 | ----------------------------------- | ------------ | -------------------------------------------------- |
@@ -612,14 +638,14 @@ in `wrangler.jsonc`).
 | `public/android-chrome-512x512.png` | 512          | PWA icon, from the manifest                        |
 | `public/maskable-icon-512x512.png`  | 512          | `purpose: maskable`, mark inside the 80% safe zone |
 
-- The icons drop the rabbit's inner lines: they turn to mush below 48px.
-- `favicon.svg` is a thinned copy: the outline flattened, thinned and redrawn
-  as smooth curves on a 256 grid, under 4 KB (`tests/icons.spec.ts`); the PNGs
-  keep the full curves.
+- `favicon.svg` stays under 4 KB (`tests/icons.spec.ts`); the PNGs are drawn
+  from it.
 - `favicon.ico` holds the 16, 32 and 48 frames as PNGs.
 
 ```sh
-node scripts/make-logo.mjs   # rewrites the logo, roundel and Lepus Ridet rabbits and every icon
+npm run mark                 # rewrites the logo, leaping stickers and every icon
+node scripts/make-logo.mjs   # rewrites the Lepus Ridet rabbit
+npm run rabbit-light         # rewrites their light mode twins
 ```
 
 - `tests/icons.spec.ts` checks every `sizes` attribute against the bytes, and
@@ -646,7 +672,7 @@ in `public/`.
   navigation request (`Sec-Fetch-Mode: navigate`) to it is answered by the
   asset layer, and a POST gets 405. `tests/contact.spec.ts` sends that header.
 - `/videos/*` is in `run_worker_first` for byte ranges
-  ([Photos and video](#photos-and-video)); `/about/` and `/brand/` for gzip
+  ([Photos and video](#photos-and-video)); `COMPRESSED_PAGE_PATHS` for gzip
   ([Rules and caching](#rules-and-caching)).
 
 ### Rules and caching
@@ -667,7 +693,7 @@ in `public/`.
   it strips the ETag. The cost is uncompressed HTML, bar the pages below,
   since no pattern separates page paths from assets. `npm run check:live`
   fails if the script returns or an asset or those pages arrive unencoded.
-- The Worker gzips the largest pages itself (`COMPRESSED_PAGE_PATHS` in
+- The Worker gzips the homepage and the largest pages (`COMPRESSED_PAGE_PATHS` in
   `src/lib/html-compression.ts`, each also in `run_worker_first`), with
   `encodeBody: "manual"` and a weak ETag (RFC 9110 8.8.3). Each view of them
   is a billed Worker request: on the Free plan 10 ms CPU and 100,000 requests
@@ -835,8 +861,8 @@ evidence.
 - **Cap stored contact messages across all senders:** the per-address limit
   cannot stop a flood spread over many addresses, but the worst case is a
   temporary 503 when D1's writes run out; nothing stored is lost or exposed.
-- **Run Lighthouse in CI:** timing scores vary on shared runners; what CI
-  gates instead, and when Lighthouse runs, is in
+- **Run Lighthouse on pull requests:** timing scores vary on shared runners;
+  what CI gates instead, and the weekly Lighthouse run, are in
   [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - **Add ESLint, or `checkJs` for the `.mjs` scripts:** the strictest tsconfig,
   `astro check` at hint level, Prettier and the `check:*` scripts
@@ -876,7 +902,9 @@ evidence.
   the error summary says what is missing instead of a silent button.
 - **Reset the contact form on a timer after Stop:** invites a double send; Esc
   and `navigateerror` cover it, Firefox's Stop button does not.
-- **Drop uppercase from headings, labels, nav and buttons:** the advice
+- **Drop uppercase from headings, labels, nav and buttons:** meta lines,
+  breadcrumbs, footer links and the contents summary use `.meta`, in written
+  case; the rest keep capitals. The advice
   against capitals is about "large amounts of text"
   ([GOV.UK](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)),
   "continuous text"
@@ -918,14 +946,8 @@ evidence.
   with scripts on; `aria-hidden-focus` flags the controls in `/brand`'s light
   halves, which are `inert` and so never take focus.
   `ACCESSLINT_FALSE_POSITIVES` in `tests/accesslint.ts` drops each only on
-  those elements and while its reason holds. `tests/hero-clear.spec.ts` checks
-  no canvas pixel, stem, bud or hare, lies under either line of the homepage
-  name.
-- **Blur the near meadow canvas with `ctx.filter` instead of the CSS
-  `filter`:** at 4x CPU throttle, `ctx.filter` per stroke drops the field to a
-  few frames a second, and one offscreen `ctx.filter` pass runs slower than the
-  CSS filter on a wide screen. `tests/filter-layers.spec.ts` allows only that
-  canvas.
+  those elements and while its reason holds. `tests/hero-clear.spec.ts` measures
+  the homepage name from pixels, over the page and the sun.
 - **Drop `#hash` from click-tracking targets:** the privacy page promises only
   that page and referrer addresses lose `?` and `#`.
 - **Dedupe the two miniflare and workerd copies in `package-lock.json`:** npm

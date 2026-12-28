@@ -177,7 +177,7 @@
       @apply bg-block-gold text-gold-text;
     }
 
-    /* The cyan ring is 1.01:1 on the gold hover fill. */
+    /* The cyan ring is 1.09:1 on the gold hover fill. */
     &:hover:focus-visible {
       outline-color: var(--color-gold-text);
     }
@@ -287,7 +287,7 @@
   /* The home hero's gold sticker (gold-text on gold), hung off the photo's edge. */
   .cat-name {
     @apply absolute -bottom-4 -left-2 -rotate-3 edge-block border-fill-edge bg-block-gold
-      px-3 py-1 text-label font-black uppercase tracking-label text-gold-text
+      px-3 py-1 text-label font-bold uppercase tracking-label text-gold-text
       shadow-hard-bunny-4;
   }
 

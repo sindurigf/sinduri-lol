@@ -196,7 +196,10 @@ test.describe('light mode focus ring stands out from the page, and from the cont
           const fill = parse(cs.backgroundColor);
           const out = [];
           const name = el.tagName.toLowerCase() + '.' + [...el.classList].slice(0, 3).join('.');
-          const toPage = ratio(over(ring, page), page);
+          /* A ring inside its control meets the control's ground, never the page's. */
+          const inside = parseFloat(cs.outlineOffset) + parseFloat(cs.outlineWidth) <= 0;
+          const ground = inside ? effectiveBackground(el) : page;
+          const toPage = ratio(over(ring, ground), ground);
           if (toPage < ${RING_MIN}) out.push(name + ' ring on its ground ' + toPage.toFixed(2));
           if (parseFloat(cs.outlineOffset) < ${RING_GAP_PX} && fill && fill.a === 1) {
             const toFill = ratio(over(ring, fill), fill);
@@ -270,19 +273,19 @@ test.describe('the theme menu', () => {
     page,
   }) => {
     await gotoSettled(page, '/about');
-    expect(await mainIsLight(page)).toBe(false);
+    await expect.poll(() => mainIsLight(page)).toBe(false);
 
     await choose(page, 'Light');
-    expect(await mainIsLight(page)).toBe(true);
+    await expect.poll(() => mainIsLight(page)).toBe(true);
     expect(await stored(page)).toBe('light');
 
     await page.reload();
     await expect(radio(page, 'light')).toBeChecked();
-    expect(await mainIsLight(page)).toBe(true);
+    await expect.poll(() => mainIsLight(page)).toBe(true);
 
     await gotoSettled(page, '/career');
     await expect(radio(page, 'light')).toBeChecked();
-    expect(await mainIsLight(page)).toBe(true);
+    await expect.poll(() => mainIsLight(page)).toBe(true);
   });
 
   test('with storage blocked, Light still applies and nothing throws', async ({
@@ -299,14 +302,15 @@ test.describe('the theme menu', () => {
     page.on('pageerror', (error) => errors.push(error.message));
 
     await gotoSettled(page, '/about');
-    expect(await mainIsLight(page)).toBe(false);
+    await expect.poll(() => mainIsLight(page)).toBe(false);
 
     await choose(page, 'Light');
     await expect(radio(page, 'light')).toBeChecked();
-    expect(
-      await mainIsLight(page),
-      'Light was not applied when storage is blocked.',
-    ).toBe(true);
+    await expect
+      .poll(() => mainIsLight(page), {
+        message: 'Light was not applied when storage is blocked.',
+      })
+      .toBe(true);
     expect(errors, 'blocked storage threw on the page.').toEqual([]);
   });
 
@@ -314,15 +318,15 @@ test.describe('the theme menu', () => {
     const context = await browser.newContext({ colorScheme: 'light' });
     const page = await context.newPage();
     await gotoSettled(page, '/about');
-    expect(await mainIsLight(page)).toBe(true);
+    await expect.poll(() => mainIsLight(page)).toBe(true);
 
     await choose(page, 'Dark');
-    expect(await mainIsLight(page)).toBe(false);
+    await expect.poll(() => mainIsLight(page)).toBe(false);
     expect(await stored(page)).toBe('dark');
 
     await page.reload();
     await expect(radio(page, 'dark')).toBeChecked();
-    expect(await mainIsLight(page)).toBe(false);
+    await expect.poll(() => mainIsLight(page)).toBe(false);
     await context.close();
   });
 
@@ -332,14 +336,15 @@ test.describe('the theme menu', () => {
     await gotoSettled(page, '/about');
     await choose(page, 'Light');
     await page.emulateMedia({ colorScheme: 'dark' });
-    expect(
-      await mainIsLight(page),
-      'a stored choice gave way to the device.',
-    ).toBe(true);
+    await expect
+      .poll(() => mainIsLight(page), {
+        message: 'a stored choice gave way to the device.',
+      })
+      .toBe(true);
 
     await choose(page, 'System');
     expect(await stored(page), 'System left a stored choice.').toBeNull();
-    expect(await mainIsLight(page)).toBe(false);
+    await expect.poll(() => mainIsLight(page)).toBe(false);
 
     await page.emulateMedia({ colorScheme: 'light' });
     await expect.poll(() => mainIsLight(page)).toBe(true);
@@ -360,7 +365,7 @@ test.describe('the theme menu', () => {
 
     await gotoSettled(page, '/about');
     await expect(radio(page, 'dark')).toBeChecked();
-    expect(await mainIsLight(page)).toBe(false);
+    await expect.poll(() => mainIsLight(page)).toBe(false);
     await context.close();
   });
 
@@ -371,7 +376,7 @@ test.describe('the theme menu', () => {
     const page = await context.newPage();
     await gotoSettled(page, '/about');
     await expect(radio(page, 'system')).toBeChecked();
-    expect(await mainIsLight(page)).toBe(true);
+    await expect.poll(() => mainIsLight(page)).toBe(true);
     await context.close();
   });
 
@@ -392,7 +397,7 @@ test.describe('the theme menu', () => {
       radio(page, 'light'),
       'the restored page kept the choice it was cached with.',
     ).toBeChecked();
-    expect(await mainIsLight(page)).toBe(true);
+    await expect.poll(() => mainIsLight(page)).toBe(true);
   });
 
   test('the keyboard opens it, moves the choice with the arrows, and Escape returns to the button', async ({
@@ -410,11 +415,11 @@ test.describe('the theme menu', () => {
     await page.keyboard.press('ArrowDown');
     await expect(radio(page, 'light')).toBeFocused();
     await expect(radio(page, 'light')).toBeChecked();
-    expect(await mainIsLight(page)).toBe(true);
+    await expect.poll(() => mainIsLight(page)).toBe(true);
 
     await page.keyboard.press('ArrowDown');
     await expect(radio(page, 'dark')).toBeChecked();
-    expect(await mainIsLight(page)).toBe(false);
+    await expect.poll(() => mainIsLight(page)).toBe(false);
     await expect(menu, 'an arrow key closed the menu').toBeVisible();
 
     await page.keyboard.press('Escape');
@@ -436,7 +441,7 @@ test.describe('the theme menu', () => {
     await expect(headerMenu(page)).toBeHidden();
     await expect(switchButton(page)).toBeFocused();
     await expect(switchButton(page)).toHaveAttribute('aria-expanded', 'false');
-    expect(await mainIsLight(page)).toBe(true);
+    await expect.poll(() => mainIsLight(page)).toBe(true);
   });
 
   for (const key of ['Enter', 'Space']) {
@@ -456,7 +461,7 @@ test.describe('the theme menu', () => {
       await expect(button).toBeFocused();
       await expect(button).toHaveAttribute('aria-expanded', 'false');
       await expect(radio(page, 'light')).toBeChecked();
-      expect(await mainIsLight(page)).toBe(true);
+      await expect.poll(() => mainIsLight(page)).toBe(true);
       // The key's release lands on the button; it must not open the menu again.
       await page.evaluate(
         () =>
@@ -473,9 +478,10 @@ test.describe('the theme menu', () => {
     await gotoSettled(page, '/about');
     await switchButton(page).click();
     await expect(radio(page, 'system')).toBeFocused();
-    /* The three theme radios are one tab stop; the text size buttons follow in the menu, then focus leaves. */
+    /* The three theme radios are one tab stop; Keyboard Surprises and the text size buttons follow in the menu, then focus leaves. */
     const SIZE_BUTTONS = 3;
-    for (let stop = 0; stop < SIZE_BUTTONS; stop += 1) {
+    const SWITCHES = 1;
+    for (let stop = 0; stop < SWITCHES + SIZE_BUTTONS; stop += 1) {
       await page.keyboard.press('Tab');
       await expect(headerMenu(page)).toBeVisible();
     }
@@ -659,6 +665,6 @@ test.describe('without JavaScript', () => {
   test('the page is dark and the switch is not offered', async ({ page }) => {
     await page.goto('/about');
     await expect(page.locator('.theme-switch:visible')).toHaveCount(0);
-    expect(await mainIsLight(page)).toBe(false);
+    await expect.poll(() => mainIsLight(page)).toBe(false);
   });
 });

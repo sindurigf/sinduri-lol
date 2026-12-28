@@ -78,6 +78,10 @@ const undersizedTargets = (page: Page, scope = 'body'): Promise<TargetWalk> =>
     /* A 3 by 3 grid over the square, 1px in from its edges. */
     const reach = min / 2 - 1;
     const offsets = [-reach, 0, reach];
+    /* CSS px between edge probes; finer than Chromium's 1/64 px layout unit is not needed. */
+    const SCAN_STEP = 0.25;
+    /* The most a hit area sits off its box; beyond that the target is judged where it is drawn. */
+    const MAX_HIT_DRIFT = 1;
     const out = [];
     let judged = 0;
 
@@ -126,13 +130,32 @@ const undersizedTargets = (page: Page, scope = 'body'): Promise<TargetWalk> =>
         judged -= 1;
         continue;
       }
+      /*
+       * Centred on the area the pointer hits: Chromium hit-tests a stuck sticky box
+       * up to 1px off its reported box. The grid still spans 42px, so no square passes small.
+       */
+      const hits = (u, v) => {
+        const at = document.elementFromPoint(cx + u * cos - v * sin, cy + u * sin + v * cos);
+        return at !== null && (at === el || el.contains(at));
+      };
+      const edge = (along) => {
+        let far = 0;
+        while (far < min && hits(...along(far + SCAN_STEP))) far += SCAN_STEP;
+        return far;
+      };
+      const [ahead, behind, below, above] = hits(0, 0)
+        ? [edge((d) => [d, 0]), edge((d) => [-d, 0]), edge((d) => [0, d]), edge((d) => [0, -d])]
+        : [0, 0, 0, 0];
+      const drift = (d) => Math.max(-MAX_HIT_DRIFT, Math.min(MAX_HIT_DRIFT, d / 2));
+      const du = drift(ahead - behind);
+      const dv = drift(below - above);
       let missed = 0;
       let hit = '';
       for (const dx of offsets) {
         for (const dy of offsets) {
           const at = document.elementFromPoint(
-            cx + dx * cos - dy * sin,
-            cy + dx * sin + dy * cos,
+            cx + (du + dx) * cos - (dv + dy) * sin,
+            cy + (du + dx) * sin + (dv + dy) * cos,
           );
           if (at !== null && (at === el || el.contains(at))) continue;
           missed += 1;

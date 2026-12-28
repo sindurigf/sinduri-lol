@@ -86,6 +86,18 @@
     }
   }
 
+  /* A one-sentence intro at body size: from `lg` it shares the title's baseline. */
+  .hero-line {
+    @apply mt-8 max-w-2xl text-body text-pretty;
+  }
+
+  .hero-aside:has(> .hero-line),
+  :has(+ .hero-aside > .hero-line) {
+    @media (width >= 64rem) {
+      align-self: baseline;
+    }
+  }
+
   /*
    * Thin at the top only. The bottom stays --spacing-section, the only padding
    * that clears a thin hero's roundel (half its box, its lift and 24px: 92px at 1280).
@@ -93,6 +105,10 @@
   .page-hero-thin,
   .post-slab {
     @apply pt-head pb-section;
+  }
+
+  .page-hero-compact {
+    @apply py-6 lg:py-8;
   }
 
   /* Bottom room for the roundel's upper half plus 24px. */
@@ -153,7 +169,7 @@
       );
     padding-inline: 0;
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
 
     /*
      * The utility, not `var(--shadow-hard-red-object)`: the token resolves on

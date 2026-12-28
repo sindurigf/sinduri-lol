@@ -2,6 +2,7 @@ import { expect, test } from './test';
 import { readFileSync } from 'node:fs';
 import { gotoSettled } from './settle';
 import { PAGE_HELPERS } from './contrast';
+import { cssColorToken } from './source';
 import { BRAND_PATH, BRAND_SECTIONS } from '../src/lib/brand-sections';
 import { PART_ACCESSIBILITY } from '../src/lib/brand-a11y';
 
@@ -156,7 +157,9 @@ test.describe('/brand guide', () => {
         .nth(width === 390 ? 0 : 1);
       const search = box.getByLabel('Search');
       await expect(search).toHaveAttribute('type', 'search');
-      await expect(search).toHaveAttribute('placeholder', /token/i);
+      await expect(search).not.toHaveAttribute('placeholder');
+      await expect(search).toHaveAccessibleDescription(/token/i);
+      await expect(box.getByText(/^Search by token/)).toBeVisible();
       const links = box.locator('a.brand-menu-link');
       const shown = () => links.locator('visible=true');
       await expect(shown()).toHaveCount(BRAND_SECTIONS.length);
@@ -167,7 +170,7 @@ test.describe('/brand guide', () => {
       await expect(shown().first()).toBeVisible();
       await expect(status).toHaveText(/^\d+ matches?$/);
 
-      await search.fill('#ffc000');
+      await search.fill(cssColorToken('--color-gold'));
       expect(
         await shown().count(),
         'a hex value finds no section',
@@ -290,26 +293,21 @@ test.describe('/brand guide', () => {
     expect(errors, 'a script threw under the shipped CSP').toEqual([]);
   });
 
-  test('the search placeholder is subtle text, readable at 7:1 like other subtle text (SC 1.4.6)', async ({
+  test('the search hint stays visible while typing and is subtle text like the match count (SC 3.3.2, 1.4.6)', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await gotoSettled(page, BRAND_PATH);
-    const colors = await page
-      .locator('#brand-menu [data-menu-list]')
-      .nth(1)
-      .evaluate((box) => ({
-        placeholder: getComputedStyle(
-          box.querySelector('input')!,
-          '::placeholder',
-        ).color,
-        opacity: getComputedStyle(box.querySelector('input')!, '::placeholder')
-          .opacity,
-        subtle: getComputedStyle(box.querySelector('[data-menu-status]')!)
-          .color,
-      }));
-    expect(colors.placeholder).toBe(colors.subtle);
-    expect(colors.opacity).toBe('1');
+    const box = page.locator('#brand-menu [data-menu-list]').nth(1);
+    const hint = box.getByText(/^Search by token/);
+    await box.getByLabel('Search').fill('gold');
+    await expect(hint, 'the hint disappears once typing starts').toBeVisible();
+    const colors = await box.evaluate((el) => ({
+      hint: getComputedStyle(el.querySelector('[id^="menu-filter-hint"]')!)
+        .color,
+      subtle: getComputedStyle(el.querySelector('[data-menu-status]')!).color,
+    }));
+    expect(colors.hint).toBe(colors.subtle);
   });
 
   test('the current chip shows its marker against the chip in both halves (SC 1.4.11)', async ({

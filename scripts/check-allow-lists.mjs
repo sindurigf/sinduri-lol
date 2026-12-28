@@ -16,47 +16,60 @@ export const CSS_PROPERTY_EXCEPTIONS = new Map();
 export const CLASS_HOOKS = new Map();
 
 /*
+ * `GHSA package` for an advisory with no safe fix, each with its reason. An
+ * entry npm no longer reports fails.
+ */
+export const AUDIT_EXCEPTIONS = new Map([]);
+
+/*
  * Each entry names what reads the original. An entry that no longer matches
  * fails.
  */
 export const SERVED_AS_IS = new Map([
   ...[
-    'logo-rabbit.svg',
-    'roundel-rabbit.svg',
-    'bunny-footer.svg',
+    'bunny-footer-block.svg',
+    'bunny-footer-paper.svg',
     'lepus-rabbit.svg',
-    'roundel-rabbit-light.svg',
-    'bunny-footer-light.svg',
     'lepus-rabbit-light.svg',
+    'logo-rabbit-open.svg',
+    'logo-rabbit-open-light.svg',
+    'roundel-rabbit-leap.svg',
+    'roundel-rabbit-leap-light.svg',
+    'bunny-footer-leap.svg',
+    'bunny-footer-leap-light.svg',
   ].map((name) => [
     name,
-    'a vector from scripts/make-logo.mjs or the rabbit trace, drawn sharp at every size as it is.',
+    'a vector from scripts/make-logo.mjs, scripts/make-mark.mjs or the rabbit trace, drawn sharp at every size as it is.',
   ]),
-  ...['minerva', 'rudra', 'hela'].map((cat) => [
-    `about-cats-${cat}.avif`,
-    'the About cats draw their frames from it with SVG <image>; it is an AVIF atlas already.',
-  ]),
+  ...['minerva', 'rudra', 'hela']
+    .flatMap((cat) => [
+      `about-cats-${cat}.avif`,
+      `about-cats-${cat}-light.avif`,
+    ])
+    .map((name) => [
+      name,
+      'the About cats draw their frames from it with SVG <image>; it is an AVIF atlas already.',
+    ]),
   ...['hero-rabbit-climb.webp', 'hero-rabbit-climb-light.webp'].map((name) => [
     name,
     "Let It Fall's climbing rabbit draws its poses from it by offset; a lossless WebP from scripts/make-climb-atlas.mjs already.",
   ]),
-  ...['hero-rabbit.svg', 'hero-rabbit-light.svg'].map((name) => [
+  [
+    'hero-rabbit-poses.json',
+    "the hero script fetches the rabbit's outlines from it.",
+  ],
+  ...['logo-rabbit-moving.svg', 'logo-rabbit-moving-light.svg'].map((name) => [
     name,
-    'the hero canvas rasterises the vector atlas at the size it draws the rabbit.',
+    'src/lib/moving-rabbit.ts draws the moving copies of the logo from it.',
   ]),
   [
-    'hero-still-short.webp',
-    'layout.css links it as the hero background under `scripting: none`; ' +
-      'scripts/make-hero-still.mjs writes it as WebP already.',
-  ],
-  [
     'hero-still-tall.webp',
-    'layout.css links it as the hero background under `scripting: none`; ' +
+    'home-dark.css links it as the hero background under `scripting: none`; ' +
       'scripts/make-hero-still.mjs writes it as WebP already.',
   ],
   [
     'hero-still-wide.webp',
-    'layout.css links it as the hero background under `scripting: none`; ' +
+    'home-dark.css links it as the hero background under `scripting: none`; ' +
       'scripts/make-hero-still.mjs writes it as WebP already.',
   ],
   [

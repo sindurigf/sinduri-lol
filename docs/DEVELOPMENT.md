@@ -61,6 +61,7 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 | `npm run check:wording`        | No third-person name, pronoun or role word for the maintainer, and no em dash, in tracked text outside `WORDING_EXCEPTIONS`; `-- --text <file>` checks one file, as CI does for the pull request title and body |
 | `npm run check:links`          | Relative Markdown links and `#heading` anchors resolve; no link names a gitignored path; no network                                                                                                             |
 | `npm run check:pins`           | Actions pinned by SHA, Docker images by digest, MCP servers to an exact version                                                                                                                                 |
+| `npm run check:audit`          | No npm advisory of any severity, dev packages included, outside `AUDIT_EXCEPTIONS`; needs the network, so `npm run check` leaves it out                                                                         |
 | `npm run check:classes`        | Every class in the built HTML has a CSS rule                                                                                                                                                                    |
 | `npm run check:csp`            | `script-src` and `style-src` in `public/_headers` hash exactly the build's inline blocks; `-- --write` fixes them; needs `npm run build`                                                                        |
 | `npm run check:untransformed`  | No built file is byte-identical to a source image outside `SERVED_AS_IS` in `scripts/check-allow-lists.mjs`                                                                                                     |
@@ -77,8 +78,10 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 | `npm run test:coverage`        | `test:a11y` in Chromium, with line and branch coverage of `src/`                                                                                                                                                |
 | `npm run check:live`           | Production headers and markup against this repository                                                                                                                                                           |
 | `npm run check:live:console`   | Every production route in a browser, failing on console errors                                                                                                                                                  |
+| `npm run check:live:speed`     | Median LCP of five Lighthouse mobile loads of the live home page, failing over 2500 ms                                                                                                                          |
 | `npm run og`                   | After a build, redraws `public/images/og-default.png` and every page's card in `public/images/og/`                                                                                                              |
 | `npm run hero-still`           | After a build, redraws the hero stills in `src/assets/hero-still-*.webp` shown without JavaScript                                                                                                               |
+| `npm run mark`                 | Redraws the logo, the footer and roundel rabbits, the share cards' logo and every favicon and app icon from `artwork/rabbit-{open,leap,run}.json`; run `rabbit-light` after it                                  |
 | `npm run climb-atlas`          | Redraws `src/assets/hero-rabbit-climb*.webp`, the lossless rasters of the rabbit atlas the Let It Fall climb uses                                                                                               |
 | `npm run rabbit-light`         | Writes each rabbit's `-light.svg` twin in the light-mode red (`src/lib/rabbit-modes.ts`); run `climb-atlas` after it                                                                                            |
 | `npm run about-cats`           | Packs the About cats' drawings in `artwork/about-cats/` into `src/assets/about-cats-*.avif` and `src/lib/about-cats-sheet.ts`                                                                                   |
@@ -162,9 +165,13 @@ Agents never post that review
 - Content that may be absent is asserted absent, never skipped: a talk with no
   PDF offers no PDF link.
 - `.github/workflows/scheduled.yml` runs weekly, never on pull requests:
-  `npm audit --omit=dev --audit-level=high`, `check:live` and
-  `tests/security-txt.spec.ts`. After a deploy:
+  `check:live`, `check:live:speed` and `tests/security-txt.spec.ts`. After a
+  deploy:
   [DEPLOYMENT.md](DEPLOYMENT.md).
+- `.github/workflows/audit.yml` runs `check:audit` daily, never on pull
+  requests. Fix an advisory with an upgrade or an `overrides` entry. One with no
+  fix goes in `AUDIT_EXCEPTIONS` (`scripts/check-allow-lists.mjs`) with the
+  reason it is not reachable.
 - Three accessibility engines run: axe (`tests/a11y.spec.ts`), AccessLint
   (`tests/accesslint.spec.ts`) and HTML_CodeSniffer (`tests/htmlcs.spec.ts`);
   their coverage is in

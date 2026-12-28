@@ -1,28 +1,42 @@
 ---
-import logoRabbit from '../assets/logo-rabbit.svg';
+import logoRabbitMoving from '../assets/logo-rabbit-moving.svg';
+import logoRabbitMovingLight from '../assets/logo-rabbit-moving-light.svg';
+import logoRabbitOpen from '../assets/logo-rabbit-open.svg';
 import {
   CTA,
   HEADER_LINKS,
   HOME_HREF,
   NAV_LINKS,
-  REPORT_LINK,
+  REPORT_LINK_LABEL,
   ariaCurrent,
 } from '../lib/nav';
-import { SITE_NAME } from '../lib/site';
+import { SITE_NAME, requireSite } from '../lib/site';
+import { reportProblemHref } from '../lib/report-link';
 import NavList from './NavList.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import TextSizeButton from './TextSizeButton.astro';
 import { isDeckPath } from '../lib/paths';
-
-/* The rabbit's drawn height in px: `--logo-rabbit-height`, as scripts/make-logo.mjs prints it. */
-const RABBIT_HEIGHT = 64;
+import hareLaughs from '../scripts/hare-laughs.ts?worker&url';
 
 const currentPath = Astro.url.pathname;
+
+const reportHref = reportProblemHref(
+  new URL(
+    currentPath,
+    requireSite(
+      Astro.site,
+      'the report link names the page by its absolute URL.',
+    ),
+  ),
+);
 
 /* A slide deck loads no on-demand script, so it has no text size control. */
 const sizeControls = !isDeckPath(currentPath);
 
 const current = (href: string) => ariaCurrent(currentPath, href);
+
+/* The hare laughs only on `/`, where home-logo.ts keeps a press from reloading. */
+const onHome = currentPath === HOME_HREF;
 ---
 
 {/* Before the header and outside it, so it scrolls away while the header sticks. Second in tab order, after the skip link. */}
@@ -38,10 +52,10 @@ const current = (href: string) => ariaCurrent(currentPath, href);
   ></div>
   <div class="report-band-row flex min-h-target items-center justify-end py-2">
     <a
-      href={REPORT_LINK.href}
-      class="link relative inline-flex min-h-target items-center text-label font-black"
+      href={reportHref}
+      class="link relative inline-flex min-h-target items-center text-label font-bold"
     >
-      {REPORT_LINK.label}
+      {REPORT_LINK_LABEL}
     </a>
   </div>
 </aside>
@@ -53,25 +67,30 @@ const current = (href: string) => ariaCurrent(currentPath, href);
       The desktop nav has no Home item, so this link carries aria-current on `/`.
       aria-label repeats the wordmark exactly (SC 2.5.3): the <wbr> below makes
       Chromium compute "sinduri. lol". `justify-self-start` stops it stretching.
+      From `lg` it keeps its width, so a Text Size the row cannot hold scrolls sideways and is taken back.
     */}
     <a
       href={HOME_HREF}
       aria-label={SITE_NAME}
       aria-current={current(HOME_HREF)}
-      class="logo-link flex min-w-0 items-center gap-4 max-xs:gap-2 lg:justify-self-start"
+      data-on-demand={onHome ? hareLaughs : undefined}
+      class="logo-link flex min-w-0 items-center gap-4 max-xs:gap-2 lg:min-w-auto lg:justify-self-start"
     >
+      {/* One element, as scripts copy and hide it; light-mode.css swaps in its own. `data-*`: each mode's copy (src/lib/moving-rabbit.ts). */}
       <span class="logo-tile relative flex h-12 w-12 rotate-3 items-center justify-center rounded-nav bg-block-gold">
-        <img
-          src={logoRabbit.src}
-          alt=""
-          width={Math.round(
-            (logoRabbit.width * RABBIT_HEIGHT) / logoRabbit.height,
-          )}
-          height={RABBIT_HEIGHT}
-          loading="eager"
-          decoding="async"
-          class="logo-rabbit"
-        />
+        <span class="logo-clip absolute inset-0">
+          <img
+            src={logoRabbitOpen.src}
+            alt=""
+            width={logoRabbitOpen.width}
+            height={logoRabbitOpen.height}
+            loading="eager"
+            decoding="async"
+            class="logo-rabbit"
+            data-dark={logoRabbitMoving.src}
+            data-light={logoRabbitMovingLight.src}
+          />
+        </span>
       </span>
       {/*
         Drawn from `md`; below it only the tile shows, which leaves room for the
@@ -79,7 +98,7 @@ const current = (href: string) => ariaCurrent(currentPath, href);
         Untracked below xs; under SC 1.4.12 spacing it breaks after the dot.
       */}
       {/* prettier-ignore */}
-      <span class="label min-w-0 text-gold-text max-xs:tracking-normal max-md:sr-only">sinduri.<wbr />lol</span>
+      <span class="meta min-w-0 text-gold-text max-xs:tracking-normal max-md:sr-only">sinduri.<wbr />lol</span>
     </a>
 
     {/* Bricks are the 44px target (SC 2.5.5); styles in buttons-nav.css. */}

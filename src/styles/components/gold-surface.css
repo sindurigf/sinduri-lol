@@ -5,7 +5,7 @@
    * tests/gold-surface.spec.ts measures every gold section.
    */
   .surface-gold {
-    @apply bg-gold text-gold-text;
+    @apply bg-block-gold text-gold-text;
   }
 
   .surface-gold *,
@@ -27,15 +27,15 @@
     color: var(--color-gold-text);
   }
 
-  /* No red on gold: every throw cast on it is ink. A ground card is not gold. */
+  /* No red on gold: every throw cast on it takes the block edge. A ground card is not gold. */
   :is(.surface-gold, .card:not(.card-ground), .bg-block-gold) * {
-    --color-red: var(--color-block-ink);
+    --color-red: var(--color-fill-edge);
   }
 
   /* A wall on gold: light blocks with the ink edge; each casts the throw. */
   .surface-gold .card-block > * {
     border-width: var(--block-edge);
-    border-color: var(--color-block-ink);
+    border-color: var(--color-fill-edge);
     background-color: var(--color-block-light);
   }
 
@@ -48,7 +48,7 @@
   /* Hover marker: see @layer utilities. */
 
   /*
-   * Wins on specificity and layer. The gap is gold; gold-text is 11.32 against
+   * Wins on specificity and layer. The gap is gold; gold-text is 12.78 against
    * it.
    */
   .surface-gold :focus-visible {
@@ -61,19 +61,19 @@
    */
   :is(.surface-gold, .card) .btn-gold-primary {
     @apply inline-block edge-block border-gold-text bg-gold-text
-      px-8 py-4 text-button font-black uppercase
+      px-8 py-4 text-button font-bold uppercase
       tracking-label text-gold-btn-label shadow-hard-bunny-4 lift-control;
   }
 
   :is(.surface-gold, .card:where(:not(.card-ground))) .btn-gold-secondary {
     @apply inline-block edge-block border-gold-text bg-transparent
-      px-8 py-4 text-button font-black uppercase
+      px-8 py-4 text-button font-bold uppercase
       tracking-label text-gold-text;
   }
 
   /*
    * Two-tone ring, since the fill equals the ring color: #FFFFFF inside
-   * (18.58), #131313 outside (11.32). The inner half rides in the press rule's
+   * (19.43), #030E19 outside (12.78). The inner half rides in the press rule's
    * `box-shadow` (buttons-nav.css), so the throw stays beside it.
    */
   :is(.surface-gold, .card) .btn-gold-primary:focus-visible {

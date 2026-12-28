@@ -19,6 +19,8 @@ const WIDE_ROUTES = ['/', '/about/', '/blog/', '/credits/', '/career/'];
 const TAB_WIDTHS = [TAB_WIDTH, 1440, 1920];
 const BELOW_TAB_WIDTHS = [1375, 1280, 1024, 768, 390, 320];
 const SCRIPTS = ['src/scripts/text-size.ts'];
+/** From `lg` the header is a three-column grid; the row holds 200% only from about 1240px. */
+const HEADER_GRID_WIDTHS = [1024, 1200, 1280];
 
 /** The requested scale as the root holds it: '' (100%), '1.25' ... '2'. */
 const rootSize = (page: Page) =>
@@ -167,6 +169,40 @@ test.describe('The reading tab: Drink Me, Eat Me and Just Right', () => {
         }
       });
     }
+  }
+
+  for (const width of HEADER_GRID_WIDTHS) {
+    test(`a saved 200% leaves no header control over another at ${width}px (SC 1.4.4)`, async ({
+      page,
+    }) => {
+      await page.addInitScript(
+        ({ key, value }) => localStorage.setItem(key, value),
+        { key: TEXT_SCALE_KEY, value: String(TEXT_SCALE_STEPS.at(-1)) },
+      );
+      await page.setViewportSize({ width, height: 800 });
+      await gotoSettled(page, '/');
+      const covered = await page.evaluate(() => {
+        const controls = [
+          ...document.querySelectorAll<HTMLElement>(
+            '.site-header :is(a, button)',
+          ),
+        ].filter((control) => control.checkVisibility());
+        return controls.flatMap((first, index) =>
+          controls.slice(index + 1).flatMap((second) => {
+            if (first.contains(second) || second.contains(first)) return [];
+            const a = first.getBoundingClientRect();
+            const b = second.getBoundingClientRect();
+            const across =
+              Math.min(a.right, b.right) - Math.max(a.left, b.left);
+            const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+            return across > 1 && down > 1
+              ? [`${first.innerText.trim()} and ${second.innerText.trim()}`]
+              : [];
+          }),
+        );
+      });
+      expect(covered, 'header controls overlap').toEqual([]);
+    });
   }
 
   test('a size the page cannot hold is taken back and Eat Me says so', async ({
@@ -396,7 +432,7 @@ test.describe('The reading tab: Drink Me, Eat Me and Just Right', () => {
     await expect(menu).toBeHidden();
     await theme.click();
     /* The menu's toggle event moves focus to the chosen radio; wait for it, or it lands after the Tab. */
-    await expect(menu.locator('input:checked')).toBeFocused();
+    await expect(menu.locator('input[type="radio"]:checked')).toBeFocused();
     await menu.getByRole('button', { name: /^Just Right/ }).focus();
     await page.keyboard.press('Tab');
     await expect(menu).toBeHidden();
@@ -707,7 +743,7 @@ const WRAPPING_LABELS = [
   {
     name: "a post card's category and date",
     built: /<article class="card[^"]*"[\s\S]*?class="card-link"/,
-    selector: 'article:has(.card-link) .label',
+    selector: 'article:has(.card-link) .meta',
   },
   {
     name: 'a pillar wall',

@@ -85,6 +85,7 @@ const PAGE_ROUTES = [
   '/credits',
   '/brand',
   '/talks',
+  '/site-map',
 ];
 
 interface PostSummary {

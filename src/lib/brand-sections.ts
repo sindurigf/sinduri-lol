@@ -4,6 +4,8 @@
  * (public/_redirects).
  */
 
+import { EDGE_HEX } from './brand-roles';
+
 export const BRAND_PATH = '/brand/';
 
 type BrandGroup = 'Foundations' | 'Components' | 'Resources';
@@ -55,7 +57,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'color',
     title: 'Color',
     group: 'Foundations',
-    lead: 'Each color has one job. Light mode swaps the grounds, the ink and the edges.',
+    lead: 'Each color has one job. Light mode swaps every color for its light partner.',
     rule: 'Each color has one job.',
     description:
       'Every color token in the design system, the one job it does, and its value in dark and light mode.',
@@ -84,10 +86,10 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'type',
     title: 'Type',
     group: 'Foundations',
-    lead: 'Lexend, at two weights: 400 for reading, 900 for headings, labels and buttons.',
-    rule: 'Lexend at 400 and 900.',
+    lead: 'Lexend at 400 for reading and 700 for headings, labels and buttons; 900 for the homepage name and the footer name.',
+    rule: 'Lexend at 400, 700 and 900.',
     description:
-      'The type scale: Lexend at 400 for reading and 900 for headings, labels and buttons, with the size of every step.',
+      'The type scale: Lexend at 400 for reading, 700 for headings, labels and buttons, and 900 for the homepage name and the footer name, with the size of every step.',
     parts: [{ id: 'type-scale', name: 'Type Scale' }],
   },
   {
@@ -106,7 +108,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     anchor: 'shadows',
     title: 'Borders and Shadows',
     group: 'Foundations',
-    lead: 'Borders are gold on the dark page and ink on gold fills and in light mode. Cards and blocks have a 4px ink edge. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.',
+    lead: `Borders are gold ${EDGE_HEX.dark} in dark mode and dark blue ${EDGE_HEX.light} in light mode. Cards and blocks have a 4px edge. Borders are 6px on panels and fields and 4px on controls and photos. Shadows are solid offset copies of the shape, with no blur. Corners are square.`,
     rule: 'Hard shadows, no blur, square cards.',
     description:
       'Borders, hard shadows and square corners: the width of each edge, every shadow and what casts it.',
@@ -180,7 +182,7 @@ export const BRAND_SECTIONS: readonly BrandSection[] = [
     lead: 'Every page opens on one hero. A main page opens on the full gold slab.',
     rule: 'One hero per page, owning the h1.',
     description:
-      'The page heroes: the full gold slab, the thin slab and the plain hero, and the round bunny mark on their edge.',
+      'The page heroes: the full gold slab, the compact and thin slabs and the plain hero, and the round bunny mark on their edge.',
     parts: [
       { id: 'hero-full', name: 'Page Hero' },
       { id: 'roundel', name: 'Roundel' },

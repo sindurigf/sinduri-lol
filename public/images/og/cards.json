@@ -7,7 +7,7 @@
   "/accessibility": {
     "title": "Accessibility",
     "photo": null,
-    "alt": "Accessibility, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Accessibility, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog": {
     "title": "Blog",
@@ -27,7 +27,7 @@
   "/blog/open-source": {
     "title": "Open Source",
     "photo": null,
-    "alt": "Open Source, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Open Source, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/open-source-is-not-just-code": {
     "title": "Open Source Is Not Just Code",
@@ -37,52 +37,52 @@
   "/blog/professional-journey": {
     "title": "Professional Journey",
     "photo": null,
-    "alt": "Professional Journey, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Professional Journey, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/tag/career": {
     "title": "Posts Tagged Career",
     "photo": null,
-    "alt": "Posts Tagged Career, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Posts Tagged Career, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/tag/community": {
     "title": "Posts Tagged Community",
     "photo": null,
-    "alt": "Posts Tagged Community, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Posts Tagged Community, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/tag/drupal": {
     "title": "Posts Tagged Drupal",
     "photo": null,
-    "alt": "Posts Tagged Drupal, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Posts Tagged Drupal, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/tag/governance": {
     "title": "Posts Tagged Governance",
     "photo": null,
-    "alt": "Posts Tagged Governance, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Posts Tagged Governance, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/tag/maintainers": {
     "title": "Posts Tagged Maintainers",
     "photo": null,
-    "alt": "Posts Tagged Maintainers, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Posts Tagged Maintainers, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/tag/sustainability": {
     "title": "Posts Tagged Sustainability",
     "photo": null,
-    "alt": "Posts Tagged Sustainability, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Posts Tagged Sustainability, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/tag/talks": {
     "title": "Posts Tagged Talks",
     "photo": null,
-    "alt": "Posts Tagged Talks, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Posts Tagged Talks, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/blog/tag/women-in-drupal": {
     "title": "Posts Tagged Women in Drupal",
     "photo": null,
-    "alt": "Posts Tagged Women in Drupal, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Posts Tagged Women in Drupal, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/brand": {
     "title": "Brand",
     "photo": null,
-    "alt": "Brand, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Brand, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/career": {
     "title": "Career",
@@ -92,27 +92,32 @@
   "/contact": {
     "title": "Contact",
     "photo": null,
-    "alt": "Contact, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Contact, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/contact/sent": {
     "title": "Message Sent",
     "photo": null,
-    "alt": "Message Sent, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Message Sent, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/credits": {
     "title": "Credits",
     "photo": null,
-    "alt": "Credits, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Credits, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/privacy": {
     "title": "Privacy",
     "photo": null,
-    "alt": "Privacy, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Privacy, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
+  },
+  "/site-map": {
+    "title": "Site Map",
+    "photo": null,
+    "alt": "Site Map, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/talks": {
     "title": "Talks",
     "photo": null,
-    "alt": "Talks, sinduri.lol, beside a drawing of a rabbit jumping over a gold tile."
+    "alt": "Talks, sinduri.lol, beside a drawing of a laughing rabbit on a gold tile."
   },
   "/talks/open-source-is-not-just-code": {
     "title": "Open Source Is Not Just Code, the Slides",

@@ -1,11 +1,11 @@
 ---
-import roundelRabbit from '../assets/roundel-rabbit.svg';
-import roundelRabbitLight from '../assets/roundel-rabbit-light.svg';
+import roundelRabbitLeap from '../assets/roundel-rabbit-leap.svg';
+import roundelRabbitLeapLight from '../assets/roundel-rabbit-leap-light.svg';
 import ModeArt from './ModeArt.astro';
 
 /*
- * The rabbit is the badge, with no disc: a die-cut sticker on a red block
- * (scripts/make-logo.mjs). The caller positions it with `class`. alt="": the
+ * The rabbit is the badge, with no disc and no tile, leaping
+ * (scripts/make-mark.mjs). The caller positions it with `class`. alt="": the
  * header names the site.
  */
 interface Props {
@@ -29,14 +29,14 @@ const BOX_CLASS = {
 ---
 
 <span class:list={['block rotate-3', BOX_CLASS[variant], className]}>
-  {/* The art bleeds an eighth past the box (ROUNDEL_BLEED in scripts/make-logo.mjs). */}
+  {/* The art bleeds an eighth past the box (scripts/make-mark.mjs). */}
   <span class="absolute -inset-1/8">
     <ModeArt
-      dark={roundelRabbit}
-      light={roundelRabbitLight}
+      dark={roundelRabbitLeap}
+      light={roundelRabbitLeapLight}
       alt=""
-      width={roundelRabbit.width}
-      height={roundelRabbit.height}
+      width={roundelRabbitLeap.width}
+      height={roundelRabbitLeap.height}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       class="size-full"

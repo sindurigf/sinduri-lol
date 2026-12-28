@@ -1,0 +1,481 @@
+@reference '../global.css';
+
+/*
+ * The hero: a sun and a round world across the whole window
+ * (src/lib/small-world/), with the name and roles as text over them. Lengths
+ * are drawing units, `n * var(--hero-u)`; the script reads the boxes set here.
+ */
+@layer components {
+  .hero-sun {
+    display: none;
+  }
+
+  :root {
+    /* `cqw`, not `vw`: a scrollbar takes no part of it. */
+    .v-column.gold-column {
+      --hero-gutter: --spacing(4);
+      --hero-rail: max(
+        0px,
+        (100cqw - 2 * var(--hero-gutter) - var(--container-page)) / 2
+      );
+      --hero-rail-end: min(
+        var(--hero-rail),
+        var(--hero-column-screen-clear) - --spacing(6)
+      );
+      --hero-x: calc(var(--hero-gutter) + var(--hero-rail));
+      /* Named here: inside the gold section `--color-red` is ink. */
+      --hero-throw: var(--color-red);
+
+      /* The report band's padding is not in `--spacing-page-top`. */
+      --hero-top: calc(var(--spacing-page-top) + --spacing(4));
+      --hero-tall: 634;
+      /* Fills the first screen where that keeps the name readable, never wider than 390 units would be. */
+      --hero-u: clamp(
+        max(100cqw / 520, min(100cqw / 390, var(--hero-u-phone))),
+        (100svh - var(--hero-top)) / var(--hero-tall),
+        100cqw / 390
+      );
+      /* GUNTUPALLI's width in em, with room to spare; its ink takes 6.56. */
+      --hero-name-em: 7.05;
+      --hero-name-least: min(
+        var(--text-hero-name-min),
+        (100cqw - var(--hero-gutter)) / 6.56
+      );
+      --hero-name-line: 1.2;
+      --hero-name: max(
+        var(--hero-name-least),
+        280 * var(--hero-u) / var(--hero-name-em)
+      );
+      /* Low enough that GUNTUPALLI passes under the pause control. */
+      --hero-cap: max(16 * var(--hero-u), --spacing(6));
+      /* A capital is 0.7em tall. */
+      --hero-base: calc(var(--hero-cap) + 0.7 * var(--hero-name));
+      /* From the first line box's top down to that line's foot. */
+      --hero-lead: calc(
+        (
+            var(--hero-name-line) / 2 + var(--hero-name-box) / 2 -
+              var(--hero-name-ink-foot)
+          ) *
+          var(--hero-name)
+      );
+      --hero-r: calc(200 * var(--hero-u));
+      /* The sun's gold line past its radius: half of `edge.rim` in small-world/world.ts. */
+      --hero-rim: calc(3.5 * var(--hero-u));
+      --hero-sun-x: 55cqw;
+      --hero-sun-y: calc(var(--hero-base) + 9 * var(--hero-u) + var(--hero-r));
+      --hero-role: max(14 * var(--hero-u), var(--text-hero-role-min));
+      --hero-role-y: calc(506 * var(--hero-u));
+      /* On a narrow phone each role takes two lines, past the hero's foot. */
+      --hero-role-room: max(0px, 7.4 * var(--hero-role) - 128 * var(--hero-u));
+      /* LEPUS and RIDET: their type size, and the point both hang around. */
+      --hero-sign: calc(34 * var(--hero-u));
+      --hero-sign-x: calc(var(--hero-sun-x) - 6 * var(--hero-u));
+      --hero-sign-y: calc(
+        var(--hero-base) +
+          (
+            1.5 * var(--hero-name-line) - var(--hero-name-box) / 2 +
+              var(--hero-name-ink-foot)
+          ) *
+          var(--hero-name) + var(--hero-sign)
+      );
+
+      margin: 0 calc(-1 * var(--hero-gutter));
+      border-width: 0;
+      container-type: inline-size;
+
+      /* A desktop window at high zoom: the name fills the line, so it still reaches twice its size (SC 1.4.4). */
+      @media (height < 30rem) {
+        --hero-name: max(
+          var(--hero-name-least),
+          (100cqw - 2 * var(--hero-gutter)) / var(--hero-name-em)
+        );
+      }
+
+      @media (width >= 40rem) {
+        --hero-gutter: --spacing(6);
+        --hero-tall: 676;
+        --hero-rim: calc(5.5 * var(--hero-u));
+        --hero-u: clamp(
+          100cqw / 1760,
+          (100svh - var(--hero-top)) / var(--hero-tall),
+          100cqw / 1280
+        );
+        /* The sun and its shadow end before the header's last control. */
+        --hero-controls: 0px;
+        --hero-end: calc(
+          100cqw - var(--hero-controls) - --spacing(4) - 14 * var(--hero-u)
+        );
+        --hero-role: calc(
+          max(19 * var(--hero-u), var(--text-hero-role-min)) + var(--hero-u)
+        );
+        /* 16.65em: the longer role with its padding. */
+        --hero-r: clamp(
+          330 * var(--hero-u),
+          (
+              var(--hero-end) - var(--hero-x) - 16.65 * var(--hero-role) - 24 *
+                var(--hero-u)
+            ) /
+            2,
+          350 * var(--hero-u)
+        );
+        --hero-name-most: max(var(--text-hero-name-cap), 6.5cqw);
+        /* No further right than the name reaches, so they always meet. */
+        --hero-sun-x: min(
+          var(--hero-end) - var(--hero-r),
+          var(--hero-x) + var(--hero-name-em) * var(--hero-name-most) + 0.42 *
+            var(--hero-r)
+        );
+        --hero-sun-y: calc(32 * var(--hero-u) + var(--hero-r));
+        --hero-name-line: 0.92;
+        /* The name runs into the sun; the cap keeps twice its size within reach of page zoom (SC 1.4.4). */
+        --hero-name: min(
+          (var(--hero-sun-x) - 0.42 * var(--hero-r) - var(--hero-x)) /
+            var(--hero-name-em),
+          var(--hero-name-most)
+        );
+        --hero-cap: calc(68 * var(--hero-u));
+        --hero-sign: min(62 * var(--hero-u), 0.177 * var(--hero-r));
+        --hero-sign-x: calc(var(--hero-sun-x) + 0.16 * var(--hero-r));
+        --hero-sign-y: calc(
+          var(--hero-sun-y) - var(--hero-r) + 1.05 * var(--hero-sign)
+        );
+        --hero-role-room: 0;
+        --hero-role-y: calc(
+          var(--hero-base) + var(--hero-name-line) * var(--hero-name) + 32 *
+            var(--hero-u)
+        );
+      }
+
+      @variant md {
+        --hero-controls: calc(
+          var(--hero-gutter) + var(--hero-rail-end) + var(--block-edge) +
+            --spacing(6) + var(--spacing-target)
+        );
+      }
+
+      /* No canvas here, and each line is painted on a plate that would cover the line above. */
+      @media (forced-colors: active) {
+        --hero-name-line: 1.2;
+        --hero-role-room: 0;
+        --hero-role-y: calc(
+          var(--hero-base) + 1.2 * var(--hero-name) + 32 * var(--hero-u)
+        );
+      }
+    }
+
+    .v-column .hero {
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .hero-window {
+      flex: none;
+      height: calc(var(--hero-tall) * var(--hero-u));
+      overflow: clip;
+
+      @media (forced-colors: active) {
+        height: calc(
+          var(--hero-role-y) + 7.4 * var(--hero-role) + 4 *
+            var(--border-width-thin)
+        );
+      }
+
+      /* An empty canvas pixel prints white, so the ground is light with and without it. */
+      @media print {
+        background-color: var(--color-block-light);
+      }
+    }
+
+    .hero-field {
+      inset: 0;
+    }
+
+    .hero-sun {
+      @apply absolute block bg-block-gold;
+
+      top: calc(var(--hero-sun-y) - var(--hero-r));
+      left: calc(var(--hero-sun-x) - var(--hero-r));
+      width: calc(2 * var(--hero-r));
+      height: calc(2 * var(--hero-r));
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 var(--hero-rim) var(--color-block-gold),
+        0 0 0 calc(2 * var(--hero-rim)) var(--color-background),
+        calc(2.5 * var(--hero-rim)) calc(2.5 * var(--hero-rim)) 0 0
+          var(--color-red);
+    }
+
+    /*
+     * The reduced-motion frame where no script draws it. The picture is
+     * `--still-w` units wide with its sun `--still-x` from the left
+     * (scripts/make-hero-still.mjs).
+     */
+    @media (scripting: none) {
+      .v-column.gold-column {
+        --still-w: 620;
+        --still-x: 320;
+
+        @media (width >= 40rem) {
+          --still-w: 2200;
+          --still-x: 1400;
+          --hero-r: calc(350 * var(--hero-u));
+        }
+      }
+
+      .hero-field {
+        background: url('../../assets/hero-still-tall.webp')
+          calc(var(--hero-sun-x) - var(--still-x) * var(--hero-u)) 0 /
+          calc(var(--still-w) * var(--hero-u)) auto no-repeat;
+
+        @media (width >= 40rem) {
+          background-image: url('../../assets/hero-still-wide.webp');
+        }
+      }
+
+      .hero-sun {
+        display: none;
+      }
+    }
+
+    /* The canvas draws it from here on. */
+    [data-hero-drawn]:not([data-hero-drawn='']) .hero-sun {
+      visibility: hidden;
+    }
+
+    .hero-plate {
+      /* A capital's top is `--hero-cap`; the line box starts above it. */
+      top: calc(var(--hero-base) - var(--hero-lead));
+      right: auto;
+      left: var(--hero-x);
+      transform: none;
+    }
+
+    .hero-motion-toggle {
+      /* Beside SINDURI on a phone, with room for its ring; from `sm` in the corner of the first screen, however short that is. */
+      top: calc(var(--focus-gap) + var(--focus-width));
+      right: --spacing(4);
+      bottom: auto;
+
+      @media (width >= 40rem) {
+        top: max(
+          --spacing(2),
+          min(var(--hero-tall) * var(--hero-u), 100svh - var(--hero-top)) -
+            var(--spacing-target) - --spacing(4)
+        );
+        right: --spacing(6);
+      }
+
+      /* A band of the page's ground, so the ring reads over the sun (SC 1.4.11). */
+      &:focus-visible {
+        box-shadow: 0 0 0 calc(2 * var(--focus-gap) + var(--focus-width))
+          var(--color-background);
+      }
+    }
+
+    .v-column section.hero + section {
+      position: static;
+      margin: var(--hero-role-room)
+        calc(var(--hero-gutter) + var(--hero-rail-end)) 0 var(--hero-x);
+    }
+  }
+}
+
+/* Utilities, to beat the classes of the words and the wall of taglines. */
+@layer utilities {
+  :root {
+    /*
+     * In dark mode the letters turn dark where they cross the sun. `color` serves
+     * forced colors and print, which drops the gradient.
+     */
+    .hero-plate h1 {
+      font-size: var(--hero-name);
+      line-height: var(--hero-name-line);
+
+      @media screen and (forced-colors: none) {
+        background-image: radial-gradient(
+          circle at calc(var(--hero-sun-x) - var(--hero-x))
+            calc(var(--hero-sun-y) - var(--hero-base) + var(--hero-lead)),
+          var(--color-background) calc(var(--hero-r) + var(--hero-rim)),
+          var(--color-text) calc(var(--hero-r) + 1.1 * var(--hero-rim))
+        );
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    /* Fixed, centered line boxes: wider line spacing never moves or cuts the letters (SC 1.4.12). */
+    .hero-plate span {
+      display: grid;
+      align-content: center;
+      height: calc(var(--hero-name-line) * var(--hero-name));
+      margin: 0;
+      white-space: nowrap;
+
+      @media print {
+        color: var(--color-block-ink);
+      }
+    }
+
+    .hero-marks {
+      display: block;
+      inset: 0;
+      width: auto;
+      white-space: nowrap;
+
+      @media (forced-colors: active) {
+        display: none;
+      }
+    }
+
+    /* The script drives `--pop` and `--shake`; without it both words stand. */
+    .hero-marks > .hero-sticker {
+      --turn: -4.3deg;
+      --edge: calc(0.12 * var(--hero-sign));
+      --throw: calc(0.16 * var(--hero-sign));
+
+      position: absolute;
+      top: var(--hero-sign-y);
+      left: calc(var(--hero-sign-x) - 0.95 * var(--hero-sign));
+      padding: 0 calc(0.45 * var(--hero-sign));
+      border: 0;
+      color: var(--color-block-ink);
+      background-color: var(--color-block-light);
+      box-shadow:
+        0 0 0 var(--edge) var(--color-block-ink),
+        var(--throw) var(--throw) 0 0 var(--hero-throw),
+        var(--throw) var(--throw) 0 var(--edge) var(--color-block-ink);
+      font-size: var(--hero-sign);
+      font-weight: 900;
+      line-height: 1.5;
+      translate: -50% calc(-50% + 0.05 * var(--shake, 0) * var(--hero-sign));
+      rotate: calc(var(--turn) + 1.7deg * var(--shake, 0));
+      scale: var(--pop, 1);
+
+      &:last-child {
+        --turn: 3.2deg;
+
+        top: calc(var(--hero-sign-y) + 1.6 * var(--hero-sign));
+        left: calc(var(--hero-sign-x) + 1.05 * var(--hero-sign));
+        color: var(--color-block-gold);
+        background-color: var(--color-block-ink);
+      }
+
+      /* Not both words at rest before the script starts. */
+      @media (scripting: enabled) {
+        scale: var(--pop, 0);
+      }
+    }
+
+    .home-tags {
+      display: block;
+      position: absolute;
+      top: var(--hero-role-y);
+      right: var(--hero-gutter);
+      left: calc(var(--hero-x) + 4 * var(--hero-u));
+      width: fit-content;
+      margin: 0;
+      padding: 0;
+      font-size: var(--hero-role);
+      line-height: 1.1;
+      letter-spacing: normal;
+      text-transform: uppercase;
+    }
+
+    .home-tags > .home-tag {
+      display: block;
+      position: static;
+      width: fit-content;
+      margin: 0 0 calc(0.55 * var(--hero-role));
+      padding: calc(0.6 * var(--hero-role)) calc(0.85 * var(--hero-role));
+      border: 0;
+      color: var(--color-block-ink);
+      background-color: var(--color-block-light);
+      box-shadow: calc(4 * var(--hero-u)) calc(4 * var(--hero-u)) 0
+        var(--hero-throw);
+      font-weight: 800;
+      translate: none;
+      rotate: -0.6deg;
+    }
+
+    .home-tags > .home-tag:last-child {
+      rotate: 0.6deg;
+    }
+
+    .home-tag > span:not(.sr-only),
+    .home-tag > span > span {
+      display: inline;
+    }
+
+    @media (forced-colors: active) {
+      .home-tags > .home-tag {
+        border: var(--border-width-thin) solid CanvasText;
+      }
+    }
+  }
+
+  :root.light {
+    .hero-field {
+      --color-hero-rim: var(--color-light-ink);
+      --color-hero-bud: var(--color-light-red);
+      --color-hero-accent: var(--color-light-ink);
+      --color-hero-root: var(--color-light-bloom);
+      --color-hero-figure: var(--color-light-ink);
+      --color-hero-line: var(--color-light-ink);
+      --color-hero-ear: var(--color-light-red);
+    }
+
+    .hero-window {
+      @media print {
+        print-color-adjust: exact;
+        background-color: var(--color-background);
+      }
+    }
+
+    .hero-sun {
+      box-shadow:
+        0 0 0 var(--hero-rim) var(--color-light-ink),
+        0 0 0 calc(2 * var(--hero-rim)) var(--color-background),
+        calc(2.5 * var(--hero-rim)) calc(2.5 * var(--hero-rim)) 0 0
+          var(--color-red);
+    }
+
+    /* The name and the sun's rim are one color: a die-cut edge keeps them apart. */
+    .hero-plate h1 {
+      @media (forced-colors: none) {
+        background-image: none;
+        -webkit-text-fill-color: var(--color-text);
+        -webkit-text-stroke: var(--stroke-die-cut) var(--color-background);
+        paint-order: stroke fill;
+
+        /* Browsers paint the edge over selected letters. */
+        & ::selection {
+          -webkit-text-stroke-width: 0;
+        }
+      }
+    }
+
+    .home-tag,
+    .hero-sticker:first-child {
+      --color-block-ink: var(--color-light-block-ink);
+    }
+
+    /* Each block's edge is its own fill. Red is 3.03 on the sun's blue, so a dark line rings the throw. */
+    .hero-marks > .hero-sticker {
+      --fill: var(--color-light-ink);
+
+      box-shadow:
+        0 0 0 var(--edge) var(--fill),
+        var(--throw) var(--throw) 0 var(--edge) var(--hero-throw),
+        var(--throw) var(--throw) 0 calc(1.4 * var(--edge))
+          var(--color-light-ink);
+    }
+
+    /* Ridet is white under dark words. */
+    .hero-marks > .hero-sticker:last-child {
+      --fill: var(--color-light-block-ink);
+      --color-block-ink: var(--color-light-block-ink);
+      --color-block-gold: var(--color-light-ink);
+    }
+  }
+}

@@ -25,7 +25,6 @@ import johannCeremony from '../assets/photos/johann-ceremony.jpg';
 import ceremonyHands from '../assets/photos/ceremony-hands.jpg';
 import johannLights from '../assets/photos/johann-lights.jpg';
 import keralaSand from '../assets/photos/kerala-sand.jpg';
-import starTrek from '../assets/photos/sinduri-star-trek.jpg';
 import minerva from '../assets/photos/minerva.jpg';
 import hela from '../assets/photos/hela.jpg';
 import rudra from '../assets/photos/rudra.jpg';
@@ -51,16 +50,13 @@ import {
   photographerHref,
   type Photographer,
 } from '../lib/credits';
-import { DENSITIES, WIDTHS } from '../lib/image-densities';
+import { WIDTHS } from '../lib/image-densities';
 import { JOURNEY_POST_HREF } from '../lib/paths';
 
 /*
  * Editorial copy: add no line the maintainer has not approved, and write out
  * contractions ("I am", "it is"). Jump links repeat the headings verbatim.
  */
-
-/* Matches `size-14`. */
-const THUMB_SIZE = 56;
 
 /* Both `edge-block` edges of `PHOTO`. */
 const PHOTO_BORDERS = '8px';
@@ -100,7 +96,7 @@ const PLACES = [
   },
   {
     src: ceremonyHands,
-    alt: 'At their wedding, Johann’s hands holding a leaf with two rings on it, above Sinduri’s hennaed hands and bangles.',
+    alt: "At their wedding, Johann's hands holding a leaf with two rings on it, above Sinduri's hennaed hands and bangles.",
   },
   {
     src: johannLights,
@@ -128,7 +124,7 @@ const PLACES = [
   },
   {
     src: withFriend,
-    alt: 'Sinduri leaning on a friend’s shoulder, both smiling into the camera.',
+    alt: "Sinduri leaning on a friend's shoulder, both smiling into the camera.",
   },
   {
     src: mountainCampBeanie,
@@ -179,14 +175,14 @@ const CATS = [
     id: 'hela',
     src: hela,
     name: 'Hela',
-    role: 'Tiny, anxious and a total dad’s girl. I suspect she is plotting to get rid of me and take my pillow. Named after Hel, the Norse ruler of the dead: grim, unyielding and impossible to bargain with, as my pillow knows.',
+    role: "Tiny, anxious and a total dad's girl. I suspect she is plotting to get rid of me and take my pillow. Named after Hel, the Norse ruler of the dead: grim, unyielding and impossible to bargain with, as my pillow knows.",
     alt: 'A white calico cat asleep against a plush toy.',
   },
   {
     id: 'rudra',
     src: rudra,
     name: 'Rudra',
-    role: 'A total mom’s boy. He follows me everywhere, pushes things off tables and hides under the covers when the doorbell rings. Named after Rudra, “the roarer”. We are still waiting for the roar.',
+    role: 'A total mom\'s boy. He follows me everywhere, pushes things off tables and hides under the covers when the doorbell rings. Named after Rudra, "the roarer". We are still waiting for the roar.',
     alt: 'A black cat having his head stroked.',
   },
 ] as const;
@@ -255,7 +251,7 @@ const catInfo: CatInfo[] = await Promise.all(
 
 <BaseLayout
   title="About"
-  description="I live in Vienna with my husband and three cats. Read about my love of Lord of the Rings and how I went from civil engineering to my first Drupal job."
+  description="I live in Vienna with my husband, Johann, and three cats. Read how I went from civil engineering to my first Drupal job, and why I love Lord of the Rings."
   profile
 >
   <PageHero
@@ -264,19 +260,21 @@ const catInfo: CatInfo[] = await Promise.all(
     imageAlt="Sinduri laughing as she rides a bicycle with a basket down a tree-lined path."
   >
     <p class="standfirst">
-      I live in Vienna with my husband and three cats. I love open source, my
-      friends, Lord of the Rings and One Piece.
+      I live in Vienna with my husband, Johann, and three cats, Minerva, Hela
+      and Rudra. I love open source, my friends, Lord of the Rings and One
+      Piece. This website is where I am getting back into writing and reflecting
+      on the intricacies of life.
     </p>
 
     <nav aria-label="On This Page" class="mt-8">
-      <ul role="list" class="flex flex-wrap gap-6">
+      <ul role="list" class="flex flex-wrap gap-3 lg:gap-6">
         {SECTIONS.map((section) => (
           <li>
             <a href={`#${section.id}`} class="chip">
               {section.id === 'lepus-ridet' ? (
-                <>
+                <span>
                   Why <span lang="la">Lepus Ridet</span>
-                </>
+                </span>
               ) : (
                 section.title
               )}
@@ -289,41 +287,40 @@ const catInfo: CatInfo[] = await Promise.all(
   </PageHero>
 
   <Section id={SECTIONS[0].id} headless>
-    <div class="lepus-row flex flex-wrap items-center gap-8 lg:gap-12">
-      <span class="lepus-tile relative block shrink-0 rotate-3 rounded-nav border-fill-edge bg-block-gold shadow-hard-bunny-8 lg:shadow-hard-bunny-12">
-        <ModeArt
-          dark={lepusRabbit}
-          light={lepusRabbitLight}
-          alt=""
-          width={lepusRabbit.width}
-          height={lepusRabbit.height}
-          loading="lazy"
-          decoding="async"
-          class="lepus-rabbit"
-        />
-      </span>
-      <div class="min-w-0">
-        <h2 id="lepus-ridet-heading" class="text-h2 text-text">
-          {/* &nbsp;: an ordinary space beside `.sr-only` collapses and Chromium copies "WHYLEPUS RIDET". */}
-          <span class="sr-only">Why&nbsp;</span>
-          <span lang="la">Lepus Ridet</span>
-        </h2>
-        <p class="mt-3 text-body text-text text-pretty">
-          Latin for &ldquo;the hare laughs&rdquo;
-        </p>
-      </div>
-    </div>
-
-    <div class="cat-perch mt-head">
+    <div class="cat-perch">
       <div class="cat-spot" id="cat-spot-minerva"></div>
       <div class="card card-ground">
-        <p class="mb-paragraph max-w-2xl text-lead font-black text-text text-pretty">
-          My pet name is Bunny. My uncle started it: in a Telugu children’s
-          poem, Bunny means a doll.
+        <div class="lepus-row mb-8 flex flex-wrap items-center gap-8 lg:gap-12">
+          <span class="lepus-tile relative block shrink-0 rotate-3 rounded-nav border-fill-edge bg-block-gold shadow-hard-bunny-8 lg:shadow-hard-bunny-12">
+            <ModeArt
+              dark={lepusRabbit}
+              light={lepusRabbitLight}
+              alt=""
+              width={lepusRabbit.width}
+              height={lepusRabbit.height}
+              loading="lazy"
+              decoding="async"
+              class="lepus-rabbit"
+            />
+          </span>
+          <div class="min-w-0">
+            <h2 id="lepus-ridet-heading" class="text-h2 text-text">
+              {/* &nbsp;: an ordinary space beside `.sr-only` collapses and Chromium copies "WHYLEPUS RIDET". */}
+              <span class="sr-only">Why&nbsp;</span>
+              <span lang="la">Lepus Ridet</span>
+            </h2>
+            <p class="mt-3 text-body text-text text-pretty">
+              Latin for "the hare laughs"
+            </p>
+          </div>
+        </div>
+        <p class="mb-paragraph max-w-2xl text-lead font-bold text-text text-pretty">
+          My pet name is Bunny. My uncle started calling me that because, in a
+          Telugu children's poem, Bunny means a doll.
         </p>
         <p class="mt-4 max-w-measure text-body text-text text-pretty">
-          I love the name. I do have bunny teeth, so people sometimes call me
-          Bugs Bunny. The one downside is Playboy, so now I get a little
+          I love the name, and it suits my bunny teeth; some people call me Bugs
+          Bunny too. The only downside is Playboy, so now I get a little
           embarrassed telling people my pet name.
         </p>
         <p class="mt-8">
@@ -338,11 +335,11 @@ const catInfo: CatInfo[] = await Promise.all(
   <Section id={SECTIONS[1].id} title={SECTIONS[1].title} brick>
     <div class="card-block grid lg:card-rise-room lg:grid-cols-2">
       <blockquote class="card surface-gold flex flex-col justify-center">
-        <span aria-hidden="true" class="self-start text-quote-mark font-black">
+        <span aria-hidden="true" class="self-start text-quote-mark font-bold">
           &ldquo;
         </span>
-        <p class="mt-6 text-h2 font-black text-pretty">
-          We should all be a bit kinder and more empathetic.
+        <p class="mt-6 text-h2 font-bold text-pretty">
+          We could all be a little kinder and more empathetic.
         </p>
       </blockquote>
       <div class="card card-step-1 lg:card-step-0 lg:card-rise-full">
@@ -364,10 +361,12 @@ const catInfo: CatInfo[] = await Promise.all(
           />
         </div>
         <ul class="bullet-list mt-8 max-w-measure text-body text-text">
-          <li>Be as generous with compliments as with critique.</li>
           <li>
-            When someone is down, you do not need the right words. A hug and
-            &ldquo;I am here for you&rdquo; help more than you think.
+            Be as generous with compliments as with constructive criticism.
+          </li>
+          <li>
+            When someone is having a hard day, you do not need the perfect
+            words. A hug and "I am here for you" help more than you think.
           </li>
           <li>
             Be kind to the people around you. It makes the world a little
@@ -382,7 +381,7 @@ const catInfo: CatInfo[] = await Promise.all(
     id={SECTIONS[2].id}
     title={SECTIONS[2].title}
     brick
-    lead="I moved to Vienna in 2017. Making friends gets harder as we grow older and move countries, so I am proud of the people who let me into their world."
+    lead="I moved to Vienna in 2017. Making friends gets harder as you get older, and harder again when you move countries, so I am grateful to everyone who let me into their lives. A few of them are in these photos, including Johann and my best friend, Hemu."
   >
     <div class="cat-perch">
       <div class="cat-spot" id="cat-spot-hela"></div>
@@ -424,27 +423,17 @@ const catInfo: CatInfo[] = await Promise.all(
             <dd class="mt-4">
               <span class="card-title block">Lord of the Rings</span>
               <span class="mt-2 block text-body text-text">
-                A well-written story with fascinating characters. For once, the
-                films did the books justice.
+                The books and the films. For once, the films did the books
+                justice, and I rewatch the extended editions every year.
               </span>
             </dd>
           </div>
           <div class="py-6">
             <dt class="label text-gold">Fandoms</dt>
-            <dd class="mt-4 flex items-start justify-between gap-4">
+            <dd class="mt-4">
               <span class="card-title block text-pretty">
                 One Piece, Star Trek, Star Wars
               </span>
-              <Picture
-                {...PHOTO_FORMATS}
-                src={starTrek}
-                alt="Sinduri in a Star Trek uniform."
-                width={THUMB_SIZE}
-                height={THUMB_SIZE}
-                densities={DENSITIES}
-                class="size-14 rounded-nav edge-block border-border object-cover"
-                pictureAttributes={{ class: 'shrink-0' }}
-              />
             </dd>
           </div>
           <div class="py-6">
@@ -454,9 +443,8 @@ const catInfo: CatInfo[] = await Promise.all(
                 The Killers, Hozier, Imagine Dragons, A.&nbsp;R. Rahman
               </span>
               <span class="mt-2 block text-body text-text">
-                Plus &ldquo;Somebody That I Used to Know&rdquo;, &ldquo;Ho
-                Hey&rdquo;, &ldquo;Spirits&rdquo;, &ldquo;Shut Up and
-                Dance&rdquo; and &ldquo;You&rsquo;re Gonna Go Far, Kid&rdquo;.
+                Plus "Somebody That I Used to Know", "Ho Hey", "Spirits", "Shut
+                Up and Dance" and "You're Gonna Go Far, Kid".
               </span>
             </dd>
           </div>
@@ -512,7 +500,7 @@ const catInfo: CatInfo[] = await Promise.all(
           />
         </div>
         <figcaption class="mt-4 text-body text-text">
-          <span class="block font-black">Drupal Mountain Camp</span>
+          <span class="block font-bold">Drupal Mountain Camp</span>
           Photo:{' '}
           <a href={photographerHref(MOUNTAIN_CAMP_PHOTOGRAPHER)}>
             {MOUNTAIN_CAMP_PHOTOGRAPHER}
@@ -526,25 +514,26 @@ const catInfo: CatInfo[] = await Promise.all(
           <p class="mt-3 text-body text-text text-pretty">
             I studied civil engineering in India and environmental engineering
             in the US, but I always wanted to be a computer engineer. Math came
-            easily to me; languages never did. When I moved to Vienna, I enjoyed
-            German grammar, but I still cannot remember the vocabulary or
+            easily to me; languages never did. In Vienna I enjoyed German
+            grammar, but I still struggle to remember the vocabulary and to
             reproduce the sounds I hear. Tech had jobs in English, so in 2019 I
             took a one-week Python course. I enjoyed it so much that I signed up
-            for a full-stack web development course and loved learning and
-            coding every day.
+            for a full-stack web development course and loved every day of
+            learning and coding.
           </p>
         </div>
         <div class="min-w-0 sm:flex-1">
           <span class="label block text-gold">After</span>
           <p class="mt-3 text-body text-text text-pretty">
             Finding a first job without connections was hard, and the pandemic
-            made it harder. Luckily, Klaus Purer found me on LinkedIn and gave
-            me a Drupal test. I had absolutely no idea what Drupal was, but I
-            got the job in January 2021. I am so fortunate that my first job was
-            with someone who believes in open source. Since then I have helped
-            organize Drupal events across Europe, and{' '}
+            made it harder. Then Klaus Purer found me on LinkedIn and sent me a
+            Drupal test. I had no idea what Drupal was, but I got the job in
+            January 2021, and I am lucky that my first job was with someone who
+            believes in open source. Since then I have helped organize Drupal
+            events across Europe, and{' '}
             <a href={MOUNTAIN_CAMP_URL}>Drupal Mountain Camp</a> is my favorite.
-            In 2025 I won the Women in Drupal Award in the Build category.
+            I am on the board of Drupal Austria, and in 2025 I won the Women in
+            Drupal Award in the Build category.
           </p>
         </div>
       </div>
@@ -572,7 +561,7 @@ const catInfo: CatInfo[] = await Promise.all(
     <ul role="list" class="flex flex-col gap-4">
       {CATS.map((cat) => (
         <li class="text-body text-text">
-          <strong class="font-black">{cat.name}.</strong> {cat.role}
+          <strong class="font-bold">{cat.name}.</strong> {cat.role}
         </li>
       ))}
     </ul>

@@ -122,39 +122,61 @@
 /* The footer's 280px sticker grid (four --size-sticker, three gaps, padding) stops fitting. */
 @custom-variant stickers-wrap (@media (width < 17.5rem));
 
+/* Not `static`: read by utilities or by the scripts that draw the art, so pages need not ship them. */
+@theme {
+  /* The rabbit's inner ear, on its white fur (4.69). Baked into the art. */
+  --color-ear: #df1b64;
+  /* A rabbit's throw on dark mode's light card, where `red` is under 4.5. */
+  --color-paper-red: #c2185b;
+  --shadow-hard-red-object: var(--hard-throw) var(--hard-throw) 0
+    var(--color-red);
+  --shadow-hard-bunny-4: var(--control-throw) var(--control-throw) 0
+    var(--color-red);
+  --shadow-hard-cyan-object: var(--hard-throw) var(--hard-throw) 0
+    var(--color-cyan);
+}
+
 @theme static {
   --font-weight-*: initial;
   --font-weight-normal: 400;
+  --font-weight-bold: 700;
   --font-weight-black: 900;
-  --color-background: #0b0b0b;
-  --color-surface: #1a1a1a;
-  --color-border: #ffc000;
+  --color-background: #030e19;
+  --color-surface: #051927;
+  --color-border: #ffcb1f;
   /* A card draws no edge in dark mode: its fill and throw set it apart. */
   --color-card-edge: transparent;
   /*
    * The edge of a gold or light fill: the fill delimits it on the page, so the
-   * edge needs to read on gold only (11.32).
+   * edge needs to read on gold only (12.78).
    */
-  --color-fill-edge: #131313;
+  --color-fill-edge: #030e19;
   --color-text: #e5e2e1;
   /*
    * Blocks (cards.css): gold, or light every second card in a block, with an
    * ink edge. Fixed values: inside a block the color tokens are remapped.
    */
-  --color-block-gold: #ffc000;
+  --color-block-gold: #ffcb1f;
   --color-block-light: #e5e2e1;
-  --color-block-ink: #131313;
-  /* The light mode header slab: ink on it is 9.4. */
-  --color-block-cyan: #1fc8f0;
-  --color-subtle: #9eb6c7;
-  --color-gold: #ffc000;
+  --color-block-ink: #030e19;
+  /* Quiet text on a light block. */
+  --color-block-subtle: #1d3444;
+  /* The header and menu links' fill. */
+  --color-brick: #e5e2e1;
+  --color-subtle: #a7d4e4;
+  --color-gold: #ffcb1f;
   --color-cyan: #00dcfd;
   /*
-   * One red per mode, 7:1+ on every surface it sits on; on gold the throws
-   * are ink. Ratios: docs/STYLEGUIDE.md's generated table.
+   * Edges and throws, never text: 4.5:1+ on `background`, under it on `surface`
+   * (4.17); on gold the throws are ink. Ratios: docs/STYLEGUIDE.md's generated table.
    */
-  --color-red: #ff8080;
-  --color-red-text: #ff8080;
+  --color-red: #e8246c;
+  /* Error words, on `error-fill` only. */
+  --color-red-text: #8f0a2b;
+  --color-error-fill: #e5e2e1;
+  --color-error-mark: #030e19;
+  /* Words on stickers and the Ridet tag. */
+  --color-sticker-text: #ffcb1f;
   /* The system color forced-colors mode pairs with the button face; bars on it use `forced-colors:bg-button-text`. */
   --color-button-text: ButtonText;
   /* The About cats' toy box and scratching post, read by about-cats.css. */
@@ -165,16 +187,26 @@
    * here so each color exists once: src/lib/css-token.ts fails on a second
    * definition.
    */
-  --color-light-ground: #ffffff;
-  --color-light-ink: #131313;
-  --color-light-subtle: #3f4650;
-  --color-light-focus: #0047b3;
-  --color-light-red-text: #560000;
+  --color-light-ground: #fdfaf0;
+  /* Words, edges and the dark blocks. */
+  --color-light-ink: #0b3448;
+  --color-light-subtle: #3a5361;
+  --color-light-focus: #005780;
+  /* Every gold fill in dark mode, and the hero's sun. A fill only: 1.76 on the page. */
+  --color-light-gold: #74c9f5;
+  /* The same blue, dark enough for flowers on the page. */
+  --color-light-bloom: #0070a3;
+  /* Words on the dark blocks. */
+  --color-light-block-ink: #ffffff;
+  /* Quiet words on a dark block. */
+  --color-light-block-subtle: #a7d4e4;
+  /* Throws only, never text or a fill. */
+  --color-light-red: #d00f1c;
+  /* Error words. */
+  --color-light-red-text: #9c0b15;
   /* A code block's edge in a post, kept gray so the gold label is the only gold. */
-  --color-code-edge: #707070;
-  /* Its light mode value. */
-  --color-light-code-edge: #767676;
-  /* A code block's fill: the surface in dark mode, the light block fill in light mode, so it reads as a block on white. */
+  --color-code-edge: #64757f;
+  /* A code block's fill. */
   --color-code-fill: var(--color-surface);
 
   /*
@@ -182,10 +214,10 @@
    * Build one with .surface-gold; ratios in docs/STYLEGUIDE.md.
    */
   /* The ink on gold; not tied to `background`, which retones on its own. */
-  --color-gold-text: #131313;
-  --color-gold-muted: #3a3020;
+  --color-gold-text: #030e19;
+  --color-gold-muted: #0f1b26;
   /* Same hex as gold-text: on gold, text and edges are one ink. */
-  --color-gold-border: #131313;
+  --color-gold-border: #030e19;
   /*
    * Fails on gold: label on the dark fill of .btn-gold-primary and a hovered
    * .btn-gold-secondary, and the primary's inner focus ring. Body copy is `text`, since pure white halates on dark.
@@ -197,13 +229,23 @@
    * .surface-gold a is what satisfies SC 1.4.1. Never drop the underline for a
    * stronger color.
    */
-  --color-gold-link: #1e0d16;
+  --color-gold-link: #0f1b26;
 
-  /*
-   * The homepage canvas's stalks and buds, on the page ground (11.99). Light
-   * mode sets `hero-fill` too: cyan buds with this as their outline.
-   */
-  --color-hero-stalk: var(--color-block-gold);
+  /* The homepage canvas (src/lib/small-world/); light mode's values are in home-dark.css. */
+  /* The rabbit's outline and everything inside the sun. */
+  --color-hero-line: #030e19;
+  /* The sun's rim, the land's edge and every stem. */
+  --color-hero-rim: var(--color-gold);
+  --color-hero-bud: var(--color-gold);
+  --color-hero-accent: var(--color-red);
+  /* Gold at 58% over the ground, 4.79 on it. */
+  --color-hero-root: #957c1c;
+  --color-hero-figure: var(--color-text);
+  /* The moving rabbit's white and the pink inside its ears, 4.7 on it. */
+  --color-hero-fur: #ffffff;
+  --color-hero-ear: #df1b64;
+  /* Light mode's page-colored edge around the name; half of it shows. */
+  --stroke-die-cut: 0.12em;
 
   /*
    * Family name from @fontsource-variable/lexend: one wght axis file, latin
@@ -234,18 +276,21 @@
   --text-deck-cover: clamp(2.0625rem, 9vw, 5rem);
   --text-deck-cover--line-height: 0.94;
   /*
-   * The homepage h1 only. GUNTUPALLI must stay one line in the window's 241px
-   * at 305px, and a third line breaks the layout.
+   * The homepage name: a line box, and the letters' foot inside it, as fractions
+   * of font size, for Lexend 900 uppercase only.
    */
-  --text-hero-h1: 2.25rem;
-  --text-hero-h1--line-height: 0.94;
-  /*
-   * Ink offsets inside the name's 0.94 line boxes, as fractions of font size,
-   * for Lexend 900 uppercase only. tests/hero-fit.spec.ts fails if face, weight
-   * or line height changes.
-   */
+  --hero-name-box: 0.94;
   --hero-name-ink-foot: 0.0831;
-  --hero-name-ink-head: 0.1188;
+  /*
+   * The homepage hero (components/home-dark.css). The least drawing unit on a
+   * phone: a short screen shrinks the sun to it, so the roles show without a scroll.
+   */
+  --hero-u-phone: 0.75px;
+  /* 36px is still twice the 90px cap at 500% zoom (SC 1.4.4). */
+  --text-hero-name-min: 2.25rem;
+  --text-hero-name-cap: 5.625rem;
+  /* 19px, the smallest a heading may be (tests/headings.spec.ts). */
+  --text-hero-role-min: max(1.1875rem, 0.875rem * var(--text-scale, 1));
   /*
    * Titles of Privacy and Accessibility. ACCES-SIBILITY breaks at its soft
    * hyphen at 305px.
@@ -261,6 +306,9 @@
   /* Blog post title, in its own case; "Communities" fits at 305px. */
   --text-post-title: 2rem;
   --text-post-title--line-height: 1.06;
+  /* From `sm`, which 200% zoom of a 1280px window still reaches (SC 1.4.4). */
+  --text-post-title-wide: 2.75rem;
+  --text-post-title-wide--line-height: 1.06;
   --text-contents: 1rem;
   --text-contents--line-height: 1.35;
   /* The h3 is 0.8 of the h2 or less (tests/headings.spec.ts); a post card title is set at h3 size, a featured one at h2. */
@@ -314,8 +362,6 @@
   --text-slide-number: clamp(4.5rem, 16svh, 10rem);
   --text-slide-number--line-height: 1;
   /* Height-aware, so the stickers shrink on a short window. */
-  --text-hero-sticker: clamp(1rem, min(1.4vw, 2.4svh), 1.25rem);
-  --text-hero-sticker--line-height: 1.02;
   --text-menu: clamp(2.125rem, 8vw, 3.5rem);
   /* Under 20px: WAVE reads any short paragraph at 20px+ as a possible heading. */
   --text-body: calc(1.2475rem * var(--text-scale, 1));
@@ -364,6 +410,7 @@
   /* -0.05em suits capitals and crowds lowercase. */
   --tracking-title: -0.02em;
   --tracking-label: 0.1em;
+  --tracking-meta: 0.01em;
 
   /* Zero except the logo tile, and the laughing rabbit tile and Fandoms photo on /about. */
   --radius-nav: 14px;
@@ -394,25 +441,20 @@
   --hairline: 1px;
   --shadow-hard-red-4: var(--control-throw) var(--control-throw) 0
     var(--color-red);
-  /* In the color opposite the ground, so it shows in both modes. */
-  --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-text);
-  --shadow-hard-red-object: var(--hard-throw) var(--hard-throw) 0
-    var(--color-red);
-  --shadow-hard-bunny-4: var(--control-throw) var(--control-throw) 0
-    var(--color-red);
+  --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
   --shadow-hard-bunny-8: 8px 8px 0 var(--color-red);
   --shadow-hard-bunny-12: 12px 12px 0 var(--color-red);
-  --shadow-hard-cyan-object: var(--hard-throw) var(--hard-throw) 0
-    var(--color-cyan);
 
   /*
    * Inner half of .btn-gold-primary's two-tone focus ring, visible against the
    * dark fill (SC 1.4.11). A shadow because an element has one outline.
    */
-  --inset-shadow-gold-btn-ring: inset 0 0 0 3px var(--color-gold-btn-label);
+  --gold-btn-ring: 3px;
+  --inset-shadow-gold-btn-ring: inset 0 0 0 var(--gold-btn-ring)
+    var(--color-gold-btn-label);
 
   /*
-   * Current-page ring on a gold nav brick and .nav-cta: ink, 11.32 on gold, so
+   * Current-page ring on a gold nav brick and .nav-cta: ink, 12.78 on gold, so
    * the state is a shape as well as a fill (SC 1.4.1).
    */
   --inset-shadow-current: inset 0 0 0 4px var(--color-gold-text);
@@ -443,7 +485,7 @@
    * track, so the reading column stays centered.
    */
   --container-rail: 18rem;
-  /* /brand's menu: its search placeholder needs 20rem to show in full. */
+  /* /brand's menu: room for its search field and the hint above it. */
   --container-brand-rail: 20rem;
   /*
    * Narrowest slide card before wrapping: three per row down to a 1024x768
@@ -478,11 +520,8 @@
   --lift-object: var(--hard-throw);
   /* The logo tile keeps its 8px bunny shadow, so its ring clears 8px. */
   --lift-mark: 8px;
-  /* The logo rabbit's box from the tile's padding box, as scripts/make-logo.mjs prints it. */
-  --logo-rabbit-left: 4px;
-  --logo-rabbit-top: -19px;
-  --logo-rabbit-width: 47px;
-  --logo-rabbit-height: 64px;
+  /* The logo rabbit's corner, LOGO_BOX in scripts/make-mark.mjs; its size is the SVG's own. */
+  --logo-inset: -25px auto auto -3px;
   /* The laughing rabbit's box in /about's Lepus Ridet tile, as shares of the tile inside its border: it bursts out over the border and the bunny shadow. */
   --lepus-rabbit-left: 12%;
   --lepus-rabbit-rise: 0.42;
@@ -494,7 +533,6 @@
   /* The logo rabbit: rises when hovered; crouches with the pressed tile, then springs past its spot on release. */
   --logo-rabbit-hover-hop: 3px;
   --logo-rabbit-crouch: 4px;
-  --logo-rabbit-squash: 0.88;
   --logo-rabbit-crouch-time: 60ms;
   --logo-rabbit-spring-time: 320ms;
   /* Let It Fall: how long a block takes to drop into the pile or climb back. */
@@ -524,12 +562,9 @@
   --gold-marker-pad: 4px;
 
   /*
-   * Homepage hero padding, gap and inset. `--hero-pad-block` also spaces a
-   * page's opening slab below the header (layout.css).
+   * `--hero-pad-block` spaces a page's opening slab below the header (layout.css).
    */
   --hero-pad-block: clamp(12px, 3svh, 144px);
-  --hero-gap: clamp(10px, 2.2svh, 40px);
-  --hero-inset: clamp(8px, 3vw, 56px);
 
   /*
    * 48px from the screen edge to the extrusion tip, plus the column's shadow.
@@ -537,20 +572,6 @@
   --hero-column-screen-clear: calc(48px + var(--hard-throw));
 
   --hero-column-pad-inline: clamp(20px, 3.5vw, 64px);
-
-  --hero-rule: var(--block-edge);
-  /*
-   * At least SINDURI's leading under its letters (0.0831em, 7px at 84px), or
-   * its line box reaches the gold at 1.27. tests/hero-fit.spec.ts.
-   */
-  --hero-name-clearance: 8px;
-
-  /*
-   * Reserved for the two sticker words at the top right, since `max-width` on
-   * the name cannot see them. Holds the widest sticker plus border, padding,
-   * shadow and tilt.
-   */
-  --hero-marks-reserve: clamp(9rem, 14vw, 13rem);
 
   /*
    * Footer profile tiles (48px, 56px from `lg`, each past SC 2.5.5's 44px),
@@ -560,11 +581,16 @@
   --size-sticker: 48px;
   --size-sticker-lg: 56px;
   --size-sticker-icon: 22px;
+  /* The corner a footer tile curls on hover and focus, and its time each way. */
+  --size-sticker-peel: 26px;
+  --peel-in-time: 250ms;
+  --peel-out-time: 200ms;
   /* The post code frame, and light mode's edge on post modules and code labels: the full edge reads too heavy on white. */
   --border-width-thin: 2px;
   --size-footer-rabbit: clamp(96px, 12vw, 160px);
-  /* How far the rabbit's box drops below the type's top: the cap gap (0.04em) and the image's rim and throw (9%). */
-  --footer-rabbit-sink: calc(0.04em + var(--size-footer-rabbit) * 0.09);
+  /* How far the rabbit's box drops below the type's top: the cap gap, then the share of the image under its feet. */
+  --footer-rabbit-cap-gap: 0.04em;
+  --footer-rabbit-rim: 0.04;
   /* A post module's Steps toggle: "STEPS" and its marker with padding, grown with Text Size like the label. */
   --size-module-toggle: calc(8.5rem * var(--text-scale, 1));
   /*
@@ -608,10 +634,6 @@
   --spacing-target: 44px;
   /* Room above post code for the Copy button and its label, so neither sits on a line. */
   --spacing-code-head: calc(var(--spacing-target) + 8px);
-
-  /* Homepage hero (components/home.css): the shelf of bricks the meadow stands on, below `md` and from it. */
-  --size-home-ledge-h-phone: 24px;
-  --size-home-ledge-h: 36px;
 
   /*
    * Menu bars in a 24x16 box; they end at 17px, so they are absolutely

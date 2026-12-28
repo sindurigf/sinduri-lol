@@ -34,11 +34,13 @@ const SWATCH: Record<string, Swatch> = {
   'code-edge': { paint: 'fill', cls: 'bg-code-edge' },
   text: { paint: 'glyph', cls: 'text-text' },
   subtle: { paint: 'glyph', cls: 'text-subtle' },
-  gold: { paint: 'fill', cls: 'bg-gold' },
+  gold: { paint: 'glyph', cls: 'text-gold' },
   cyan: { paint: 'empty', cls: '' },
   red: { paint: 'fill', cls: 'bg-red' },
-  'red-text': { paint: 'glyph', cls: 'text-red-text' },
-  'block-cyan': { paint: 'fill', cls: 'bg-block-cyan' },
+  'red-text': { paint: 'glyph', cls: 'bg-error-fill text-red-text' },
+  'error-fill': { paint: 'fill', cls: 'bg-error-fill' },
+  'sticker-text': { paint: 'glyph', cls: 'text-sticker-text' },
+  brick: { paint: 'fill', cls: 'bg-brick' },
 };
 
 /* The page's own edge is the token the `bg-border` swatch paints; spelled out, check-tokens would read it as a width. */
@@ -70,6 +72,12 @@ const colorOf = (token: string) => {
 };
 const hexOf = (token: string, mode: Mode): string => colorOf(token)[mode];
 
+/** The page's edge color in each mode. */
+export const EDGE_HEX: Record<Mode, string> = {
+  dark: hexOf(PAGE_EDGE, 'dark'),
+  light: hexOf(PAGE_EDGE, 'light'),
+};
+
 interface Reading {
   fg: string;
   bg: string;
@@ -84,7 +92,6 @@ interface RoleToken {
 }
 
 interface RoleRead {
-  /** The pair's tokens as painted: light mode's gold text becomes ink on the page ground. */
   fg: string;
   bg: string;
   kind: Kind;
@@ -101,9 +108,7 @@ export interface Role {
 }
 
 const measure = (reading: Reading, mode: Mode): RoleRead => {
-  const ink = mode === 'light' && reading.fg === 'gold';
-  const fg = ink ? 'text' : reading.fg;
-  const bg = reading.bg;
+  const { fg, bg } = reading;
   const value = ratio(hexOf(fg, mode), hexOf(bg, mode)) as number;
   if (value < NEEDS[reading.kind]) {
     throw new Error(
@@ -119,13 +124,13 @@ const measure = (reading: Reading, mode: Mode): RoleRead => {
   };
 };
 
-/* Every text color reaches 7 on both grounds and every edge 3, not just the pair a role names. */
+/* Every text color reaches 7 on both grounds and every edge 3, not just the pair a role names; error words sit in their own box. */
 const assertEveryPair = (): void => {
   const pairs: [string, Kind][] = [
     ['text', 'text'],
     ['subtle', 'text'],
     ['gold', 'text'],
-    ['red-text', 'text'],
+    ['sticker-text', 'text'],
     [PAGE_EDGE, 'edge'],
     ['red', 'edge'],
     ['cyan', 'edge'],
@@ -135,6 +140,8 @@ const assertEveryPair = (): void => {
       for (const mode of MODES) measure({ fg, bg, kind }, mode);
     }
   }
+  for (const mode of MODES)
+    measure({ fg: 'red-text', bg: 'error-fill', kind: 'text' }, mode);
 };
 assertEveryPair();
 
@@ -186,7 +193,7 @@ export const roles: Role[] = [
   role(
     'role-accent',
     'the one thing to notice.',
-    'Gold reads on the dark ground; light mode turns gold text to ink.',
+    `Gold ${hexOf('gold', 'dark')} in dark mode, dark blue ${hexOf('gold', 'light')} in light mode.`,
     ['gold', 'fill-edge'],
     {
       fg: 'gold',
@@ -208,18 +215,18 @@ export const roles: Role[] = [
   role(
     'role-depth',
     'shadows and errors.',
-    'Red casts the shadow; its text color carries error words.',
-    ['red', 'red-text'],
+    'Red casts the shadow; error words sit in a light box.',
+    ['red', 'red-text', 'error-fill'],
     {
       fg: 'red-text',
-      bg: 'background',
+      bg: 'error-fill',
       kind: 'text',
     },
   ),
   role(
     'role-edges',
     'every boundary but table lines.',
-    'The edge is gold on the dark page and ink on the light one.',
+    `The edge is gold ${EDGE_HEX.dark} in dark mode and dark blue ${EDGE_HEX.light} in light mode.`,
     [PAGE_EDGE],
     {
       fg: PAGE_EDGE,

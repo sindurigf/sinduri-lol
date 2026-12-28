@@ -1,6 +1,9 @@
 ---
 import { THEME_CHOICES } from '../lib/theme';
 import TextSizeGroup from './TextSizeGroup.astro';
+import themeHop from '../scripts/theme-hop-run.ts?worker&url';
+import { isDeckPath } from '../lib/paths';
+import bunnyWord from '../scripts/bunny-word-run.ts?worker&url';
 
 interface Props {
   /** The popover's id and the radios' name: unique per page. */
@@ -13,11 +16,13 @@ const { id = 'theme-menu', textSize = false } = Astro.props;
 ---
 
 {/* Shows the theme in use; hidden without JavaScript or popovers. */}
+{/* data-on-demand: the menu opening loads the hop, so it is ready to hold back the first pick. */}
 <button
   type="button"
   class="theme-switch"
   popovertarget={id}
   aria-expanded="false"
+  data-on-demand={isDeckPath(Astro.url.pathname) ? undefined : themeHop}
 >
   {/* Names the size group only where the popover shows it, from `md` until the edge tab (SC 2.4.6). */}
   <span class="sr-only">
@@ -51,7 +56,9 @@ const { id = 'theme-menu', textSize = false } = Astro.props;
   </svg>
 </button>
 <div id={id} class="theme-menu" popover tabindex="-1">
-  <fieldset>
+  <fieldset
+    data-on-demand={isDeckPath(Astro.url.pathname) ? undefined : themeHop}
+  >
     <legend class="label">Theme</legend>
     {THEME_CHOICES.map((choice) => (
       <label class="theme-option">
@@ -65,6 +72,11 @@ const { id = 'theme-menu', textSize = false } = Astro.props;
       </label>
     ))}
   </fieldset>
+  {/* Typing "bunny" sends rabbits; this turns that character key shortcut off (SC 2.1.4). */}
+  <label class="theme-option keyboard-surprises">
+    <input type="checkbox" checked data-bunny-word={bunnyWord} />
+    Keyboard Surprises
+  </label>
   {textSize && (
     <TextSizeGroup idPrefix="popover-text-size" class="popover-text-size" />
   )}
@@ -72,4 +84,5 @@ const { id = 'theme-menu', textSize = false } = Astro.props;
 
 <script>
   import '../scripts/theme-switch';
+  import '../scripts/bunny-word';
 </script>

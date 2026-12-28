@@ -7,10 +7,11 @@ export const CONTACT_SEND_PATH = '/contact/send/';
 export const CONTACT_SENT_PATH = '/contact/sent/';
 export const ACCESSIBILITY_PATH = '/accessibility/';
 export const REPORT_BARRIER_ID = 'report-a-barrier';
-export const REPORT_BARRIER_HREF = `${ACCESSIBILITY_PATH}#${REPORT_BARRIER_ID}`;
 export const PRIVACY_PATH = '/privacy/';
 export const CREDITS_PATH = '/credits/';
 export const TALKS_PATH = '/talks/';
+/* Not `/sitemap/`: SITEMAP_PATH is the XML index for crawlers. */
+export const SITE_MAP_PATH = '/site-map/';
 
 /** A slideshow, not the /talks/ listing. */
 export const isDeckPath = (path: string): boolean =>

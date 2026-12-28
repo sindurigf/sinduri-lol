@@ -16,8 +16,8 @@ interface MotionLoopOptions {
   resume?: (now: number) => void;
   /** The caller's own conditions, such as mounted and not paused. */
   canRun: () => boolean;
-  /** Skips animation frames closer together than this. */
-  maxFrameRate?: number;
+  /** Skips animation frames closer together than this; `Infinity` draws every one. */
+  maxFrameRate?: () => number;
   onReducedMotion?: (reduced: boolean) => void;
   onVisibility?: () => void;
 }
@@ -53,9 +53,8 @@ const FRAME_SLACK_MS = 4;
  */
 export const createMotionLoop = (options: MotionLoopOptions): MotionLoop => {
   let reduced = false;
-  const minGapMs = options.maxFrameRate
-    ? 1000 / options.maxFrameRate - FRAME_SLACK_MS
-    : 0;
+  const minGapMs = (): number =>
+    options.maxFrameRate ? 1000 / options.maxFrameRate() - FRAME_SLACK_MS : 0;
 
   let frame = 0;
   let wakeTimer = 0;
@@ -79,7 +78,7 @@ export const createMotionLoop = (options: MotionLoopOptions): MotionLoop => {
   const tick = (now: number): void => {
     frame = 0;
     if (!running()) return;
-    if (minGapMs > 0 && now - lastFrame < minGapMs) {
+    if (now - lastFrame < minGapMs()) {
       frame = requestAnimationFrame(tick);
       return;
     }

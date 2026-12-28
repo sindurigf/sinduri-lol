@@ -66,6 +66,7 @@
    * the icon.
    */
   .footer-sticker {
+    position: relative;
     display: grid;
     place-items: center;
     width: var(--size-sticker);
@@ -85,6 +86,43 @@
 
   .footer-sticker:is(:hover, :focus-visible) {
     rotate: 0deg;
+  }
+
+  /*
+   * The corner peel in ::before alone: ::after is the press lift's hit strip.
+   * Top right half is the footer ground (the cut), bottom left the flap. Not
+   * clip-path on the tile: it clips the focus ring.
+   */
+  .footer-sticker::before {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--block-edge));
+    right: calc(-1 * var(--block-edge));
+    width: var(--size-sticker-peel);
+    height: var(--size-sticker-peel);
+    border-bottom: var(--border-width-thin) solid var(--color-background);
+    border-left: var(--border-width-thin) solid var(--color-background);
+    background: linear-gradient(
+      to bottom left,
+      var(--color-background) 50%,
+      var(--color-text) 50%
+    );
+    transform-origin: 100% 0;
+    scale: 0;
+    transition: scale var(--peel-out-time) ease-in;
+    pointer-events: none;
+  }
+
+  .footer-sticker:is(:hover, :focus-visible)::before {
+    scale: 1;
+    transition: scale var(--peel-in-time) ease-out;
+  }
+
+  /* Forced colors repaint the peel as Canvas, which would erase the tile's drawn edge. */
+  @media (forced-colors: active) {
+    .footer-sticker::before {
+      display: none;
+    }
   }
 
   /*
@@ -129,7 +167,7 @@
     line-height: var(--text-copyright--line-height);
     text-align: center;
 
-    @apply font-black uppercase tracking-label text-subtle;
+    @apply font-bold tracking-meta text-subtle;
   }
 
   /*
@@ -164,7 +202,10 @@
   .footer-rabbit {
     position: absolute;
     right: 0;
-    bottom: calc(100% - var(--footer-rabbit-sink));
+    bottom: calc(
+      100% - var(--footer-rabbit-cap-gap) - var(--size-footer-rabbit) *
+        var(--footer-rabbit-rim)
+    );
     width: auto;
     height: var(--size-footer-rabbit);
     pointer-events: none;
@@ -210,6 +251,12 @@
   /* Over every fallen block while the page is down, as the climbing rabbit is. */
   :root:has([data-fall-block]) .footer-rabbit {
     z-index: 2;
+  }
+
+  /* On a post, below its feet until the band shows (src/scripts/post-end-rabbit.ts). */
+  .footer-rabbit[data-tucked] {
+    translate: 0 100%;
+    clip-path: inset(0 0 100% 0);
   }
 
   /* While the hero's posed rabbit climbs in its place. */
@@ -272,15 +319,47 @@
   /*
    * Source order is stickers, pages, policies, and reads the same row-major.
    * `space-between` equalizes the gaps; the column gap is a floor, kept small
-   * so the row fits at the md breakpoint.
+   * so the row fits at the md breakpoint without breaking a link mid-word.
    */
   @media (width >= 48rem) {
-    .footer-top {
+    /*
+     * One grid: the button and copyright stand under the stickers, beside the
+     * link lists. The bottom padding is the rabbit's room above the band.
+     */
+    .footer-inner {
+      display: grid;
       grid-template-columns: repeat(3, auto);
       justify-content: space-between;
       justify-items: start;
       align-items: start;
-      column-gap: --spacing(8);
+      column-gap: --spacing(4);
+      padding-bottom: var(--size-footer-rabbit);
+    }
+
+    .footer-top {
+      display: contents;
+    }
+
+    .footer-pages,
+    .footer-policies {
+      grid-row: 1 / span 3;
+    }
+
+    .footer-pages {
+      grid-column: 2;
+    }
+
+    .footer-policies {
+      grid-column: 3;
+    }
+
+    .let-it-fall,
+    .footer-copyright {
+      grid-column: 1;
+    }
+
+    .let-it-fall {
+      margin-inline: 0;
     }
 
     .footer-pages,
@@ -307,7 +386,7 @@
     }
 
     .footer-copyright {
-      margin-inline: 0;
+      margin: --spacing(8) 0 0;
       text-align: left;
     }
 

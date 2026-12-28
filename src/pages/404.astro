@@ -1,11 +1,15 @@
 ---
-import bunnyFooterLight from '../assets/bunny-footer-light.svg';
+import bunnyFooterBlock from '../assets/bunny-footer-block.svg';
+import bunnyFooterPaper from '../assets/bunny-footer-paper.svg';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ModeArt from '../components/ModeArt.astro';
 import PageHero from '../components/PageHero.astro';
 import { HEADER_LINKS } from '../lib/nav';
 import { CONTACT_PATH } from '../lib/paths';
 import '../styles/components/not-found.css';
 import { sitePages } from '../lib/site-pages';
+/* `?worker&url`: its own file, so the gag stays out of the page bundle. */
+import wrongPage from '../scripts/wrong-page.ts?worker&url';
 
 /*
  * Served with status 404 via `not_found_handling: "404-page"` in wrangler.jsonc.
@@ -17,9 +21,9 @@ import { sitePages } from '../lib/site-pages';
 const RABBIT_HEIGHT = 96;
 
 /* Carroll's text, Project Gutenberg #11: the Rabbit in chapter I, the Cat in chapter VI. */
-const RABBIT_LINE = '“Oh dear! Oh dear! I shall be late!”';
+const RABBIT_LINE = '"Oh dear! Oh dear! I shall be late!"';
 const CAT_LINE =
-  '“That depends a good deal on where you want to get to,” said the Cat.';
+  '"That depends a good deal on where you want to get to," said the Cat.';
 
 const SECTIONS = [...HEADER_LINKS, { href: CONTACT_PATH, label: 'Contact' }];
 
@@ -34,8 +38,9 @@ const pagesJson = JSON.stringify(
   description="That address does not lead anywhere on sinduri.lol. Follow the White Rabbit to a page that does."
   noCanonical
   noindex
+  footerBandToy={false}
 >
-  <PageHero title="I’m Late! This Page Is Gone">
+  <PageHero title="I'm Late! This Page Is Gone">
     <p class="standfirst">
       This page does not exist, and nothing is broken on your end. If a link on
       this site brought you here,{' '}
@@ -51,20 +56,21 @@ const pagesJson = JSON.stringify(
         </span>
         {/* <div>s: a large bold <p> trips WAVE's "Possible heading" (tests/wave-alerts.spec.ts). */}
         <div class="flex items-end gap-6">
-          {/* The light art in both modes: its #560000 holds 7:1 on the paper card. */}
-          <img
-            src={bunnyFooterLight.src}
+          {/* The card is light in dark mode and dark in light mode. */}
+          <ModeArt
+            dark={bunnyFooterPaper}
+            light={bunnyFooterBlock}
             alt=""
             width={Math.round(
-              (bunnyFooterLight.width * RABBIT_HEIGHT) /
-                bunnyFooterLight.height,
+              (bunnyFooterPaper.width * RABBIT_HEIGHT) /
+                bunnyFooterPaper.height,
             )}
             height={RABBIT_HEIGHT}
             loading="lazy"
             decoding="async"
             class="h-24 w-auto shrink-0"
           />
-          <div class="text-lead font-black text-pretty">{RABBIT_LINE}</div>
+          <div class="text-lead font-bold text-pretty">{RABBIT_LINE}</div>
         </div>
         {/*
           Home without JavaScript; src/scripts/follow-rabbit.ts points it at the
@@ -118,6 +124,7 @@ const pagesJson = JSON.stringify(
     id="site-pages"
     set:html={pagesJson}
   />
+  <script is:inline type="module" src={wrongPage}></script>
 </BaseLayout>
 
 <script>

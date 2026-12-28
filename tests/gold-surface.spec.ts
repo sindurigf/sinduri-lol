@@ -75,7 +75,7 @@ type GoldWalk = {
 };
 
 /**
- * `.btn-primary` on gold is a 1.00:1 fill whose label still passes at 11.38, so no text
+ * `.btn-primary` on gold is a 1.00:1 fill whose label still passes at 12.78, so no text
  * rule (nor AccessLint at AAA) sees it. Walks every gold section on the route.
  */
 const walkGoldSections = (page: Page) =>
@@ -196,7 +196,7 @@ test.describe('the gold surface exception', () => {
     });
   }
 
-  // The deck's gold card shows below lg only. Gold is dark mode's; light mode's cyan is light-mode.spec.ts's.
+  // The deck's gold card shows below lg only. Gold is dark mode's; light mode's blue is light-mode.spec.ts's.
   for (const route of TALK_ROUTES) {
     test(`text on gold reads at AAA on ${route} at ${NARROW_WIDTH}px`, async ({
       page,

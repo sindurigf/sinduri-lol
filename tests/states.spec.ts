@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { expect, test, type Locator, type Page } from './test';
 import { gotoSettled } from './settle';
 import { AAA_TEXT, NON_TEXT, PAGE_HELPERS } from './contrast';
@@ -187,7 +188,7 @@ for (const scheme of ['dark', 'light'] as const) {
 }
 
 for (const scheme of ['dark', 'light'] as const) {
-  test(`the contact submit's fill stands off its block, ${scheme} (SC 1.4.11)`, async ({
+  test(`the contact submit's fill or edge stands off its block, ${scheme} (SC 1.4.11)`, async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme: scheme });
@@ -196,16 +197,19 @@ for (const scheme of ['dark', 'light'] as const) {
     const against = (await page.evaluate(`(() => {
       ${PAGE_HELPERS}
       const button = document.querySelector('${CONTACT_SUBMIT}');
-      const fill = parse(getComputedStyle(button).backgroundColor);
+      const style = getComputedStyle(button);
       const block = compositeBackground(button.closest('.card'));
-      return fill && block ? ratio(over(fill, block), block) : null;
+      const sides = [style.backgroundColor, style.borderTopColor].map(parse);
+      return block && sides.every(Boolean)
+        ? Math.max(...sides.map((side) => ratio(over(side, block), block)))
+        : null;
     })()`)) as number | null;
     expect(against, 'the button or its block has no resolvable fill').not.toBe(
       null,
     );
     expect(
       against!,
-      'the button fill against the block it sits in',
+      'the button fill and edge against the block it sits in',
     ).toBeGreaterThanOrEqual(NON_TEXT);
   });
 }
@@ -322,9 +326,13 @@ for (const scheme of ['dark', 'light'] as const) {
         const fill = (el) => over(parse(getComputedStyle(el).backgroundColor), ground);
         const own = fill(current);
         const style = getComputedStyle(current);
-        const edge = parseFloat(style.borderTopWidth) > 0
-          ? ratio(over(parse(style.borderTopColor), ground), ground)
-          : 1;
+        /* The edge is a border or an inset ring: "rgb(…) 0px 0px 0px 4px inset". */
+        const ring = /^(rgba?\\([^)]*\\)) 0px 0px 0px [1-9][\\d.]*px inset/.exec(style.boxShadow);
+        const edges = [
+          parseFloat(style.borderTopWidth) > 0 && style.borderTopColor,
+          ring && ring[1],
+        ].filter(Boolean);
+        const edge = Math.max(1, ...edges.map((color) => ratio(over(parse(color), ground), ground)));
         return {
           fromSibling: ratio(own, fill(sibling)),
           boundary: Math.max(ratio(own, ground), edge),
@@ -494,3 +502,115 @@ for (const scheme of ['dark', 'light'] as const) {
     }
   });
 }
+
+/** A header control on its own page, where the current mark and the focus ring share one place. */
+const HEADER_CURRENT = [
+  ['/about/', 'About'],
+  ['/contact/', 'Get in Touch'],
+] as const;
+
+/** SC 2.4.13 asks for the area of a line this thick around the control. */
+const INDICATOR_WIDTH = 2;
+
+/** Pixels of `control` that keyboard focus repaints at 3:1 or more, and how many the indicator needs. */
+const focusChange = async (
+  page: Page,
+  control: Locator,
+): Promise<{ changed: number; needed: number }> => {
+  await control.scrollIntoViewIfNeeded();
+  const clip = await control.boundingBox();
+  if (!clip) throw new Error('the control has no box to measure.');
+  const capture = async (): Promise<Buffer> =>
+    sharp(await page.screenshot({ clip, scale: 'css' }))
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+  const rest = await capture();
+  await page.keyboard.press('Tab');
+  await control.focus();
+  await expect(control).toBeFocused();
+  const focused = await capture();
+  const pairs = new Map<string, number>();
+  for (let i = 0; i < rest.length; i += 3) {
+    const before = rest.subarray(i, i + 3).join(' ');
+    const after = focused.subarray(i, i + 3).join(' ');
+    if (before === after) continue;
+    const pair = `${before} ${after}`;
+    pairs.set(pair, (pairs.get(pair) ?? 0) + 1);
+  }
+  const changed = (await page.evaluate(`(() => {
+    ${PAGE_HELPERS}
+    return ${JSON.stringify([...pairs])}.reduce((sum, [pair, count]) => {
+      const [r, g, b, R, G, B] = pair.split(' ').map(Number);
+      return ratio({ r, g, b, a: 1 }, { r: R, g: G, b: B, a: 1 }) >= ${NON_TEXT}
+        ? sum + count
+        : sum;
+    }, 0);
+  })()`)) as number;
+  return {
+    changed,
+    needed: 2 * INDICATOR_WIDTH * (clip.width + clip.height),
+  };
+};
+
+for (const colorScheme of ['dark', 'light'] as const)
+  for (const [route, name] of HEADER_CURRENT)
+    test(`keyboard focus shows on the header's current link on ${route} in ${colorScheme} mode (SC 2.4.7, 2.4.13)`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.setViewportSize(DESKTOP_VIEWPORT);
+      await gotoSettled(page, route);
+      const current = page
+        .getByRole('banner')
+        .getByRole('link', { name, exact: true });
+      await expect(current).toHaveAttribute('aria-current', 'page');
+      const { changed, needed } = await focusChange(page, current);
+      expect(
+        changed,
+        `focus repaints ${changed} pixels at 3:1 or more; the indicator needs ${needed}`,
+      ).toBeGreaterThanOrEqual(needed);
+    });
+
+/** A window wide enough for the text size tab on the right edge. */
+const READING_TAB_VIEWPORT = { width: 1920, height: 900 };
+
+for (const colorScheme of ['dark', 'light'] as const)
+  test(`keyboard focus shows on a hovered text size control in ${colorScheme} mode (SC 2.4.7, 2.4.13)`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize(READING_TAB_VIEWPORT);
+    await gotoSettled(page, '/about/');
+    const tab = page.locator('.reading-tab');
+    const opener = tab.locator('.reading-tab-button');
+    const size = tab.locator('.text-size-button:not([aria-disabled="true"])');
+    for (const [name, control] of [
+      ['the tab', opener],
+      ['a size button', size.first()],
+    ] as const) {
+      await control.hover();
+      const { changed, needed } = await focusChange(page, control);
+      expect(
+        changed,
+        `focus repaints ${changed} pixels of ${name} at 3:1 or more; the indicator needs ${needed}`,
+      ).toBeGreaterThanOrEqual(needed);
+      if (control === opener) await opener.click();
+    }
+  });
+
+for (const colorScheme of ['dark', 'light'] as const)
+  test(`keyboard focus shows on a link in a post's contents in ${colorScheme} mode (SC 2.4.7, 2.4.13)`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize(DESKTOP_VIEWPORT);
+    await gotoSettled(page, '/blog/open-source-is-not-just-code/');
+    const link = page.locator('.post-contents a').first();
+    await expect(link).toBeVisible();
+    const { changed, needed } = await focusChange(page, link);
+    expect(
+      changed,
+      `focus repaints ${changed} pixels at 3:1 or more; the indicator needs ${needed}`,
+    ).toBeGreaterThanOrEqual(needed);
+  });

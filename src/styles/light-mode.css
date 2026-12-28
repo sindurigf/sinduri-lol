@@ -1,27 +1,18 @@
 /*
- * Light mode: `.light` on <html>, set with `data-theme`. <body> changes;
- * ink is #131313, gold fills turn cyan. On white: text 18.58, subtle 9.53,
- * red 15.05, cyan 8.23 (tests/light-mode.spec.ts). Utilities layer beats
- * `.text-gold`.
+ * Light mode: `.light` on <html>, set with `data-theme`. Every gold fill is sky
+ * blue under dark words, as gold is in dark mode; the light blocks are dark
+ * under white words; red is only the throw (tests/light-mode.spec.ts).
  */
 @layer utilities {
-  /* The dark values, read where light mode never reaches, for a .mode-dark sample on a light page. */
+  /* A brick's fill and words under the pointer, set at the root, as blocks remap both colors. */
   :root {
-    --dark-background: var(--color-background);
-    --dark-surface: var(--color-surface);
-    --dark-text: var(--color-text);
-    --dark-subtle: var(--color-subtle);
-    --dark-border: var(--color-border);
-    --dark-cyan: var(--color-cyan);
-    --dark-red: var(--color-red);
-    --dark-red-text: var(--color-red-text);
-    --dark-gold-border: var(--color-gold-border);
-    --dark-card-edge: var(--color-card-edge);
-    --dark-code-edge: var(--color-code-edge);
-    --dark-code-fill: var(--color-code-fill);
-    --dark-hero-stalk: var(--color-hero-stalk);
-    --dark-block-gold: var(--color-block-gold);
-    --dark-gold-muted: var(--color-gold-muted);
+    --brick-hover: var(--color-cyan);
+    --brick-hover-ink: var(--color-block-ink);
+  }
+
+  /* The ground shows under the footer and past the page's ends. */
+  :root.light {
+    background-color: var(--color-light-ground);
   }
 
   :root.light body,
@@ -32,18 +23,34 @@
     --color-subtle: var(--color-light-subtle);
     --color-border: var(--color-light-ink);
     --color-cyan: var(--color-light-focus);
-    --color-red: var(--color-light-red-text);
+    --color-red: var(--color-light-red);
     --color-red-text: var(--color-light-red-text);
-    --color-gold-border: var(--color-light-ink);
-    --color-card-edge: var(--color-light-ink);
-    --color-code-edge: var(--color-light-code-edge);
-    --color-code-fill: var(--color-block-light);
-    --color-hero-stalk: var(--color-light-ink);
-    --color-hero-fill: var(--color-block-cyan);
-    /* The mirror of dark mode's gold: every gold fill turns cyan, ink on it 9.36. */
-    --color-gold: var(--color-block-cyan);
-    --color-block-gold: var(--color-block-cyan);
+    --color-gold: var(--color-light-ink);
+    --color-gold-text: var(--color-light-ink);
     --color-gold-muted: var(--color-light-ink);
+    --color-gold-link: var(--color-light-ink);
+    --color-gold-border: var(--color-light-ink);
+    --color-gold-btn-label: var(--color-light-block-ink);
+    --color-code-fill: var(--color-light-ground);
+    --color-block-gold: var(--color-light-gold);
+    --color-block-light: var(--color-light-ink);
+    --color-block-ink: var(--color-light-ink);
+    --color-block-subtle: var(--color-light-block-subtle);
+    --color-fill-edge: var(--color-light-ink);
+    --color-brick: var(--color-light-ink);
+    --color-error-fill: var(--color-light-ground);
+    --color-error-mark: var(--color-light-red-text);
+    --color-sticker-text: var(--color-light-ink);
+    /* Restated: these resolve their color at the root, where it keeps the dark value. */
+    --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
+    --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
+    --inset-shadow-gold-btn-ring: inset 0 0 0 var(--gold-btn-ring)
+      var(--color-gold-btn-label);
+    --brick-hover: var(--color-light-gold);
+    --brick-hover-ink: var(--color-light-ink);
+    --sticker-clip: padding-box;
+    --art-dark: none;
+    --art-light: block;
     color-scheme: light;
     color: var(--color-text);
   }
@@ -54,133 +61,115 @@
     background-color: var(--color-background);
   }
 
-  :root.light .header-slab {
-    --slab-fill: var(--color-light-ground);
-    /* `--shadow-brick` resolves `text` at the root, where it keeps the dark value. */
-    --shadow-brick: var(--brick-throw) var(--brick-throw) 0
-      var(--color-light-ink);
+  /* The dark blocks: white words, an edge in the page's color. */
+  :is(:root.light, .mode-light)
+    :is(
+      .btn-secondary,
+      .nav-sticker:not([aria-current]),
+      .pillar-wall > li,
+      .chip-row a.chip:not([aria-current]),
+      .surface-gold .card-block > *,
+      .card-solid,
+      .post-contents,
+      .card-block:not(.card-block-paper-first) > :nth-child(even),
+      .card-block-paper-first > :nth-child(odd)
+    ):not(.mode-dark *, .surface-gold, .card-ground) {
+    --color-block-ink: var(--color-light-block-ink);
+    --color-fill-edge: var(--color-light-ground);
+    --color-gold-text: var(--color-light-block-ink);
+    --color-gold-link: var(--color-light-block-ink);
+    --color-gold-muted: var(--color-light-block-subtle);
+    --color-gold-border: var(--color-light-ground);
+    --color-gold-btn-label: var(--color-light-ink);
+
+    /* Printers drop the fill by default, which leaves the white words on paper. */
+    print-color-adjust: exact;
   }
 
-  :root.light .header-slab .logo-tile {
-    background-color: var(--color-block-cyan);
+  /* A blue fill inside a dark block goes back to dark words. */
+  :is(:root.light, .mode-light)
+    :is(.card .bg-block-gold, .pillar-wall strong):not(.mode-dark *) {
+    --color-block-ink: var(--color-light-ink);
+    --color-gold-text: var(--color-light-ink);
   }
 
-  /* Hover fills take the dark mode cyan under ink: light mode's cyan is a text color. */
-  :root.light .header-slab :is(dialog, .theme-menu) {
-    --hover-fill: var(--dark-cyan);
+  /* On the blue a throw is dark: the page's color is 1.76 there. */
+  :is(:root.light, .mode-light)
+    .surface-gold
+    .card-block
+    > *:not(.mode-dark *) {
+    --color-red: var(--color-light-ink);
+
+    color: var(--color-gold-text);
+  }
+
+  /* Under the pointer a dark control turns blue, and a blue one dark. */
+  :root.light :is(.header-slab, .header-slab :is(dialog, .theme-menu)) {
+    --menu-label: var(--color-light-block-ink);
+    --menu-ring: var(--color-light-block-ink);
+    --hover-fill: var(--color-light-gold);
     --hover-label: var(--color-light-ink);
   }
 
-  /*
-   * Hover on a cyan fill is ink under white (18.58). A contact brick fills ink
-   * too, as the header's link bricks do; its text and ring follow (cards.css).
-   */
-  :is(:root.light main, main .mode-light)
-    :is(.btn-primary, .btn-secondary):not([aria-disabled='true']):hover:not(
-      .mode-dark *,
-      .contact-submit,
-      :is(.card, .plain-slab, .post-contents):not(.card-ground) *
-    ),
-  :root.light .contact-brick:hover {
-    background-color: var(--color-block-ink);
-    color: var(--color-block-light);
+  :root.light
+    .header-slab
+    :is(.menu-brick, .nav-sticker:not([aria-current])):hover {
+    --menu-ring: var(--color-light-ink);
+
+    border-color: var(--color-light-ink);
   }
 
-  /* Cyan on the white ground card is 1.99, so the submit is ink (18.58) and hovers blue (8.23). */
-  :root.light .contact-submit:not([aria-disabled='true']) {
+  /* The current brick's dark ring stays inside it, clear of the dark brick beside it. */
+  :root.light .header-bricks .nav-sticker[aria-current] {
+    border-color: transparent;
+    background-clip: padding-box;
+  }
+
+  :root.light .header-slab :is(.nav-cta, .theme-switch) {
+    --hover-fill: var(--color-light-ink);
+    --hover-label: var(--color-light-block-ink);
+  }
+
+  :is(:root.light, .mode-light)
+    :is(.btn-secondary, .chip-row a.chip:not([aria-current])):not(
+      [aria-disabled='true'],
+      .mode-dark *
+    ):is(:hover, .state-hover) {
+    border-color: var(--color-light-ink);
+    background-color: var(--color-light-gold);
+    color: var(--color-light-ink);
+  }
+
+  :is(:root.light, .mode-light)
+    .btn-primary:not([aria-disabled='true'], .mode-dark *):is(
+      :hover,
+      .state-hover
+    ) {
     background-color: var(--color-light-ink);
-    color: var(--color-light-ground);
+    color: var(--color-light-block-ink);
   }
 
-  :root.light .contact-submit:not([aria-disabled='true']):hover {
-    background-color: var(--color-light-focus);
-  }
-
-  :root.light main .mode-dark {
-    --color-background: var(--dark-background);
-    --color-surface: var(--dark-surface);
-    --color-text: var(--dark-text);
-    --color-subtle: var(--dark-subtle);
-    --color-border: var(--dark-border);
-    --color-cyan: var(--dark-cyan);
-    --color-red: var(--dark-red);
-    --color-red-text: var(--dark-red-text);
-    --color-gold-border: var(--dark-gold-border);
-    --color-card-edge: var(--dark-card-edge);
-    --color-code-edge: var(--dark-code-edge);
-    --color-code-fill: var(--dark-code-fill);
-    --color-hero-stalk: var(--dark-hero-stalk);
-    --color-hero-fill: initial;
-    --color-gold: var(--dark-block-gold);
-    --color-block-gold: var(--dark-block-gold);
-    --color-gold-muted: var(--dark-gold-muted);
-    color-scheme: dark;
-    color: var(--color-text);
-    background-color: var(--color-background);
-  }
-
-  /*
-   * Gold text fails SC 1.4.3 on white, so it is ink with a cyan square before
-   * the word.
-   */
+  /* Error words sit on the page ground here, so they need no box of their own. */
   :is(:root.light main, main .mode-light)
-    :is(
-      .text-gold,
-      .motion-toggle,
-      .cat-tricks-button,
-      .slide-label,
-      .slide-number,
-      .slide-body strong,
-      .slide-lead,
-      .slide-body a:not([class])
-    ):not(.mode-dark *),
-  :is(:root.light main, main .mode-light)
-    :is(.prose, .bullet-list)
-    li:not(.mode-dark *)::marker {
-    color: var(--color-text);
-  }
-
-  /* The underline follows the ink, as on every other link. */
-  :is(:root.light main, main .mode-light)
-    .slide-body
-    a:not([class]):not(.mode-dark *) {
-    text-decoration-color: currentColor;
-  }
-
-  /* Hover takes the light page's link hover color, as every other link does. */
-  :is(:root.light main, main .mode-light)
-    .slide-body
-    a:not([class]):hover:not(.mode-dark *) {
-    color: var(--color-cyan);
-  }
-
-  :is(:root.light main, main .mode-light)
-    :is(.label.text-gold, .slide-label):not(.mode-dark *)::before {
-    content: '';
-    background-color: var(--label-mark, var(--color-block-gold));
-
-    @apply mr-2 inline-block size-2.5;
-  }
-
-  /* RIDET is a black block in light mode. */
-  :is(:root.light main, main .mode-light)
-    .hero-sticker:not(.bg-block-gold):not(.mode-dark *) {
-    @apply border-text bg-text text-background;
+    :is(.field-error, .copy-error):not(.mode-dark *) {
+    @apply bg-transparent p-0;
   }
 
   /* src/components/ModeArt.astro: the rabbit art in the red of its mode. */
-  .art-light:not(
-    :is(:root.light :is(main, header, footer), main .mode-light) *
-  ),
-  :root.light main .mode-dark .art-light,
-  .art-dark:is(
-      :is(:root.light :is(main, header, footer), main .mode-light) *
-    ):not(:root.light main .mode-dark *) {
-    display: none;
+  .art-dark {
+    display: var(--art-dark, block);
   }
 
-  /* Footer.astro's rabbit stays one element, as Let It Fall moves it. */
+  .art-light {
+    display: var(--art-light, none);
+  }
+
+  /* The logo's and the footer's rabbits stay one element each, as scripts move them. */
+  :root.light .logo-rabbit {
+    content: url('../assets/logo-rabbit-open-light.svg');
+  }
+
   :root.light .footer-rabbit {
-    content: url('../assets/bunny-footer-light.svg');
+    content: url('../assets/bunny-footer-leap-light.svg');
   }
 }

@@ -21,8 +21,11 @@ const HERO_STOP_TIMEOUT_MS = 5_000;
 const HERO_PUMP_HZ = 60;
 const HERO_PUMP_FRAMES = 60;
 
-/** `MAX_FRAME_RATE` in src/scripts/hero-field.ts is 30; one over allows for where the first drawn frame falls. */
-const HERO_DRAWN_MAX = 31;
+/** The scene's `maxFrameRate`, with the rate of a screen fast enough to show the cap. */
+const HERO_CAPS = [
+  { theme: 'light', cap: 60, hz: 120 },
+  { theme: 'dark', cap: 60, hz: 120 },
+] as const;
 
 /** Both put the control inside the content column's box; at 1440px it sits outside and proves nothing. */
 const POINTER_VIEWPORTS = [
@@ -36,9 +39,8 @@ const POINTER_VIEWPORTS = [
  */
 const fieldFingerprint = (page: Page) =>
   page.evaluate(() => {
-    const layers =
-      document.querySelectorAll<HTMLCanvasElement>('.hero-field-layer');
-    const canvas = layers[1];
+    const canvas =
+      document.querySelector<HTMLCanvasElement>('.hero-field-layer');
     if (!canvas) return null;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
@@ -92,14 +94,37 @@ const drainPendingFrame = (page: Page) =>
     );
   });
 
-const countDrawnFrames = (page: Page) =>
+/** Counting before the browser reports the scroll draws a second of frames, which takes a busy machine seconds. */
+const reportedOffScreen = (page: Page) =>
+  page.locator('.hero-field').evaluate(
+    (field) =>
+      new Promise<void>((resolve) => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+            resolve();
+          },
+          { rootMargin: '120px' },
+        );
+        observer.observe(field);
+      }),
+  );
+
+const countDrawnFrames = (
+  page: Page,
+  { hz, frames }: { hz: number; frames: number } = {
+    hz: HERO_PUMP_HZ,
+    frames: HERO_PUMP_FRAMES,
+  },
+) =>
   page.evaluate(
     ({ hz, frames }) => {
       const pump = (window as unknown as { pumpFrame: (now: number) => void })
         .pumpFrame;
       const canvas =
-        document.querySelectorAll<HTMLCanvasElement>('.hero-field-layer')[1];
-      if (!canvas) throw new Error('The hero field has no middle layer.');
+        document.querySelector<HTMLCanvasElement>('.hero-field-layer');
+      if (!canvas) throw new Error('The hero field has no canvas.');
       const ctx = canvas.getContext('2d')!;
       const top = Math.floor(canvas.height * 0.55);
       const rows = Math.min(48, canvas.height - top);
@@ -127,7 +152,7 @@ const countDrawnFrames = (page: Page) =>
       }
       return changes;
     },
-    { hz: HERO_PUMP_HZ, frames: HERO_PUMP_FRAMES },
+    { hz, frames },
   );
 
 const expectFieldDrawing = async (page: Page, because: string) => {
@@ -142,7 +167,7 @@ const expectFieldHeld = async (page: Page, because: string) => {
 /* Every "held" assertion would also pass against a field that never drew. */
 const expectFieldPainted = async (page: Page, because: string) => {
   const painted = await fieldFingerprint(page);
-  expect(painted, 'the hero field canvases are not in the page').not.toBeNull();
+  expect(painted, 'the hero field canvas is not in the page').not.toBeNull();
   expect(painted!.ink, because).toBeGreaterThan(0);
 };
 
@@ -187,7 +212,7 @@ test.describe('the hero field on /', () => {
 
     const field = page.locator('.hero-field');
     await expect(field).toHaveAttribute('data-hero-motion', 'running');
-    await expectFieldPainted(page, 'the middle canvas is empty');
+    await expectFieldPainted(page, 'the canvas is empty');
     await expectFieldDrawing(
       page,
       'the field was not animating before the pause, so a stop proves nothing',
@@ -219,23 +244,28 @@ test.describe('the hero field on /', () => {
   });
 
   /* Frames are pumped at exact 60Hz: real frames under load cannot tell a cap from none. */
-  test('draws at most thirty frames a second', async ({ page }) => {
-    await installFramePump(page);
-    await page.goto(HERO_ROUTE);
-    await expect(page.locator('.hero-field')).toHaveAttribute(
-      'data-hero-motion',
-      'running',
-    );
+  for (const { theme, cap, hz } of HERO_CAPS)
+    test(`draws at most ${cap} frames a second in ${theme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await installFramePump(page);
+      await page.goto(HERO_ROUTE);
+      await expect(page.locator('.hero-field')).toHaveAttribute(
+        'data-hero-motion',
+        'running',
+      );
 
-    const drawn = await countDrawnFrames(page);
+      const drawn = await countDrawnFrames(page, { hz, frames: hz });
 
-    const said = `the field drew ${drawn} of ${HERO_PUMP_FRAMES} frames offered at ${HERO_PUMP_HZ}Hz`;
-    expect(drawn, `${said}, so it is not animating`).toBeGreaterThan(0);
-    expect(
-      drawn,
-      `${said}, so the frame cap is not working`,
-    ).toBeLessThanOrEqual(HERO_DRAWN_MAX);
-  });
+      const said = `the field drew ${drawn} of ${hz} frames offered at ${hz}Hz`;
+      expect(drawn, `${said}, so it is not animating`).toBeGreaterThan(0);
+      /* One over allows for where the first drawn frame falls. */
+      expect(
+        drawn,
+        `${said}, so the frame cap is not working`,
+      ).toBeLessThanOrEqual(cap + 1);
+    });
 
   /* Two viewports is well past the observer's `rootMargin: 120px`. */
   test('it stops drawing once it is scrolled out of view', async ({ page }) => {
@@ -251,6 +281,7 @@ test.describe('the hero field on /', () => {
     ).toBeGreaterThan(0);
 
     await page.evaluate(() => window.scrollTo(0, window.innerHeight * 2));
+    await reportedOffScreen(page);
     await expect
       .poll(
         async () => {
@@ -423,7 +454,7 @@ test.describe('the hero field on /', () => {
 });
 
 /**
- * Moving means a duration above 1ms (the reduce block sets 0.01ms), an infinite
+ * Moving means a duration above 1ms (the reduce block sets 0.01ms animations), an infinite
  * iteration count, which `!important` can leave at any duration, or smooth scrolling.
  */
 const movingElements = (page: Page) =>

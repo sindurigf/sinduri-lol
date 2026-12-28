@@ -3,7 +3,7 @@ import {
   BLOG_PATH,
   CAREER_PATH,
   CONTACT_PATH,
-  REPORT_BARRIER_HREF,
+  TALKS_PATH,
 } from './paths';
 
 /* Shared by Header.astro's three navigations so they agree on "current". */
@@ -22,6 +22,11 @@ export const NAV_LINKS: readonly NavLink[] = [
   { href: BLOG_PATH, label: 'Blog' },
 ];
 
+export const FOOTER_LINKS: readonly NavLink[] = [
+  ...NAV_LINKS,
+  { href: TALKS_PATH, label: 'Talks' },
+];
+
 /* No Home: beside the logo link it would be a redundant link and tab stop. */
 export const HEADER_LINKS: readonly NavLink[] = NAV_LINKS.filter(
   (link) => link.href !== HOME_HREF,
@@ -33,11 +38,8 @@ export const CTA: NavLink = {
   label: 'Get in Touch',
 };
 
-/** The band above the header: the same place on every page (SC 3.2.6). */
-export const REPORT_LINK: NavLink = {
-  href: REPORT_BARRIER_HREF,
-  label: 'Report an Accessibility Problem',
-};
+/** The band above the header: the same place on every page (SC 3.2.6); Header.astro builds its href per page. */
+export const REPORT_LINK_LABEL = 'Report an Accessibility Problem';
 
 /*
  * Compared with trailing slashes so `/career` never matches `/careers`. `/` can

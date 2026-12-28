@@ -145,12 +145,13 @@ once with no pause control and the cats still with no sleep control.
 
 ## 5. Focus indicator visibility
 
-The ring is 4px cyan at a 4px offset plus the element's shadow; `#131313` on
+The ring is 4px cyan at a 4px offset plus the element's shadow; `#030E19` on
 gold. The `/contact` bricks draw an ink ring inside the brick instead. The
-header logo has no ring: focused, it turns into an ink block with a gold name.
+header logo has no ring: focused, it turns into a block in the page's opposite
+color.
 Look, do not measure.
 
-- [ ] On `#0B0B0B`: header links, footer. → SC 1.4.11, 2.4.7
+- [ ] On `#030E19`: header links, footer. → SC 1.4.11, 2.4.7
 - [ ] On a gold and a light block: a link in a card. → SC 1.4.11, 2.4.7
 - [ ] Chips and footer tiles: the ring sits past the red shadow, follows the
       tilt, and never touches the next chip. → SC 1.4.11, 2.4.7
@@ -158,17 +159,17 @@ Look, do not measure.
       block. → SC 1.4.11, 2.4.7
 - [ ] `/contact` bricks: the ink ring sits inside the brick, reads against
       its fill and never crosses the next brick. → SC 1.4.11, 2.4.7
-- [ ] Header logo, dark and light: focused, the link is an ink block with a
-      gold name, the rabbit uncut. → SC 1.4.11, 2.4.7, 2.4.13
+- [ ] Header logo, dark and light: focused, the link is a light block in dark mode and
+      an ink block in light mode, the name readable, the rabbit uncut. → SC 1.4.11, 2.4.7, 2.4.13
 - [ ] Header logo in Windows High Contrast (forced colors): focused, a solid
       ring shows around the link. → SC 2.4.7
 - [ ] Gold skip link and "Get in Touch": the ring is on the page ground, never
       on gold. → SC 1.4.11
-- [ ] On a gold slab or band: the `#131313` ring is visible. → SC 1.4.11
+- [ ] On a gold slab or band: the `#030E19` ring is visible. → SC 1.4.11
 - [ ] No ring is clipped by a parent or hidden under the header. → SC 2.4.11
 - [ ] Focus is never shown by shadow alone. → SC 2.4.7
 - [ ] The Light theme on `<main>`, the header bar's page parts and the footer: the
-      ring is `--color-light-focus` (`#0047b3`) on white. See §5b. → SC 1.4.11, 2.4.7
+      ring is `--color-light-focus` (`#005780`) on the page ground. See §5b. → SC 1.4.11, 2.4.7
 
 ## 5a. Header height, roundel and hero edge
 
@@ -215,14 +216,14 @@ its place at 320 and 1280px, its ring, forced colors, the theme set before
 - [ ] By ear: the button is announced "Theme and Text Size", "button", collapsed or
       expanded; open, the group "Theme" and each radio, "System", "Light",
       "Dark", with its checked state. → SC 4.1.2
-- [ ] In light, Tab through `<main>`: every ring reads against white and
-      against its control (`#0047b3`). → SC 1.4.11, 2.4.7
+- [ ] In light, Tab through `<main>`: every ring reads against the page and
+      against its control (`#005780`). → SC 1.4.11, 2.4.7
 - [ ] A focused tag chip, the current chip, the current nav link in the dark
       header and a primary button: each ring is separate from its block. → SC 1.4.11, 2.4.7
 - [ ] Hover and press a button, a chip and a link: text and edge stay readable
       in each state. → SC 1.4.3, 1.4.11
-- [ ] A gold label shows ink text with its square, gold on white and ink on
-      a gold block; nothing is gold text on white. → SC 1.4.3
+- [ ] A label is dark on the page and on a blue block, and white on a dark
+      one; nothing is gold text. → SC 1.4.3
 - [ ] Repeat §3 at 400% in light: no overlap, no cut-off. → SC 1.4.10
 - [ ] Repeat §5a.2 forced colors in light: the roundel rabbit and the focus
       ring show. → SC 1.4.11
@@ -349,8 +350,8 @@ Setup: Firefox, 1280px, `/`, click the address bar, Tab once.
 - [ ] Tab lands on the hero pause control (reduced motion off; with it on,
       there is no pause control). → SC 2.4.1
 - [ ] Reload and Tab twice: "Report an Accessibility Problem", a link in the
-      "Accessibility help" landmark; Enter opens Report a Barrier on
-      `/accessibility`. → SC 2.4.1, 3.2.6
+      "Accessibility help" landmark; Enter opens the GitHub issue form with
+      Page Address filled in. → SC 2.4.1, 3.2.6
 
 Heard: `________________________`
 
@@ -501,7 +502,7 @@ Contact Form:
 
 404 Follow Me:
 
-- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose). Set reading controls to Headings, then swipe down. Expect: The first heading is “I’m Late! This Page Is Gone”, heading level 1. No image is announced. → SC 1.3.1, 1.1.1
+- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose). Set reading controls to Headings, then swipe down. Expect: The first heading is “I'm Late! This Page Is Gone”, heading level 1. No image is announced. → SC 1.3.1, 1.1.1
 - [ ] Swipe right to the White Rabbit's link. Expect: “Follow Me to Five Years in Drupal: A Sinduri Before and a Sinduri After”, a link: it names the page the address meant. → SC 2.4.4
 - [ ] Double-tap it. Expect: The Five Years in Drupal post opens and its title is read. → SC 2.1.1
 
@@ -565,7 +566,7 @@ Contact Form:
 
 404 Follow Me:
 
-- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose), then press 1. Expect: “I’m Late! This Page Is Gone heading level 1”. No image is announced. → SC 1.3.1, 1.1.1
+- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose), then press 1. Expect: “I'm Late! This Page Is Gone heading level 1”. No image is announced. → SC 1.3.1, 1.1.1
 - [ ] Press K until the White Rabbit's link. Expect: “Follow Me to Five Years in Drupal: A Sinduri Before and a Sinduri After link”: it names the page the address meant. → SC 2.4.4
 - [ ] Press Enter on it. Expect: The Five Years in Drupal post opens and its title is read. → SC 2.1.1
 
@@ -618,7 +619,7 @@ Contact form:
 
 404 Follow Me:
 
-- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose). Expect: The first heading is “I’m Late! This Page Is Gone, heading level 1”. No image is announced. → SC 1.3.1, 1.1.1
+- [ ] Open sinduri.lol/blgo/five-yaers-in-drupal (the typos are on purpose). Expect: The first heading is “I'm Late! This Page Is Gone, heading level 1”. No image is announced. → SC 1.3.1, 1.1.1
 - [ ] Swipe right to the White Rabbit's link. Expect: “Follow Me to Five Years in Drupal: A Sinduri Before and a Sinduri After, link”: it names the page the address meant. → SC 2.4.4
 - [ ] Double-tap it. Expect: The Five Years in Drupal post opens and its title is read. → SC 2.1.1
 

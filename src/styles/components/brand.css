@@ -5,7 +5,7 @@
   /* The light half's copy holds no headings (mirror.ts); its divs keep their look. */
   [data-heading] {
     text-transform: uppercase;
-    font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-bold);
     letter-spacing: var(--tracking-heading);
   }
 }
@@ -61,7 +61,7 @@
   }
 
   .brand-menu-group {
-    @apply block pb-2 pt-6 text-label font-black uppercase tracking-label
+    @apply block pb-2 pt-6 text-label font-bold uppercase tracking-label
       text-subtle;
   }
 
@@ -78,14 +78,13 @@
     @apply text-label font-normal text-subtle;
   }
 
-  /* The dark mode cyan in both modes: light mode's cyan is a text color, 2.55 under ink. */
   .brand-menu-link:hover {
-    background-color: var(--dark-cyan);
-    color: var(--color-block-ink);
-    outline-color: var(--color-block-ink);
+    background-color: var(--brick-hover);
+    color: var(--brick-hover-ink);
+    outline-color: currentColor;
 
     & .brand-menu-number {
-      color: var(--color-block-ink);
+      color: inherit;
     }
   }
 
@@ -121,7 +120,7 @@
     main:has(#accessibility:target) [href='#accessibility'],
     main:has(#use:target) [href='#use']
   ).brand-menu-link {
-    @apply bg-block-gold font-black text-block-ink;
+    @apply bg-block-gold font-bold text-block-ink;
 
     outline-color: var(--color-block-ink);
 
@@ -156,7 +155,7 @@
   }
 
   .copy-button {
-    @apply inline-flex min-h-target min-w-target items-center justify-center gap-2 edge-block border-border bg-surface px-2 text-label font-black uppercase tracking-label text-text;
+    @apply inline-flex min-h-target min-w-target items-center justify-center gap-2 edge-block border-border bg-surface px-2 text-label font-bold uppercase tracking-label text-text;
 
     flex-direction: row-reverse;
 
@@ -188,7 +187,7 @@
 
   /* Above the button and touching it, so the pointer can move onto the tip (SC 1.4.13). */
   .copy-tip {
-    @apply absolute right-0 hidden edge-block border-border bg-surface px-3 py-1 text-label font-black uppercase tracking-label whitespace-nowrap text-text;
+    @apply absolute right-0 hidden edge-block border-border bg-surface px-3 py-1 text-label font-bold uppercase tracking-label whitespace-nowrap text-text;
 
     bottom: 100%;
   }
@@ -206,10 +205,6 @@
   /* Inside the field: the menu clips a ring drawn outside it (SC 2.4.13). */
   .brand-menu .field-control:focus-visible {
     outline-offset: calc(-1 * var(--focus-width));
-  }
-
-  .brand-menu .field-control::placeholder {
-    @apply text-subtle opacity-100;
   }
 
   .brand-code {
@@ -307,7 +302,7 @@
   }
 
   .role-swatch-glyph {
-    @apply bg-background text-body font-black;
+    @apply bg-background text-body font-bold;
   }
 
   .role-list {
@@ -331,7 +326,7 @@
   }
 
   .role-verdict {
-    @apply font-black text-text;
+    @apply font-bold text-text;
   }
 
   /* An example whose control only works with a script is replaced by a note, like the header's menu trigger. */
@@ -354,12 +349,6 @@
     @apply bg-cyan text-background;
   }
 
-  :is(:root.light main, main .mode-light)
-    .state-hover:not([aria-disabled='true'], .mode-dark *) {
-    background-color: var(--dark-cyan);
-    color: var(--color-light-ink);
-  }
-
   /* Doubled class: outweighs the press rule in buttons-nav.css. */
   :is(.btn-primary, .btn-secondary).state-pressed.state-pressed:not(
       [aria-disabled='true']
@@ -374,5 +363,66 @@
   .focus-sample {
     outline: var(--focus-width) solid var(--color-cyan);
     outline-offset: calc(var(--focus-gap) + var(--lift, 0px));
+  }
+}
+
+/* The layer of light-mode.css, whose tokens these undo. */
+@layer utilities {
+  /* The dark values, read where light mode never reaches, for a .mode-dark sample on a light page. Tokens with the same dark value share one. */
+  :root {
+    --dark-background: var(--color-background);
+    --dark-cyan: var(--color-cyan);
+    --dark-block-ink: var(--color-block-ink);
+    --dark-surface: var(--color-surface);
+    --dark-text: var(--color-text);
+    --dark-subtle: var(--color-subtle);
+    --dark-red: var(--color-red);
+    --dark-red-text: var(--color-red-text);
+    --dark-card-edge: var(--color-card-edge);
+    --dark-code-edge: var(--color-code-edge);
+    --dark-block-gold: var(--color-block-gold);
+    --dark-gold-muted: var(--color-gold-muted);
+    --dark-block-subtle: var(--color-block-subtle);
+    --dark-gold-link: var(--color-gold-link);
+    --dark-gold-btn-label: var(--color-gold-btn-label);
+  }
+
+  :root.light main .mode-dark {
+    --color-background: var(--dark-background);
+    --color-surface: var(--dark-surface);
+    --color-text: var(--dark-text);
+    --color-subtle: var(--dark-subtle);
+    --color-border: var(--dark-block-gold);
+    --color-cyan: var(--dark-cyan);
+    --color-red: var(--dark-red);
+    --color-red-text: var(--dark-red-text);
+    --color-gold-border: var(--dark-block-ink);
+    --color-card-edge: var(--dark-card-edge);
+    --color-code-edge: var(--dark-code-edge);
+    --color-code-fill: var(--dark-surface);
+    --color-gold: var(--dark-block-gold);
+    --color-block-gold: var(--dark-block-gold);
+    --color-gold-muted: var(--dark-gold-muted);
+    --color-fill-edge: var(--dark-block-ink);
+    --color-block-ink: var(--dark-block-ink);
+    --color-block-subtle: var(--dark-block-subtle);
+    --color-brick: var(--dark-text);
+    --color-error-fill: var(--dark-text);
+    --color-error-mark: var(--dark-block-ink);
+    --color-sticker-text: var(--dark-block-gold);
+    --color-gold-text: var(--dark-block-ink);
+    --color-gold-link: var(--dark-gold-link);
+    --color-gold-btn-label: var(--dark-gold-btn-label);
+    --color-block-light: var(--dark-text);
+    --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
+    --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
+    --sticker-clip: border-box;
+    --art-dark: block;
+    --art-light: none;
+    --brick-hover: var(--dark-cyan);
+    --brick-hover-ink: var(--dark-block-ink);
+    color-scheme: dark;
+    color: var(--color-text);
+    background-color: var(--color-background);
   }
 }

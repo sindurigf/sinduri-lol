@@ -29,6 +29,8 @@ const SOLID_GAP = 12;
 const STACK_GAP = 4;
 /* px between blocks when the heap packs tight to fit under Put It Back. */
 const TIGHT_GAP = 1;
+/* Times the floor drops to fit the heap under Put It Back before the heap shifts down whole. */
+const SINK_TRIES = 2;
 /* Rises without overshoot, so it never passes the top of the screen. */
 const RISE_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 /* The main menu bar: a shelf in the heap about two thirds down, and the rabbit's ledge on its climb. */
@@ -77,7 +79,7 @@ const fallTime = (): number => {
   return parseFloat(time) * (time.endsWith('ms') ? 1 : MS_PER_S);
 };
 
-/* reduced-motion.css gives every property a 0.01ms transition, which reads as the old value until it ends: end it before measuring. */
+/* A running transition reads as a value short of its end: end it before measuring. */
 const settleNow = (el: Element): void => {
   for (const animation of el.getAnimations()) {
     if (animation instanceof CSSTransition) animation.finish();
@@ -209,6 +211,9 @@ type Landing = {
 
 /* The heap's bounds and packing: its floor and ceiling, the space between blocks, and whether blocks tilt. */
 type Room = { floor: number; ceiling: number; gap: number; tilt: boolean };
+
+const overlaps = (a: Spot, b: Spot): boolean =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 /*
  * The lowest bottom edge, at or above the floor, where a box of this span and
@@ -439,6 +444,7 @@ const topEdges = async (breathe: Breathe): Promise<Edge[]> => {
     const turn = new DOMMatrix(getComputedStyle(block).transform);
     const angle = Math.atan2(turn.b, turn.a);
     for (const el of [block, ...block.querySelectorAll('*')]) {
+      await breathe();
       if (!(el instanceof HTMLElement) || !painted(el, known)) continue;
       const box = el.getBoundingClientRect();
       const half = { w: el.offsetWidth / 2, h: el.offsetHeight / 2 };
@@ -768,7 +774,9 @@ const planClimb = async (
     const breathe = planner(pile);
     try {
       const edges = await topEdges(breathe);
+      await breathe();
       const controls = controlBoxes();
+      await breathe();
       const surface = surfaceFinder(edges);
       const spot = await perch(edges, controls, posed, surface, breathe);
       if (!spot) return null;
@@ -878,11 +886,43 @@ const drop = (
 
 const FLOAT_VARS = ['--float-x', '--float-y'];
 
+type FloatBox = {
+  left: number;
+  width: number;
+  height: number;
+  perchRoom: number;
+};
+
+/* The first top, from `top` down, where the button and the rabbit's perch above it clear every control that stays. */
+const belowStaying = (
+  top: number,
+  { left, width, height, perchRoom }: FloatBox,
+  staying: DOMRect[],
+): number => {
+  const spotAt = (at: number): Spot => ({
+    left: left - SOLID_GAP,
+    right: left + width + SOLID_GAP,
+    top: at - perchRoom - SOLID_GAP,
+    bottom: at + height + SOLID_GAP,
+  });
+  const under = staying
+    .filter((stay) => overlaps(spotAt(top), stay))
+    .map((stay) => stay.bottom + SOLID_GAP + perchRoom);
+  return under.length === 0
+    ? top
+    : belowStaying(
+        Math.max(...under),
+        { left, width, height, perchRoom },
+        staying,
+      );
+};
+
 /*
  * Put It Back rises to the top of the screen, centered, with room above it for
- * the rabbit and below any header still stuck there; returns where it ends up.
+ * the rabbit, below any header still stuck there and clear of every control that
+ * stays; returns where it ends up.
  */
-const floatButton = (): DOMRect => {
+const floatButton = (staying: DOMRect[]): DOMRect => {
   const from = getComputedStyle(button).transform;
   for (const animation of button.getAnimations()) animation.cancel();
   button.removeAttribute('data-floating');
@@ -906,8 +946,12 @@ const floatButton = (): DOMRect => {
       ? header.getBoundingClientRect().bottom
       : 0;
   const perchRoom = climbHeight() + ringReach();
-  const top = Math.max(0, stuck) + EDGE + perchRoom;
   const left = (document.documentElement.clientWidth - own.width) / 2;
+  const top = belowStaying(
+    Math.max(0, stuck) + EDGE + perchRoom,
+    { left, width: own.width, height: own.height, perchRoom },
+    staying,
+  );
   button.style.setProperty('--float-x', `${left - own.left}px`);
   button.style.setProperty('--float-y', `${top - own.top}px`);
   button.setAttribute('data-floating', '');
@@ -1002,6 +1046,9 @@ const shelve = (
     bottom: spot.bottom + lowerBy,
   });
   const below = under.heap.slice(solid.length).map(lowered);
+  /* Lowered as one, the wide blocks may come down over a control that stays: then no shelf. */
+  if (below.some((spot) => solid.some((stay) => overlaps(spot, stay))))
+    return stack([shelf, ...blocks], room, solid, sizes).landings;
   const middle = screen / 2;
   const stretch = climbHeight() + 2 * SLOT_STEP;
   const spots: Spot[] = [
@@ -1073,13 +1120,15 @@ const settle = async (
       try {
         await climber.climb(plan.path.map(climber.local), plan.spot.scale);
       } catch (error) {
+        /* Stopped by reduced motion switching on mid-climb: the sticker still takes the perch. */
         if (error instanceof DOMException && error.name === 'AbortError') {
-          return;
+          if (motion.matches || fallen !== pile) return;
+        } else {
+          /* The atlas failed to load: the sticker takes the perch instead, and the next press tries again. */
+          reportError(error);
+          climber.stop();
+          if (hopper === climber) hopper = null;
         }
-        /* The atlas failed to load: the sticker takes the perch instead, and the next press tries again. */
-        reportError(error);
-        climber.stop();
-        if (hopper === climber) hopper = null;
       }
       if (fallen !== pile) return;
       if (motion.matches && hopper === climber) {
@@ -1104,9 +1153,13 @@ const fall = (): void => {
   hopper?.stop();
   /*
    * WebKit scroll anchoring follows a fallen block's transform and scrolls the page away from the heap.
-   * Set on the root before the next layout picks an anchor; WebKit ignores it on the anchor itself.
+   * Set on the root, as WebKit ignores it on the anchor itself, then scroll a pixel and back:
+   * WebKit keeps the anchor it chose at the last scroll even once `overflow-anchor` is none.
    */
   document.documentElement.style.setProperty('overflow-anchor', 'none');
+  const y = scrollY;
+  scrollTo(scrollX, y > 0 ? y - 1 : y + 1);
+  scrollTo(scrollX, y);
   pin();
   const tallest = innerHeight * TALLEST_SHARE;
   const candidates = [...document.querySelectorAll<HTMLElement>(BLOCKS)].filter(
@@ -1127,7 +1180,16 @@ const fall = (): void => {
   for (const el of fallen) settleNow(el);
   /* Put It Back rises first, centered at its new label's width: the heap fills the screen below it. */
   button.textContent = LABEL_BACK;
-  const lifted = floatButton();
+  const staying = [...document.querySelectorAll(TARGETS)]
+    .filter(
+      (el) =>
+        el !== button &&
+        onScreen(el) &&
+        el.checkVisibility() &&
+        !fallen.some((block) => block.contains(el)),
+    )
+    .map((el) => el.getBoundingClientRect());
+  const lifted = floatButton(staying);
   const toSpot = ({ left, right, top, bottom }: DOMRect): Spot => ({
     left: left - SOLID_GAP,
     right: right + SOLID_GAP,
@@ -1136,15 +1198,7 @@ const fall = (): void => {
   });
   /* Every control that stays, and the rabbit waiting at home, are solid: the heap lands on them, never over them. */
   const solid = [
-    ...[...document.querySelectorAll(TARGETS)]
-      .filter(
-        (el) =>
-          el !== button &&
-          onScreen(el) &&
-          el.checkVisibility() &&
-          !fallen.some((block) => block.contains(el)),
-      )
-      .map((el) => toSpot(el.getBoundingClientRect())),
+    ...staying.map(toSpot),
     ...(rabbit && onScreen(rabbit)
       ? [toSpot(rabbit.getBoundingClientRect())]
       : []),
@@ -1173,7 +1227,15 @@ const fall = (): void => {
       ? shelve(ledge, heaped, room, solid, sizes)
       : stack(heaped, room, solid, sizes).landings;
   let landings = plan(loose);
-  if (topOf(landings) < ceiling) landings = plan(tight);
+  /* The floor drops past the screen's bottom, so the heap packs around a control that stays instead of shifting over it. */
+  for (
+    let room = tight, tries = 0;
+    topOf(landings) < ceiling && tries < SINK_TRIES;
+    tries += 1
+  ) {
+    landings = plan(room);
+    room = { ...room, floor: room.floor + ceiling - topOf(landings) };
+  }
   const sink = Math.max(0, ceiling - topOf(landings));
   const moves = landings
     .map((landing) =>

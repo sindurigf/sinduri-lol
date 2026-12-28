@@ -8,6 +8,7 @@ import Roundel from '../components/Roundel.astro';
 import Section from '../components/Section.astro';
 import portrait from '../assets/photos/sinduri-studio.jpg';
 import '../styles/components/home.css';
+import '../styles/components/home-dark.css';
 import { BLOG_CATEGORIES, type BlogCategory } from '../content.config';
 import {
   cardProps,
@@ -94,16 +95,9 @@ const TAGLINES = [
   ['Open Source', 'Enthusiast'],
   ['Positivity', 'Advocate'],
 ] as const;
-/*
- * From `sm` at the shelf's two ends, the second a third of the Step higher.
- * Below `sm` the second stands on the shelf, out of the wall (home.css).
- */
 const tagWall = wallClasses({ base: [[0]], sm: [[0, 1]] }, TAGLINES.length, {
   short: true,
 });
-
-/* Bricks in the shelf under the meadow; a phone shows the first five (home.css). */
-const LEDGE_BRICKS = 11;
 
 const STATS = [
   {
@@ -130,8 +124,8 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
       <div class="hero-window">
         {/* The pause control shows once motion can run (src/scripts/hero-field.ts). */}
         <div class="hero-field" data-hero-field data-hero-motion="paused">
-          <canvas aria-hidden="true" class="hero-field-layer"></canvas>
-          <canvas aria-hidden="true" class="hero-field-layer"></canvas>
+          {/* The sun: drawn here until the canvas takes over, which reads its box. */}
+          <div aria-hidden="true" class="hero-sun"></div>
           <canvas aria-hidden="true" class="hero-field-layer"></canvas>
 
           <button type="button" class="motion-toggle hero-motion-toggle" hidden>
@@ -142,18 +136,12 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
           </button>
         </div>
 
-        <div class="hero-ledge" aria-hidden="true">
-          {Array.from({ length: LEDGE_BRICKS }, () => (
-            <span />
-          ))}
-        </div>
-
         {/* Spans, not <p>: WAVE reads short bold paragraphs as headings. */}
         <div class="hero-marks" aria-hidden="true">
           <span class="hero-sticker -rotate-3 bg-block-gold text-gold-text shadow-hard-bunny-8">
             Lepus
           </span>
-          <span class="hero-sticker rotate-3 bg-surface text-red-text shadow-hard-bunny-8">
+          <span class="hero-sticker rotate-3 bg-surface text-sticker-text shadow-hard-bunny-8">
             Ridet
           </span>
         </div>
@@ -164,7 +152,7 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
         `w-full` lets reflow tests measure the real box; `{' '}` keeps the words apart.
       */}
         <div class="hero-plate">
-          <h1 class="w-full text-hero-h1">
+          <h1 class="w-full font-black">
             <span class="block text-text">Sinduri</span>{' '}
             <span class="block text-text">Guntupalli</span>
           </h1>
@@ -222,19 +210,21 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
                   statWall.bricks[index],
                 ]}
               >
-                <span class="text-display font-black">{stat.value}</span>
-                <span class="label mt-2 text-balance">{stat.label}</span>
+                <span class="text-display font-bold">{stat.value}</span>
+                <span class="meta mt-2 text-balance">{stat.label}</span>
               </li>
             ))}
           </ul>
 
-          <p class="mt-8 text-body text-pretty">
-            Welcome to sinduri.lol, my personal site and blog.
+          <p class="mt-8 max-w-measure text-body text-pretty">
+            Welcome to sinduri.lol, a personal website themed around balance in
+            chaos. This is where I am rediscovering my passion for writing and
+            reflecting on the intricacies of life.
           </p>
 
           <p class="mt-head">
             <a href="/about/" class="btn-gold-secondary text-balance">
-              Learn More About Me
+              Read About Me
             </a>
           </p>
         </div>
@@ -264,7 +254,7 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
           <span
             aria-hidden="true"
             class:list={[
-              'flex size-16 -rotate-3 items-center justify-center edge text-section-number font-black leading-none',
+              'flex size-16 -rotate-3 items-center justify-center edge text-section-number font-bold leading-none',
               CATEGORY_TILE,
             ]}
           >
@@ -326,4 +316,5 @@ const statWall = wallClasses({ sm: [[0, 1]] }, STATS.length);
 <script>
   import '../scripts/card-click';
   import '../scripts/hero-field';
+  import '../scripts/home-logo';
 </script>

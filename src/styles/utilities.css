@@ -38,22 +38,19 @@
     background-clip: padding-box;
   }
 
-  .surface-gold
-    :is(.rotate-3, .-rotate-3).sticker:not(:root.light *, .mode-light *),
-  .mode-dark .surface-gold :is(.rotate-3, .-rotate-3).sticker,
-  :is(:root.light main, main .mode-light)
-    :is(.rotate-3, .-rotate-3).hero-sticker.bg-surface:not(.mode-dark *) {
-    background-clip: border-box;
+  .surface-gold :is(.rotate-3, .-rotate-3).sticker {
+    background-clip: var(--sticker-clip, border-box);
   }
 
-  /* The rabbit jumps the tile's top-right corner, so it overflows the tile and moves with it. */
+  /* The rabbit looks out of the tile and moves with it: cut at the tile's foot, free above it. */
+  .logo-clip {
+    clip-path: inset(-100% 0 0 round var(--radius-nav));
+  }
+
   .logo-tile .logo-rabbit {
     position: absolute;
-    top: var(--logo-rabbit-top);
-    left: var(--logo-rabbit-left);
-    width: var(--logo-rabbit-width);
+    inset: var(--logo-inset);
     max-width: none;
-    height: var(--logo-rabbit-height);
     transform-origin: 50% 100%;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -61,6 +58,15 @@
       transition-duration: var(--logo-rabbit-spring-time);
       transition-timing-function: var(--ease-spring);
     }
+  }
+
+  /* The logo rabbit's copy on its hop to the theme pull cord (src/scripts/theme-hop-run.ts). */
+  .theme-hop {
+    @apply pointer-events-none fixed z-50;
+
+    width: auto;
+    max-width: none;
+    transform-origin: 50% 100%;
   }
 
   /* The row keeps the rabbit's rise above the tile, plus a step for its tilt, so the room and the rise never drift apart. */
@@ -132,7 +138,7 @@
 
     .logo-link:active .logo-rabbit {
       translate: 0 var(--logo-rabbit-crouch);
-      scale: 1 var(--logo-rabbit-squash);
+      scale: 1 0.88;
       transition-duration: var(--logo-rabbit-crouch-time);
       transition-timing-function: ease-out;
     }
@@ -163,7 +169,17 @@
    * Utilities layer beats a tied rule (tests/gold-link.spec.ts).
    */
   .surface-gold a:not(.btn-gold-primary, .btn-gold-secondary, .chip):hover {
-    color: var(--color-gold);
+    color: var(--color-block-gold);
+    background-color: var(--color-gold-link);
+    box-shadow: 0 0 0 var(--gold-marker-pad) var(--color-gold-link);
+  }
+
+  /* A block's link and a hovered card's title fill the same way, in the block's own color: no second ink shows on the fill. */
+  :is(.card, .plain-slab):not(.surface-gold, .surface-gold *, .card-ground)
+    a:not([class*='btn-'], .chip, .contact-brick, .post-contents a):hover,
+  .card:not(.surface-gold, .surface-gold *, .card-ground):has(.card-link):hover
+    .card-link {
+    color: var(--color-background);
     background-color: var(--color-gold-link);
     box-shadow: 0 0 0 var(--gold-marker-pad) var(--color-gold-link);
   }

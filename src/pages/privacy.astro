@@ -9,6 +9,7 @@ import { formatPostDate } from '../lib/post-date';
 import { PERSON_NAME } from '../lib/profiles';
 import { SITE_NAME } from '../lib/site';
 import { THEME_STORAGE_KEY } from '../lib/theme';
+import { BUNNY_WORD_KEY } from '../lib/bunny-word';
 import { TEXT_SCALE_KEY } from '../lib/text-scale';
 import {
   D1_RESTORE_WINDOW_DAYS,
@@ -21,7 +22,7 @@ import {
  */
 
 /* Set by hand when the policy text changes; a build date would re-date it on every deploy. */
-const lastUpdated = '2026-11-13';
+const lastUpdated = '2026-12-20';
 
 const CLOUDFLARE_PRIVACY = 'https://www.cloudflare.com/privacypolicy/';
 const CLOUDFLARE_NEL =
@@ -39,10 +40,10 @@ const PLAUSIBLE_HOST = new URL(PLAUSIBLE_ORIGIN).host;
       I am {PERSON_NAME}, and I decide what this website collects. It sets no
       cookies and loads nothing from any other website. Visits are counted with
       Plausible, which does not use cookies either. When you use the contact
-      form, I store what you type so I can reply. The request for each form
-      submission is logged for {WORKER_LOG_RETENTION_DAYS} days, including your{' '}
-      <Abbr short="IP" long="Internet Protocol" /> address (the internet address
-      of your connection).
+      form, I store what you type so I can reply. If my website's own code logs
+      a problem, the entry is kept for {WORKER_LOG_RETENTION_DAYS} days and may
+      include your <Abbr short="IP" long="Internet Protocol" /> address (the
+      internet address of your connection).
     </p>
 
     <p class="mt-6 text-body">
@@ -65,18 +66,20 @@ const PLAUSIBLE_HOST = new URL(PLAUSIBLE_ORIGIN).host;
             and nothing reads one.
           </li>
           <li>
-            <strong>Two browser settings.</strong> When you choose Light or Dark
-            in the Theme menu, your choice is kept in <dfn>local storage</dfn>{' '}
-            (a small store of settings in your browser) under the name{' '}
-            <code>{THEME_STORAGE_KEY}</code>, so the next page opens the same
-            way. Choosing System deletes it. When you press Drink Me or Eat Me
-            in the Text Size controls, the text size is kept the same way, under
-            the name <code>{TEXT_SCALE_KEY}</code>; Just Right deletes it. Both
-            stay in your browser, and nothing else is stored there. The{' '}
-            <dfn>analytics script</dfn>, the code that counts visits, reads one
-            more setting, plausible_ignore, which is Plausible's own off switch,
-            and writes nothing. Clearing this website's data in your browser
-            removes both settings.
+            <strong>Three browser settings.</strong> When you choose Light or
+            Dark in the Theme menu, your choice is kept in{' '}
+            <dfn>local storage</dfn> (a small store of settings in your browser)
+            under the name <code>{THEME_STORAGE_KEY}</code>, so the next page
+            opens the same way. Choosing System deletes it. When you press Drink
+            Me or Eat Me in the Text Size controls, the text size is kept the
+            same way, under the name <code>{TEXT_SCALE_KEY}</code>; Just Right
+            deletes it. When you switch off Keyboard Surprises in the Theme
+            menu, that is kept under the name <code>{BUNNY_WORD_KEY}</code>;
+            switching it back on deletes it. All three stay in your browser, and
+            nothing else is stored there. The <dfn>analytics script</dfn>, the
+            code that counts visits, reads one more setting, plausible_ignore,
+            which is Plausible's own off switch, and writes nothing. Clearing
+            this website's data in your browser removes all three settings.
           </li>
           <li>
             <strong>Nothing loaded from other websites.</strong> Every file a
@@ -91,8 +94,8 @@ const PLAUSIBLE_HOST = new URL(PLAUSIBLE_ORIGIN).host;
           </li>
           <li>
             <strong>No accounts.</strong> There is nothing to sign up for and
-            nothing to log in to. The contact form, and the log kept of each
-            submission, are explained below.
+            nothing to log in to. The contact form and what it stores are
+            explained below.
           </li>
         </ul>
         <h2>Visit Counts</h2>
@@ -192,17 +195,15 @@ const PLAUSIBLE_HOST = new URL(PLAUSIBLE_ORIGIN).host;
         </p>
 
         <p>
-          Requests that run my website's own code are also logged to my
-          Cloudflare account so I can find and fix problems. In practice, that
-          means sending the contact form; loading a page in a browser is not
-          logged this way. A log entry holds the request and response, which can
-          include your IP address, your browser and your approximate location
-          (city, country and network provider). A <dfn>trace</dfn>, a timed
-          record of the same request, holds its timing, status and the address
-          requested, along with your browser and device, approximate location,
-          network provider and the database lookups it ran. Logs and traces are
-          deleted automatically after {WORKER_LOG_RETENTION_DAYS} days and are
-          not stored with your message.
+          Some events are also logged to my Cloudflare account so I can find and
+          fix problems: an error in my website's own code, a contact form
+          submission it could not handle or treated as spam, and the result of
+          the daily job described below. Loading a page is not logged this way
+          unless it causes an error. An entry says what happened, never the
+          name, email address or message you typed. Cloudflare may add details
+          of the request, such as your IP address, your browser and your
+          approximate location. Log entries are deleted automatically after{' '}
+          {WORKER_LOG_RETENTION_DAYS} days and are not stored with your message.
         </p>
 
         <p>

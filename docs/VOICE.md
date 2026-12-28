@@ -59,6 +59,7 @@ else in the first person. Functional copy follows
 | Lists       | No comma before the last "and": "wine, watermelon and cake"   |
 | Numbers     | Words under 101 ("five maintainers"); figures for dates and % |
 | Quotes      | Song and talk titles in quotation marks; punctuation outside  |
+| Marks       | Straight, as typed: ' and "                                   |
 | Names       | Brands in their own casing: mossbo, drunomics                 |
 
 Negative contractions are written out because many readers find them harder

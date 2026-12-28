@@ -22,11 +22,15 @@ npm run build && npx wrangler deploy --dry-run
   changed page; record the median performance score, LCP and Total Blocking
   Time in a comment on the change's pull request. For a changed control, also
   record INP from a timespan run that uses it. The bar is Google's
-  [good](https://web.dev/articles/vitals) line: LCP 2500 ms, INP 200 ms. CI
-  does not run Lighthouse: timing scores vary on shared runners.
-  `tests/performance.spec.ts` covers script and CSS bytes and layout shift,
-  `tests/image-priority.spec.ts` image formats and priority, and
-  `tests/head.spec.ts` the font preload.
+  [good](https://web.dev/articles/vitals) line: LCP 2500 ms, INP 200 ms.
+- `.github/workflows/scheduled.yml` runs `npm run check:live:speed` weekly: it
+  fails when the median LCP of 5 home page loads is over 2500 ms. Run it again
+  before acting on a failure: timing varies on shared runners, so no pull
+  request runs it. On pull requests `tests/performance.spec.ts` covers script
+  and CSS bytes and layout shift, `tests/image-priority.spec.ts` image formats
+  and priority, and `tests/head.spec.ts` the font preload.
+- Compare Lighthouse times only between runs of the same Lighthouse version: a
+  release can change how it simulates a slow phone.
 - Custom domains belong in `wrangler.jsonc`: a deploy replaces the Worker's
   routes, removing dashboard-only domains.
 - Preview deployments run on workers.dev, outside the zone, so zone features
@@ -144,7 +148,7 @@ Dashboard settings that change what ships without a file change.
 | Web Analytics             | Off            | Injects a script from another domain; Plausible does the job |
 | Email Address Obfuscation | Off            | Rewrites `mailto:` links into a script-dependent page        |
 | JavaScript Detections     | On, forced     | Free plan; `no-transform` in `_headers` keeps it off pages   |
-| Compression               | Default        | Assets only; the Worker gzips `/about/` and `/brand/`        |
+| Compression               | Default        | Assets only; the Worker gzips `COMPRESSED_PAGE_PATHS`        |
 | Bot Fight Mode            | Off            | Challenges the search engine crawlers the site wants         |
 | Zone HSTS                 | Off            | Replaces the `Strict-Transport-Security` in `_headers`       |
 | Minimum TLS version       | 1.2            | 1.3 alone locks out older devices that cannot update         |
