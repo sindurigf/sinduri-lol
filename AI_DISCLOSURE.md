@@ -34,8 +34,7 @@ How AI tooling was used to build this site.
 
 ## Made with AI
 
-Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai),
-except the climbing bunny:
+Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
 
 - the climbing bunny in Let It Fall, drawn with Canva AI and traced with
   Potrace (`src/assets/hero-rabbit.svg`, `src/lib/rabbit-atlas.ts`,
@@ -43,7 +42,7 @@ except the climbing bunny:
 - the hopping bunny in the homepage hero, drawn with Canva AI and
   traced with Potrace (`src/assets/hero-rabbit-poses.json`), and its moving copy in the
   logo's animations (`src/assets/logo-rabbit-moving.svg`);
-- the rest of that hero, the sun, the meadow and the story drawings, written as
+- the rest of that hero, the sun, the meadow, the burrow and the story drawings, written as
   code by Claude (`src/lib/small-world/`), and its stills shown without
   JavaScript (`src/assets/hero-still-*.webp`);
 - the laughing bunny in the header logo, every app icon and

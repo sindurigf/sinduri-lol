@@ -87,7 +87,7 @@ const ROUTE_NOTES: { path: string; label: string; note: string }[] = [
     label: 'Privacy',
     note:
       'What my website collects: visit counts and contact form messages, ' +
-      'each kept for a set time. It sets no cookies.',
+      'and how long each is kept. It sets no cookies.',
   },
   {
     path: CREDITS_PATH,
