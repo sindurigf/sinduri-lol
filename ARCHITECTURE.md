@@ -941,14 +941,8 @@ evidence.
   with scripts on; `aria-hidden-focus` flags the controls in `/brand`'s light
   halves, which are `inert` and so never take focus.
   `ACCESSLINT_FALSE_POSITIVES` in `tests/accesslint.ts` drops each only on
-  those elements and while its reason holds. `tests/hero-clear.spec.ts` checks
-  no canvas pixel, stem, bud or hare, lies under either line of the homepage
-  name.
-- **Blur the near meadow canvas with `ctx.filter` instead of the CSS
-  `filter`:** at 4x CPU throttle, `ctx.filter` per stroke drops the field to a
-  few frames a second, and one offscreen `ctx.filter` pass runs slower than the
-  CSS filter on a wide screen. `tests/filter-layers.spec.ts` allows only that
-  canvas.
+  those elements and while its reason holds. `tests/hero-clear.spec.ts` measures
+  the homepage name from pixels, over the page and the sun.
 - **Drop `#hash` from click-tracking targets:** the privacy page promises only
   that page and referrer addresses lose `?` and `#`.
 - **Dedupe the two miniflare and workerd copies in `package-lock.json`:** npm
