@@ -20,8 +20,7 @@
   .v-column section.hero + section {
     padding-inline: 0;
     border: var(--block-edge) solid var(--color-fill-edge);
-
-    @apply shadow-hard-red-object;
+    box-shadow: var(--hard-throw) var(--hard-throw) 0 var(--color-red);
   }
 
   /* No `z-index`: a stacking context would cap the pause control's `z-40` (tests/motion.spec.ts). */

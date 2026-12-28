@@ -505,6 +505,9 @@ in `wrangler.jsonc`).
 | `public/images/og-default.png`        | Composite        | n/a                                  | `BaseLayout.astro`, the homepage and the 404 |
 | `public/images/og/*.jpg`              | Composite        | n/a                                  | `BaseLayout.astro`, every other page         |
 
+`hero-rabbit-poses.json` and `logo-rabbit-moving.svg` were made outside the
+repository; no script here writes them.
+
 - Each rabbit but the logo has a `-light.svg` twin in `--color-light-red`
   and `--color-light-ink`
   (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`); `ModeArt.astro` and

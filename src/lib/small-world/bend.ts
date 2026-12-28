@@ -57,25 +57,29 @@ const weigh = (
 ): void => {
   const own = new Float64Array(COUNT);
   let sum = 0;
-  part.forEach((p, i) => {
+  for (let i = 0; i < part.length; i += 1) {
     const dx = from[i * 2]! - x;
     const dy = from[i * 2 + 1]! - y;
     const d = dx * dx + dy * dy + OWN_SOFT;
     const v = 1 / (d * d * d);
-    own[p]! += v;
+    own[part[i]!]! += v;
     sum += v;
     weights[i] = d;
+  }
+  const hear = LISTEN.map((_, p) => {
+    let heard = 0;
+    for (let q = 0; q < COUNT; q += 1)
+      heard += (own[q]! / sum) * LISTEN[q]![p]!;
+    return heard;
   });
-  part.forEach((p, i) => {
-    let hear = 0;
-    for (let q = 0; q < COUNT; q += 1) hear += (own[q]! / sum) * LISTEN[q]![p]!;
+  for (let i = 0; i < part.length; i += 1) {
     const d = weights[i]! + WEIGHT_SOFT;
-    weights[i] = hear / (d * Math.sqrt(d));
-  });
+    weights[i] = hear[part[i]!]! / (d * Math.sqrt(d));
+  }
 };
 
 /** What the marks count at one point: its offset from their middle, their spread, then a share and a weighted offset for each mark. */
-type Learned = Float64Array;
+type Learned = Float32Array;
 const HEAD_SIZE = 3;
 const PER_MARK = 3;
 
@@ -99,26 +103,35 @@ const learn = (
   }
   px /= sum;
   py /= sum;
-  const learned = new Float64Array(HEAD_SIZE + n * PER_MARK);
+  const learned = new Float32Array(HEAD_SIZE + n * PER_MARK);
   let spread = 0;
   for (let i = 0; i < n; i += 1) {
     const share = weights[i]! / sum;
     const dx = source[i * 2]! - px;
     const dy = source[i * 2 + 1]! - py;
     spread += share * (dx * dx + dy * dy);
-    learned.set([share, share * dx, share * dy], HEAD_SIZE + i * PER_MARK);
+    const at = HEAD_SIZE + i * PER_MARK;
+    learned[at] = share;
+    learned[at + 1] = share * dx;
+    learned[at + 2] = share * dy;
   }
   learned.set([x - px, y - py, spread]);
   return learned;
 };
 
-const kept = new Map<string, Learned[]>();
+/** What a rabbit has learned so far, by drawing. Megabytes, so it goes when its rabbit goes. */
+export type Memory = Map<string, Learned[]>;
 
 /**
  * `memo` names a fixed list of points that is always asked for in the same
  * order: a drawing's points never move, so each is learned once.
  */
-export const bender = (from: Marks, to: Marks, memo: string): Bend => {
+export const bender = (
+  from: Marks,
+  to: Marks,
+  kept: Memory,
+  memo: string,
+): Bend => {
   const names = Object.keys(to).filter((name) => from[name] && to[name]);
   const flat = (marks: Marks): Float64Array =>
     Float64Array.from(names.flatMap((name) => [...marks[name]!]));

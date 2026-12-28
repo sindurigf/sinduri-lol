@@ -7,5 +7,5 @@ package-lock.json
 # binary assets
 public/
 
-# outlines baked by a script, one line so the file stays small
+# outlines made outside the repository, one line so the file stays small
 src/assets/hero-rabbit-poses.json

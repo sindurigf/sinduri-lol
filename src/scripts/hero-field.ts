@@ -160,6 +160,7 @@ const setUp = (host: HTMLElement): void => {
   new ResizeObserver(onResize).observe(host);
   loop.observe([host], { rootMargin: VIEW_MARGIN, assumeOnScreen: true });
   watchRatio();
+  canvas.addEventListener('contextrestored', relayout);
   new MutationObserver(followTheme).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['class'],

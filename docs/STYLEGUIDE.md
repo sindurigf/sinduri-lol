@@ -398,7 +398,6 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 
 | Token                     | Min px | Max px | Line height | Weight | Use                                    |
 | ------------------------- | ------ | ------ | ----------- | ------ | -------------------------------------- |
-| `text-hero-h1`            | 36     | 88     | 0.94        | 900    | Homepage name only                     |
 | `text-h1`                 | 48     | 48     | 0.94        | 700    | Page title                             |
 | `text-deck-cover`         | 33     | 80     | 0.94        | 700    | Talk cover title                       |
 | `text-reading-h1`         | 40     | 40     | 0.94        | 700    | Privacy, Accessibility, Site Map title |
@@ -414,7 +413,6 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 | `text-code`               | 16     | none   | 1.5         | 400    | Code, `--font-mono`; tracks body       |
 | `text-button`             | 16     | 18     | 1.2         | 700    | Buttons; same as `text-label`          |
 | `text-label`              | 16     | 18     | 1.2         | 700    | Labels; 18 to 40rem, 16 at 48rem       |
-| `text-hero-sticker`       | 16     | 20     | 1.02        | 700    | Homepage hero stickers                 |
 | `text-menu`               | 34     | 56     | 1           | 700    | Mobile menu links                      |
 | `text-slide`              | 17     | 34     | 1.35        | 400    | Slide text: full screen, print         |
 | `text-slide-title`        | 26     | 65     | 1           | 700    | Talk slide title, its own case         |
@@ -466,10 +464,9 @@ copyright and contents list are fixed, and `text-code` is `max(1rem, 0.92em)`,
 - Headings never skip levels; one `<h1>` per page. No heading is larger than
   the level above it (`tests/headings.spec.ts`); a /brand example, shown at
   another page's size, is exempt.
-- `text-hero-h1` runs from 36px to 88px with the window (`7.5vw`, and
-  `20svh - 2.25rem` on a short one). The homepage name stays two lines
-  (`tests/hero-fit.spec.ts`), in every layout and at every width. It is the one
-  heading that follows the window: 2x comes at 500% zoom.
+- The homepage name follows the window, `--hero-name` in `home-dark.css`, from
+  36px. It stays two lines (`tests/hero-fit.spec.ts`), in every layout and at
+  every width. It is the one heading that does: 2x comes at 500% zoom.
 - `text-reading-h1` is for the Privacy, Accessibility and Site Map titles only.
 - The talk cover keeps the fluid `text-deck-cover`; the deck has its own
   rule ([ACCESSIBILITY.md](../ACCESSIBILITY.md) gap 7).
@@ -490,7 +487,6 @@ longest word fits there; `tests/reflow.spec.ts` holds them.
 
 - `text-h1` 48px: `CREDITS` fits 273px.
 - `text-reading-h1` 40px: `ACCES-SIBILITY` breaks at its soft hyphen.
-- `text-hero-h1` 36px at its floor: `GUNTUPALLI` fits the name's 241px window.
 - `text-h2` 28px: `MAINTAINERS` fits. `text-h3` 22px, 0.8 of it.
 - `text-post-title` 32px: `Communities` fits.
 - A longer word in a heading fails `reflow.spec.ts`'s heading-word fit on
@@ -895,7 +891,7 @@ how important the page is.
 
 | Variant  | Where                                                        | Title                            | Column                             |
 | -------- | ------------------------------------------------------------ | -------------------------------- | ---------------------------------- |
-| Home     | `/` only                                                     | `text-hero-h1`, `.hero-plate`    | its own composition                |
+| Home     | `/` only                                                     | `--hero-name`, `.hero-plate`     | its own composition                |
 | Standard | About, Career, Contact, Credits, Brand, `/404`               | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
 | Reading  | Privacy, Accessibility, Site Map (`measure="reading"`)       | `text-reading-h1`                | `max-w-measure`, the prose column  |
 | Compact  | Blog, Talks (`slab="compact"`)                               | `text-h1`                        | `max-w-page`                       |
@@ -1046,12 +1042,17 @@ One drawing in both modes (`src/styles/components/home-dark.css`,
   leap stays in the hero.
 - On a phone the sun fills the first screen under the name, and the roles stand
   under the meadow.
+- On a short phone the sun shrinks (`--hero-u-phone` is the least unit), so both
+  roles show without a scroll.
+- From `sm` the sun stands no further right than the name reaches, so the two
+  always meet.
 
 ### The hero pause control
 
 - Bottom right of the first screen; beside SINDURI on a phone
   (`.hero-motion-toggle`).
-- Its focus ring is the page's `cyan`.
+- Its focus ring is the page's `cyan`, on a band of the page's ground, so it
+  reads over the sun.
 - A first name long enough to reach it would sit under it:
   `tests/hero-fit.spec.ts` measures the letters against its box.
 - It is the first stop in `<main>` at every size.

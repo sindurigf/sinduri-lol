@@ -95,3 +95,24 @@ test('a pillar wall prints flat, with text and no split bricks', async ({
     expect(brick.breakInside, 'a brick can split across pages').toBe('avoid');
   }
 });
+
+/* Browsers drop backgrounds on paper, so letters painted by one would print as nothing. */
+test("dark mode's homepage name prints as letters, not as a clipped background", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await gotoSettled(page, '/');
+  const nameFill = () =>
+    page
+      .getByRole('heading', { level: 1 })
+      .evaluate((name) =>
+        getComputedStyle(name).getPropertyValue('-webkit-text-fill-color'),
+      );
+  expect(await nameFill(), 'the name has no clipped background').toBe(
+    'rgba(0, 0, 0, 0)',
+  );
+  await page.emulateMedia({ media: 'print' });
+  expect(await nameFill(), 'the name prints transparent').not.toBe(
+    'rgba(0, 0, 0, 0)',
+  );
+});

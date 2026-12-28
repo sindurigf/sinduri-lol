@@ -3,7 +3,14 @@
  * tail). Between two drawings the marks glide along a smooth curve and every
  * line is bent to follow them (bend.ts).
  */
-import { bender, pull, type Bend, type Marks, type Pair } from './bend';
+import {
+  bender,
+  pull,
+  type Bend,
+  type Marks,
+  type Memory,
+  type Pair,
+} from './bend';
 import { TAU, clamp, ease } from './math';
 import type { Ctx, WorldColors } from './paint';
 
@@ -218,6 +225,7 @@ export const createRabbit = (
     white: colors.fur,
     rose: colors.ear,
   };
+  const memory: Memory = new Map();
   const outlines = new Map(
     Object.entries(poses).map(([name, drawn]) => [
       name,
@@ -293,8 +301,8 @@ export const createRabbit = (
     const forward = ties[`${from} ${to}`];
     const pairs = forward ?? ties[`${to} ${from}`];
     if (!pairs) return undefined;
-    const bendFrom = bender(pose(from).at, at, `${from} to ${to}`);
-    const bendTo = bender(pose(to).at, at, `${to} from ${from}`);
+    const bendFrom = bender(pose(from).at, at, memory, `${from} to ${to}`);
+    const bendTo = bender(pose(to).at, at, memory, `${to} from ${from}`);
     const u = ease(share);
     return pull(
       pairs.flatMap(([x0, y0, x1, y1]) => {
@@ -317,7 +325,7 @@ export const createRabbit = (
     at: Spots,
     tug: Bend | undefined,
   ): void => {
-    const first = bender(pose(name).at, at, name);
+    const first = bender(pose(name).at, at, memory, name);
     const bend: Bend = tug ? (x, y) => tug(...first(x, y)) : first;
     for (const { fill, lines } of outlines.get(name) ?? []) {
       g.beginPath();
