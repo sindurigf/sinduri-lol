@@ -50,6 +50,18 @@ export const PAGE_HELPERS = `
     a: 1,
   });
 
+  /* A block's hard throw against its ground, or 1 without one. A wall casts it from the wrapper of the same size. */
+  const throwRatio = (block, ground) => {
+    const size = (el) => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); };
+    const casters = [block, block.parentElement].filter((el) => el && size(el) === size(block));
+    const drops = casters
+      .flatMap((el) => getComputedStyle(el).boxShadow.split(/,(?![^(]*\\))/))
+      .filter((layer) => !layer.includes('inset') && /[1-9][\\d.]*px/.test(layer))
+      .map(parse)
+      .filter(Boolean);
+    return Math.max(1, ...drops.map((color) => ratio(over(color, ground), ground)));
+  };
+
   const paintsUnder = (node, box) => {
     const host = node.getBoundingClientRect();
     const edge = getComputedStyle(node);
