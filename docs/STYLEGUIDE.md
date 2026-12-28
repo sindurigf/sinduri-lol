@@ -41,24 +41,24 @@ blur, uppercase headings, tilted marks.
 - **A gold use not on this list adds a row, with its argument, in the same
   change.**
 
-| #   | Where gold is spent                                                                                                               | Measured on                             |
-| --- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 1a  | Ground: the full and compact slabs in [The slab tiers](#the-slab-tiers), and the plain slab on category and tag listings          | the routes listed                       |
-| 1b  | Ground, thin slab: `/contact/sent`, every post                                                                                    | the routes listed                       |
-| 1c  | Ground, mid-page: a `Section surface="gold"`, the kindness quote, `/contact`'s closing band                                       | `/career`, `/about`, `/`, `/contact`    |
-| 2   | The primary action: `.nav-cta`, `.btn-primary`                                                                                    | every page; pages with a `.btn-primary` |
-| 3   | The bunny marks: the logo tile, the laughing rabbit tile on `/about`, the roundel, RIDET's word on the homepage                   | every page; the pages listed            |
-| 4   | Card labels, `.label text-gold`; a form's field labels are `text`                                                                 | `/about`, `/accessibility`, `/brand`    |
-| 4a  | A talk slide's label, bold words, part number and lead-in term before a colon; its text links, still underlined                   | `/talks/<deck>/`                        |
-| 5   | Category: the blog label and the homepage glyph tiles, ink-edged on gold                                                          | blog listings and `/`                   |
-| 6   | Section title bricks (`Section brick`)                                                                                            | `/`, `/about`, `/career`, `/contact`    |
-| 7   | List markers in `.bullet-list`                                                                                                    | wherever a bulleted list is             |
-| 8   | The `gold` swatch and the contrast samples on gold; fills, hex in both modes                                                      | `/brand`                                |
-| 9   | Edges in dark mode: `border` on fields, controls, chips and rules                                                                 | every route                             |
-| 10  | The header bar's marks: the current-page brick, theme switch, text size brick and call to action, gold on the page ground (12.78) | every route                             |
-| 11  | The footer name band: "Lepus Ridet" in ink on a `block-gold` band at every page's end, the rabbit leaping over it                 | every route                             |
-| 12  | The homepage hero in dark mode: the sun, the land's edge, stalks, leaves and lanterns                                             | `/`                                     |
-| 13  | The theme pull cord's knob, a gold dot on a `text` cord, only while the rabbit pulls it after a theme pick                        | every route, after a pick               |
+| #   | Where gold is spent                                                                                                                     | Measured on                             |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 1a  | Ground: the full and compact slabs in [The slab tiers](#the-slab-tiers), and the plain slab on category and tag listings                | the routes listed                       |
+| 1b  | Ground, thin slab: `/contact/sent`, every post                                                                                          | the routes listed                       |
+| 1c  | Ground, mid-page: a `Section surface="gold"`, the kindness quote, `/contact`'s closing band                                             | `/career`, `/about`, `/`, `/contact`    |
+| 2   | The primary action: `.nav-cta`, `.btn-primary`                                                                                          | every page; pages with a `.btn-primary` |
+| 3   | The bunny marks: the logo tile, the laughing rabbit tile on `/about`, the roundel, the close row's rabbit, RIDET's word on the homepage | every page; the pages listed            |
+| 4   | Card labels, `.label text-gold`; a form's field labels are `text`                                                                       | `/about`, `/accessibility`, `/brand`    |
+| 4a  | A talk slide's label, bold words, part number and lead-in term before a colon; its text links, still underlined                         | `/talks/<deck>/`                        |
+| 5   | Category: the blog label and the homepage glyph tiles, ink-edged on gold                                                                | blog listings and `/`                   |
+| 6   | Section title bricks (`Section brick`)                                                                                                  | `/`, `/about`, `/career`, `/contact`    |
+| 7   | List markers in `.bullet-list`                                                                                                          | wherever a bulleted list is             |
+| 8   | The `gold` swatch and the contrast samples on gold; fills, hex in both modes                                                            | `/brand`                                |
+| 9   | Edges in dark mode: `border` on fields, controls, chips and rules                                                                       | every route                             |
+| 10  | The header bar's marks: the current-page brick, theme switch, text size brick and call to action, gold on the page ground (12.78)       | every route                             |
+| 11  | The footer name band: "Lepus Ridet" in ink on a `block-gold` band at every page's end, the rabbit leaping over it                       | every route                             |
+| 12  | The homepage hero in dark mode: the sun, the land's edge, stalks, leaves and lanterns                                                   | `/`                                     |
+| 13  | The theme pull cord's knob, a gold dot on a `text` cord, only while the rabbit pulls it after a theme pick                              | every route, after a pick               |
 
 - 9 is the edge because the only two colors are ink and gold: an ink edge
   vanishes on the dark page and a light one adds a third color. Gold reads as
@@ -211,6 +211,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `error-mark` #030E19         | `error-fill` #E5E2E1      | text       | Heading and mark of an error                              | 7.0   | 15.08 | pass       |
 | `sticker-text` #FFCB1F       | `background` #030E19      | text       | Ridet, stickers                                           | 7.0   | 12.78 | pass       |
 | `sticker-text` #FFCB1F       | `surface` #051927         | text       | A sticker on its own fill                                 | 7.0   | 11.76 | pass       |
+| `block-ink` #030E19          | `error-fill` #E5E2E1      | text       | A sticker on gold                                         | 7.0   | 15.08 | pass       |
 | `block-ink` #030E19          | `brick` #E5E2E1           | text       | Header and menu links                                     | 7.0   | 15.08 | pass       |
 | `block-subtle` #1D3444       | `block-light` #E5E2E1     | text       | Quiet text on a light block                               | 7.0   | 10.02 | pass       |
 | `cyan` #00DCFD               | `background` #030E19      | text       | Hover text; the focus ring (needs 3)                      | 7.0   | 11.71 | pass       |
@@ -302,8 +303,10 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
 - No `gold-subtle`: a third step would be indistinguishable from `gold-text`.
   Below `gold-muted`, hierarchy is weight and size.
 - No `cyan`, `red` or `red-text` on gold, not even a shadow: `.surface-gold`
-  turns `red` to `fill-edge`, so no red is cast on gold. A `.sticker` carries its own `surface` fill.
+  turns `red` to `fill-edge`, so no red is cast on gold.
   Exception: LEPUS and RIDET on the homepage sun cast red, ringed by a dark line.
+- A `.sticker` on gold is light in both modes, `error-fill` with a
+  `block-ink` label: a dark one is lost where it crosses onto the dark page.
 - A utility written inside a gold section (`border-border`, `text-subtle`)
   beats the subtree default and is a bug. axe misses it;
   `tests/gold-surface.spec.ts` catches it.
@@ -743,7 +746,7 @@ The grid rule in `scripts/check-tokens.mjs` enforces the grid;
 | Listing | Grid of cards, 1 to 3 columns, `--spacing-grid` gaps: blog index, categories, tags, Home's two grids.                                                                                                                                                                                                                                                                                  |
 | Reading | One `.prose` column, `max-w-measure` (36rem): Privacy, Accessibility, Site Map, a post's body.                                                                                                                                                                                                                                                                                         |
 | Surface | The gold band (Home, Career, Contact), a `.gold-column`. With the hero slab, the only change of ground.                                                                                                                                                                                                                                                                                |
-| Close   | `CloseRow`, its own band, always last, never nested.                                                                                                                                                                                                                                                                                                                                   |
+| Close   | `CloseRow`, its own band, always last, never nested. The leaping rabbit jumps off its sticker, from `sm` beside it and on a phone on top of it, and hops ahead when the link is hovered or focused, not under reduced motion.                                                                                                                                                          |
 | Brand   | `BrandFrame`: the sections list (`BrandMenu`, `--container-brand-rail` wide, so the search field and its hint have room; sticky from `lg` under the header, scrolling inside itself when the screen is shorter than the list, and static under 30rem tall, and a closed details box under `lg`) beside the content. Plain numbered links; the section you jumped to is the gold block. |
 
 ### One treatment per type

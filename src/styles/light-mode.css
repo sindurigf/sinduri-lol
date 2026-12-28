@@ -48,7 +48,6 @@
       var(--color-gold-btn-label);
     --brick-hover: var(--color-light-gold);
     --brick-hover-ink: var(--color-light-ink);
-    --sticker-clip: padding-box;
     --art-dark: none;
     --art-light: block;
     color-scheme: light;

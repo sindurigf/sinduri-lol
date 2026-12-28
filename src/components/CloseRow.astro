@@ -1,4 +1,8 @@
 ---
+import roundelRabbitLeap from '../assets/roundel-rabbit-leap.svg';
+import roundelRabbitLeapLight from '../assets/roundel-rabbit-leap-light.svg';
+import ModeArt from './ModeArt.astro';
+
 /*
  * `.card.surface-gold` on one element is safe: `.surface-gold .card` is a
  * descendant selector and does not match it (tests/gold-surface.spec.ts).
@@ -25,7 +29,8 @@ const {
   rule in base.css, or after a gold band the whole gap turns gold.
 */}
 <div class="band py-section">
-  <div class="mx-auto max-w-page">
+  {/* `pt-16` keeps the rabbit clear of the section above. */}
+  <div class="mx-auto max-w-page pt-16">
     {/* `pt-card` at every width: the sticker reaches 34px into the row, past a phone's 24px padding. */}
     <div class="card surface-gold relative flex flex-wrap items-center justify-between gap-x-inline gap-y-8 pt-card">
       <p>
@@ -33,7 +38,19 @@ const {
           class="sticker absolute top-0 left-8 -translate-y-1/2 -rotate-3"
           data-close-row
         >
-          {eyebrow}
+          {eyebrow}{' '}
+          <span class="close-rabbit absolute right-0">
+            <ModeArt
+              dark={roundelRabbitLeap}
+              light={roundelRabbitLeapLight}
+              alt=""
+              width={roundelRabbitLeap.width}
+              height={roundelRabbitLeap.height}
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full"
+            />
+          </span>
         </span>
         <a
           href={readHref}

@@ -416,7 +416,6 @@
     --color-block-light: var(--dark-text);
     --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
     --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
-    --sticker-clip: border-box;
     --art-dark: block;
     --art-light: none;
     --brick-hover: var(--dark-cyan);
