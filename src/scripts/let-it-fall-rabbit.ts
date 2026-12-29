@@ -21,6 +21,8 @@ export const SITTING = { w: 210, h: 312 } as const;
 const ROOM = { side: 200, above: 350, below: 40 } as const;
 /** `tall` for createRabbit that draws one drawing unit as one px. */
 const TALL_UNITS = 300;
+/** Drawing units per curve piece: 9 at the hero's size, and this rabbit is drawn at about a third of it. */
+const CURVE_PIECE = 27;
 
 /* Seconds: the beat before the first hop so the eye finds the rabbit, and a hop's parts. */
 const BEAT = 0.3;
@@ -209,7 +211,7 @@ export const createHopper = (sticker: HTMLImageElement) => {
       const mine = ++run;
       const poses = await showPoses();
       if (mine !== run) return;
-      draw = createRabbit(poses, readColors());
+      draw = createRabbit(poses, readColors(), CURVE_PIECE);
       /* Building the rabbit and its first drawing are each slow on a phone, so they take a frame each. */
       await new Promise((resolve) => requestAnimationFrame(resolve));
       if (mine !== run) return;
