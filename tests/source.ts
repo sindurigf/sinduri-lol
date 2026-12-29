@@ -57,8 +57,16 @@ export const blogCategories = (): string[] => {
 };
 
 /** The production Worker's settings, as `cf deploy` reads them. */
-export const workerSettings = () =>
-  cloudflareConfig({ mode: 'production', isPreview: false }).worker;
+export const workerSettings = () => {
+  const { worker } = cloudflareConfig({
+    mode: 'production',
+    isPreview: false,
+  });
+  if (!('env' in worker)) {
+    throw new Error('cloudflare.config.ts gives production no bindings.');
+  }
+  return worker;
+};
 
 const PNG_SIGNATURE = '89504e470d0a1a0a';
 const PNG_WIDTH_OFFSET = 16;

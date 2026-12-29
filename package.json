@@ -12,7 +12,7 @@
     "build": "astro build --force",
     "preview": "astro preview",
     "deploy": "cf deploy --prebuilt",
-    "deploy:preview": "cf workers versions create --prebuilt",
+    "deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true npm run build && cf previews deploy --prebuilt",
     "migrate:local": "cf d1 migrations apply 00000000-0000-4000-8000-000000000000 --local",
     "typecheck": "astro check --minimumFailingSeverity hint",
     "format": "prettier --write .",
