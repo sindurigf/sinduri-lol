@@ -177,8 +177,11 @@
   .footer-name {
     position: relative;
     container-type: inline-size;
-    padding: --spacing(4) --spacing(6) --spacing(3);
+    padding: --spacing(4) --spacing(6) 0;
     background-color: var(--color-block-gold);
+    /* Paints the fill to both window edges; the name keeps the column, and an outset never scrolls the page. */
+    border-image: linear-gradient(var(--color-block-gold) 0 0) fill 0 / 0 / 0
+      100vw;
     color: var(--color-gold-text);
   }
 
@@ -190,6 +193,7 @@
     position: relative;
     display: inline-block;
     width: min-content;
+    margin-bottom: var(--footer-name-descent);
     font-size: var(--text-footer-name-fluid);
     line-height: var(--text-footer-name--line-height);
 
@@ -251,15 +255,20 @@
     z-index: 2;
   }
 
-  /* On a post, below its feet until the band shows (src/scripts/post-end-rabbit.ts). */
-  .footer-rabbit[data-tucked] {
-    translate: 0 100%;
-    clip-path: inset(0 0 100% 0);
-  }
-
-  /* While the hero's posed rabbit climbs in its place. */
+  /* The rabbit that hops in is drawn on a canvas, and so are the letters while they laugh (src/scripts/word-laughs.ts). `data-away`: the posed rabbit climbs in its place. */
+  [data-laughing] .footer-rabbit,
   .footer-rabbit[data-away] {
     visibility: hidden;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    [data-on-view] .footer-rabbit {
+      visibility: hidden;
+    }
+  }
+
+  [data-laughing=''] .footer-name-text {
+    color: transparent;
   }
 
   /* The climbing rabbit: a point at its feet, its pose a window onto the hero atlas. */

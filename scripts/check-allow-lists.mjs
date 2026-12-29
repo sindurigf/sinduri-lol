@@ -27,8 +27,6 @@ export const AUDIT_EXCEPTIONS = new Map([]);
  */
 export const SERVED_AS_IS = new Map([
   ...[
-    'bunny-footer-block.svg',
-    'bunny-footer-paper.svg',
     'lepus-rabbit.svg',
     'lepus-rabbit-light.svg',
     'logo-rabbit-open.svg',
@@ -146,3 +144,14 @@ export const WORDING_EXCEPTIONS = [
       'the HTML entity table decodes the em dash entity in feed excerpts.',
   },
 ];
+
+/*
+ * Canvas letters that are pure decoration, which SC 1.4.5 allows: each canvas
+ * is aria-hidden and says nothing the page does not. An entry that draws no
+ * text fails.
+ */
+export const DECORATIVE_LETTERS = new Map([
+  ['src/scripts/show-letters.ts', "copies the page's own HTML letters"],
+  ['src/scripts/signpost.ts', 'board names; the header links the same pages'],
+  ['src/scripts/curtain-call.ts', 'THE END on the last slide of a talk'],
+]);

@@ -52,8 +52,9 @@ Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
   `scripts/make-mark.mjs`, `scripts/make-og.mjs`);
 - the running bunny in the tab icon, drawn as code by Claude after a pose from
   the Canva AI drawings (`artwork/rabbit-run.json`);
-- the sticker bunny on the 404 page, drawn with Canva AI and
-  traced with Potrace (`src/assets/bunny-footer.svg`);
+- the same hopping bunny in the footer, on the 404 page and in the hidden
+  animations, and the signpost, ship, ring and red stone with it, written as
+  code by Claude (`src/scripts/show.ts` and the scenes that import it);
 - the laughing bunny on the `/about/` tile, drawn with Canva AI and traced with
   Potrace (`artwork/rabbit-laugh.json`, `scripts/make-logo.mjs`);
 - the animated cats on `/about/`, drawn with Canva AI from the cats' photos

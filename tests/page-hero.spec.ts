@@ -46,8 +46,10 @@ const openingHeroClass = (html: string) =>
 
 /** A gold slab with a photo has no roundel: /about, and every post, which opens on its cover. */
 const PHOTO_ROUTES: readonly string[] = ['/about'];
+/** Their mark is a show (docs/STYLEGUIDE.md "Shows"). */
+const SHOW_ROUTES: readonly string[] = ['/404', '/contact/sent'];
 const GOLD_ROUNDEL_ROUTES = GOLD_ROUTES.filter(
-  (route) => !PHOTO_ROUTES.includes(route),
+  (route) => !PHOTO_ROUTES.includes(route) && !SHOW_ROUTES.includes(route),
 );
 
 test('the slab census matches the build', NODE, () => {

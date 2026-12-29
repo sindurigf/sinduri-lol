@@ -126,8 +126,6 @@
 @theme {
   /* The rabbit's inner ear, on its white fur (4.69). Baked into the art. */
   --color-ear: #df1b64;
-  /* A rabbit's throw on dark mode's light card, where `red` is under 4.5. */
-  --color-paper-red: #c2185b;
   --shadow-hard-red-object: var(--hard-throw) var(--hard-throw) 0
     var(--color-red);
   --shadow-hard-bunny-4: var(--control-throw) var(--control-throw) 0
@@ -592,6 +590,8 @@
   /* The post code frame, and light mode's edge on post modules and code labels: the full edge reads too heavy on white. */
   --border-width-thin: 2px;
   --size-footer-rabbit: clamp(96px, 12vw, 160px);
+  /* The footer name's descent past its short line box, which would scroll the page past the band. */
+  --footer-name-descent: 0.22em;
   /* How far the rabbit's box drops below the type's top: the cap gap, then the share of the image under its feet. */
   --footer-rabbit-cap-gap: 0.04em;
   --footer-rabbit-rim: 0.04;

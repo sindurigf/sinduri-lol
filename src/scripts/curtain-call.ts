@@ -1,369 +1,358 @@
 /*
- * Curtain Call: the first time a deck reaches its last slide, a copy of the
- * logo rabbit steps into the slide's bottom corner and bows, a THE END button
- * drops on it, lifts, and the rabbit pops up dizzy and leaves. Decoration
- * only; slideshow.ts loads this file and dispatches the event on the slide.
+ * Curtain Call: the first time a deck reaches its last slide, the rabbit hops
+ * in, a red stone with THE END on it lands on it, and the rabbit climbs on top
+ * and rides away. slideshow.ts loads this file and dispatches the event on the slide.
  */
-import { movingRabbit } from '../lib/moving-rabbit';
 import { CURTAIN_CALL_EVENT } from '../lib/curtain-call';
+import { clamp, times } from '../lib/small-world/math';
+import { part, place, smiling } from '../lib/small-world/moves';
+import {
+  closed,
+  curve,
+  ink,
+  oval,
+  roundBox,
+  shape,
+  type Path,
+} from '../lib/small-world/paint';
+import { createRabbit } from '../lib/small-world/rabbit';
+import { createWalk } from '../lib/small-world/walk';
+import {
+  REDUCED_MOTION,
+  makeCanvas,
+  playShow,
+  showPoses,
+  type ShowColors,
+} from './show';
 
-const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
-const TOTAL_MS = 4500;
+type G = CanvasRenderingContext2D;
 
-/* Milestones in ms from the start; every keyframe below is placed by them. */
-const ENTER_END = 520;
-const SETTLE_END = 660;
-const LEAN_BACK_END = 860;
-const BOW_DOWN_END = 1500;
-const BOW_HOLD_END = 1760;
-const BOW_UP_END = 2000;
-const DROP_START = 1840;
-const IMPACT = 2160;
-const HOLD_END = 3100;
-const LIFT_DIP_END = 3180;
-const LIFT_END = 3520;
-const POP_END = 3500;
-const DIZZY_END = 4060;
-const EXIT_END = TOTAL_MS;
+/* At most 5 seconds: longer needs a pause control (SC 2.2.2). */
+const SECONDS = 5;
+const ENTERED = 1.5;
+const FALL = 0.3;
+const HIT = 1.85;
+const CLIMB = 2;
+const LEAVE = 4;
 
-/* Rabbit height as a share of the slide's height, clamped in px. */
-const RABBIT_SHARE = 0.2;
+const TALL = 150;
+/** Units of the stage: the rabbit stands 138 of them tall. */
+const SIZE = 138 / TALL;
+const HOP_SECONDS = 0.36;
+const PACE = 430;
+const REST = 5;
+/** Runs the smile sooner than the walk would, so it shows before the ride. */
+const SMILE_SOONER = 1.6;
+/** One small giggle, in seconds since it sat down. */
+const GIGGLE = { from: 0.6, long: 0.5, high: 0.3 } as const;
+
+const STONE = { width: 340, height: 142 } as const;
+const THROW = 9;
+const LINE = 5;
+/** Room the stone and the rabbit on it need. */
+const AREA = {
+  width: STONE.width + 2 * THROW,
+  height: STONE.height + 138 + THROW,
+} as const;
+/** The rabbit's height as a share of the slide's, clamped in CSS px. */
+const RABBIT_SHARE = 0.19;
 const RABBIT_MIN = 48;
 const RABBIT_MAX = 140;
-/* Rabbit width over height, from the logo art. */
-const FALLBACK_ASPECT = 0.8;
-/* Gap from the slide's inner edge, as a share of the rabbit's height. */
-const INSET_SHARE = 0.25;
-/* Button width and height as multiples of the rabbit's height. */
-const BUTTON_WIDTH = 2.2;
-const BUTTON_HEIGHT = 0.62;
-/* Font size as a share of the button's height. */
-const BUTTON_FONT = 0.36;
-/* Height of the flattened rabbit, as a share of its height. */
-const FLAT = 0.18;
-const FLAT_WIDE = 1.55;
-/* Bow depth in degrees, and the lean back before it. */
-const BOW_DEG = 62;
-const LEAN_DEG = 7;
-/* Hop height while stepping in and out, as a share of the rabbit's height. */
-const HOP_SHARE = 0.35;
-/* The exit is one bigger hop. */
-const EXIT_HOP = 1.4;
-const ARC_STEPS = 16;
-/* Dizzy sway in degrees, damped over its swings. */
-const DIZZY_DEG = 12;
-const DIZZY_SWINGS = 4;
+/** Units between the stone and the slide's inner edge. */
+const INSET = 34;
+const WORDS = 'THE END';
 
-type Corner = 'right' | 'left';
-type Box = { left: number; top: number; right: number; bottom: number };
-
-let played = false;
-let running: { stop: () => void } | undefined;
-
-const timed = (frames: [number, Keyframe][]): Keyframe[] =>
-  frames.map(([ms, frame]) => ({ ...frame, offset: ms / TOTAL_MS }));
+type Side = 1 | -1;
+interface Box {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
 
 const overlaps = (a: Box, b: Box): boolean =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
-/* The slide's text, measured relative to its padding box. */
-const textBoxes = (slide: HTMLElement): Box[] => {
+/** Each line of the slide's text and each picture, in CSS px from its padding box. */
+const contentBoxes = (slide: HTMLElement): Box[] => {
   const origin = slide.getBoundingClientRect();
   const left = origin.left + slide.clientLeft;
   const top = origin.top + slide.clientTop;
-  return [...slide.children].flatMap((child) =>
-    [...child.getClientRects()].map((rect) => ({
-      left: rect.left - left,
-      top: rect.top - top + slide.scrollTop,
-      right: rect.right - left,
-      bottom: rect.bottom - top + slide.scrollTop,
-    })),
+  const range = document.createRange();
+  const texts = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
+  const rects = [...slide.querySelectorAll('img, svg')].map((art) =>
+    art.getBoundingClientRect(),
   );
+  while (texts.nextNode()) {
+    range.selectNodeContents(texts.currentNode);
+    rects.push(...range.getClientRects());
+  }
+  return rects.map((rect) => ({
+    left: rect.left - left,
+    top: rect.top - top,
+    right: rect.right - left,
+    bottom: rect.bottom - top,
+  }));
 };
 
-/* A hop along the floor: x linear, y a sine arc, sampled so the steps read as a curve. */
-const hop = (fromX: number, toX: number, height: number, hops: number) =>
-  Array.from({ length: ARC_STEPS + 1 }, (_, step) => {
-    const t = step / ARC_STEPS;
-    const y = -height * Math.abs(Math.sin(Math.PI * hops * t));
-    return { t, translate: `${fromX + (toX - fromX) * t}px ${y}px` };
+/** A bottom corner where the stone covers nothing, the right one first. */
+const findSeat = (slide: HTMLElement) => {
+  const { clientWidth: width, clientHeight: height } = slide;
+  const scale =
+    clamp(height * RABBIT_SHARE, RABBIT_MIN, RABBIT_MAX) / (TALL * SIZE);
+  const floor = height - INSET * scale;
+  const half = (AREA.width / 2) * scale;
+  const content = contentBoxes(slide);
+  const reach = half + INSET * scale;
+  const side = ([1, -1] as const).find((each) => {
+    const x = each > 0 ? width - reach : reach;
+    const area = {
+      left: x - half,
+      right: x + half,
+      top: floor - AREA.height * scale,
+      bottom: floor,
+    };
+    return !content.some((box) => overlaps(area, box));
   });
-
-const build = (slide: HTMLElement, logo: HTMLImageElement) => {
-  const width = slide.clientWidth;
-  const height = slide.clientHeight;
-  const rabbitH = Math.min(
-    Math.max(height * RABBIT_SHARE, RABBIT_MIN),
-    RABBIT_MAX,
-  );
-  const aspect = logo.naturalHeight
-    ? logo.naturalWidth / logo.naturalHeight
-    : FALLBACK_ASPECT;
-  const rabbitW = rabbitH * aspect;
-  const inset = rabbitH * INSET_SHARE;
-  const buttonW = rabbitH * BUTTON_WIDTH;
-  const buttonH = rabbitH * BUTTON_HEIGHT;
-  const floor = slide.scrollTop + height - inset;
-
-  const placeFor = (corner: Corner) => {
-    const reach = (buttonW - rabbitW) / 2 + inset;
-    const rabbitLeft = corner === 'right' ? width - reach - rabbitW : reach;
-    return { corner, rabbitLeft };
+  if (!side) return undefined;
+  return {
+    side,
+    scale,
+    floor,
+    width,
+    height,
+    x: side > 0 ? width - reach : reach,
   };
-  const texts = textBoxes(slide);
-  const place = (['right', 'left'] as const)
-    .map(placeFor)
-    .find(({ rabbitLeft }) => {
-      const centre = rabbitLeft + rabbitW / 2;
-      const area = {
-        left: centre - buttonW / 2,
-        right: centre + buttonW / 2,
-        top: floor - rabbitH,
-        bottom: floor,
-      };
-      return !texts.some((box) => overlaps(area, box));
-    });
-  if (!place) return undefined;
-  return { rabbitH, rabbitW, buttonW, buttonH, floor, ...place };
 };
 
-const run = (slide: HTMLElement): void => {
-  const logo = document.querySelector<HTMLImageElement>('.logo-rabbit');
-  if (played || running || REDUCED_MOTION.matches || !logo) return;
-  played = true;
-  const plan = build(slide, logo);
-  if (!plan) return;
-  const { rabbitH, rabbitW, buttonW, buttonH, corner, rabbitLeft } = plan;
-  const floor = plan.floor - slide.scrollTop;
-  /* Toward the slide's middle is forward: the bow leans that way. */
-  const bowSign = corner === 'right' ? -1 : 1;
+/** Invented square marks, cut into the stone row by row. */
+const MARKS: readonly Path[] = [
+  (p) => {
+    p.rect(-7, -7, 14, 14);
+    curve([-7, 0], [7, 0])(p);
+  },
+  (p) => {
+    curve([-7, -7], [7, -7], [7, 7])(p);
+    curve([-7, 0], [1, 0], [1, 7])(p);
+  },
+  (p) => {
+    curve([0, -8], [0, 8])(p);
+    curve([-7, -3], [7, -3])(p);
+    curve([-7, 7], [7, 7])(p);
+  },
+  (p) => {
+    curve([-7, 7], [-7, -7], [7, -7], [7, 7])(p);
+    curve([0, -1], [0, 7])(p);
+  },
+  (p) => {
+    curve([-7, -7], [0, 0], [7, -7])(p);
+    curve([0, 0], [0, 8])(p);
+    curve([-7, 7], [-4, 7])(p);
+    curve([4, 7], [7, 7])(p);
+  },
+  (p) => {
+    curve([-7, -7], [-7, 7], [7, 7], [7, -1])(p);
+    curve([-1, 1], [-1, -7], [7, -7])(p);
+  },
+  (p) => {
+    for (const y of [-7, 0, 7]) curve([-7, y], [7, y])(p);
+    curve([3, -7], [3, 0])(p);
+    curve([-3, 0], [-3, 7])(p);
+  },
+];
+const MARK_ROWS = [-120, -22] as const;
+const MARKS_IN_ROW = 13;
 
-  const stage = document.createElement('div');
-  stage.className = 'curtain-call print:hidden';
-  stage.setAttribute('aria-hidden', 'true');
+const { width: WIDE, height: HIGH } = STONE;
+const EDGE = closed(
+  [-WIDE / 2 + 5, -HIGH],
+  [-60, -HIGH],
+  [-52, -HIGH + 5],
+  [-44, -HIGH],
+  [WIDE / 2 - 16, -HIGH],
+  [WIDE / 2, -HIGH + 12],
+  [WIDE / 2, -52],
+  [WIDE / 2 - 6, -44],
+  [WIDE / 2, -36],
+  [WIDE / 2, 0],
+  [-WIDE / 2 + 14, 0],
+  [-WIDE / 2, -10],
+  [-WIDE / 2, -HIGH + 8],
+);
+
+/** `sat` is seconds since the rabbit sat down, when the writing lights up. */
+const drawStone = (g: G, c: ShowColors, sat: number, family: string): void => {
+  place(g, THROW, THROW, 0, 1, 1, () => shape(g, c.root, EDGE));
+  shape(g, c.pink, EDGE, LINE, c.ink);
+  for (const [row, y] of MARK_ROWS.entries())
+    times(MARKS_IN_ROW, (i) => {
+      const mark = MARKS[(i * 5 + row * 3 + (i >> 2)) % MARKS.length]!;
+      const lit = part(sat, 0.2 + i * 0.035 + row * 0.15, 0.15);
+      place(g, (i - 6) * 24, y, 0, 0.95, 0.95, () => {
+        ink(g, c.ink, 3.2, mark);
+        g.globalAlpha = lit;
+        if (lit > 0) ink(g, c.isLight ? c.cream : c.gold, 3.2, mark);
+      });
+    });
+  for (const y of [-101, -40])
+    ink(g, c.ink, 3, curve([-WIDE / 2 + 13, y], [WIDE / 2 - 13, y]));
+  g.textAlign = 'center';
+  g.font = `900 52px ${family}`;
+  g.lineJoin = 'round';
+  g.lineWidth = 9;
+  g.strokeStyle = c.ink;
+  g.strokeText(WORDS, 0, -52);
+  g.fillStyle = c.cream;
+  g.fillText(WORDS, 0, -52);
+};
+
+const LINK_GAP = 17;
+/** Both chains, from the stone up to `top`. */
+const drawChains = (
+  g: G,
+  c: ShowColors,
+  stoneTop: number,
+  top: number,
+): void => {
+  for (const x of [-128, 128])
+    for (let y = stoneTop - 6, i = 0; y > top; y -= LINK_GAP, i += 1) {
+      const wide = i % 2 ? 6 : 14;
+      ink(g, c.light, 4.5, roundBox(x - wide / 2, y - 12, wide, 24, wide / 2));
+    }
+};
+
+/** Walks in stage units; `side` mirrors them for the left corner. */
+const walksFrom = (edge: number, side: Side) => {
+  const unit = (x: number) => (side * x) / SIZE;
+  const HOPS = 2;
+  const PAUSE = 0.1;
+  return {
+    enter: createWalk(
+      [
+        { x: unit(edge), y: 0, rest: PAUSE },
+        { x: unit(edge / HOPS), y: 0, rest: PAUSE },
+        { x: 0, y: 0, rest: REST },
+        { x: unit(-TALL), y: 0, rest: PAUSE },
+        { x: unit(-2 * TALL), y: 0, rest: PAUSE },
+      ],
+      edge / SIZE / (ENTERED - HOPS * (HOP_SECONDS + PAUSE)),
+    ),
+    climb: createWalk(
+      [
+        { x: unit(6), y: 0, rest: PAUSE },
+        { x: 0, y: (THROW / 2 - HIGH) / SIZE, rest: REST },
+        { x: unit(-TALL), y: 0, rest: PAUSE },
+        { x: unit(-2 * TALL), y: 0, rest: PAUSE },
+      ],
+      PACE,
+    ),
+  };
+};
+
+let played = false;
+
+const run = async (slide: HTMLElement): Promise<void> => {
+  if (played || REDUCED_MOTION.matches) return;
+  played = true;
+  const poses = await showPoses();
+  const seat = findSeat(slide);
+  if (REDUCED_MOTION.matches || !seat || !slide.hasAttribute('data-current'))
+    return;
+  const { side, scale, floor, width, height, x } = seat;
+  const edge = (side > 0 ? width - x : x) / scale + 70;
+  const { enter, climb } = walksFrom(edge, side);
+  const seated = CLIMB + climb.rests[0]!;
+  const roof = -floor / scale;
+  /** Units the stone travels to be out of the slide with the rabbit on it. */
+  const out = -roof + AREA.height;
+  const family = getComputedStyle(document.body).fontFamily;
+
   /* Beside the slide, not in it: its children are content that must clear the full-screen controls. */
   const frame = slide.getBoundingClientRect();
-  Object.assign(stage.style, {
+  const canvas = makeCanvas('curtain-call', {
     position: 'fixed',
     left: `${frame.left + slide.clientLeft}px`,
     top: `${frame.top + slide.clientTop}px`,
-    width: `${slide.clientWidth}px`,
-    height: `${slide.clientHeight}px`,
-    overflow: 'hidden',
-    pointerEvents: 'none',
     zIndex: '1',
   });
+  slide.after(canvas);
 
-  const rabbit = document.createElement('div');
-  Object.assign(rabbit.style, {
-    position: 'absolute',
-    left: `${rabbitLeft}px`,
-    top: `${floor - rabbitH}px`,
-    width: `${rabbitW}px`,
-    height: `${rabbitH}px`,
+  const listening = new AbortController();
+  const { signal } = listening;
+  const stop = playShow({
+    canvas,
+    seconds: SECONDS,
+    layout: () => ({ width, height, x, y: floor, scale }),
+    prepare: (colors) => {
+      const rabbit = createRabbit(poses, colors);
+      return (g, t) => {
+        const fall = part(t, HIT - FALL, FALL);
+        const after = t - HIT;
+        const sat = t - seated;
+        const bump =
+          after > 0 ? Math.exp(-after * 7) * Math.cos(after * 19) : 0;
+        const dip = sat > 0 ? Math.exp(-sat * 6) * Math.sin(sat * 18) * 7 : 0;
+        const lift = part(t, LEAVE, SECONDS - LEAVE) ** 3 * out;
+        const dy = -out * (1 - fall * fall) - lift + dip;
+        const tilt =
+          t > LEAVE ? Math.sin((t - LEAVE) * 5) * 0.025 : bump * 0.02;
+        if (fall > 0) drawChains(g, colors, dy - HIGH, roof);
+
+        const climbing = t > CLIMB;
+        if (climbing || after < 0.1) {
+          const hold = smiling(
+            climbing
+              ? climb.at(Math.min(t - CLIMB, climb.rests[0]! + 3))
+              : enter.at(Math.min(t, enter.rests[0]! + 1)),
+          );
+          const giggle = part(sat, GIGGLE.from, GIGGLE.long);
+          const ha =
+            Math.sin(giggle * Math.PI) *
+            Math.sin(giggle * Math.PI * 4) *
+            GIGGLE.high;
+          const u = sat > 0 ? hold.u * SMILE_SOONER : hold.u;
+          place(
+            g,
+            hold.x * SIZE,
+            hold.y * SIZE + (sat > 0 ? dip - lift : 0),
+            0,
+            SIZE,
+            SIZE,
+            () => rabbit(g, hold.keys, u, 0, 0, TALL, { ...hold, ha }),
+          );
+        }
+        if (fall > 0)
+          place(g, 0, dy, tilt, 1 + bump * 0.035, 1 - bump * 0.07, () =>
+            drawStone(g, colors, sat, family),
+          );
+        const dust = part(after, 0, 0.45);
+        if (dust > 0 && dust < 1)
+          for (const way of [-1, 1])
+            times(3, (j) =>
+              oval(
+                g,
+                colors.light,
+                way * (WIDE / 2 + 14 + after * (90 + j * 50)),
+                -6 - j * after * 27,
+                9 * (1 - dust),
+              ),
+            );
+      };
+    },
+    ended: () => listening.abort(),
   });
-  const body = movingRabbit(logo);
-  Object.assign(body.style, {
-    display: 'block',
-    width: '100%',
-    height: '100%',
-    maxWidth: 'none',
-    transformOrigin: '50% 100%',
-  });
-  rabbit.append(body);
 
-  const button = document.createElement('div');
-  button.textContent = 'THE END';
-  const buttonTop = floor - rabbitH * FLAT - buttonH;
-  Object.assign(button.style, {
-    position: 'absolute',
-    left: `${rabbitLeft + rabbitW / 2 - buttonW / 2}px`,
-    top: `${buttonTop}px`,
-    width: `${buttonW}px`,
-    height: `${buttonH}px`,
-    display: 'grid',
-    placeItems: 'center',
-    boxSizing: 'border-box',
-    background: 'var(--color-block-gold)',
-    color: 'var(--color-gold-text)',
-    border: 'var(--block-edge) solid var(--color-gold-border)',
-    boxShadow: 'var(--shadow-brick)',
-    fontWeight: 'var(--font-weight-bold)',
-    letterSpacing: 'var(--tracking-label)',
-    fontSize: `${buttonH * BUTTON_FONT}px`,
-    lineHeight: '1',
-    whiteSpace: 'nowrap',
-    transformOrigin: '50% 100%',
-    translate: `0 ${-(buttonTop + buttonH * 2)}px`,
-  });
-
-  stage.append(rabbit, button);
-  slide.after(stage);
-
-  /* Just past the slide's edge on the rabbit's side: where it enters from and leaves to. */
-  const edgeX =
-    corner === 'right'
-      ? slide.clientWidth - rabbitLeft
-      : -(rabbitLeft + rabbitW);
-  const hopH = rabbitH * HOP_SHARE;
-
-  const moveFrames = timed([
-    ...hop(edgeX, 0, hopH, 2).map(
-      ({ t, translate }) =>
-        [t * ENTER_END, { translate }] as [number, Keyframe],
-    ),
-    [DIZZY_END, { translate: '0px 0px' }],
-    ...hop(0, edgeX, hopH * EXIT_HOP, 1)
-      .slice(1)
-      .map(
-        ({ t, translate }) =>
-          [DIZZY_END + t * (EXIT_END - DIZZY_END), { translate }] as [
-            number,
-            Keyframe,
-          ],
-      ),
-  ]);
-
-  const flat = `scale(${FLAT_WIDE}, ${FLAT})`;
-  const dizzy = Array.from({ length: DIZZY_SWINGS }, (_, swing) => {
-    const ms =
-      POP_END + ((swing + 1) * (DIZZY_END - POP_END)) / (DIZZY_SWINGS + 1);
-    const deg = DIZZY_DEG * (swing % 2 ? -1 : 1) * (1 - swing / DIZZY_SWINGS);
-    return [ms, { transform: `rotate(${deg}deg)`, easing: 'ease-in-out' }] as [
-      number,
-      Keyframe,
-    ];
-  });
-  const bodyFrames = timed([
-    [0, { transform: 'none' }],
-    [ENTER_END - 60, { transform: 'none', easing: 'ease-out' }],
-    [ENTER_END, { transform: 'scale(1.15, 0.85)', easing: 'ease-out' }],
-    [SETTLE_END, { transform: 'none', easing: 'ease-in-out' }],
-    [
-      LEAN_BACK_END,
-      {
-        transform: `rotate(${-bowSign * LEAN_DEG}deg) scale(0.97, 1.03)`,
-        easing: 'ease-in-out',
-      },
-    ],
-    [
-      BOW_DOWN_END,
-      { transform: `rotate(${bowSign * BOW_DEG}deg) scale(1.04, 0.94)` },
-    ],
-    [
-      BOW_HOLD_END,
-      {
-        transform: `rotate(${bowSign * BOW_DEG}deg) scale(1.04, 0.94)`,
-        easing: 'ease-out',
-      },
-    ],
-    [BOW_UP_END, { transform: 'scale(0.96, 1.05)' }],
-    [IMPACT - 20, { transform: 'scale(0.96, 1.05)', easing: 'ease-out' }],
-    [IMPACT + 70, { transform: flat }],
-    [HOLD_END, { transform: flat }],
-    [
-      LIFT_DIP_END,
-      {
-        transform: `scale(${FLAT_WIDE * 1.05}, ${FLAT * 0.9})`,
-        easing: 'ease-out',
-      },
-    ],
-    [
-      LIFT_DIP_END + 160,
-      { transform: 'scale(0.82, 1.25)', easing: 'ease-in-out' },
-    ],
-    [
-      LIFT_DIP_END + 260,
-      { transform: 'scale(1.08, 0.92)', easing: 'ease-in-out' },
-    ],
-    [POP_END, { transform: 'none', easing: 'ease-in-out' }],
-    ...dizzy,
-    [DIZZY_END, { transform: 'scale(1.12, 0.88)', easing: 'ease-out' }],
-    [DIZZY_END + 120, { transform: 'scale(0.92, 1.1)' }],
-    [EXIT_END, { transform: 'scale(0.92, 1.1)' }],
-  ]);
-
-  const high = `0 ${-(buttonTop + buttonH * 2)}px`;
-  const buttonFrames = timed([
-    [0, { translate: high, transform: 'none' }],
-    [
-      DROP_START,
-      {
-        translate: high,
-        transform: 'scale(0.94, 1.08)',
-        easing: 'cubic-bezier(0.55, 0, 1, 0.45)',
-      },
-    ],
-    [
-      IMPACT,
-      { translate: '0 0', transform: 'scale(0.94, 1.08)', easing: 'ease-out' },
-    ],
-    [
-      IMPACT + 70,
-      {
-        translate: '0 0',
-        transform: 'scale(1.1, 0.86)',
-        easing: 'ease-in-out',
-      },
-    ],
-    [
-      IMPACT + 190,
-      {
-        translate: '0 0',
-        transform: 'scale(0.98, 1.03)',
-        easing: 'ease-in-out',
-      },
-    ],
-    [IMPACT + 300, { translate: '0 0', transform: 'none' }],
-    [HOLD_END, { translate: '0 0', transform: 'none', easing: 'ease-out' }],
-    [
-      LIFT_DIP_END,
-      {
-        translate: `0 ${buttonH * 0.08}px`,
-        transform: 'scale(1.04, 0.95)',
-        easing: 'cubic-bezier(0.5, 0, 0.75, 0)',
-      },
-    ],
-    [LIFT_END, { translate: high, transform: 'scale(0.95, 1.06)' }],
-    [TOTAL_MS, { translate: high, transform: 'none' }],
-  ]);
-
-  const timing = { duration: TOTAL_MS, fill: 'forwards' } as const;
-  const animations = [
-    rabbit.animate(moveFrames, timing),
-    body.animate(bodyFrames, timing),
-    button.animate(buttonFrames, timing),
-  ];
   const leave = new MutationObserver(() => {
     if (!slide.hasAttribute('data-current')) stop();
   });
-  const stop = (): void => {
-    animations.forEach((animation) => animation.cancel());
-    stage.remove();
-    leave.disconnect();
-    slide.removeEventListener('scroll', stop);
-    removeEventListener('beforeprint', stop);
-    removeEventListener('resize', stop);
-    document.removeEventListener('fullscreenchange', stop);
-    REDUCED_MOTION.removeEventListener('change', stop);
-    running = undefined;
-  };
-  running = { stop };
   leave.observe(slide, { attributeFilter: ['data-current'] });
-  slide.addEventListener('scroll', stop);
-  /* Sizes are measured once, so a new frame size or print ends the run. */
-  addEventListener('beforeprint', stop);
-  addEventListener('resize', stop);
-  document.addEventListener('fullscreenchange', stop);
-  REDUCED_MOTION.addEventListener('change', stop);
-  Promise.all(animations.map((animation) => animation.finished)).then(
-    stop,
-    () => {
-      /* Cancelled by stop(), which has already cleaned up. */
-    },
-  );
+  signal.addEventListener('abort', () => leave.disconnect());
+  /* Sizes are measured once, so a new frame size ends the run. */
+  slide.addEventListener('scroll', stop, { signal });
+  addEventListener('resize', stop, { signal });
+  document.addEventListener('fullscreenchange', stop, { signal });
 };
 
 document.addEventListener(CURTAIN_CALL_EVENT, (event) => {
-  if (event.target instanceof HTMLElement) run(event.target);
+  if (event.target instanceof HTMLElement) run(event.target).catch(reportError);
 });

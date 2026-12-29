@@ -8,6 +8,8 @@ const FORM_ROUTE = '/contact';
 const SWITCH_NAME = 'Keyboard Surprises';
 /* ms: long enough for the on-demand script to load and start a run. */
 const SETTLE_MS = 600;
+/* ms: the 14 second show, with room for a slow machine. */
+const SHOW_MS = 25_000;
 
 const openMenu = async (page: Page) => {
   await page.locator('.theme-switch[popovertarget="theme-menu"]').click();
@@ -54,7 +56,7 @@ test.describe('keyboard surprises', () => {
     ).not.toBeChecked();
   });
 
-  test('typing bunny sends a rabbit and block hidden from assistive technology that take no pointer', async ({
+  test('typing bunny plays a show hidden from assistive technology that takes no pointer, and Escape ends it', async ({
     page,
   }) => {
     await page.goto(ROUTE);
@@ -64,10 +66,17 @@ test.describe('keyboard surprises', () => {
       await expect(rabbit).toHaveAttribute('aria-hidden', 'true');
       await expect(rabbit).toHaveCSS('pointer-events', 'none');
     }
-    await expect(
-      rabbits(page),
-      'Every piece must leave once the gag ends.',
-    ).toHaveCount(0, { timeout: 6_000 });
+    await page.keyboard.press('Escape');
+    await expect(rabbits(page), 'Escape must end the show.').toHaveCount(0);
+  });
+
+  test('the show leaves by itself once it ends', async ({ page }) => {
+    await page.goto(ROUTE);
+    await page.keyboard.type(BUNNY_WORD);
+    await expect(rabbits(page).first()).toBeAttached();
+    await expect(rabbits(page), 'The show must leave.').toHaveCount(0, {
+      timeout: SHOW_MS,
+    });
   });
 
   test('with the switch off, typing bunny sends nothing', async ({ page }) => {

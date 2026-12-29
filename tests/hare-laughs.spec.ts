@@ -4,6 +4,9 @@ import { DESKTOP_VIEWPORT } from './wcag';
 
 const LOGO = 'header .logo-link';
 const TILE = 'header .logo-tile';
+const SHOW = '.hare-laughs';
+/* ms: the 4.7 second laugh, with room for a slow machine. */
+const SHOW_MS = 12_000;
 
 const pressThrice = async (page: Page) => {
   /* Raw mouse clicks: a locator click waits for the pressed tile to settle, past the 1s window. */
@@ -19,50 +22,43 @@ test.describe('the hare laughs', () => {
     await page.setViewportSize(DESKTOP_VIEWPORT);
   });
 
-  test('at 390px the rolling tile stays in the viewport', async ({ page }) => {
+  test('at 390px the laugh is hidden from assistive technology, does not widen the page and leaves the logo as it was', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 390, height: 800 });
     await gotoSettled(page, '/');
-    const tile = page.locator(TILE);
     await pressThrice(page);
-    await expect
-      .poll(
-        () =>
-          tile.evaluate(
-            (el) =>
-              el.getAnimations().filter((a) => !(a instanceof CSSTransition))
-                .length,
-          ),
-        { message: 'Three presses on "/" do not roll the tile.' },
-      )
-      .toBe(1);
-    const widest = await tile.evaluate((el) => {
-      const [roll] = el
-        .getAnimations()
-        .filter((a) => !(a instanceof CSSTransition));
-      if (!roll) throw new Error('The tile has no roll animation.');
-      const duration = Number(roll.effect?.getTiming().duration);
-      roll.pause();
-      let right = 0;
-      for (let t = 0; t <= duration; t += duration / 50) {
-        roll.currentTime = t;
-        right = Math.max(right, el.getBoundingClientRect().right);
-      }
-      roll.finish();
-      return right;
+    const show = page.locator(SHOW);
+    await expect(show, 'Three presses on "/" play nothing.').toHaveCount(1);
+    await expect(show).toHaveAttribute('aria-hidden', 'true');
+    await expect(show).toHaveCSS('pointer-events', 'none');
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      'The laugh makes the page scroll sideways (SC 1.4.10).',
+    ).toBeLessThanOrEqual(390);
+    await expect(show, 'The laugh must leave.').toHaveCount(0, {
+      timeout: SHOW_MS,
     });
     expect(
-      widest,
-      'The rolling tile leaves the 390px viewport, so the page scrolls sideways (SC 1.4.10).',
-    ).toBeLessThanOrEqual(390);
-    await expect
-      .poll(() => tile.evaluate((el) => el.getAnimations().length))
-      .toBe(0);
+      await page
+        .locator(`${TILE}, ${TILE} .logo-rabbit, ${LOGO} .meta`)
+        .evaluateAll((parts) =>
+          parts.map((part) => {
+            const { transform, color } = (part as HTMLElement).style;
+            return transform + color;
+          }),
+        ),
+      'The laugh left the logo or its name changed.',
+    ).toEqual(['', '', '']);
   });
 
-  test('under reduced motion the tile does not move', async ({ page }) => {
+  test('under reduced motion nothing plays', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await gotoSettled(page, '/');
     await pressThrice(page);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator(SHOW)).toHaveCount(0);
     expect(
       await page.locator(TILE).evaluate((el) => el.getAnimations().length),
       'The tile animates under reduced motion.',

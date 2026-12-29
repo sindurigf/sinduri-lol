@@ -1,11 +1,12 @@
 /*
  * Fails on text drawn as an image (SC 1.4.5, 1.4.9): SVG <text>/<tspan> in files
- * or built HTML, canvas fillText/strokeText in src. Raster images are left to review.
+ * or built HTML, canvas fillText/strokeText in src outside DECORATIVE_LETTERS. Raster images are left to review.
  */
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { assertBuildCurrent } from './build-fingerprint.mjs';
+import { DECORATIVE_LETTERS } from './check-allow-lists.mjs';
 import { filesUnder } from './files-under.mjs';
 
 const ROOT =
@@ -41,9 +42,11 @@ for (const file of filesUnder(DIST, ['.html'])) {
 
 const sources = filesUnder(join(ROOT, 'src'), SOURCE_EXTENSIONS);
 for (const file of sources) {
-  if (CANVAS_TEXT.test(readFileSync(file, 'utf8'))) {
-    report(file, 'canvas fillText or strokeText');
-  }
+  const drawsText = CANVAS_TEXT.test(readFileSync(file, 'utf8'));
+  const isAllowed = DECORATIVE_LETTERS.has(relative(ROOT, file));
+  if (drawsText && !isAllowed) report(file, 'canvas fillText or strokeText');
+  if (!drawsText && isAllowed)
+    report(file, 'listed in DECORATIVE_LETTERS but draws no text');
 }
 
 if (failures.length > 0) {

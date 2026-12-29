@@ -16,8 +16,8 @@ import socialIcons from '../assets/social-icons.svg?url';
 /* `?worker&url`: a separate file, so no Vite preload helper, loaded by src under Trusted Types. */
 import onDemandRegistry from '../scripts/on-demand.ts?worker&url';
 import letItFall from '../scripts/let-it-fall.ts?worker&url';
-import paintedTunnel from '../scripts/painted-tunnel.ts?worker&url';
-import paintedTunnelView from '../scripts/painted-tunnel-view.ts?worker&url';
+import onView from '../scripts/on-view.ts?worker&url';
+import wordLaughs from '../scripts/word-laughs.ts?worker&url';
 
 interface Props {
   bandToy?: boolean;
@@ -117,9 +117,7 @@ const RABBIT_HEIGHT = 160;
       {onDemand && (
         <script is:inline type="module" src={onDemandRegistry}></script>
       )}
-      {onDemand && bandToy && (
-        <script is:inline type="module" src={paintedTunnelView}></script>
-      )}
+      {onDemand && <script is:inline type="module" src={onView}></script>}
       {onDemand && (
         <button
           type="button"
@@ -143,7 +141,7 @@ const RABBIT_HEIGHT = 160;
     <div
       class="footer-name"
       lang="la"
-      data-on-view={onDemand && bandToy ? paintedTunnel : undefined}
+      data-on-view={onDemand && bandToy ? wordLaughs : undefined}
     >
       <span class="footer-name-text">
         Lepus Ridet
