@@ -41,7 +41,6 @@
     "og": "node scripts/make-og.mjs",
     "hero-still": "node scripts/make-hero-still.mjs",
     "mark": "node scripts/make-mark.mjs",
-    "climb-atlas": "node scripts/make-climb-atlas.mjs",
     "rabbit-light": "node scripts/make-rabbit-light.mjs",
     "about-cats": "node scripts/make-about-cats.mjs",
     "publish:cv": "node scripts/publish-cv.mjs",

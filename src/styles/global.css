@@ -549,6 +549,9 @@
   --press-edge: var(--block-edge);
   /* A lift or release slides at an even speed in this time; a press lands at once. */
   --press-travel: 80ms;
+  /* A pressed control's width and height; released, it springs past full size and settles in this time. */
+  --press-squash: 1.05 0.74;
+  --press-spring: 350ms linear(0, 0.8, 1.4, 1.6, 1.4, 1, 0.8, 1.1, 1);
   /* Layout lands on fractions of a pixel, scrolling on whole ones. */
   --scroll-rounding: 1px;
 

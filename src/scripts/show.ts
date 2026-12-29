@@ -54,7 +54,7 @@ const LIGHT: typeof DARK = {
 };
 
 /** Read at the root, where every token keeps its own value; light mode swaps them on <body>. */
-const readColors = (): ShowColors => {
+export const readColors = (): ShowColors => {
   const root = document.documentElement;
   const isLight = root.classList.contains('light');
   const style = getComputedStyle(root);

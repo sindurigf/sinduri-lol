@@ -1,6 +1,6 @@
 import { expect, test, type Page } from './test';
 import { gotoSettled } from './settle';
-import { DESKTOP_VIEWPORT, PHONE_VIEWPORT } from './wcag';
+import { DESKTOP_VIEWPORT, PHONE_VIEWPORT, REFLOW_VIEWPORT } from './wcag';
 
 /** A pressed control drops its shadow, and moves only without reduced motion. `moves` carries the shadow. */
 interface Pressable {
@@ -161,6 +161,7 @@ test.describe('a press is drawn', () => {
       await gotoSettled(page, p.route);
       await pressCenter(page, p.control);
       expect(await translateOf(page, p.moves)).toEqual([0, 0]);
+      await expect(page.locator(p.moves).first()).toHaveCSS('scale', 'none');
       expect(
         await castsShadow(page, p.moves),
         'a press under reduced motion shows nothing: dropping the shadow is its only cue.',
@@ -207,6 +208,26 @@ test.describe('a press on the edge still clicks', () => {
       await page.mouse.down();
       await page.mouse.up();
       await expect(el).toHaveAttribute('data-clicked', 'yes');
+    });
+  }
+});
+
+/** A press widens the control, which must not scroll a narrow page sideways (SC 1.4.10). */
+test.describe('a press never scrolls the page sideways', () => {
+  for (const p of PRESSABLE) {
+    test(p.name, async ({ page }) => {
+      await page.setViewportSize(REFLOW_VIEWPORT);
+      await gotoSettled(page, p.route);
+      await pressCenter(page, p.control);
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        ),
+        'the pressed control reaches past the page',
+      ).toBeLessThanOrEqual(0);
+      await page.mouse.up();
     });
   }
 });
