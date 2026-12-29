@@ -66,8 +66,12 @@ const downloadsOf = async (
   route: string,
 ): Promise<readonly Download[]> => {
   const pending: Promise<Download>[] = [];
+  /* The live site's cache headers save a second request; the preview server has none. */
+  const seen = new Set<string>();
   page.on('response', (response) => {
-    if (response.status() < FIRST_REDIRECT) pending.push(downloadOf(response));
+    if (response.status() >= FIRST_REDIRECT || seen.has(response.url())) return;
+    seen.add(response.url());
+    pending.push(downloadOf(response));
   });
   const idleFile = IDLE_FILES[route];
   const idleResponse = idleFile && page.waitForResponse(idleFile);
