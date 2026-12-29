@@ -58,6 +58,7 @@ export const createScene: CreateHeroScene = ({ host, canvas }) => {
     bud: '--color-hero-bud',
     pink: '--color-red',
     accent: '--color-hero-accent',
+    story: '--color-hero-story',
     line: '--color-hero-line',
     light: '--color-hero-figure',
     fur: '--color-hero-fur',

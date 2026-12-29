@@ -245,7 +245,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `light-block-subtle` #A7D4E4 | `light-ink` #030E19    | text       | Quiet words on a dark block                               | 7.0   | 12.20 | pass       |
 | `light-ink` #030E19          | `light-ground` #FDFAF0 | non-text   | Light mode edges                                          | 3.0   | 18.61 | pass       |
 | `light-red` #D00F1C          | `light-ground` #FDFAF0 | non-text   | Light mode throws                                         | 3.0   | 5.34  | pass       |
-| `light-bloom` #0070A3        | `light-ground` #FDFAF0 | decoration | Hero roots and burrow in light mode                       | n/a   | 5.23  | decoration |
+| `light-bloom` #0070A3        | `light-ground` #FDFAF0 | decoration | Hero roots, burrow and story things in light mode         | n/a   | 5.23  | decoration |
 | `surface` #051927            | `background` #030E19   | decoration | A surface; its edge sets it apart                         | n/a   | 1.09  | decoration |
 | `surface` #051927            | `gold` #FFCB1F         | non-text   | Chip fill on the hero slab                                | 3.0   | 11.76 | pass       |
 | `gold-btn-label` #FDFAF0     | `gold-text` #030E19    | text       | Label on the dark button on gold                          | 7.0   | 18.61 | pass       |
@@ -369,7 +369,7 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 | `red-text`, `error-mark`                   | `#9C0B15` | 8.13         |
 | `code-edge`                                | `#64757F` | 4.58         |
 | `cyan` (focus ring and hover text)         | `#005780` | 7.52         |
-| `hero-root`, the hero's roots and burrow   | `#0070A3` | 5.23         |
+| `hero-root`, `hero-story`                  | `#0070A3` | 5.23         |
 | `block-subtle`                             | `#A7D4E4` | never there  |
 
 - Light values are `light-*` tokens in `global.css`, swapped in by
@@ -1055,6 +1055,8 @@ One drawing in both modes (`src/styles/components/home-dark.css`,
 - Every stalk has its own root right under it (`hero-root`), by kind: a fan
   for wheat, a carrot for seed heads, branches for the rest. `hero-root` is
   quieter than the stalks and 4.5:1 or more.
+- A story thing outside the sun has two accents, `hero-story` and `red`:
+  gold and red in dark mode, blue and red in light mode.
 - Under the ground is one `hero-root` tunnel with lanterns, and a room under
   each rest. On a phone it ends above the roles.
 - A room has one picture on the page's ground, in the colors of a story thing
