@@ -76,7 +76,7 @@
   }
 
   /*
-   * Current: a flat text-color block without shadow (15.08); the marker
+   * Current: a flat text-color block without shadow (18.61); the marker
    * inverts.
    */
   a.chip[aria-current] {
@@ -85,7 +85,7 @@
     --lift: 0px;
   }
 
-  /* background on text: 15.08. */
+  /* background on text: 18.61. */
   .badge {
     @apply inline-flex items-center bg-text px-2 py-1 text-label font-bold
       uppercase tracking-label text-background;

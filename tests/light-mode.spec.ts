@@ -95,7 +95,7 @@ test.describe('light mode keeps every control edge visible', () => {
           // A photo link is identified by its photo, which the fill only backs.
           controls += 1;
           if (el.querySelector('img')) continue;
-          // A card's title link is drawn by its card (cards.css), so the card's edge is the shape.
+          // A card's title link is drawn by its card (cards.css), so the card is the shape and its throw counts.
           const shape = el.matches('.card-link') ? (el.closest('.card') ?? el) : el;
           const box = getComputedStyle(shape);
           const ground = effectiveBackground(shape.parentElement);
@@ -117,6 +117,7 @@ test.describe('light mode keeps every control edge visible', () => {
           const ratios = [
             ...(hasFill ? [ratio(over(fill, ground), ground)] : []),
             ...edges.map((c) => ratio(over(c, ground), ground)),
+            ...(shape === el ? [] : [throwRatio(shape, ground)]),
           ];
           if (Math.max(...ratios) < ${NON_TEXT}) {
             faint.push(describe(el) + ' best edge ' + Math.max(...ratios).toFixed(2));

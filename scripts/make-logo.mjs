@@ -14,7 +14,7 @@ import { cssColorToken } from '../src/lib/css-token.ts';
 const INK = cssColorToken('--color-block-ink');
 const RED = cssColorToken('--color-red');
 const EAR = cssColorToken('--color-ear');
-const WHITE = cssColorToken('--color-light-block-ink');
+const WHITE = cssColorToken('--color-hero-fur');
 
 /* Two outlines, `cut` and `sil`: ARCHITECTURE.md#the-favicon-set. */
 const LAUGH = JSON.parse(readFileSync('artwork/rabbit-laugh.json', 'utf8'));
