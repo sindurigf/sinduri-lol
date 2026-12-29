@@ -151,18 +151,20 @@
    * edge needs to read on gold only (12.78).
    */
   --color-fill-edge: #030e19;
-  --color-text: #e5e2e1;
+  /* The outer edge of a whole filled block: the page's ground in both modes, so none shows. */
+  --color-outer-edge: #030e19;
+  --color-text: #fdfaf0;
   /*
-   * Blocks (cards.css): gold, or light every second card in a block, with an
-   * ink edge. Fixed values: inside a block the color tokens are remapped.
+   * Blocks (cards.css): gold, or light every second card in a block, with a
+   * page-colored edge. Fixed values: inside a block the color tokens are remapped.
    */
   --color-block-gold: #ffcb1f;
-  --color-block-light: #e5e2e1;
+  --color-block-light: #fdfaf0;
   --color-block-ink: #030e19;
   /* Quiet text on a light block. */
   --color-block-subtle: #1d3444;
   /* The header and menu links' fill. */
-  --color-brick: #e5e2e1;
+  --color-brick: #fdfaf0;
   --color-subtle: #a7d4e4;
   --color-gold: #ffcb1f;
   --color-cyan: #00dcfd;
@@ -173,7 +175,7 @@
   --color-red: #e8246c;
   /* Error words, on `error-fill` only. */
   --color-red-text: #8f0a2b;
-  --color-error-fill: #e5e2e1;
+  --color-error-fill: #fdfaf0;
   --color-error-mark: #030e19;
   /* Words on stickers and the Ridet tag. */
   --color-sticker-text: #ffcb1f;
@@ -189,7 +191,7 @@
    */
   --color-light-ground: #fdfaf0;
   /* Words, edges and the dark blocks. */
-  --color-light-ink: #0b3448;
+  --color-light-ink: #030e19;
   --color-light-subtle: #3a5361;
   --color-light-focus: #005780;
   /* Every gold fill in dark mode, and the hero's sun. A fill only: 1.76 on the page. */
@@ -197,7 +199,7 @@
   /* The same blue, dark enough for the hero's roots and burrow on the page. */
   --color-light-bloom: #0070a3;
   /* Words on the dark blocks. */
-  --color-light-block-ink: #ffffff;
+  --color-light-block-ink: #fdfaf0;
   /* Quiet words on a dark block. */
   --color-light-block-subtle: #a7d4e4;
   /* Throws only, never text or a fill. */
@@ -220,9 +222,9 @@
   --color-gold-border: #030e19;
   /*
    * Fails on gold: label on the dark fill of .btn-gold-primary and a hovered
-   * .btn-gold-secondary, and the primary's inner focus ring. Body copy is `text`, since pure white halates on dark.
+   * .btn-gold-secondary, and the primary's inner focus ring.
    */
-  --color-gold-btn-label: #ffffff;
+  --color-gold-btn-label: #fdfaf0;
 
   /*
    * Links on gold: no contrast against gold-text, so the underline on
@@ -423,7 +425,7 @@
   /* One throw for object shadows, one for controls. */
   --hard-throw: 8px;
   --control-throw: 4px;
-  /* A block's ink edge; blocks in a `.card-block` share it as one wall. */
+  /* A block's edge; blocks in a `.card-block` share it as one wall. */
   --block-edge: 4px;
   /* The header's joined bricks and its logo block. */
   --brick-throw: 6px;

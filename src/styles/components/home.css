@@ -19,7 +19,7 @@
   /* The block starts under the hero: this section draws the edge and throw the column leaves out. */
   .v-column section.hero + section {
     padding-inline: 0;
-    border: var(--block-edge) solid var(--color-fill-edge);
+    border: var(--block-edge) solid var(--color-outer-edge);
     box-shadow: var(--hard-throw) var(--hard-throw) 0 var(--color-red);
   }
 

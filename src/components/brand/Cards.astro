@@ -15,7 +15,7 @@ const { targetStandard, conformanceStatus } = accessibilityFacts;
   <ComponentRow
     id="card"
     use="a block of related content that stands apart from the page."
-    rule={`A gold block: gold ${paintedHex.dark('block-gold')} in dark mode and blue ${paintedHex.light('block-gold')} in light mode, with a 4px edge and a red shadow. One size of title in every card.`}
+    rule={`A gold block: gold ${paintedHex.dark('block-gold')} in dark mode and blue ${paintedHex.light('block-gold')} in light mode, with a red shadow and a 4px edge in the page's color. One size of title in every card.`}
   >
     <div class="card">
       <h3 class="card-title">Card Title</h3>
@@ -28,7 +28,7 @@ const { targetStandard, conformanceStatus } = accessibilityFacts;
   <ComponentRow
     id="card-solid"
     use="a card that stands apart from a gold one outside a card block."
-    rule={`A light block: light gray ${paintedHex.dark('block-light')} with dark text in dark mode, dark blue ${paintedHex.light('block-light')} with white text in light mode. It has a 4px edge and a red shadow.`}
+    rule={`A light block: ivory ${paintedHex.dark('block-light')} with dark text in dark mode, near-black ${paintedHex.light('block-light')} with ivory text in light mode. It has a red shadow and a 4px edge in the page's color.`}
   >
     <div class="card card-solid">
       <h3 class="card-title">Light Card Title</h3>
