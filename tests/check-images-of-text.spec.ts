@@ -61,6 +61,16 @@ test.describe('check:images-of-text (WCAG 2.2 AA, SC 1.4.5)', NODE, () => {
     );
   });
 
+  test('passes decorative letters it lists, and fails a listed file that draws none', () => {
+    const listed = 'src/scripts/signpost.ts';
+    const { status, output } = runCheck(
+      SCRIPT,
+      builtFixture(tree({ [listed]: 'g.fillText("HOME", 0, 0);' })),
+    );
+    expect(status, output).toBe(0);
+    failing({ [listed]: 'export {};' }, listed);
+  });
+
   test('does not read <text> outside an SVG in built HTML as drawn text', () => {
     const { status, output } = runCheck(
       SCRIPT,

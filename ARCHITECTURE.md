@@ -87,7 +87,7 @@ Dark is the default. Colors and rules:
 [STYLEGUIDE Light mode](docs/STYLEGUIDE.md#light-mode).
 
 - `data-theme="light"` and the `light` class on `<html>`; light-mode CSS keys
-  on `:root.light`, shorter than the attribute for the CSS budget.
+  on `:root.light`, shorter than the attribute to save CSS bytes.
   `src/styles/light-mode.css`, imported last, overrides a subset of tokens on `<body>` while it is set. No `dark:` variants.
 - `/brand`'s `.mode-dark` samples take the dark values back in `brand.css`,
   which no other page loads.
@@ -344,9 +344,9 @@ Commits, copy rules and process: [AGENTS.md](AGENTS.md).
   a 301 from a `_redirects` line per page (`scripts/slash-redirects.mjs`).
 - Index access is checked (`noUncheckedIndexedAccess`). Handle a value that
   can be missing; where the code guarantees one, `itemAt` and `defined`
-  (`src/lib/defined.ts`) throw by name, and bundles near their script budget
-  guard inline. No `!` on an index. Tests read regex groups with `captures`
-  (`tests/captures.ts`).
+  (`src/lib/defined.ts`) throw by name, and page scripts may guard
+  inline to save bytes. No `!` on an index. Tests read regex groups with
+  `captures` (`tests/captures.ts`).
 
 ### Text size
 
@@ -362,10 +362,26 @@ footer links and the pillar wall take `wrap-anywhere`; a
 page-wide rule was rejected because it reflows shrink-to-fit text at 100%. The
 control: [STYLEGUIDE.md](docs/STYLEGUIDE.md#text-size).
 
+### Page weight
+
+`tests/page-weight.spec.ts` holds every page to two limits, in both modes, on a
+phone's cold load:
+
+- 230 KiB (235,520 bytes) for the whole page.
+- 60 KiB (61,440 bytes) for its scripts.
+- Neither is ever raised. A page over one is trimmed, or loads the feature
+  [on demand](#scripts-loaded-on-demand).
+- Bytes count as the live site sends them: text gzipped, pages outside
+  `COMPRESSED_PAGE_PATHS` as they are, and response headers included.
+- Styles, images and fonts have no limit of their own; the total holds them.
+  Each rabbit drawing keeps one (`tests/performance.spec.ts`), so a failure
+  names the drawing that grew.
+- Files fetched after a scroll or a press are not counted.
+
 ### Scripts loaded on demand
 
 `src/scripts/on-demand.ts` loads a feature's code on its first use, so
-it stays out of the per-page script budgets (`tests/performance.spec.ts`).
+it stays out of the page's [weight](#page-weight).
 
 - A feature is a `?worker&url` file. `Footer.astro` renders the registry on
   every page except a deck (`isDeckPath`).
@@ -373,10 +389,9 @@ it stays out of the per-page script budgets (`tests/performance.spec.ts`).
   registry unhides it. Without JavaScript nothing shows. A trigger that takes
   room in the layout is drawn from first paint instead, so nothing moves when
   the registry runs: the Aa brick, hidden like Theme without `data-theme`.
-- Painted Tunnel's band carries `data-on-view="<feature file URL>"`.
-  `src/scripts/painted-tunnel-view.ts`, rendered only where the gag plays,
-  imports it, and it plays, the first time the band is fully on
-  screen; `on-demand.ts` stays as small as every page's budget needs.
+- A show that starts by itself has `data-on-view="<feature file URL>"` on its
+  element. `src/scripts/on-view.ts` imports the file once 60% of the element is
+  on screen, so the scene stays out of the page's weight.
 - The theme fieldset and theme button are triggers for the theme hop; they
   work without the file, so they are not shipped hidden. The button loads it
   before the first pick, so that pick waits for the cord pull too.
@@ -395,6 +410,21 @@ Rejected:
 - `build.modulePreload: false`: changes the preloads of every page.
 - Nested `?worker&url` in a worker-built file: emits into `dist/server` (404).
 - Exporting a function from a feature: the IIFE worker build drops exports.
+
+### Shows
+
+`src/scripts/show.ts` runs each [short canvas scene](docs/STYLEGUIDE.md#shows):
+size, pixel ratio, colors, clock and end.
+
+- A show gives `playShow` its length, a `layout` that measures the page and a
+  `prepare` that returns the drawing for a time in seconds.
+- `keep` leaves the last frame on the page and is only that frame under reduced
+  motion.
+- Colors are read at the root and again when the theme changes.
+- The rabbit, its walk and its ink are the hero's (`src/lib/small-world/`).
+  `BaseLayout.astro` puts the address of its poses in `data-rabbit-poses` on
+  `<body>`, as a file loaded on demand cannot name an asset. The poses load
+  only when a show starts.
 
 ### Tests
 
@@ -492,37 +522,33 @@ in `wrangler.jsonc`).
   the logo's share-card copy).
   Nothing in it ships.
 
-| Path                                       | Artwork         | Goes on                                          | Used by                                      |
-| ------------------------------------------ | --------------- | ------------------------------------------------ | -------------------------------------------- |
-| `src/assets/roundel-rabbit-leap.svg`       | Plain leap      | Hero slab edge and homepage portrait, dark mode  | `Roundel.astro`                              |
-| `src/assets/roundel-rabbit-leap-light.svg` | Plain leap      | Hero slab edge and homepage portrait, light mode | `Roundel.astro`                              |
-| `src/assets/logo-rabbit-open.svg`          | Laughing rabbit | The logo tile, dark mode                         | `Header.astro` logo tile                     |
-| `src/assets/logo-rabbit-open-light.svg`    | Laughing rabbit | The logo tile, light mode                        | `light-mode.css`                             |
-| `src/assets/logo-rabbit-moving.svg`        | Plain rabbit    | Moving copies of the logo, dark mode             | `src/lib/moving-rabbit.ts`                   |
-| `src/assets/logo-rabbit-moving-light.svg`  | Plain rabbit    | Moving copies of the logo, light mode            | `src/lib/moving-rabbit.ts`                   |
-| `src/assets/lepus-rabbit.svg`              | Sticker         | The Lepus Ridet tile, dark mode                  | `about.astro`                                |
-| `src/assets/lepus-rabbit-light.svg`        | Sticker         | The Lepus Ridet tile, light mode                 | `about.astro`                                |
-| `src/assets/hero-rabbit.svg`               | Atlas           | The Let It Fall climb, dark mode                 | `scripts/make-climb-atlas.mjs`               |
-| `src/assets/hero-rabbit-light.svg`         | Atlas           | The Let It Fall climb, light mode                | `scripts/make-climb-atlas.mjs`               |
-| `src/assets/hero-rabbit-climb.webp`        | Atlas           | The Let It Fall climb, dark mode                 | `Footer.astro`                               |
-| `src/assets/hero-rabbit-climb-light.webp`  | Atlas           | The Let It Fall climb, light mode                | `Footer.astro`                               |
-| `src/assets/hero-still-{wide,tall}.webp`   | Still           | The hero without JavaScript                      | `home-dark.css`                              |
-| `src/assets/hero-rabbit-poses.json`        | Outlines        | The hero                                         | `src/scripts/hero-world.ts`                  |
-| `src/assets/bunny-footer-leap.svg`         | Plain leap      | The footer name band, dark mode                  | `Footer.astro`                               |
-| `src/assets/bunny-footer-leap-light.svg`   | Plain leap      | The footer name band, light mode                 | `light-mode.css`                             |
-| `src/assets/bunny-footer.svg`              | Sticker         | Source of the two 404 card copies                | `scripts/make-rabbit-light.mjs`              |
-| `src/assets/bunny-footer-paper.svg`        | Sticker         | The White Rabbit's card, dark mode               | `404.astro`                                  |
-| `src/assets/bunny-footer-block.svg`        | Sticker         | The White Rabbit's card, light mode              | `404.astro`                                  |
-| `public/images/og-default.png`             | Composite       | n/a                                              | `BaseLayout.astro`, the homepage and the 404 |
-| `public/images/og/*.jpg`                   | Composite       | n/a                                              | `BaseLayout.astro`, every other page         |
+| Path                                       | Artwork         | Goes on                                          | Used by                                            |
+| ------------------------------------------ | --------------- | ------------------------------------------------ | -------------------------------------------------- |
+| `src/assets/roundel-rabbit-leap.svg`       | Plain leap      | Hero slab edge and homepage portrait, dark mode  | `Roundel.astro`                                    |
+| `src/assets/roundel-rabbit-leap-light.svg` | Plain leap      | Hero slab edge and homepage portrait, light mode | `Roundel.astro`                                    |
+| `src/assets/logo-rabbit-open.svg`          | Laughing rabbit | The logo tile, dark mode                         | `Header.astro` logo tile                           |
+| `src/assets/logo-rabbit-open-light.svg`    | Laughing rabbit | The logo tile, light mode                        | `light-mode.css`                                   |
+| `src/assets/logo-rabbit-moving.svg`        | Plain rabbit    | Moving copies of the logo, dark mode             | `src/lib/moving-rabbit.ts`                         |
+| `src/assets/logo-rabbit-moving-light.svg`  | Plain rabbit    | Moving copies of the logo, light mode            | `src/lib/moving-rabbit.ts`                         |
+| `src/assets/lepus-rabbit.svg`              | Sticker         | The Lepus Ridet tile, dark mode                  | `about.astro`                                      |
+| `src/assets/lepus-rabbit-light.svg`        | Sticker         | The Lepus Ridet tile, light mode                 | `about.astro`                                      |
+| `src/assets/hero-rabbit.svg`               | Atlas           | The Let It Fall climb, dark mode                 | `scripts/make-climb-atlas.mjs`                     |
+| `src/assets/hero-rabbit-light.svg`         | Atlas           | The Let It Fall climb, light mode                | `scripts/make-climb-atlas.mjs`                     |
+| `src/assets/hero-rabbit-climb.webp`        | Atlas           | The Let It Fall climb, dark mode                 | `Footer.astro`                                     |
+| `src/assets/hero-rabbit-climb-light.webp`  | Atlas           | The Let It Fall climb, light mode                | `Footer.astro`                                     |
+| `src/assets/hero-still-{wide,tall}.webp`   | Still           | The hero without JavaScript                      | `home-dark.css`                                    |
+| `src/assets/hero-rabbit-poses.json`        | Outlines        | The hero and the shows                           | `src/scripts/hero-world.ts`, `src/scripts/show.ts` |
+| `src/assets/bunny-footer-leap.svg`         | Plain leap      | The footer name band, dark mode                  | `Footer.astro`                                     |
+| `src/assets/bunny-footer-leap-light.svg`   | Plain leap      | The footer name band, light mode                 | `light-mode.css`                                   |
+| `src/assets/bunny-footer.svg`              | Sticker         | Source art, not shipped                          | n/a                                                |
+| `public/images/og-default.png`             | Composite       | n/a                                              | `BaseLayout.astro`, the homepage and the 404       |
+| `public/images/og/*.jpg`                   | Composite       | n/a                                              | `BaseLayout.astro`, every other page               |
 
 `hero-rabbit-poses.json`, `hero-rabbit.svg`, `logo-rabbit-moving.svg` and
 `bunny-footer.svg` were made outside the repository; no script here writes them.
 
 - Each rabbit has a `-light.svg` twin in `--color-light-red` and
-  `--color-light-ink` (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`). The
-  404 sticker has a copy per card instead, `bunny-footer-paper.svg` and
-  `bunny-footer-block.svg`. `ModeArt.astro` and `light-mode.css` show the one for the mode. The logo and the
+  `--color-light-ink` (`npm run rabbit-light`, `src/lib/rabbit-modes.ts`). `ModeArt.astro` and `light-mode.css` show the one for the mode. The logo and the
   footer rabbit are one element each, since scripts move them: `light-mode.css`
   swaps their picture with `content`.
 - The logo, footer and roundel rabbits come from `artwork/rabbit-open.json` and
@@ -617,7 +643,7 @@ in `wrangler.jsonc`).
 - Its trace holds two outlines, both the smoothed silhouette.
   `cut` places the rabbit and draws the rim, block and throw; `sil` takes the
   white fill and the thin ink edge.
-- The Lepus Ridet rabbit and the 404 page's sticker ship as SVG, with the rim and
+- The Lepus Ridet rabbit ships as SVG, with the rim and
   block as strokes of one shared outline (`<use>`), so their lines stay sharp
   at every size and zoom. The hero canvas draws the rabbit from the outlines in
   `hero-rabbit-poses.json`, never from a bitmap. The Let

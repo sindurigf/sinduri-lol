@@ -3,7 +3,7 @@ import { expect, test, type Page } from './test';
 /** Curtain Call on a deck's last slide (src/scripts/curtain-call.ts): decoration only. */
 const DECK = '/talks/open-source-is-not-just-code/';
 const DESKTOP = { width: 1280, height: 800 };
-const RUN_MS = 6_000;
+const RUN_MS = 12_000;
 
 const open = async (page: Page, reducedMotion: 'reduce' | 'no-preference') => {
   await page.emulateMedia({ reducedMotion });

@@ -1305,6 +1305,8 @@ button.addEventListener('on-demand', () => {
   const now = performance.now();
   if (now - lastPress < REPEAT_MS) return;
   lastPress = now;
+  /* Ends the wait for word-laughs.ts, which hides the rabbit this measures. */
+  document.querySelector('.footer-name')?.removeAttribute('data-on-view');
   if (fallen.length) restore();
   else fall();
 });

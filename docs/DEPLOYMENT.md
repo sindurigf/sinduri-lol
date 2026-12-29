@@ -30,8 +30,9 @@ npm run build && npm run deploy -- --dry-run
 - `.github/workflows/scheduled.yml` runs `npm run check:live:speed` weekly: it
   fails when the median LCP of 5 home page loads is over 2500 ms. Run it again
   before acting on a failure: timing varies on shared runners, so no pull
-  request runs it. On pull requests `tests/performance.spec.ts` covers script
-  and CSS bytes and layout shift, `tests/image-priority.spec.ts` image formats
+  request runs it. On pull requests `tests/page-weight.spec.ts` covers
+  [page weight](../ARCHITECTURE.md#page-weight), `tests/performance.spec.ts`
+  layout shift, `tests/image-priority.spec.ts` image formats
   and priority, and `tests/head.spec.ts` the font preload.
 - Compare Lighthouse times only between runs of the same Lighthouse version: a
   release can change how it simulates a slow phone.

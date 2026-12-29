@@ -36,7 +36,10 @@ test.describe('/credits Made with AI', () => {
         section.getByText('The climbing bunny in Let It Fall', { exact: true }),
       ).toBeVisible();
       await expect(
-        section.getByText('The sticker bunny on the 404 page', { exact: true }),
+        section.getByText(
+          'The moving bunny, the signpost, the ship, the ring and the red stone in the animations on other pages',
+          { exact: true },
+        ),
       ).toBeVisible();
       await expect(
         section.getByRole('link', {

@@ -164,8 +164,6 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
   mode.
 - `ear` is the rabbit's inner ear, baked into the art; light mode's art takes
   its `red`.
-- `paper-red` is the 404 rabbit's throw on dark mode's light card; on light
-  mode's dark card it is the blue.
 - Utilities: `bg-red`, `border-red`, `text-red-text`, `text-sticker-text`.
 - One dark, `#030E19`, and one light, `#FDFAF0`, in both modes: each mode's
   ground is the other's words, light or dark blocks and header bricks. Only the
@@ -245,7 +243,7 @@ every size (SC 1.4.6, as /accessibility claims); non-text needs 3.0 (SC
 | `light-block-subtle` #A7D4E4 | `light-ink` #030E19    | text       | Quiet words on a dark block                               | 7.0   | 12.20 | pass       |
 | `light-ink` #030E19          | `light-ground` #FDFAF0 | non-text   | Light mode edges                                          | 3.0   | 18.61 | pass       |
 | `light-red` #D00F1C          | `light-ground` #FDFAF0 | non-text   | Light mode throws                                         | 3.0   | 5.34  | pass       |
-| `light-bloom` #0070A3        | `light-ground` #FDFAF0 | decoration | Hero roots and burrow in light mode                       | n/a   | 5.23  | decoration |
+| `light-bloom` #0070A3        | `light-ground` #FDFAF0 | decoration | Hero roots, burrow and story things in light mode         | n/a   | 5.23  | decoration |
 | `surface` #051927            | `background` #030E19   | decoration | A surface; its edge sets it apart                         | n/a   | 1.09  | decoration |
 | `surface` #051927            | `gold` #FFCB1F         | non-text   | Chip fill on the hero slab                                | 3.0   | 11.76 | pass       |
 | `gold-btn-label` #FDFAF0     | `gold-text` #030E19    | text       | Label on the dark button on gold                          | 7.0   | 18.61 | pass       |
@@ -369,7 +367,7 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 | `red-text`, `error-mark`                   | `#9C0B15` | 8.13         |
 | `code-edge`                                | `#64757F` | 4.58         |
 | `cyan` (focus ring and hover text)         | `#005780` | 7.52         |
-| `hero-root`, the hero's roots and burrow   | `#0070A3` | 5.23         |
+| `hero-root`, `hero-story`                  | `#0070A3` | 5.23         |
 | `block-subtle`                             | `#A7D4E4` | never there  |
 
 - Light values are `light-*` tokens in `global.css`, swapped in by
@@ -638,7 +636,7 @@ with a comment beside it.
 - A tilted box with a drawn edge clips its fill to the padding box when the
   edge and fill differ, or the fill shows outside the softened edge as a
   fringe; when they match, the fill runs under the edge, or the ground shows
-  between them as a seam (`tests/tilt.spec.ts`, every route, both modes).
+  between them as a seam.
 
 | Utility                   | Casts it                                                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -684,7 +682,7 @@ file per area.
 | `.abbr-trigger`, `.abbr-tip`            | An abbreviation's first use (`src/components/Abbr.astro`): dotted underline; the expansion is a popover in a `surface` box flush below it; inline in brackets where popovers are missing. Punctuation right after it goes in `after`, so a line never starts with it                           |
 | `.page-gutter`, `max-w-page`, `.band`   | [Gutter and column](#gutter-and-column)                                                                                                                                                                                                                                                        |
 | `.skip-link`                            | Skip link, visible on focus                                                                                                                                                                                                                                                                    |
-| `.motion-toggle`                        | 44px SC 2.2.2 pause control; position from a second class                                                                                                                                                                                                                                      |
+| `.motion-toggle`                        | 44px SC 2.2.2 pause control: `block-light` fill, `background` glyph and edge; position from a second class                                                                                                                                                                                     |
 | `.theme-switch`, `.theme-menu`          | 44px gold brick showing the theme in use (moon, sun), named "Theme" (from `md` until the edge tab, "Theme and Text Size"); opens a popover `surface` box, 6px `border` edge, red throw, a "Theme" fieldset of System, Light and Dark radios in 44px rows, `text` accent                        |
 | `.prose`                                | Rendered Markdown (no typography plugin)                                                                                                                                                                                                                                                       |
 | `.aspect-frame`                         | Every photo: [Photo frames](#photo-frames-and-the-failed-photo-state)                                                                                                                                                                                                                          |
@@ -963,10 +961,12 @@ tier and takes its padding.
 
 ### The roundel rule
 
-**Every hero carries exactly one mark: the photo if it has one, otherwise the
+**Every hero carries at most one mark: the photo if it has one, otherwise the
 roundel.**
 
-- `PageHero` renders the roundel whenever it has no `image`. There is no prop.
+- `PageHero` renders the roundel whenever it has no `image`, unless
+  `roundel={false}`: `/404` and `/contact/sent/`, whose mark is their
+  [show](#shows).
 - About and every post have a photo, so no roundel.
 - The homepage is not a PageHero and has no roundel on its window.
 - The roundel is a rabbit with no disc, tilted 3deg. It leaps
@@ -983,7 +983,7 @@ roundel.**
   is thin at the top only.
 - `tests/page-hero.spec.ts` lists each route's tier and holds it to the build:
   a roundel on every gold or plain slab without a photo, none on
-  `PHOTO_ROUTES` or a post, and over no text on a gold or plain
+  `PHOTO_ROUTES`, `SHOW_ROUTES` or a post, and over no text on a gold or plain
   slab. A new PageHero photo adds its route there.
 
 ### Color roles and ratios
@@ -1055,6 +1055,8 @@ One drawing in both modes (`src/styles/components/home-dark.css`,
 - Every stalk has its own root right under it (`hero-root`), by kind: a fan
   for wheat, a carrot for seed heads, branches for the rest. `hero-root` is
   quieter than the stalks and 4.5:1 or more.
+- A story thing outside the sun has two accents, `hero-story` and `red`:
+  gold and red in dark mode, blue and red in light mode.
 - Under the ground is one `hero-root` tunnel with lanterns, and a room under
   each rest. On a phone it ends above the roles.
 - A room has one picture on the page's ground, in the colors of a story thing
@@ -1086,6 +1088,8 @@ One drawing in both modes (`src/styles/components/home-dark.css`,
 
 - Bottom right of the first screen; beside SINDURI on a phone
   (`.hero-motion-toggle`).
+- It takes the other mode's colors, light in dark mode and dark in light mode,
+  with an edge in the page's color, so the meadow never hides it.
 - Its focus ring is the page's `cyan`, on a band of the page's ground, so it
   reads over the sun.
 - A first name long enough to reach it would sit under it:
@@ -1219,7 +1223,7 @@ Enforced by `tests/post-page.spec.ts`.
   On hover the label is cyan (`gold-link` in a block) under a
   `--underline-thin` underline, which clears the next line of a wrapped
   label; the marker takes no underline. Every
-  `.post-contents-summary` takes it: the `/contact/sent/` riddle, the module
+  `.post-contents-summary` takes it: the module
   toggle and the `/brand` disclosures.
 - Tags follow the text under a 6px `border` rule: a label 16px above a row of
   `.chip` links.
@@ -1332,7 +1336,9 @@ Enforced by `tests/footer.spec.ts`.
   they stand still. Hidden without JavaScript and not on talk decks
   (`tests/let-it-fall.spec.ts`).
 - the name "Lepus Ridet" (`div lang="la"`, not a heading) as display type on a
-  gold band, the rabbit (`alt=""`) leaping over its last letter
+  gold band that fills the window's width and ends the page, the name on the
+  page column, the rabbit (`alt=""`) leaping over its last letter,
+  until it hops in and sits there ([Shows](#shows))
 
 ### Text size
 
@@ -1469,14 +1475,14 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   The ring sits
   inside each brick in its label color.
 - The bar takes `.gold-column`'s margins, so it starts and ends where the gold
-  hero does at every width (`tests/header-fit.spec.ts`).
+  hero does at every width.
 - The menu follows the same rule on the page ground: `fill-edge` edges, each brick
   its own 6px throw, the current page gold.
 
 ### By height
 
 - Sticky, 104px (`--spacing-header`), under the report band: the 80px bar and
-  12px above and below; `tests/header-fit.spec.ts` holds both.
+  12px above and below; `tests/header-fit.spec.ts` holds the 104px.
 - Once the page scrolls past it, the header goes slim
   (`src/scripts/header-compact.ts`): 80px (`--spacing-header-compact`), a 68px
   bar, the logo tile at three quarters, bricks still 44px with their throw. A
@@ -1528,17 +1534,6 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - Controls lift off their shadow under a hovering pointer and press into it at
   once ([Control states](#control-states)); no movement under reduced motion.
 - No marquee.
-- The hare laughs (`src/scripts/hare-laughs.ts`): three presses on the logo
-  within a second on `/` roll the tile one turn 70px sideways and back home
-  (3s). It ends where it started, so it never rests on text. On `/` a plain
-  press scrolls to the top instead of reloading; elsewhere the logo navigates
-  as usual. Under reduced motion nothing happens.
-- The pancake (`src/scripts/pancake-run.ts`): once on load of `/contact/sent/`,
-  a copy of the logo rabbit drops onto a copy of the Send button in the empty
-  side of the card, is pressed flat as the button presses into its shadow,
-  springs back and pops away (2.6s). Both copies are removed after. Without room
-  beside the card text, or with the card below the fold, nothing plays. Under
-  reduced motion nothing happens.
 - Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/small-world/`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
@@ -1560,7 +1555,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - A paw button under Zz ("Choose a trick for Minerva") opens that cat's tricks:
   Random first, then its own moves, each an icon and a name
   (`src/lib/about-cats-tricks.ts`, fetched from its JSON after load, so
-  `/about` stays within its script budget). A pick plays once, wakes a
+  `/about` stays within the script limit). A pick plays once, wakes a
   sleeping cat first, and trots the cat to room if the move needs it; the cat
   then plays on at random. The list leaves out moves that cannot fit the
   band's width.
@@ -1574,44 +1569,6 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   theme at once. The cord exists only after a pick.
   Cord and copy are `aria-hidden`, take no pointer, and never start under
   reduced motion (`tests/theme-hop.spec.ts`).
-- Typing "bunny" outside a form field, with no modifier key, plays Look Down
-  (`src/scripts/bunny-word-run.ts`, loaded on the first word, about 4
-  seconds). A `block-gold` block with a `fill-edge` border and hard shadow
-  slides in near the bottom; a copy of the logo rabbit trots off its end,
-  hangs still for 0.8 seconds, tilts to look down, flips to face out, then
-  drops off the bottom, and the block slides away. Styles are set in the
-  script, so no page CSS grows. Both pieces are `aria-hidden`, take no
-  pointer, never start twice at once and are removed at the end. Keyboard
-  Surprises in the Theme menu turns the word off (SC 2.1.4),
-  remembered in local storage; under reduced motion nothing starts
-  (`tests/bunny-word.spec.ts`).
-- On the 404 page a burrow opens on the White Rabbit card's top edge, right of
-  its sticker; a copy of the logo rabbit pops out, looks both ways, reads a
-  map, does a double take, shrugs and sinks back, and the hole closes
-  (`src/scripts/wrong-page.ts`, its own file, once per load, about 4.2
-  seconds). It is `aria-hidden`, takes no pointer, never covers text, skips
-  when the gap is too small and never starts under reduced motion
-  (`tests/wrong-page.spec.ts`).
-- On a post, the footer rabbit (`src/scripts/post-end-rabbit.ts`) waits
-  below its feet line until the name band is 60% on screen, then pops up
-  (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
-  under reduced motion it stands where it always does; Let It Fall puts it
-  back at once.
-- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a page view, when the footer's name band is first fully on screen, a copy of
-  the logo rabbit paints an arch in the band's free end past the name, backs
-  up, sprints, goes flat against it and slides off the bottom; the arch fades
-  (4.5s). Never over the name; skipped where the free end is too narrow, on
-  posts (the rabbit above), the 404 page (Wrong Page) and decks. `aria-hidden`, no pointer, removed
-  after, never under reduced motion, stopped if it switches on
-  (`tests/painted-tunnel.spec.ts`).
-- Curtain Call: the first time a deck reaches its last slide, a copy of the
-  logo rabbit steps into the slide's bottom corner clear of its text, bows, is
-  squashed by a falling THE END button, pops up dizzy and leaves
-  (`src/scripts/curtain-call.ts`, imported by `slideshow.ts` on the last slide,
-  about 4.5 seconds). Audience view at `lg` or in full screen only, once per
-  page view. It is `aria-hidden`, takes no pointer or focus, never starts
-  under reduced motion and ends on print, resize or a full screen change
-  (`tests/curtain-call.spec.ts`).
 - A talk in full screen (`src/components/DeckBar.astro`,
   `src/styles/components/slides.css`) shows one slide, arrows named Previous
   and Next with the count at the foot, and ✕ named Exit Full Screen in the
@@ -1651,6 +1608,39 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - A band is never a scroll anchor (`overflow-anchor: none` on `.cat-spot`):
   WebKit would scroll the page with a moving cat and carry a focused control
   out of view (SC 2.4.11).
+
+### Shows
+
+Short scenes drawn on a canvas by `src/scripts/show.ts`
+([how they run](../ARCHITECTURE.md#shows)), once a page view unless noted.
+
+| Show            | File                | Starts                                                            | Lasts | Ends on                                           |
+| --------------- | ------------------- | ----------------------------------------------------------------- | ----- | ------------------------------------------------- |
+| The Word Laughs | `word-laughs.ts`    | the footer name is 60% on screen, not on the 404 page or decks    | 5s    | the rabbit sitting on the last letter of line one |
+| The signpost    | `signpost.ts`       | the signpost on the 404 page's Cheshire Cat card is 60% on screen | 5s    | the rabbit sitting by the post                    |
+| Set Sail        | `set-sail.ts`       | the block on `/contact/sent/` is 60% on screen                    | 5s    | the ship far off                                  |
+| The One Ring    | `bunny-word-run.ts` | "bunny" typed outside a form field, with no modifier key          | 14s   | nothing left                                      |
+| LOL             | `hare-laughs.ts`    | three presses on the logo within a second on `/`, each time       | 4.7s  | the logo as it was                                |
+| Curtain Call    | `curtain-call.ts`   | a deck reaches its last slide, at `lg` or in full screen          | 5s    | nothing left                                      |
+
+- A show that starts by itself lasts at most 5 seconds, so it needs no pause
+  control (SC 2.2.2). Escape ends any show.
+- Every canvas is `aria-hidden` and takes no pointer. The moving rabbit may
+  pass in front of text; at rest it covers none.
+- Reduced motion: the signpost and the ship show their last frame, the footer
+  rabbit stands where it always does, and the other three do not start.
+  Switched on during a show, it ends it.
+- The rabbit smiles or giggles once. It laughs out loud only in The Word Laughs
+  and LOL.
+- The Word Laughs draws the letters over the real ones, which stay in the page
+  as one phrase, and keeps them inside the band. Let It Fall ends it and takes
+  the page's own rabbit.
+- Keyboard Surprises in the Theme menu turns The One Ring off (SC 2.1.4),
+  remembered in local storage. The ring's letters show only while it glows.
+- Curtain Call plays only in a bottom corner where the stone covers no text or
+  picture, and ends on a turned slide, print, resize or a full screen change.
+- On `/` a plain press on the logo scrolls to the top instead of reloading;
+  elsewhere the logo navigates as usual.
 
 ## Focus
 

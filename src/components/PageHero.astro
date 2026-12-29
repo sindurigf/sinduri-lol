@@ -23,6 +23,8 @@ interface Props {
   headingLevel?: 1 | 3;
   /* Only for /brand's post example: a post title keeps its written case (`.post-title`). */
   writtenCase?: boolean;
+  /* False where the page's own drawing takes its place. */
+  roundel?: boolean;
 }
 
 const {
@@ -34,6 +36,7 @@ const {
   measure = 'page',
   headingLevel = 1,
   writtenCase = false,
+  roundel = true,
 } = Astro.props;
 const Title = `h${headingLevel}` as 'h1' | 'h3';
 
@@ -149,8 +152,9 @@ const titleClass =
       )}
     </div>
 
+    <slot name="art" />
     {/* A child of the section, so it sits on the slab's bottom edge. */}
-    {!image && (
+    {!image && roundel && (
       <div class="hero-roundel">
         <Roundel eager variant="hero" />
       </div>

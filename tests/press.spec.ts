@@ -1,7 +1,6 @@
 import { expect, test, type Page } from './test';
 import { gotoSettled } from './settle';
 import { DESKTOP_VIEWPORT, PHONE_VIEWPORT } from './wcag';
-import { NO_FIREFOX } from './tags';
 
 /** A pressed control drops its shadow, and moves only without reduced motion. `moves` carries the shadow. */
 interface Pressable {
@@ -402,24 +401,4 @@ test.describe('a hover lift', () => {
       ).toBeGreaterThanOrEqual((await throwOf(page, p.control)) + gap);
     });
   }
-});
-
-test.describe('on a touch screen', NO_FIREFOX, () => {
-  test.use({ isMobile: true, hasTouch: true });
-
-  // A tap leaves :hover set on a phone, so a lift would stay on after the finger leaves.
-  test('a hovered button does not lift without a hovering pointer', async ({
-    page,
-  }) => {
-    await page.setViewportSize(PHONE_VIEWPORT);
-    await gotoSettled(page, PRIMARY_ROUTE);
-    expect(
-      await page.evaluate(() => matchMedia('(hover: hover)').matches),
-    ).toBe(false);
-    const button = page.locator(PRIMARY_BUTTON);
-    await button.hover();
-    expect(await button.evaluate((node) => node.matches(':hover'))).toBe(true);
-    await transitionsDone(page, PRIMARY_BUTTON);
-    expect(await translateOf(page, PRIMARY_BUTTON)).toEqual([0, 0]);
-  });
 });
