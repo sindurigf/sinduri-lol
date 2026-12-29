@@ -684,7 +684,7 @@ file per area.
 | `.abbr-trigger`, `.abbr-tip`            | An abbreviation's first use (`src/components/Abbr.astro`): dotted underline; the expansion is a popover in a `surface` box flush below it; inline in brackets where popovers are missing. Punctuation right after it goes in `after`, so a line never starts with it                           |
 | `.page-gutter`, `max-w-page`, `.band`   | [Gutter and column](#gutter-and-column)                                                                                                                                                                                                                                                        |
 | `.skip-link`                            | Skip link, visible on focus                                                                                                                                                                                                                                                                    |
-| `.motion-toggle`                        | 44px SC 2.2.2 pause control; position from a second class                                                                                                                                                                                                                                      |
+| `.motion-toggle`                        | 44px SC 2.2.2 pause control: `block-light` fill, `background` glyph and edge; position from a second class                                                                                                                                                                                     |
 | `.theme-switch`, `.theme-menu`          | 44px gold brick showing the theme in use (moon, sun), named "Theme" (from `md` until the edge tab, "Theme and Text Size"); opens a popover `surface` box, 6px `border` edge, red throw, a "Theme" fieldset of System, Light and Dark radios in 44px rows, `text` accent                        |
 | `.prose`                                | Rendered Markdown (no typography plugin)                                                                                                                                                                                                                                                       |
 | `.aspect-frame`                         | Every photo: [Photo frames](#photo-frames-and-the-failed-photo-state)                                                                                                                                                                                                                          |
@@ -1086,6 +1086,8 @@ One drawing in both modes (`src/styles/components/home-dark.css`,
 
 - Bottom right of the first screen; beside SINDURI on a phone
   (`.hero-motion-toggle`).
+- It takes the other mode's colors, light in dark mode and dark in light mode,
+  with an edge in the page's color, so the meadow never hides it.
 - Its focus ring is the page's `cyan`, on a band of the page's ground, so it
   reads over the sun.
 - A first name long enough to reach it would sit under it:
