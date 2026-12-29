@@ -87,7 +87,7 @@ Dark is the default. Colors and rules:
 [STYLEGUIDE Light mode](docs/STYLEGUIDE.md#light-mode).
 
 - `data-theme="light"` and the `light` class on `<html>`; light-mode CSS keys
-  on `:root.light`, shorter than the attribute for the CSS budget.
+  on `:root.light`, shorter than the attribute to save CSS bytes.
   `src/styles/light-mode.css`, imported last, overrides a subset of tokens on `<body>` while it is set. No `dark:` variants.
 - `/brand`'s `.mode-dark` samples take the dark values back in `brand.css`,
   which no other page loads.
@@ -344,9 +344,9 @@ Commits, copy rules and process: [AGENTS.md](AGENTS.md).
   a 301 from a `_redirects` line per page (`scripts/slash-redirects.mjs`).
 - Index access is checked (`noUncheckedIndexedAccess`). Handle a value that
   can be missing; where the code guarantees one, `itemAt` and `defined`
-  (`src/lib/defined.ts`) throw by name, and bundles near their script budget
-  guard inline. No `!` on an index. Tests read regex groups with `captures`
-  (`tests/captures.ts`).
+  (`src/lib/defined.ts`) throw by name, and page scripts may guard
+  inline to save bytes. No `!` on an index. Tests read regex groups with
+  `captures` (`tests/captures.ts`).
 
 ### Text size
 
@@ -362,10 +362,26 @@ footer links and the pillar wall take `wrap-anywhere`; a
 page-wide rule was rejected because it reflows shrink-to-fit text at 100%. The
 control: [STYLEGUIDE.md](docs/STYLEGUIDE.md#text-size).
 
+### Page weight
+
+`tests/page-weight.spec.ts` holds every page to two limits, in both modes, on a
+phone's cold load:
+
+- 230 KiB (235,520 bytes) for the whole page.
+- 60 KiB (61,440 bytes) for its scripts.
+- Neither is ever raised. A page over one is trimmed, or loads the feature
+  [on demand](#scripts-loaded-on-demand).
+- Bytes count as the live site sends them: text gzipped, pages outside
+  `COMPRESSED_PAGE_PATHS` as they are, and response headers included.
+- Styles, images and fonts have no limit of their own; the total holds them.
+  Each rabbit drawing keeps one (`tests/performance.spec.ts`), so a failure
+  names the drawing that grew.
+- Files fetched after a scroll or a press are not counted.
+
 ### Scripts loaded on demand
 
 `src/scripts/on-demand.ts` loads a feature's code on its first use, so
-it stays out of the per-page script budgets (`tests/performance.spec.ts`).
+it stays out of the page's [weight](#page-weight).
 
 - A feature is a `?worker&url` file. `Footer.astro` renders the registry on
   every page except a deck (`isDeckPath`).
@@ -375,7 +391,7 @@ it stays out of the per-page script budgets (`tests/performance.spec.ts`).
   the registry runs: the Aa brick, hidden like Theme without `data-theme`.
 - A show that starts by itself has `data-on-view="<feature file URL>"` on its
   element. `src/scripts/on-view.ts` imports the file once 60% of the element is
-  on screen, so the scene stays out of the page budgets.
+  on screen, so the scene stays out of the page's weight.
 - The theme fieldset and theme button are triggers for the theme hop; they
   work without the file, so they are not shipped hidden. The button loads it
   before the first pick, so that pick waits for the cord pull too.
