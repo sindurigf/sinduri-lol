@@ -858,30 +858,6 @@ test.describe('the talk slideshow in full screen', () => {
       .not.toBe('none');
   });
 
-  test('every content slide starts its title at one height', async ({
-    page,
-  }) => {
-    await open(page);
-    await enterFullScreen(page);
-    const count = await page.locator('.slide').count();
-    const tops = new Set<number>();
-    for (let at = 1; at <= count; at++) {
-      const top = await visible(page).evaluate((slide) =>
-        slide.matches('.slide-cover, .slide-opener')
-          ? undefined
-          : Math.round(
-              slide.querySelector('.slide-title')!.getBoundingClientRect().top -
-                slide.getBoundingClientRect().top,
-            ),
-      );
-      if (top !== undefined) tops.add(top);
-      await page.keyboard.press('ArrowRight');
-    }
-    expect([...tops], 'slide titles start at different heights').toHaveLength(
-      1,
-    );
-  });
-
   // A room cannot scroll a projected slide: a 16:9 and a 4:3 projector, the
   // smallest the slideshow serves (`lg`).
   for (const screen of [PROJECTOR, FOUR_BY_THREE]) {

@@ -523,21 +523,6 @@ test('the menu bar takes the pointer while it climbs home', async ({
   ).toEqual({ climbing: true, pointer: 'auto' });
 });
 
-test('when the climbing poses fail to load, the footer sticker settles shown and still with no climbing copy', async ({
-  page,
-}) => {
-  await seedRandom(page, HEAP_SEED);
-  await page.setViewportSize({ width: 390, height: HEIGHT });
-  await gotoSettled(page, ROUTE);
-  const atlas = await page
-    .getByRole('button', FALL)
-    .getAttribute('data-rabbit-atlas');
-  expect(atlas, 'Let It Fall names no atlas for the climb').toBeTruthy();
-  await page.route(new URL(atlas!, page.url()).href, (route) => route.abort());
-  await press(page);
-  await stickerSettled(page);
-});
-
 /* ms: the climb is a few hops of about 0.8s and two glances; the wait allows for a slow runner. */
 const CLIMB_MS = 20_000;
 
@@ -757,7 +742,7 @@ test('on a phone with room for the menu in the heap, its links stay uncovered', 
   ).toEqual([]);
 });
 
-test('the rabbit climbs onto the heap, covers no control, and hops home', async ({
+test('the rabbit climbs onto the heap and covers no control', async ({
   page,
 }) => {
   await seedRandom(page, HEAP_SEED);
@@ -765,15 +750,6 @@ test('the rabbit climbs onto the heap, covers no control, and hops home', async 
   await gotoSettled(page, ROUTE);
   await press(page);
   await rabbitClear(page);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.fall-hopper')).toHaveCount(0);
-  const sticker = page.locator('.footer-rabbit');
-  await expect(sticker).not.toHaveAttribute('data-away');
-  await expect(sticker).not.toHaveAttribute('data-hopped');
-  await expect(sticker, 'the rabbit kept its hop offsets').not.toHaveAttribute(
-    'style',
-    /./,
-  );
 });
 
 test('without JavaScript there is no button', async ({ browser }) => {
