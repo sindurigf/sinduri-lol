@@ -4,7 +4,7 @@
  * logo, the share cards' logo and the app icons, the leaping rabbit as the
  * roundel and footer rabbit, and the running rabbit as the tab icon.
  * From artwork/rabbit-open.json and artwork/rabbit-leap.json, Canva AI traced
- * with Potrace, and artwork/rabbit-run.json, a flat shape drawn after them.
+ * with Potrace, and artwork/rabbit-run.json, drawn over a Canva AI picture.
  *
  *   npm run mark && npm run rabbit-light
  */
@@ -52,8 +52,12 @@ const placed = (from, { x, y, scale, turn = 0 }) => {
   };
 };
 
+const edge = (color, line) =>
+  line
+    ? ` stroke="${color}" stroke-width="${line}" stroke-linejoin="round"`
+    : '';
 const path = (d, color, line = 0) =>
-  `<path d="${d}" fill="${color}" fill-rule="evenodd"${line ? ` stroke="${color}" stroke-width="${line}" stroke-linejoin="round"` : ''}/>`;
+  `<path d="${d}" fill="${color}" fill-rule="evenodd"${edge(color, line)}/>`;
 
 /** The rabbit, its ink outline grown by `line` drawing units. */
 const rabbit = (art, m, line = 0) =>
@@ -121,12 +125,15 @@ writeFileSync(
   sized({ x: -11, y: -8, width: 75, height: 70 }, tilted(leaping)),
 );
 
-/* A tab shows it at 16px: one flat shape in a wide ink edge, with no tile. */
-const oval = ({ x, y, rx, ry, turn = 0 }, color) =>
-  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}"${turn ? ` transform="rotate(${turn} ${x} ${y})"` : ''}/>`;
+/* A tab shows it at 16px: flat shapes in a wide ink edge, with no tile. */
+const oval = ({ x, y, rx, ry, turn = 0 }, color, line = 0) =>
+  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}"${edge(color, line)}${turn ? ` transform="rotate(${turn} ${x} ${y})"` : ''}/>`;
 const tab = svg(
   RUN.box,
-  path(RUN.body, INK, RUN.line) +
+  oval(RUN.paw, INK, RUN.line) +
+    oval(RUN.paw, GOLD) +
+    oval(RUN.tail, INK, RUN.line) +
+    path(RUN.body, INK, RUN.line) +
     path(RUN.body, GOLD) +
     oval(RUN.tail, WHITE) +
     oval(RUN.ear, RED) +

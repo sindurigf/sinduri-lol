@@ -652,9 +652,10 @@ in `wrangler.jsonc`).
 - Logo (`src/assets/logo-rabbit-open.svg`): the laughing rabbit, looking out of
   the tile. `--logo-inset` in `global.css` must match `LOGO_BOX` in
   `make-mark.mjs`.
-- Tab icons (`favicon.*`, `artwork/favicon-*`): a running rabbit as one flat
-  gold shape with a `red` inner ear, a white tail and an eye, on a transparent
-  ground. Its wide ink edge holds the shape on light tabs.
+- Tab icons (`favicon.*`, `artwork/favicon-*`): a running rabbit in flat gold
+  with a `red` inner ear, a white tail and an eye, on a transparent ground.
+  Its ears stay long and apart and its head round, so it reads as a rabbit at
+  16px. Its wide ink edge holds the shape on light tabs.
 - App icons (`apple-touch-icon`, `android-chrome-*`, `maskable-icon`): the
   rabbit on a full-bleed `--color-block-gold` square, standing on its foot.
 
