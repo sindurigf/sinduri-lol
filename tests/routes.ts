@@ -1,3 +1,4 @@
+import { CLIENT_DIR } from '../scripts/build-output.mjs';
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { BLOG_CONTENT_DIR } from '../src/lib/paths';
@@ -67,8 +68,8 @@ export const postFrontmatter = (
 };
 
 /**
- * Pages from source, not dist/: Playwright collects tests before `webServer` builds, so reading
- * `dist/` at module scope silently generates wrong tests. a11y.spec.ts "route coverage" catches drift.
+ * Pages from source, not the build: Playwright collects tests before `webServer` builds, so reading
+ * the build at module scope silently generates wrong tests. a11y.spec.ts "route coverage" catches drift.
  */
 const PAGE_ROUTES = [
   '/',
@@ -98,7 +99,7 @@ interface PostSummary {
   coverCredit: string | undefined;
 }
 
-/** Every post in src/content/blog/, newest first. Source exists at collection; "route coverage" holds it to dist/. */
+/** Every post in src/content/blog/, newest first. Source exists at collection; "route coverage" holds it to the build. */
 export const POSTS: readonly PostSummary[] = readdirSync(BLOG_CONTENT_DIR)
   .filter((name) => name.endsWith('.md'))
   .map((name) => {
@@ -210,7 +211,7 @@ export const ROUTES = [
   ...TALK_ROUTES,
 ] as const;
 
-export const DIST_DIR = 'dist/client';
+export const DIST_DIR = CLIENT_DIR;
 
 export { BLOG_CONTENT_DIR };
 

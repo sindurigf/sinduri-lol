@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { chromium } from '@playwright/test';
+import { CLIENT_DIR } from './build-output.mjs';
 import { filesUnder } from './files-under.mjs';
 import { cssColorToken } from '../src/lib/css-token.ts';
 import {
@@ -27,7 +28,7 @@ import { PERSON_NAME } from '../src/lib/profiles.ts';
 import { SITE_NAME } from '../src/lib/site.ts';
 
 const SITE_CARD = 'public/images/og-default.png';
-const DIST = 'dist/client';
+const DIST = CLIENT_DIR;
 const FONT =
   'node_modules/@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2';
 /* scripts/make-mark.mjs renders it from the same box as the header's rabbit. */

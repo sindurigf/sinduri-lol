@@ -12,7 +12,7 @@ import { isoDate } from '../src/lib/time';
 
 /**
  * `splitDeck` is shared with the loader, so a lost slide would vanish on both
- * sides; the fixtures below pin it to fixed inputs. Reads dist/ and src/ inside
+ * sides; the fixtures below pin it to fixed inputs. Reads the build and src/ inside
  * test bodies only; see tests/routes.ts.
  */
 

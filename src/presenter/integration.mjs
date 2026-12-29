@@ -1,5 +1,5 @@
 /*
- * Injected only for `astro dev`, so speaker notes can never reach dist/
+ * Injected only for `astro dev`, so speaker notes can never reach the build
  * (tests/talk.spec.ts checks). Not a guarded page under src/pages/: a
  * prerendered page is built whatever its body does.
  */

@@ -1,7 +1,7 @@
 # Deployment
 
 Workers Builds deploys the `sinduri-lol` Worker on every push to `main`, from
-[`wrangler.jsonc`](../wrangler.jsonc).
+[`cloudflare.config.ts`](../cloudflare.config.ts).
 
 | Setting                              | Value                    |
 | ------------------------------------ | ------------------------ |
@@ -35,19 +35,36 @@ npm run build && npm run deploy -- --dry-run
   and priority, and `tests/head.spec.ts` the font preload.
 - Compare Lighthouse times only between runs of the same Lighthouse version: a
   release can change how it simulates a slow phone.
-- Custom domains belong in `wrangler.jsonc`: a deploy replaces the Worker's
-  routes, removing dashboard-only domains.
+- Custom domains belong in `cloudflare.config.ts`. A deploy removes domains set
+  only in the dashboard, or [stops](#when-a-deploy-stops).
 - Preview deployments run on workers.dev, outside the zone, so zone features
   (e.g. JavaScript Detections) only show on production.
-- `preview_urls` is set in `wrangler.jsonc`; a dashboard toggle is reset by the
-  next deploy. Previews are public to anyone with the URL and use production
-  bindings: a message sent from one lands in the production D1 and inbox.
+- `previewUrls` is set in `cloudflare.config.ts`. A deploy resets the dashboard
+  toggle, or [stops](#when-a-deploy-stops). Previews are public to anyone with
+  the URL and use production bindings: a message sent from one lands in the
+  production D1 and inbox.
+
+### When a deploy stops
+
+- `cf` compares the file with the live Worker when Cloudflare records the last
+  change as made in the dashboard, and asks before undoing anything. For a last
+  change made through the API it always asks.
+- Workers Builds has no terminal to ask in, so the build fails before the
+  upload and the old version stays live. Preview uploads stop the same way.
+- `MESSAGES_DB` is declared by `id` only: a `name` always counts as a
+  difference, so any dashboard change would stop the next build.
+- To continue, copy the change into `cloudflare.config.ts`, then run
+  `npm run build && npm run deploy` in a terminal, read the difference and
+  confirm.
+- A deploy also stops when the `CONTACT_NOTIFY_TO` secret is missing:
+  [set it](#contact-form-email).
 
 ## Bindings
 
-The Worker's bindings, declared in [`wrangler.jsonc`](../wrangler.jsonc)
-except `ASSETS`, which the Astro adapter adds, and the secret
-([pipeline](../ARCHITECTURE.md#the-contact-endpoint)).
+The Worker's bindings, declared in
+[`cloudflare.config.ts`](../cloudflare.config.ts) except `ASSETS`, which the
+Astro adapter adds ([pipeline](../ARCHITECTURE.md#the-contact-endpoint)). The
+file names the secret, never its value.
 
 | Binding              | Type          | Used by                                                  |
 | -------------------- | ------------- | -------------------------------------------------------- |
@@ -59,18 +76,22 @@ except `ASSETS`, which the Astro adapter adds, and the secret
 
 ## D1
 
-EU jurisdiction, fixed at creation and stated on `/privacy`. Recreate with
-`npx wrangler d1 create sinduri-lol --jurisdiction eu`, then apply the schema:
+EU jurisdiction, fixed at creation and stated on `/privacy`. A deploy does not
+check it. Recreate with `npx cf d1 create --name sinduri-lol --jurisdiction eu`,
+put the new ID in `PRODUCTION_DATABASE_ID` in `cloudflare.config.ts`, then apply
+the schema:
 
 ```sh
-npx wrangler d1 migrations apply sinduri-lol --remote
+npx cf d1 migrations apply <PRODUCTION_DATABASE_ID>
 ```
 
+- **`cf d1` commands act on the live database unless given `--local`.** They
+  take the database's ID, not its name.
 - Run the same command before deploying any commit that adds a file to
   `migrations/`: the Worker reads the new schema as soon as it is live.
 - A daily cron deletes messages older than the retention `/privacy` states,
   then resends any notification email that failed. `npm run check:live` counts
-  messages still waiting (needs `npx wrangler login`, or the
+  messages still waiting (needs `npx cf auth login`, or the
   [token and account ID](DEVELOPMENT.md#other-notes)).
 
 ## Contact form email
@@ -79,13 +100,16 @@ Needs Email Routing on the zone, the inbox that receives contact messages
 verified as a destination address, and that address as a runtime secret:
 
 ```sh
-npx wrangler secret put CONTACT_NOTIFY_TO
+npx cf workers secrets update CONTACT_NOTIFY_TO --worker sinduri-lol --type secret_text
 ```
 
+`cf` asks for the address, which keeps it out of the shell history.
+
 In the dashboard it goes under the Worker's Settings > Variables and Secrets,
-not Build (the runtime never sees Build). Without it, messages are still stored,
-no email is sent, and the endpoint logs whether the binding or the secret is
-missing.
+not Build (the runtime never sees Build). A deploy without it
+[stops](#when-a-deploy-stops). If it is removed from the live Worker, messages
+are still stored, no email is sent, and the endpoint logs whether the binding or
+the secret is missing.
 
 ## Plausible
 
@@ -215,5 +239,5 @@ Dashboard settings that change what ships without a file change.
 - Optional Actions secret `CLOUDFLARE_API_TOKEN` and variable
   `CLOUDFLARE_ACCOUNT_ID`: let the weekly `check:live` count unsent
   notifications in production D1. Scope the token to D1 Read on this account;
-  the D1 query endpoint accepts it. The account ID spares wrangler an account
+  the D1 query endpoint accepts it. The account ID spares `cf` an account
   lookup the token may not be allowed. Without both, `check:live` prints a skip line for the D1 check.

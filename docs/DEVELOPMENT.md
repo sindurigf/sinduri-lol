@@ -27,18 +27,21 @@ and does not fetch: run `git fetch` first. The commit-msg hook: [AGENTS.md](../A
 The contact form needs a local D1 with the schema applied. To try it by hand:
 
 ```sh
-npm run build
-npx wrangler d1 migrations apply sinduri-lol --local
+npm run build -- --mode test
+npm run migrate:local
 npm run preview
 ```
+
+Any mode but `production` builds with the local database ID that
+`migrate:local` fills.
 
 A schema change is a new, numbered file in `migrations/`:
 
 ```sh
-npx wrangler d1 migrations create sinduri-lol <name>
+npx cf d1 migrations create <name>
 ```
 
-Apply it locally with the `--local` command above; `test:worker` applies every
+Apply it locally with `npm run migrate:local`; `test:worker` applies every
 migration before it runs. Production: [DEPLOYMENT.md](DEPLOYMENT.md#d1).
 
 What happens without the `CONTACT_NOTIFY_TO` secret:
@@ -50,9 +53,10 @@ What happens without the `CONTACT_NOTIFY_TO` secret:
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run dev`                  | Dev server at `http://localhost:4340`                                                                                                                                                                           |
 | `npm test`                     | `test:a11y`, then `test:worker`; each builds first                                                                                                                                                              |
-| `npm run build`                | Build to `dist/client` (assets) and `dist/server` (Worker)                                                                                                                                                      |
+| `npm run build`                | Build to `.cloudflare/output/v1/workers/default/`: `assets/` (served files) and `bundle/` (Worker)                                                                                                              |
 | `npm run preview`              | Serve the build through the Worker runtime                                                                                                                                                                      |
 | `npm run deploy`               | Deploy the last build; `deploy:preview` uploads it as a preview version without making it live                                                                                                                  |
+| `npm run migrate:local`        | Apply `migrations/` to the local D1                                                                                                                                                                             |
 | `npm run typecheck`            | `astro check` (fails on hints)                                                                                                                                                                                  |
 | `npm run format`               | Prettier, write                                                                                                                                                                                                 |
 | `npm run check`                | `check:tokens`, `css`, `wording`, `links`, `pins`, `classes`, `csp`, `untransformed`, `title-case`, `exif`, `images-of-text`, `format:check`, `commits`; needs `npm run build` first                            |
@@ -107,7 +111,7 @@ WebKit cannot run on Ubuntu newer than 24.04 (see `projects` in
 not the installed `@playwright/test` version; bump both together. It also
 refuses an image whose Node major differs from `.nvmrc`. An older minor is
 allowed, because Playwright's image ships the Node current at its release.
-That Node also stamps `dist/`, so run `npm run build` on the host before
+That Node also stamps the build, so run `npm run build` on the host before
 `npm run check` or `publish:talk`. The container gets 4 CPUs; set
 `WEBKIT_CPUS` for another cap. Arguments pass through to `playwright test`:
 
@@ -184,7 +188,7 @@ Agents never post that review
   entry also names a reason the page checks.
 - `test:coverage` writes `coverage/` (`index.html`, `lcov.info`). It covers
   browser JavaScript only (the page scripts). It builds with source
-  maps: run a plain `npm run build` before anything else reads `dist/`.
+  maps: run a plain `npm run build` before anything else reads the build.
 - `dev` and `build` pass `--force` to clear Astro's content cache, which does
   not invalidate when a plugin in `src/plugins/` changes. The resulting
   `[WARN] [content] data store cleared (force)` is expected.
@@ -193,8 +197,9 @@ Agents never post that review
   `node_modules/.astro/assets` before `build`, so a new worktree does not
   regenerate them all. It skips an entry whose bytes are not its extension's
   format.
-- Helpers, not run directly: `scripts/build-fingerprint.mjs` stamps `dist/`,
-  and checks that read `dist/` refuse a stale build; `scripts/files-under.mjs`
+- Helpers, not run directly: `scripts/build-fingerprint.mjs` stamps the
+  build, and checks that read it refuse a stale one; `scripts/build-output.mjs`
+  holds the build's paths; `scripts/files-under.mjs`
   lists the files a check script reads; `scripts/mime-types.mjs` holds content
   types for the test servers; `scripts/pdf-pages.mjs` counts PDF pages for
   `publish:talk` and `tests/talk-pdf.spec.ts`; `scripts/warm-browsers.mjs`
@@ -236,7 +241,7 @@ Each checkout gets its own pair. Set them when another process holds one:
 TEST_PORT=4331 TEST_WORKER_PORT=4332 npm run test:a11y
 ```
 
-Run one suite at a time per checkout: every suite's build rewrites `dist/`,
+Run one suite at a time per checkout: every suite's build rewrites `.cloudflare/output/`,
 and `test:worker` adds a fixture to `public/videos/` during its build. Run
 suites in parallel from separate worktrees.
 
