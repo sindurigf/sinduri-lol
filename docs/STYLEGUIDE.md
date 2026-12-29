@@ -164,8 +164,6 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
   mode.
 - `ear` is the rabbit's inner ear, baked into the art; light mode's art takes
   its `red`.
-- `paper-red` is the 404 rabbit's throw on dark mode's light card; on light
-  mode's dark card it is the blue.
 - Utilities: `bg-red`, `border-red`, `text-red-text`, `text-sticker-text`.
 - One dark, `#030E19`, and one light, `#FDFAF0`, in both modes: each mode's
   ground is the other's words, light or dark blocks and header bricks. Only the
@@ -963,10 +961,12 @@ tier and takes its padding.
 
 ### The roundel rule
 
-**Every hero carries exactly one mark: the photo if it has one, otherwise the
+**Every hero carries at most one mark: the photo if it has one, otherwise the
 roundel.**
 
-- `PageHero` renders the roundel whenever it has no `image`. There is no prop.
+- `PageHero` renders the roundel whenever it has no `image`, unless
+  `roundel={false}`: `/404` and `/contact/sent/`, whose mark is their
+  [show](#shows).
 - About and every post have a photo, so no roundel.
 - The homepage is not a PageHero and has no roundel on its window.
 - The roundel is a rabbit with no disc, tilted 3deg. It leaps
@@ -983,7 +983,7 @@ roundel.**
   is thin at the top only.
 - `tests/page-hero.spec.ts` lists each route's tier and holds it to the build:
   a roundel on every gold or plain slab without a photo, none on
-  `PHOTO_ROUTES` or a post, and over no text on a gold or plain
+  `PHOTO_ROUTES`, `SHOW_ROUTES` or a post, and over no text on a gold or plain
   slab. A new PageHero photo adds its route there.
 
 ### Color roles and ratios
@@ -1223,7 +1223,7 @@ Enforced by `tests/post-page.spec.ts`.
   On hover the label is cyan (`gold-link` in a block) under a
   `--underline-thin` underline, which clears the next line of a wrapped
   label; the marker takes no underline. Every
-  `.post-contents-summary` takes it: the `/contact/sent/` riddle, the module
+  `.post-contents-summary` takes it: the module
   toggle and the `/brand` disclosures.
 - Tags follow the text under a 6px `border` rule: a label 16px above a row of
   `.chip` links.
@@ -1336,7 +1336,8 @@ Enforced by `tests/footer.spec.ts`.
   they stand still. Hidden without JavaScript and not on talk decks
   (`tests/let-it-fall.spec.ts`).
 - the name "Lepus Ridet" (`div lang="la"`, not a heading) as display type on a
-  gold band, the rabbit (`alt=""`) leaping over its last letter
+  gold band, the rabbit (`alt=""`) leaping over its last letter,
+  until it hops in and sits there ([Shows](#shows))
 
 ### Text size
 
@@ -1532,17 +1533,6 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - Controls lift off their shadow under a hovering pointer and press into it at
   once ([Control states](#control-states)); no movement under reduced motion.
 - No marquee.
-- The hare laughs (`src/scripts/hare-laughs.ts`): three presses on the logo
-  within a second on `/` roll the tile one turn 70px sideways and back home
-  (3s). It ends where it started, so it never rests on text. On `/` a plain
-  press scrolls to the top instead of reloading; elsewhere the logo navigates
-  as usual. Under reduced motion nothing happens.
-- The pancake (`src/scripts/pancake-run.ts`): once on load of `/contact/sent/`,
-  a copy of the logo rabbit drops onto a copy of the Send button in the empty
-  side of the card, is pressed flat as the button presses into its shadow,
-  springs back and pops away (2.6s). Both copies are removed after. Without room
-  beside the card text, or with the card below the fold, nothing plays. Under
-  reduced motion nothing happens.
 - Pattern (`src/scripts/hero-field.ts`, the scene in `src/lib/small-world/`):
   the pause control ships `hidden` and the script shows it as it starts the
   animation, never in server HTML. Under reduced motion it draws one still
@@ -1578,44 +1568,6 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
   theme at once. The cord exists only after a pick.
   Cord and copy are `aria-hidden`, take no pointer, and never start under
   reduced motion (`tests/theme-hop.spec.ts`).
-- Typing "bunny" outside a form field, with no modifier key, plays Look Down
-  (`src/scripts/bunny-word-run.ts`, loaded on the first word, about 4
-  seconds). A `block-gold` block with a `fill-edge` border and hard shadow
-  slides in near the bottom; a copy of the logo rabbit trots off its end,
-  hangs still for 0.8 seconds, tilts to look down, flips to face out, then
-  drops off the bottom, and the block slides away. Styles are set in the
-  script, so no page CSS grows. Both pieces are `aria-hidden`, take no
-  pointer, never start twice at once and are removed at the end. Keyboard
-  Surprises in the Theme menu turns the word off (SC 2.1.4),
-  remembered in local storage; under reduced motion nothing starts
-  (`tests/bunny-word.spec.ts`).
-- On the 404 page a burrow opens on the White Rabbit card's top edge, right of
-  its sticker; a copy of the logo rabbit pops out, looks both ways, reads a
-  map, does a double take, shrugs and sinks back, and the hole closes
-  (`src/scripts/wrong-page.ts`, its own file, once per load, about 4.2
-  seconds). It is `aria-hidden`, takes no pointer, never covers text, skips
-  when the gap is too small and never starts under reduced motion
-  (`tests/wrong-page.spec.ts`).
-- On a post, the footer rabbit (`src/scripts/post-end-rabbit.ts`) waits
-  below its feet line until the name band is 60% on screen, then pops up
-  (600ms) and tilts twice (1.2s), once per page view. Without JavaScript or
-  under reduced motion it stands where it always does; Let It Fall puts it
-  back at once.
-- Painted Tunnel (`src/scripts/painted-tunnel.ts`): once a page view, when the footer's name band is first fully on screen, a copy of
-  the logo rabbit paints an arch in the band's free end past the name, backs
-  up, sprints, goes flat against it and slides off the bottom; the arch fades
-  (4.5s). Never over the name; skipped where the free end is too narrow, on
-  posts (the rabbit above), the 404 page (Wrong Page) and decks. `aria-hidden`, no pointer, removed
-  after, never under reduced motion, stopped if it switches on
-  (`tests/painted-tunnel.spec.ts`).
-- Curtain Call: the first time a deck reaches its last slide, a copy of the
-  logo rabbit steps into the slide's bottom corner clear of its text, bows, is
-  squashed by a falling THE END button, pops up dizzy and leaves
-  (`src/scripts/curtain-call.ts`, imported by `slideshow.ts` on the last slide,
-  about 4.5 seconds). Audience view at `lg` or in full screen only, once per
-  page view. It is `aria-hidden`, takes no pointer or focus, never starts
-  under reduced motion and ends on print, resize or a full screen change
-  (`tests/curtain-call.spec.ts`).
 - A talk in full screen (`src/components/DeckBar.astro`,
   `src/styles/components/slides.css`) shows one slide, arrows named Previous
   and Next with the count at the foot, and ✕ named Exit Full Screen in the
@@ -1655,6 +1607,39 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - A band is never a scroll anchor (`overflow-anchor: none` on `.cat-spot`):
   WebKit would scroll the page with a moving cat and carry a focused control
   out of view (SC 2.4.11).
+
+### Shows
+
+Short scenes drawn on a canvas by `src/scripts/show.ts`
+([how they run](../ARCHITECTURE.md#shows)), once a page view unless noted.
+
+| Show            | File                | Starts                                                            | Lasts | Ends on                                           |
+| --------------- | ------------------- | ----------------------------------------------------------------- | ----- | ------------------------------------------------- |
+| The Word Laughs | `word-laughs.ts`    | the footer name is 60% on screen, not on the 404 page or decks    | 5s    | the rabbit sitting on the last letter of line one |
+| The signpost    | `signpost.ts`       | the signpost on the 404 page's Cheshire Cat card is 60% on screen | 5s    | the rabbit sitting by the post                    |
+| Set Sail        | `set-sail.ts`       | the block on `/contact/sent/` is 60% on screen                    | 5s    | the ship far off                                  |
+| The One Ring    | `bunny-word-run.ts` | "bunny" typed outside a form field, with no modifier key          | 12s   | nothing left                                      |
+| LOL             | `hare-laughs.ts`    | three presses on the logo within a second on `/`, each time       | 4.7s  | the logo as it was                                |
+| Curtain Call    | `curtain-call.ts`   | a deck reaches its last slide, at `lg` or in full screen          | 5s    | nothing left                                      |
+
+- A show that starts by itself lasts at most 5 seconds, so it needs no pause
+  control (SC 2.2.2). Escape ends any show.
+- Every canvas is `aria-hidden` and takes no pointer. The moving rabbit may
+  pass in front of text; at rest it covers none.
+- Reduced motion: the signpost and the ship show their last frame, the footer
+  rabbit stands where it always does, and the other three do not start.
+  Switched on during a show, it ends it.
+- The rabbit smiles or giggles once. It laughs out loud only in The Word Laughs
+  and LOL.
+- The Word Laughs draws the letters over the real ones, which stay in the page
+  as one phrase, and keeps them inside the band. Let It Fall ends it and takes
+  the page's own rabbit.
+- Keyboard Surprises in the Theme menu turns The One Ring off (SC 2.1.4),
+  remembered in local storage. The ring's letters show only while it glows.
+- Curtain Call plays only in a bottom corner where the stone covers no text or
+  picture, and ends on a turned slide, print, resize or a full screen change.
+- On `/` a plain press on the logo scrolls to the top instead of reloading;
+  elsewhere the logo navigates as usual.
 
 ## Focus
 
