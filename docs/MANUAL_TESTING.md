@@ -219,12 +219,12 @@ its place at 320 and 1280px, its ring, forced colors, the theme set before
       86rem and "Theme" at other widths, "button", collapsed or expanded; open, the group "Theme" and each radio, "System", "Light",
       "Dark", with its checked state. → SC 4.1.2
 - [ ] In light, Tab through `<main>`: every ring reads against its ground and
-      its control: `#005780` on the page, `#0B3448` on sky blue, white on dark blue. → SC 1.4.11, 2.4.7
+      its control: `#005780` on the page, `#030E19` on sky blue, `#FDFAF0` on the dark. → SC 1.4.11, 2.4.7
 - [ ] A focused tag chip, the current chip, the current nav link in the
       header and a primary button: each ring is separate from its block. → SC 1.4.11, 2.4.7
 - [ ] Hover and press a button, a chip and a link: text and edge stay readable
       in each state. → SC 1.4.3, 1.4.11
-- [ ] A label is dark on the page and on a blue block, and white on a dark
+- [ ] A label is dark on the page and on a blue block, and ivory on a dark
       one; nothing is gold text. → SC 1.4.3
 - [ ] Repeat §3 at 400% in light: no overlap, no cut-off. → SC 1.4.10
 - [ ] Repeat §5a.2 forced colors in light: the roundel rabbit and the focus

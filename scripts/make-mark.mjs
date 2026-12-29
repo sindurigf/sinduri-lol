@@ -17,7 +17,7 @@ import { relative } from './svg-paths.mjs';
 const INK = cssColorToken('--color-background');
 const GOLD = cssColorToken('--color-block-gold');
 const RED = cssColorToken('--color-red');
-const WHITE = cssColorToken('--color-light-block-ink');
+const WHITE = cssColorToken('--color-hero-fur');
 
 const trace = (name) =>
   JSON.parse(readFileSync(`artwork/rabbit-${name}.json`, 'utf8'));

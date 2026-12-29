@@ -1,7 +1,7 @@
 /*
  * Light mode: `.light` on <html>, set with `data-theme`. Every gold fill is sky
  * blue under dark words, as gold is in dark mode; the light blocks are dark
- * under white words; red is only the throw (tests/light-mode.spec.ts).
+ * under light words; red is only the throw (tests/light-mode.spec.ts).
  */
 @layer utilities {
   /* A brick's fill and words under the pointer, set at the root, as blocks remap both colors. */
@@ -26,28 +26,17 @@
     --color-red: var(--color-light-red);
     --color-red-text: var(--color-light-red-text);
     --color-gold: var(--color-light-ink);
-    --color-gold-text: var(--color-light-ink);
-    --color-gold-muted: var(--color-light-ink);
-    --color-gold-link: var(--color-light-ink);
-    --color-gold-border: var(--color-light-ink);
-    --color-gold-btn-label: var(--color-light-block-ink);
     --color-code-fill: var(--color-light-ground);
     --color-block-gold: var(--color-light-gold);
     --color-block-light: var(--color-light-ink);
-    --color-block-ink: var(--color-light-ink);
     --color-block-subtle: var(--color-light-block-subtle);
-    --color-fill-edge: var(--color-light-ink);
+    --color-outer-edge: var(--color-light-ground);
     --color-brick: var(--color-light-ink);
-    --color-error-fill: var(--color-light-ground);
     --color-error-mark: var(--color-light-red-text);
     --color-sticker-text: var(--color-light-ink);
     /* Restated: these resolve their color at the root, where it keeps the dark value. */
     --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
-    --inset-shadow-current: inset 0 0 0 var(--block-edge) var(--color-gold-text);
-    --inset-shadow-gold-btn-ring: inset 0 0 0 var(--gold-btn-ring)
-      var(--color-gold-btn-label);
     --brick-hover: var(--color-light-gold);
-    --brick-hover-ink: var(--color-light-ink);
     --art-dark: none;
     --art-light: block;
     color-scheme: light;
@@ -60,7 +49,7 @@
     background-color: var(--color-background);
   }
 
-  /* The dark blocks: white words, an edge in the page's color. */
+  /* The dark blocks: light words, an edge in the page's color. */
   :is(:root.light, .mode-light)
     :is(
       .btn-secondary,
@@ -81,7 +70,7 @@
     --color-gold-border: var(--color-light-ground);
     --color-gold-btn-label: var(--color-light-ink);
 
-    /* Printers drop the fill by default, which leaves the white words on paper. */
+    /* Printers drop the fill by default, which leaves the light words on paper. */
     print-color-adjust: exact;
   }
 
@@ -121,7 +110,6 @@
   /* The current brick's dark ring stays inside it, clear of the dark brick beside it. */
   :root.light .header-bricks .nav-sticker[aria-current] {
     border-color: transparent;
-    background-clip: padding-box;
   }
 
   :root.light .header-slab :is(.nav-cta, .theme-switch) {

@@ -404,6 +404,7 @@
     --color-block-gold: var(--dark-block-gold);
     --color-gold-muted: var(--dark-gold-muted);
     --color-fill-edge: var(--dark-block-ink);
+    --color-outer-edge: var(--dark-block-ink);
     --color-block-ink: var(--dark-block-ink);
     --color-block-subtle: var(--dark-block-subtle);
     --color-brick: var(--dark-text);
