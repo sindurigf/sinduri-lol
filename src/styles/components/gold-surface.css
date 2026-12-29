@@ -57,18 +57,27 @@
 
   /*
    * Scoped to .surface-gold and blocks, so it renders unstyled elsewhere. Label,
-   * fill and `gold-text` edge pass SC 1.4.3 and 1.4.11 on both; its throw is ink.
+   * fill and `gold-text` edge pass SC 1.4.3 and 1.4.11 on both.
    */
-  :is(.surface-gold, .card) .btn-gold-primary {
-    @apply inline-block edge-block border-gold-text bg-gold-text
-      px-8 py-4 text-button font-bold uppercase
-      tracking-label text-gold-btn-label shadow-hard-bunny-4 lift-control;
+  :is(
+    :is(.surface-gold, .card) .btn-gold-primary,
+    :is(.surface-gold, .card:where(:not(.card-ground))) .btn-gold-secondary
+  ) {
+    @apply inline-block edge-block border-gold-text px-8 py-4 text-button
+      font-bold uppercase tracking-label no-underline;
   }
 
-  :is(.surface-gold, .card:where(:not(.card-ground))) .btn-gold-secondary {
-    @apply inline-block edge-block border-gold-text bg-transparent
-      px-8 py-4 text-button font-bold uppercase
-      tracking-label text-gold-text;
+  :is(.surface-gold, .card) .btn-gold-primary {
+    @apply bg-gold-text text-gold-btn-label;
+
+    --lift: calc(var(--brick-throw) + var(--border-width-thin));
+  }
+
+  /* A linked chip is a small secondary. */
+  :is(.surface-gold, .card:where(:not(.card-ground)))
+    :is(.btn-gold-secondary, a.chip:where(:not(.chip-row *))) {
+    @apply lift-control border-gold-text bg-gold-btn-label text-gold-text
+      no-underline;
   }
 
   /*
@@ -80,26 +89,15 @@
     --press-ring: var(--inset-shadow-gold-btn-ring);
   }
 
-  /* No underline: the box already marks it as a control (SC 1.4.1). */
-  :is(.surface-gold, .card) a.btn-gold-primary,
-  :is(.surface-gold, .card:where(:not(.card-ground))) a.btn-gold-secondary {
-    text-decoration: none;
-  }
-
-  /* Keeps its dark fill and label; edge `gold-text` like the gold buttons. */
-  :is(.surface-gold, .card:where(:not(.card-ground))) a.chip {
-    @apply border-gold-text text-text no-underline;
-  }
-
   :is(.surface-gold, .card) a.btn-gold-primary:hover {
     color: var(--color-gold-btn-label);
   }
 
-  /* Without the lift, hover takes the secondary's empty rest fill; the inner ring has no fill left to sit on. */
+  /* Without the lift, hover takes the secondary's rest fill, where the inner ring would not show. */
   @media (prefers-reduced-motion: reduce) and (hover: hover) {
     :is(.surface-gold, .card) a.btn-gold-primary:hover:not(:active) {
       --press-ring: 0 0 transparent;
-      background-color: transparent;
+      background-color: var(--color-gold-btn-label);
       color: var(--color-gold-text);
     }
   }
@@ -112,9 +110,15 @@
     text-underline-offset: var(--underline-offset);
   }
 
-  /* Fills like the primary at rest; the ring stays clear of the fill across the gold gap. */
+  /* Hover takes the primary's rest fill and sheet. */
   :is(.surface-gold, .card:where(:not(.card-ground)))
-    :is(a, summary).btn-gold-secondary:hover {
+    :is(
+      :is(a, summary).btn-gold-secondary,
+      a.chip:not([aria-current], .chip-row *)
+    ):hover {
+    --press-outline: var(--border-width-thin);
+    --press-sheet: var(--color-gold-btn-label);
+
     background-color: var(--color-gold-text);
     color: var(--color-gold-btn-label);
   }

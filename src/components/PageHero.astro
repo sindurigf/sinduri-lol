@@ -39,6 +39,7 @@ const Title = `h${headingLevel}` as 'h1' | 'h3';
 
 const reading = measure === 'reading' && !image;
 const gold = slab !== 'none';
+const hasIntro = Astro.slots.has('default');
 
 const TITLE_CLASS = { h1: 'text-h1', h2: 'text-h2' } as const;
 const fullTitle =
@@ -57,7 +58,8 @@ const titleClass =
 {!gold && (
   <section
     class:list={[
-      'page-hero page-hero-plain band relative isolate pb-section',
+      'page-hero page-hero-plain band relative isolate',
+      hasIntro && 'pb-section',
       Astro.slots.has('eyebrow') ? 'pt-head' : 'pt-0',
     ]}
   >
@@ -75,9 +77,11 @@ const titleClass =
         <Roundel eager variant="hero" />
       </div>
     </div>
-    <div class="hero-intro mx-auto max-w-page">
-      <slot />
-    </div>
+    {hasIntro && (
+      <div class="hero-intro mx-auto max-w-page">
+        <slot />
+      </div>
+    )}
   </section>
 )}
 
