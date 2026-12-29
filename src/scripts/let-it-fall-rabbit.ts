@@ -64,6 +64,9 @@ export const ignoreCancel = (error: unknown): void => {
   }
 };
 
+const nextFrame = () =>
+  new Promise((resolve) => requestAnimationFrame(resolve));
+
 type Pose = 'paws' | 'air' | 'sitting';
 
 const hopKeys = (crouch: number, hop: number): readonly Key[] => [
@@ -212,8 +215,8 @@ export const createHopper = (sticker: HTMLImageElement) => {
       const poses = await showPoses();
       if (mine !== run) return;
       draw = createRabbit(poses, readColors(), CURVE_PIECE);
-      /* Building the rabbit and its first drawing are each slow on a phone, so they take a frame each. */
-      await new Promise((resolve) => requestAnimationFrame(resolve));
+      /* Building the rabbit, its first drawing and showing it are each slow on a phone, so they take a frame each. */
+      await nextFrame();
       if (mine !== run) return;
       scale = (sticker.getBoundingClientRect().height / SITTING.h) * size;
       fit();
@@ -221,6 +224,8 @@ export const createHopper = (sticker: HTMLImageElement) => {
       pose = 'paws';
       face = -1;
       show(SIT_UP, 0);
+      await nextFrame();
+      if (mine !== run) return;
       /* The surfaces it lands on, in the host's coordinates, for tests/let-it-fall.spec.ts. */
       feet.dataset.stones = JSON.stringify(stones);
       host.append(feet);
