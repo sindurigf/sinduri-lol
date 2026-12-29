@@ -229,6 +229,9 @@
       var(--float-x),
       calc(var(--float-y) + env(safe-area-inset-top, 0px))
     );
+    /* `scale` applies outside `transform`, so a press squashes around where the button now is. */
+    --press-origin: calc(50% + var(--float-x))
+      calc(100% + var(--float-y) + env(safe-area-inset-top, 0px));
   }
 
   /*
@@ -239,6 +242,8 @@
   [data-fell] {
     transform: translate(var(--fall-x), var(--fall-y)) rotate(var(--fall-turn));
     background-color: var(--fall-ground);
+    /* A squash would scale the fall's own offset and move the block out from under the pointer. */
+    --press-squash: none;
   }
 
   /* A footer row falls as its link alone, a --spacing-target tall, so the heap fits the screen. */
