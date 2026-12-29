@@ -29,8 +29,6 @@ type Show = (typeof SHOWS)[number];
 const LONGEST_MS = 5_000;
 /* ms between two looks at a canvas: several frames apart. */
 const LOOK_MS = 250;
-/* ms for the page to hear of the new setting: well before the show would end by itself. */
-const STOP_MS = 1_500;
 
 const open = async (
   page: Page,
@@ -59,6 +57,19 @@ const isMoving = async (page: Page, show: Show): Promise<boolean> => {
   const before = await picture(page, show);
   await page.waitForTimeout(LOOK_MS);
   return before !== '' && before !== (await picture(page, show));
+};
+
+/** Media query events run just before a frame, so the second frame is after them. */
+const reducedMotionHeard = async (page: Page) => {
+  await page.waitForFunction(
+    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  await page.evaluate(
+    () =>
+      new Promise((heard) =>
+        requestAnimationFrame(() => requestAnimationFrame(heard)),
+      ),
+  );
 };
 
 const expectStarted = (page: Page, show: Show) =>
@@ -127,13 +138,8 @@ test.describe('shows that start by themselves', () => {
       await open(page, show, 'no-preference');
       await expectStarted(page, show);
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await expect
-        .poll(() => isMoving(page, show), {
-          message: `${show.name} still moves`,
-          timeout: STOP_MS,
-        })
-        .toBe(false);
-      expect(await picture(page, show), `${show.name} is empty`).not.toBe('');
+      await reducedMotionHeard(page);
+      await expectStill(page, show, `${show.name} still moves`);
     });
   }
 

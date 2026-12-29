@@ -10,8 +10,6 @@ import type { WorldColors } from '../lib/small-world/paint';
 export const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 
 const MS_PER_S = 1000;
-/** Longest step in seconds, so a hidden tab holds the scene instead of skipping it. */
-const MAX_STEP = 0.05;
 /** The most pixels in one frame above a pixel ratio of 1. */
 const MOST_PIXELS = 2_500_000;
 
@@ -190,7 +188,8 @@ export const playShow = ({
   };
 
   const tick = (now: number): void => {
-    t += Math.min(MAX_STEP, (now - before) / MS_PER_S);
+    /* Real time, however slow the frames: a show has to end when it says (SC 2.2.2). */
+    t += Math.max(0, now - before) / MS_PER_S;
     before = now;
     if (t >= seconds) return finish();
     show();
@@ -209,6 +208,14 @@ export const playShow = ({
     'keydown',
     ({ key }) => {
       if (key === 'Escape' && !over) finish();
+    },
+    { signal },
+  );
+  /* A hidden tab gets no frames: the scene goes on from where it was. */
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+      before = performance.now();
     },
     { signal },
   );
