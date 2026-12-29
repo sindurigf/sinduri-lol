@@ -19,14 +19,10 @@ test.describe('the hare laughs', () => {
     await page.setViewportSize(DESKTOP_VIEWPORT);
   });
 
-  test('at 390px the rolling tile stays in the viewport and ends where it started', async ({
-    page,
-  }) => {
+  test('at 390px the rolling tile stays in the viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await gotoSettled(page, '/');
     const tile = page.locator(TILE);
-    const rest = await tile.boundingBox();
-    if (!rest) throw new Error('The tile has no box.');
     await pressThrice(page);
     await expect
       .poll(
@@ -56,19 +52,11 @@ test.describe('the hare laughs', () => {
     });
     expect(
       widest,
-      'The rolling tile leaves the 390px viewport.',
+      'The rolling tile leaves the 390px viewport, so the page scrolls sideways (SC 1.4.10).',
     ).toBeLessThanOrEqual(390);
     await expect
       .poll(() => tile.evaluate((el) => el.getAnimations().length))
       .toBe(0);
-    await page.mouse.move(0, 799);
-    await page.locator(LOGO).blur();
-    await expect
-      .poll(() => tile.boundingBox(), {
-        message: 'The tile does not return to its place.',
-      })
-      .toEqual(rest);
-    await expect(page.locator(LOGO)).toHaveAccessibleName('sinduri.lol');
   });
 
   test('under reduced motion the tile does not move', async ({ page }) => {

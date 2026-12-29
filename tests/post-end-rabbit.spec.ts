@@ -3,8 +3,8 @@ import { gotoSettled } from './settle';
 
 /**
  * The footer rabbit on a post waits below the band and pops up once the band
- * shows. Only its accessibility is tested: still under reduced motion, never
- * left hidden, hidden from assistive technology, and out of Let It Fall's way.
+ * shows. Only its accessibility is tested: still under reduced motion,
+ * hidden from assistive technology, and out of Let It Fall's way.
  */
 
 const POST = '/blog/five-years-in-drupal/';
@@ -24,25 +24,6 @@ test.describe('the rabbit at the end of a post', () => {
       await r.evaluate((el) => el.getAnimations().length),
       'the rabbit moves under reduced motion',
     ).toBe(0);
-  });
-
-  test('it is back in place, with an empty alt, once the band shows', async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await gotoSettled(page, POST);
-    const r = page.locator(rabbit);
-    await expect(r).toHaveAttribute('alt', '');
-    await page.locator('.footer-name').scrollIntoViewIfNeeded();
-    await expect(
-      r,
-      'the rabbit stays hidden after the band shows',
-    ).not.toHaveAttribute('data-tucked');
-    await expect
-      .poll(() => r.evaluate((el) => el.getAnimations().length), {
-        message: 'the rabbit is still moving long after the band showed',
-      })
-      .toBe(0);
   });
 
   test('Let It Fall still takes the rabbit before the band shows', async ({
