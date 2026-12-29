@@ -126,8 +126,6 @@
 @theme {
   /* The rabbit's inner ear, on its white fur (4.69). Baked into the art. */
   --color-ear: #df1b64;
-  /* A rabbit's throw on dark mode's light card, where `red` is under 4.5. */
-  --color-paper-red: #c2185b;
   --shadow-hard-red-object: var(--hard-throw) var(--hard-throw) 0
     var(--color-red);
   --shadow-hard-bunny-4: var(--control-throw) var(--control-throw) 0
