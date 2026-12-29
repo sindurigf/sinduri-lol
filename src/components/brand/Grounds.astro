@@ -19,10 +19,10 @@ import ComponentRow from './ComponentRow.astro';
 
   <ComponentRow
     id="ground-surface"
-    use="inputs, chips and menus that are not on a block."
+    use="text fields, the Theme menu and tag chips."
     rule={`Surface is ${paintedHex.dark('surface')} in dark mode and the page color ${paintedHex.light('surface')} in light mode. The header bar uses the page color in both modes.`}
   >
-    <div class="card">
+    <div class="edge border-border bg-surface p-card-tight sm:p-card">
       <p class="mb-paragraph text-body text-text">Text on the surface.</p>
       <p class="text-body text-subtle">
         Subtle text for dates and other details.
