@@ -251,10 +251,19 @@
     z-index: 2;
   }
 
-  /* On a post, below its feet until the band shows (src/scripts/post-end-rabbit.ts). */
-  .footer-rabbit[data-tucked] {
-    translate: 0 100%;
-    clip-path: inset(0 0 100% 0);
+  /* The rabbit that hops in is drawn on a canvas, and so are the letters while they laugh (src/scripts/word-laughs.ts). */
+  .footer-name[data-laughing] .footer-rabbit {
+    visibility: hidden;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .footer-name[data-on-view] .footer-rabbit {
+      visibility: hidden;
+    }
+  }
+
+  .footer-name[data-laughing=''] .footer-name-text {
+    color: transparent;
   }
 
   /* While the hero's posed rabbit climbs in its place. */
