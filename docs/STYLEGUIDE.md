@@ -1619,7 +1619,7 @@ Short scenes drawn on a canvas by `src/scripts/show.ts`
 | The Word Laughs | `word-laughs.ts`    | the footer name is 60% on screen, not on the 404 page or decks    | 5s    | the rabbit sitting on the last letter of line one |
 | The signpost    | `signpost.ts`       | the signpost on the 404 page's Cheshire Cat card is 60% on screen | 5s    | the rabbit sitting by the post                    |
 | Set Sail        | `set-sail.ts`       | the block on `/contact/sent/` is 60% on screen                    | 5s    | the ship far off                                  |
-| The One Ring    | `bunny-word-run.ts` | "bunny" typed outside a form field, with no modifier key          | 12s   | nothing left                                      |
+| The One Ring    | `bunny-word-run.ts` | "bunny" typed outside a form field, with no modifier key          | 14s   | nothing left                                      |
 | LOL             | `hare-laughs.ts`    | three presses on the logo within a second on `/`, each time       | 4.7s  | the logo as it was                                |
 | Curtain Call    | `curtain-call.ts`   | a deck reaches its last slide, at `lg` or in full screen          | 5s    | nothing left                                      |
 

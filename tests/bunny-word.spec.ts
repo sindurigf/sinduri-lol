@@ -8,7 +8,7 @@ const FORM_ROUTE = '/contact';
 const SWITCH_NAME = 'Keyboard Surprises';
 /* ms: long enough for the on-demand script to load and start a run. */
 const SETTLE_MS = 600;
-/* ms: the 12 second show, with room for a slow machine. */
+/* ms: the 14 second show, with room for a slow machine. */
 const SHOW_MS = 25_000;
 
 const openMenu = async (page: Page) => {
