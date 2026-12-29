@@ -77,7 +77,6 @@ const RABBIT_SVG_BUDGETS: Readonly<Record<string, number>> = {
   'bunny-footer-leap-light.svg': 4_000,
   'bunny-footer.svg': 13_000,
   'lepus-rabbit.svg': 4_000,
-  'hero-rabbit.svg': 48_000,
 };
 const RABBIT_POSES_BUDGET = 52_000;
 

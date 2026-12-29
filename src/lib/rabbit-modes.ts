@@ -8,7 +8,6 @@ export const RABBIT_ART = [
   'src/assets/roundel-rabbit-leap.svg',
   'src/assets/bunny-footer-leap.svg',
   'src/assets/lepus-rabbit.svg',
-  'src/assets/hero-rabbit.svg',
   'src/assets/logo-rabbit-open.svg',
   'src/assets/logo-rabbit-moving.svg',
 ] as const;

@@ -516,19 +516,15 @@ in `wrangler.jsonc`).
 | `src/assets/logo-rabbit-moving-light.svg`  | Plain rabbit    | Moving copies of the logo, light mode            | `src/lib/moving-rabbit.ts`                         |
 | `src/assets/lepus-rabbit.svg`              | Sticker         | The Lepus Ridet tile, dark mode                  | `about.astro`                                      |
 | `src/assets/lepus-rabbit-light.svg`        | Sticker         | The Lepus Ridet tile, light mode                 | `about.astro`                                      |
-| `src/assets/hero-rabbit.svg`               | Atlas           | The Let It Fall climb, dark mode                 | `scripts/make-climb-atlas.mjs`                     |
-| `src/assets/hero-rabbit-light.svg`         | Atlas           | The Let It Fall climb, light mode                | `scripts/make-climb-atlas.mjs`                     |
-| `src/assets/hero-rabbit-climb.webp`        | Atlas           | The Let It Fall climb, dark mode                 | `Footer.astro`                                     |
-| `src/assets/hero-rabbit-climb-light.webp`  | Atlas           | The Let It Fall climb, light mode                | `Footer.astro`                                     |
 | `src/assets/hero-still-{wide,tall}.webp`   | Still           | The hero without JavaScript                      | `home-dark.css`                                    |
-| `src/assets/hero-rabbit-poses.json`        | Outlines        | The hero and the shows                           | `src/scripts/hero-world.ts`, `src/scripts/show.ts` |
+| `src/assets/hero-rabbit-poses.json`        | Outlines        | The hero, the shows and the Let It Fall climb    | `src/scripts/hero-world.ts`, `src/scripts/show.ts` |
 | `src/assets/bunny-footer-leap.svg`         | Plain leap      | The footer name band, dark mode                  | `Footer.astro`                                     |
 | `src/assets/bunny-footer-leap-light.svg`   | Plain leap      | The footer name band, light mode                 | `light-mode.css`                                   |
 | `src/assets/bunny-footer.svg`              | Sticker         | Source art, not shipped                          | n/a                                                |
 | `public/images/og-default.png`             | Composite       | n/a                                              | `BaseLayout.astro`, the homepage and the 404       |
 | `public/images/og/*.jpg`                   | Composite       | n/a                                              | `BaseLayout.astro`, every other page               |
 
-`hero-rabbit-poses.json`, `hero-rabbit.svg`, `logo-rabbit-moving.svg` and
+`hero-rabbit-poses.json`, `logo-rabbit-moving.svg` and
 `bunny-footer.svg` were made outside the repository; no script here writes them.
 
 - Each rabbit has a `-light.svg` twin in `--color-light-red` and
@@ -630,9 +626,8 @@ in `wrangler.jsonc`).
 - The Lepus Ridet rabbit ships as SVG, with the rim and
   block as strokes of one shared outline (`<use>`), so their lines stay sharp
   at every size and zoom. The hero canvas draws the rabbit from the outlines in
-  `hero-rabbit-poses.json`, never from a bitmap. The Let
-  It Fall climb draws poses from a lossless raster of the atlas
-  (`hero-rabbit-climb.webp`).
+  `hero-rabbit-poses.json`, never from a bitmap, and so
+  do the shows and the Let It Fall climb.
 - Logo (`src/assets/logo-rabbit-open.svg`): the laughing rabbit, looking out of
   the tile. `--logo-inset` in `global.css` must match `LOGO_BOX` in
   `make-mark.mjs`.

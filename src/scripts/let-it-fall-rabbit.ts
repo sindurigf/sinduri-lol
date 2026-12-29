@@ -1,40 +1,59 @@
 /*
- * The footer rabbit's climb onto the Let It Fall heap in the hero atlas's poses: crouch,
- * leap on an arc, crouch, sit. Decorative and aria-hidden; let-it-fall.ts picks each landing.
+ * The footer rabbit's climb onto the Let It Fall heap, drawn as the hero's rabbit:
+ * it hops from stone to stone and sits up with a smile on the last.
+ * Decorative and aria-hidden; let-it-fall.ts picks each landing.
  */
+import { MAX_PIXEL_RATIO } from '../lib/image-densities';
+import { clamp, lerp } from '../lib/small-world/math';
 import {
-  ATLAS_SIZE,
-  RABBIT_FRAMES,
-  type RabbitPose,
-} from '../lib/rabbit-atlas';
+  createRabbit,
+  type DrawRabbit,
+  type Key,
+} from '../lib/small-world/rabbit';
+import { readColors, showPoses } from './show';
 
 export type Foot = { x: number; y: number };
 
-/*
- * ms: the beat before the first hop so the eye finds the rabbit, a hop's crouch, flight
- * and landing (about 630 in all), the pause between hops, the hold on top and each glance.
- */
-const BEAT_MS = 300;
-const CROUCH_MS = 150;
-const HOP_MS = 380;
-const LAND_MS = 50;
-const BREATH_MS = 250;
-const HOLD_MS = 400;
-const LOOK_MS = 260;
-const GLANCES = 2;
-/* px of arc above the higher end of a hop, plus this share of the climb. */
+/** CSS px: the rabbit's height at most while it climbs, the floor of --size-footer-rabbit; the two must agree. */
+export const CLIMB_HEIGHT = 96;
+/** The sitting rabbit's box and the room its leaps draw in around its feet, in drawing units. */
+export const SITTING = { w: 210, h: 312 } as const;
+const ROOM = { side: 200, above: 350, below: 40 } as const;
+/** `tall` for createRabbit that draws one drawing unit as one px. */
+const TALL_UNITS = 300;
+
+/* Seconds: the beat before the first hop so the eye finds the rabbit, and a hop's parts. */
+const BEAT = 0.3;
+const CROUCH = 0.15;
+const HOP_BASE = 0.36;
+const HOP_LONGEST = 0.7;
+/** px per second a longer hop adds to its time. */
+const PACE = 1600;
+/** On its paws after a landing, before the next hop. */
+const BREATH = 0.25;
+/** px of arc above the higher end of a hop, plus this share of the climb. */
 const ARC = 64;
 const CLIMB_ARC_SHARE = 0.35;
-/* Squash at takeoff and landing, stretch in the air, as scale x and y. */
-const CROUCH_SQUASH = [1.08, 0.86];
-const LAND_SQUASH = [1.1, 0.84];
-const AIR_STRETCH = [0.94, 1.08];
-const AIR_STRETCH_SHARE = 0.4;
+/** How low it gathers itself before a hop and as it lands. */
+const GATHER = 0.09;
+const GATHER_LANDING = 0.12;
+/** An ear tip's swing after a landing, in drawing units: how far, how fast and how soon it calms. */
+const EAR = { far: 16, fast: 13, calm: 4 } as const;
 
-/* Atlas px each pose draws below its feet: its sticker edge and block. */
-const SOLE = Math.max(
-  ...Object.values(RABBIT_FRAMES).map((frame) => frame.h - frame.footY),
-);
+const SIT_UP: readonly Key[] = [
+  [0, 'land'],
+  [0.4, 'land'],
+  [0.75, 'lower'],
+  [1.05, 'smile'],
+];
+/** From sitting back onto its paws, before it leaps home. */
+const GET_DOWN: readonly Key[] = [
+  [0, 'smile'],
+  [0.16, 'lower'],
+  [0.3, 'land'],
+];
+
+const MS_PER_S = 1000;
 
 /* A new fall, Put It Back or a stop cancels a running move on purpose; anything else is a real error. */
 export const ignoreCancel = (error: unknown): void => {
@@ -43,127 +62,140 @@ export const ignoreCancel = (error: unknown): void => {
   }
 };
 
-const wait = (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms));
-const easeInOut = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
+type Pose = 'paws' | 'air' | 'sitting';
 
-/* `atlasUrl` is read per climb: the theme may change between falls. */
-export const createHopper = (
-  sticker: HTMLImageElement,
-  atlasUrl: () => string,
-) => {
+const hopKeys = (crouch: number, hop: number): readonly Key[] => [
+  ...(crouch
+    ? ([
+        [0, 'land'],
+        [crouch, 'push'],
+        [crouch + hop * 0.24, 'rise'],
+      ] satisfies Key[])
+    : []),
+  [crouch && crouch + hop * 0.52, 'leap'],
+  [crouch + hop * 0.8, 'down'],
+  [crouch + hop, 'land'],
+  [crouch + hop + BREATH, 'land'],
+];
+
+export const createHopper = (sticker: HTMLImageElement) => {
   const host = sticker.offsetParent;
   if (!(host instanceof HTMLElement)) {
     throw new Error('let-it-fall: the footer rabbit has no positioned parent.');
   }
   const feet = document.createElement('span');
-  const squash = document.createElement('span');
   const frame = document.createElement('span');
-  const atlas = document.createElement('img');
+  const canvas = document.createElement('canvas');
+  const g = canvas.getContext('2d');
+  if (!g) throw new Error('let-it-fall: the canvas has no 2D context.');
   feet.className = 'fall-hopper';
   feet.setAttribute('aria-hidden', 'true');
   frame.className = 'fall-hopper-frame';
-  atlas.alt = '';
-  atlas.src = atlasUrl();
-  frame.append(atlas);
-  squash.append(frame);
-  feet.append(squash);
+  frame.append(canvas);
+  feet.append(frame);
 
   let run = 0;
   let scale = 1;
-  let at: Foot = { x: 0, y: 0 };
+  let draw: DrawRabbit | null = null;
   /* Where it is drawn now, mid-flight included. */
-  let shown: Foot = { x: 0, y: 0 };
-  /* The atlas faces left. */
-  let facingLeft = true;
+  let at: Foot = { x: 0, y: 0 };
+  let pose: Pose = 'paws';
+  let face = -1;
 
   /* Viewport points to the host's own coordinates, which scroll with the page. */
   const local = ({ x, y }: Foot): Foot => {
     const origin = host.getBoundingClientRect();
     return { x: x - origin.left, y: y - origin.top };
   };
-  const place = ({ x, y }: Foot) => {
-    shown = { x, y };
-    feet.style.setProperty(
-      'transform',
-      `translate(${x}px, ${y}px) scaleX(${facingLeft ? 1 : -1})`,
+
+  const fit = () => {
+    const ratio = Math.min(MAX_PIXEL_RATIO, devicePixelRatio || 1) * scale;
+    const width = 2 * ROOM.side;
+    const height = ROOM.above + ROOM.below;
+    canvas.width = Math.ceil(width * ratio);
+    canvas.height = Math.ceil(height * ratio);
+    canvas.style.width = `${width * scale}px`;
+    canvas.style.height = `${height * scale}px`;
+    canvas.style.left = `${(SITTING.w / 2 - ROOM.side) * scale}px`;
+    canvas.style.top = `${(SITTING.h - ROOM.above) * scale}px`;
+    frame.style.left = `${(-SITTING.w / 2) * scale}px`;
+    frame.style.top = `${-SITTING.h * scale}px`;
+    frame.style.width = `${SITTING.w * scale}px`;
+    frame.style.height = `${SITTING.h * scale}px`;
+    g.setTransform(ratio, 0, 0, ratio, ROOM.side * ratio, ROOM.above * ratio);
+  };
+
+  const show = (keys: readonly Key[], t: number, squash = 0, ear = 0) => {
+    feet.style.transform = `translate(${at.x}px, ${at.y}px)`;
+    g.clearRect(
+      -ROOM.side,
+      -ROOM.above,
+      2 * ROOM.side,
+      ROOM.above + ROOM.below,
     );
+    draw?.(g, keys, t, 0, 0, TALL_UNITS, { face, squash, ear, ha: 0 });
   };
-  const pose = (name: RabbitPose) => {
-    const f = RABBIT_FRAMES[name];
-    frame.style.setProperty('left', `${-f.footX * scale}px`);
-    frame.style.setProperty('top', `${-f.footY * scale}px`);
-    frame.style.setProperty('width', `${f.w * scale}px`);
-    frame.style.setProperty('height', `${f.h * scale}px`);
-    atlas.style.setProperty('left', `${-f.x * scale}px`);
-    atlas.style.setProperty('top', `${-f.y * scale}px`);
-  };
-  /* Held in its style once played, so no finished animation lingers. */
-  const squashTo = async ([x, y]: number[], duration: number) => {
-    const to = `scale(${x}, ${y})`;
-    await squash.animate([{ transform: to }], { duration, easing: 'ease-out' })
-      .finished;
-    squash.style.setProperty('transform', to);
-  };
-  const flight = (from: Foot, to: Foot, height: number, mine: number) =>
-    new Promise<void>((resolve) => {
+
+  /* One move of so many seconds; false once a later move or a stop has taken over. */
+  const play = (
+    seconds: number,
+    mine: number,
+    step: (t: number) => void,
+  ): Promise<boolean> =>
+    new Promise((resolve) => {
       const start = performance.now();
       const tick = (now: number) => {
-        if (mine !== run) return resolve();
-        const t = Math.min(1, (now - start) / HOP_MS);
-        const u = easeInOut(t);
-        place({
-          x: from.x + (to.x - from.x) * u,
-          y: from.y + (to.y - from.y) * u - height * 4 * u * (1 - u),
-        });
-        if (t < 1) requestAnimationFrame(tick);
-        else resolve();
+        if (mine !== run) return resolve(false);
+        const t = clamp((now - start) / MS_PER_S / seconds) * seconds;
+        step(t);
+        if (t < seconds) requestAnimationFrame(tick);
+        else resolve(true);
       };
       requestAnimationFrame(tick);
     });
 
-  const hop = async (to: Foot, mine: number) => {
-    if (to.x !== at.x) facingLeft = to.x < at.x;
-    place(at);
-    pose('crouch');
-    await squashTo(CROUCH_SQUASH, CROUCH_MS);
-    if (mine !== run) return;
-    pose('leap');
-    squashTo(AIR_STRETCH, HOP_MS * AIR_STRETCH_SHARE).catch(ignoreCancel);
-    const climb = Math.max(0, at.y - to.y);
-    await flight(at, to, ARC + climb * CLIMB_ARC_SHARE, mine);
-    if (mine !== run) return;
-    at = to;
-    place(at);
-    pose('crouch');
-    await squashTo(LAND_SQUASH, LAND_MS);
-    if (mine !== run) return;
-    await squashTo([1, 1], LAND_MS);
-    if (mine !== run) return;
-    pose('sit');
+  const hop = (to: Foot, mine: number, breath: number): Promise<boolean> => {
+    const from = at;
+    const crouch = pose === 'air' ? 0 : CROUCH;
+    const far = Math.hypot(to.x - from.x, to.y - from.y);
+    const long = Math.min(HOP_LONGEST, HOP_BASE + far / PACE);
+    const high = ARC + Math.max(0, from.y - to.y) * CLIMB_ARC_SHARE;
+    const keys = hopKeys(crouch, long);
+    if (Math.abs(to.x - from.x) >= 1) face = to.x > from.x ? 1 : -1;
+    return play(crouch + long + breath, mine, (t) => {
+      const f = clamp((t - crouch) / long);
+      const since = t - crouch - long;
+      at = {
+        x: lerp(from.x, to.x, f),
+        y: lerp(from.y, to.y, f) - 4 * f * (1 - f) * high,
+      };
+      pose = f > 0 && f < 1 ? 'air' : 'paws';
+      if (since >= 0)
+        show(
+          keys,
+          t,
+          Math.sin(clamp(since / BREATH) * Math.PI) * GATHER_LANDING,
+          -Math.sin(since * EAR.fast) * Math.exp(-since * EAR.calm) * EAR.far,
+        );
+      else
+        show(
+          keys,
+          t,
+          crouch ? Math.sin(clamp(t / crouch) * Math.PI) * GATHER : 0,
+        );
+    });
   };
 
-  const lookAround = async (mine: number) => {
-    for (let glance = 0; glance < GLANCES && mine === run; glance++) {
-      pose('look');
-      await wait(LOOK_MS);
-      if (mine !== run) return;
-      facingLeft = !facingLeft;
-      place(at);
-      pose('sit');
-      await wait(LOOK_MS);
-    }
-  };
+  const act = (keys: readonly Key[], mine: number): Promise<boolean> =>
+    play(keys.at(-1)![0], mine, (t) => show(keys, t));
 
   const home = (): Foot => {
     const box = sticker.getBoundingClientRect();
-    return local({ x: box.left + box.width / 2, y: box.bottom - SOLE * scale });
+    return local({ x: box.left + box.width / 2, y: box.bottom });
   };
 
   const stop = () => {
     run++;
-    for (const animation of squash.getAnimations()) animation.cancel();
-    squash.style.removeProperty('transform');
     feet.remove();
     feet.removeAttribute('data-settled');
     sticker.removeAttribute('data-away');
@@ -175,43 +207,37 @@ export const createHopper = (
     /* Leaves the sticker for the hopper and climbs the stones, in the host's coordinates from `local`, to the last; `size` scales the sitting rabbit. */
     async climb(stones: Foot[], size: number) {
       const mine = ++run;
-      const url = atlasUrl();
-      if (atlas.getAttribute('src') !== url) atlas.src = url;
-      await atlas.decode();
+      const poses = await showPoses();
       if (mine !== run) return;
-      scale =
-        (sticker.getBoundingClientRect().height / RABBIT_FRAMES.sit.h) * size;
-      atlas.style.setProperty('width', `${ATLAS_SIZE.w * scale}px`);
-      atlas.style.setProperty('height', `${ATLAS_SIZE.h * scale}px`);
+      draw = createRabbit(poses, readColors());
+      /* Building the rabbit and its first drawing are each slow on a phone, so they take a frame each. */
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      if (mine !== run) return;
+      scale = (sticker.getBoundingClientRect().height / SITTING.h) * size;
+      fit();
       at = home();
-      facingLeft = true;
-      pose('sit');
-      place(at);
+      pose = 'paws';
+      face = -1;
+      show(SIT_UP, 0);
       /* The surfaces it lands on, in the host's coordinates, for tests/let-it-fall.spec.ts. */
       feet.dataset.stones = JSON.stringify(stones);
       host.append(feet);
       sticker.setAttribute('data-away', '');
-      await wait(BEAT_MS);
-      for (const [index, stone] of stones.entries()) {
-        if (mine !== run) return;
-        if (index) await wait(BREATH_MS);
-        if (mine !== run) return;
-        await hop({ x: stone.x, y: stone.y - SOLE * scale }, mine);
-      }
-      if (mine !== run) return;
-      await wait(HOLD_MS);
-      if (mine !== run) return;
-      await lookAround(mine);
-      if (mine === run) feet.setAttribute('data-settled', '');
+      if (!(await play(BEAT, mine, () => show(SIT_UP, 0)))) return;
+      for (const stone of stones) if (!(await hop(stone, mine, BREATH))) return;
+      if (!(await act(SIT_UP, mine))) return;
+      pose = 'sitting';
+      feet.setAttribute('data-settled', '');
     },
     /* One leap home, since the heap climbs home under it at once; then the sticker is back. */
     async goHome() {
       const mine = ++run;
       feet.removeAttribute('data-settled');
-      for (const animation of squash.getAnimations()) animation.cancel();
-      /* From wherever it is, mid-flight included. */
-      at = shown;
-      if (feet.isConnected) await hop(home(), mine);
+      if (feet.isConnected) {
+        if (pose === 'sitting' && !(await act(GET_DOWN, mine))) return;
+        pose = pose === 'air' ? 'air' : 'paws';
+        if (!(await hop(home(), mine, 0))) return;
+      }
       if (mine === run) stop();
     },
   };

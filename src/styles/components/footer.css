@@ -276,7 +276,7 @@
     color: transparent;
   }
 
-  /* The climbing rabbit: a point at its feet, its pose a window onto the hero atlas. */
+  /* The climbing rabbit: a point at its feet, the box it sits in, and a canvas with room for its leaps. */
   .fall-hopper {
     position: absolute;
     top: 0;
@@ -284,17 +284,7 @@
     z-index: 2;
     pointer-events: none;
 
-    & > span {
-      position: absolute;
-      transform-origin: 0 0;
-    }
-  }
-
-  .fall-hopper-frame {
-    position: absolute;
-    overflow: hidden;
-
-    & img {
+    & :is(span, canvas) {
       position: absolute;
       max-width: none;
     }

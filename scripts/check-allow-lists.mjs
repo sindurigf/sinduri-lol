@@ -48,10 +48,6 @@ export const SERVED_AS_IS = new Map([
       name,
       'the About cats draw their frames from it with SVG <image>; it is an AVIF atlas already.',
     ]),
-  ...['hero-rabbit-climb.webp', 'hero-rabbit-climb-light.webp'].map((name) => [
-    name,
-    "Let It Fall's climbing rabbit draws its poses from it by offset; a lossless WebP from scripts/make-climb-atlas.mjs already.",
-  ]),
   [
     'hero-rabbit-poses.json',
     "the hero script fetches the rabbit's outlines from it.",
