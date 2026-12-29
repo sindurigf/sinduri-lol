@@ -36,6 +36,12 @@ const PRESSABLE: Pressable[] = [
     moves: 'main .surface-gold .btn-gold-primary',
   },
   {
+    name: 'a gold secondary button',
+    route: '/career/',
+    control: 'main .surface-gold .btn-gold-secondary',
+    moves: 'main .surface-gold .btn-gold-secondary',
+  },
+  {
     name: 'a chip',
     route: '/about/',
     control: 'main a.chip:not([aria-current])',
@@ -91,7 +97,7 @@ const castsShadow = (page: Page, selector: string) =>
           (layer) =>
             !layer.includes('inset') &&
             !layer.startsWith('rgba(0, 0, 0, 0)') &&
-            /[1-9]\d*px [1-9]\d*px 0px 0px/.test(layer),
+            /[1-9]\d*px [1-9]\d*px 0px -?\d+px/.test(layer),
         ),
     );
 
