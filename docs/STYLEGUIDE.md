@@ -1074,7 +1074,7 @@ One drawing in both modes (`src/styles/components/home-dark.css`,
 - Leaves fade out before they reach the text.
 - The gold tile is for the laughing rabbit: the logo, the share cards and the
   Lepus Ridet panel on `/about`. The app icons show it on full gold; the tab
-  icon is a running rabbit in one flat shape, with no tile. The rabbit in
+  icon is a running rabbit in flat shapes, with no tile. The rabbit in
   motion, on the footer band and in the roundel is plain. The twisting leap
   stays in the hero.
 - On a phone the sun fills the first screen under the name, and the roles stand

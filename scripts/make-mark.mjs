@@ -4,7 +4,7 @@
  * logo, the share cards' logo and the app icons, the leaping rabbit as the
  * roundel and footer rabbit, and the running rabbit as the tab icon.
  * From artwork/rabbit-open.json and artwork/rabbit-leap.json, Canva AI traced
- * with Potrace, and artwork/rabbit-run.json, drawn over a Canva AI picture.
+ * with Potrace, and artwork/rabbit-run.json, a flat shape drawn after them.
  *
  *   npm run mark && npm run rabbit-light
  */
@@ -128,18 +128,18 @@ writeFileSync(
 /* A tab shows it at 16px: flat shapes in a wide ink edge, with no tile. */
 const oval = ({ x, y, rx, ry, turn = 0 }, color, line = 0) =>
   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}"${edge(color, line)}${turn ? ` transform="rotate(${turn} ${x} ${y})"` : ''}/>`;
+const runner =
+  oval(RUN.tail, INK, RUN.line) +
+  path(RUN.body, INK, RUN.line) +
+  path(RUN.body, GOLD) +
+  oval(RUN.tail, WHITE) +
+  oval(RUN.ear, RED) +
+  oval(RUN.eye, INK) +
+  path(RUN.sparkle, WHITE) +
+  oval(RUN.glint, WHITE);
 const tab = svg(
   RUN.box,
-  oval(RUN.paw, INK, RUN.line) +
-    oval(RUN.paw, GOLD) +
-    oval(RUN.tail, INK, RUN.line) +
-    path(RUN.body, INK, RUN.line) +
-    path(RUN.body, GOLD) +
-    oval(RUN.tail, WHITE) +
-    oval(RUN.ear, RED) +
-    oval(RUN.eye, INK) +
-    path(RUN.sparkle, WHITE) +
-    oval(RUN.glint, WHITE),
+  `<g transform="rotate(${RUN.turn.angle} ${RUN.turn.x} ${RUN.turn.y})">${runner}</g>`,
 );
 writeFileSync('public/favicon.svg', tab);
 

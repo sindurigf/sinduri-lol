@@ -50,8 +50,8 @@ Listed under [Made with AI on `/credits/`](https://sinduri.lol/credits/#ai):
   roundel, drawn with Canva AI and traced with Potrace
   (`artwork/rabbit-open.json`, `artwork/rabbit-leap.json`,
   `scripts/make-mark.mjs`, `scripts/make-og.mjs`);
-- the running bunny in the tab icon, drawn with Canva AI and redrawn as
-  code by Claude (`artwork/rabbit-run.json`);
+- the running bunny in the tab icon, drawn as code by Claude after a pose from
+  the Canva AI drawings (`artwork/rabbit-run.json`);
 - the same hopping bunny in the footer, on the 404 page and in the hidden
   animations, and the signpost, ship, ring and red stone with it, written as
   code by Claude (`src/scripts/show.ts` and the scenes that import it);
