@@ -204,7 +204,7 @@ export const roles: Role[] = [
   role(
     'role-interaction',
     'hover and focus only.',
-    'Cyan is the focus ring and never shows at rest.',
+    `Outside blocks, a text link's focus ring and hover color: cyan ${hexOf('cyan', 'dark')} in dark mode, blue ${hexOf('cyan', 'light')} in light mode. It never shows at rest.`,
     ['cyan'],
     {
       fg: 'cyan',
