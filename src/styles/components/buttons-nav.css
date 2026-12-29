@@ -35,14 +35,17 @@
    * The press rule below draws the shadow from these.
    */
   /* Kept apart from `a.chip`, whose weight would beat `.press-brick` below. */
-  :is(.btn-primary, .btn-secondary, .footer-sticker),
+  :is(.btn-primary, .btn-secondary, .btn-gold-secondary, .footer-sticker),
   a.chip {
     --press-throw: var(--lift-control);
     --press-throw-color: var(--color-red);
   }
 
-  :is(.surface-gold, .card) .btn-gold-primary {
-    --press-throw: var(--lift-control);
+  /* On a sheet in the label's color, outlined in the button's: a plain throw would merge with the fill. */
+  .btn-gold-primary {
+    --press-throw: var(--brick-throw);
+    --press-outline: var(--border-width-thin);
+    --press-sheet: var(--color-gold-btn-label);
     --press-throw-color: var(--color-red);
   }
 
@@ -54,8 +57,8 @@
 
   /*
    * The press: a control lifts off its throw under the pointer, slams onto it at
-   * once and slides back. The throw's far corner never moves, and the shadow is
-   * one layer in every state, so it slides instead of fading. Reduced motion
+   * once and slides back. The throw's far corner never moves, and the shadow has
+   * the same layers in every state, so it slides instead of fading. Reduced motion
    * keeps only the dropped throw. The logo tile's press is in @layer utilities.
    * tests/press.spec.ts.
    */
@@ -65,15 +68,20 @@
     a.chip:not(.chip-row *),
     .footer-sticker,
     .press-brick,
-    :is(.surface-gold, .card) .btn-gold-primary
+    .btn-gold-primary,
+    .btn-gold-secondary
   ):not([aria-disabled='true'], [aria-current]) {
     box-shadow:
       var(--press-ring, 0 0 transparent),
-      var(--press-throw) var(--press-throw) 0 var(--press-throw-color);
+      var(--press-throw) var(--press-throw) 0
+        calc(var(--press-outline, 0px) * -1) var(--press-sheet, transparent),
+      var(--press-throw) var(--press-throw) 0 var(--press-outline, 0px)
+        var(--press-throw-color);
 
     &:active {
       box-shadow:
         var(--press-ring, 0 0 transparent),
+        0 0 0 transparent,
         0 0 0 var(--press-throw-color);
     }
 
@@ -83,12 +91,16 @@
      */
     @media (hover: hover) {
       &:hover:not(:active) {
-        --lift: calc(var(--press-throw) + var(--press-lift));
+        --raise: calc(var(--press-throw) + var(--press-lift));
+        --lift: calc(var(--raise) + var(--press-outline, 0px));
 
         translate: var(--press-rise) var(--press-rise);
         box-shadow:
           var(--press-ring, 0 0 transparent),
-          var(--lift) var(--lift) 0 var(--press-throw-color);
+          var(--raise) var(--raise) 0 calc(var(--press-outline, 0px) * -1)
+            var(--press-sheet, transparent),
+          var(--raise) var(--raise) 0 var(--press-outline, 0px)
+            var(--press-throw-color);
       }
     }
 
@@ -98,7 +110,9 @@
       transition-timing-function: linear;
 
       &:active {
-        translate: var(--press-throw) var(--press-throw);
+        --drop: calc(var(--press-throw) + var(--press-outline, 0px));
+
+        translate: var(--drop) var(--drop);
         transition-duration: 0s;
       }
 
@@ -107,9 +121,7 @@
        * a pointer at its edge keeps hover and a press there lands on it.
        */
       &:active::after {
-        --vacated: calc(
-          var(--press-edge) + var(--press-throw) + var(--press-lift)
-        );
+        --vacated: calc(var(--press-edge) + var(--drop) + var(--press-lift));
 
         content: '';
         position: absolute;
@@ -141,7 +153,8 @@
       a.chip,
       .footer-sticker,
       .press-brick,
-      .btn-gold-primary
+      .btn-gold-primary,
+      .btn-gold-secondary
     ):where(:active) {
       position: relative;
     }
@@ -153,7 +166,8 @@
         a.chip,
         .footer-sticker,
         .press-brick,
-        .btn-gold-primary
+        .btn-gold-primary,
+        .btn-gold-secondary
       ):where(:hover) {
         position: relative;
       }

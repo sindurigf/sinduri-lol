@@ -221,8 +221,8 @@
   /* Same hex as gold-text: on gold, text and edges are one ink. */
   --color-gold-border: #030e19;
   /*
-   * Fails on gold: label on the dark fill of .btn-gold-primary and a hovered
-   * .btn-gold-secondary, and the primary's inner focus ring.
+   * Fails as text on gold: the label, sheet and inner focus ring of
+   * .btn-gold-primary, and the fill of .btn-gold-secondary and a linked chip.
    */
   --color-gold-btn-label: #fdfaf0;
 

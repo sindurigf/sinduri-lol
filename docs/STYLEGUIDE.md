@@ -279,21 +279,21 @@ rows 1a to 1c. L(`#FFCB1F`) is 0.6407, so AAA needs a foreground luminance of
 `text`, `subtle`, `red-text`, `red`, `cyan`) fails on gold. Use the inverted
 set; hex values and ratios are in the generated [Contrast](#contrast) table:
 
-| Token            | Job                                                                                                                         |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `gold-text`      | Body copy, headings, button borders, the focus ring                                                                         |
-| `gold-muted`     | Secondary copy                                                                                                              |
-| `gold-border`    | Structural rules and dividers                                                                                               |
-| `fill-edge`      | Edge of a gold or light fill, on gold or off it; shadows on gold                                                            |
-| `gold-link`      | Links, underlined; the block on hover                                                                                       |
-| `gold-btn-label` | Label on the `gold-text` fill of `.btn-gold-primary` and a hovered `.btn-gold-secondary`; inner ring on `.btn-gold-primary` |
+| Token            | Job                                                                                                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gold-text`      | Body copy, headings, button borders, the focus ring                                                                                                                                    |
+| `gold-muted`     | Secondary copy                                                                                                                                                                         |
+| `gold-border`    | Structural rules and dividers                                                                                                                                                          |
+| `fill-edge`      | Edge of a gold or light fill, on gold or off it; shadows on gold                                                                                                                       |
+| `gold-link`      | Links, underlined; the block on hover                                                                                                                                                  |
+| `gold-btn-label` | Label on the `gold-text` fill of `.btn-gold-primary` and a hovered `.btn-gold-secondary`; sheet and inner ring of `.btn-gold-primary`; fill of `.btn-gold-secondary` and a linked chip |
 
 - Build gold with `.surface-gold`, never `bg-gold` by hand. It repaints text,
   `.lead`, `.panel-lead` and `.standfirst` (`gold-text`), links (`gold-link`,
   underlined), the focus ring (`gold-text`) and default borders
   (`gold-border`); a gold column or card takes the 4px `outer-edge`
   edge, and a bare `.surface-gold` keeps `border`. A card on gold sits in a `.card-block` wall: light blocks
-  with the ink edge (`/career`); a linked chip keeps its dark fill with a
+  with the ink edge (`/career`); a linked chip is a small secondary, with a
   `gold-text` edge.
 - A whole gold section (hero slab, gold band) is also a `.gold-column`.
 - Exception: the footer name band (register row 11) is a `block-gold` fill
@@ -302,8 +302,9 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
   `.surface-gold` to repaint.
 - Keep the link underline: `gold-link` is 1.12 against `gold-text`, so the
   underline carries SC 1.4.1.
-- `gold-btn-label` sits only on a `gold-text` button fill (18.61):
-  `.btn-gold-primary` and a hovered `.btn-gold-secondary`, never on gold.
+- `gold-btn-label` is text only on a `gold-text` button fill (18.61):
+  `.btn-gold-primary` and a hovered `.btn-gold-secondary`, never on gold. As a
+  fill it has a `gold-text` edge.
 - No `gold-subtle`: a third step would be indistinguishable from `gold-text`.
   Below `gold-muted`, hierarchy is weight and size.
 - No `cyan`, `red` or `red-text` on gold, not even a shadow: `.surface-gold`
@@ -322,11 +323,12 @@ set; hex values and ratios are in the generated [Contrast](#contrast) table:
 - Never `.btn-primary` (a 1.00 fill on gold) or `.btn-secondary` (a light
   block on a gold one: two accents in one block).
 - `.btn-gold-primary`: `gold-text` fill, `gold-btn-label` label, 4px
-  `gold-text` border, `shadow-hard-bunny-4`, the two-tone ring
-  ([Focus](#focus)).
-- `.btn-gold-secondary`: transparent, `gold-text` label and 4px border, no
-  shadow, single ring. Hover fills `gold-text` under a `gold-btn-label` label;
-  the ring sits outside the gold gap, so it needs no inner half.
+  `gold-text` border, the two-tone ring ([Focus](#focus)). It casts a sheet, not
+  a plain throw, which would merge with its fill: `gold-btn-label`,
+  `--brick-throw` (6px) down and right, with a 2px `gold-text` outline.
+- `.btn-gold-secondary` and a linked chip: `gold-btn-label` fill, `gold-text`
+  label and 4px border, a 4px ink throw, single ring. Hover takes the primary's
+  fill, label and sheet.
 - Borders are `gold-text`, matching the fill, not `gold-border`.
   `tests/gold-surface.spec.ts` asserts every control in a `.surface-gold`
   section has a visible edge: a fill that differs from the ground, or a border
@@ -380,7 +382,8 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 - Words on the blue are `#030E19` (10.56); on a dark block ivory (18.61), quiet
   ones `#A7D4E4` (12.20).
 - The blue is 1.76 on the ground, so a blue control or label has the dark edge.
-  A whole block, blue or dark, has the ground's (`outer-edge`): its red throw
+  A whole block, blue or dark, and a section title brick have the ground's
+  (`outer-edge`): the red throw
   (5.34) and its 7:1 words set it apart, and SC 1.4.11 asks nothing of a
   block that is no control.
 - A throw cast on the blue is the dark (10.56); on the page it is `red`.
@@ -627,7 +630,8 @@ with a comment beside it.
 - Each ground has one edge role. Dark page: `border` (gold), but post table
   lines take `text`. A gold or light control or label: `fill-edge`, 4px. Inside
   gold: `gold-border`. Both are the dark `#030E19`, and the page ground on light
-  mode's dark blocks. A whole block: `outer-edge`, the page ground.
+  mode's dark blocks. A whole block or a section title brick: `outer-edge`,
+  the page ground.
   `tests/edges.spec.ts` asserts that a control's edge or fill, and a card's edge,
   fill or throw, reaches 3:1 in both modes.
 - Shadows are hard offsets, no blur. Gold casts none (gold on gold is 1.00).
@@ -642,7 +646,7 @@ with a comment beside it.
 | `shadow-hard-red-4`       | The PageHero photo, `.btn-primary`, `.btn-secondary`, link chips, footer stickers, slide cards; `--control-throw` (4px)                                                         |
 | `shadow-brick`            | The header's brick rows, the menu's links, call to action and Close; `--brick-throw` (6px) in the mode's `red`                                                                  |
 | `shadow-hard-cyan-object` | A hovered linked card, in place of red; a contact link brick fills with `--brick-hover` instead, cyan in dark mode and blue in light mode, its ring inside in the label's color |
-| `shadow-hard-bunny-4`     | `.sticker`, `.btn-gold-primary`                                                                                                                                                 |
+| `shadow-hard-bunny-4`     | `.sticker`                                                                                                                                                                      |
 | `shadow-hard-bunny-8`     | The laughing rabbit tile on `/about` below `lg`, the logo tile                                                                                                                  |
 | `shadow-hard-bunny-12`    | The laughing rabbit tile on `/about` from `lg`                                                                                                                                  |
 
@@ -673,7 +677,7 @@ file per area.
 | `.bullet-list`                          | Bulleted list, gold markers                                                                                                                                                                                                                                                                    |
 | `.chip`                                 | Tags, jump links, filters, pager. Always a link. `edge-block`, 44px target; a chip list is `gap-6`, or `gap-3 lg:gap-6` where it opens a page. The blog filter and pager are a `.chip-row`: joined light bricks, one throw, the current one gold with an ink marker (`tests/chip-row.spec.ts`) |
 | `.badge`                                | A non-link fact or state. Flat `bg-text`, `background` label, no border or shadow                                                                                                                                                                                                              |
-| `.nav-cta`                              | Nav call to action: gold with a `gold-text` label, `edge-block` in `fill-edge` and `shadow-brick`, in the header and the menu; current takes the bar's current mark                                                                                                                            |
+| `.nav-cta`                              | Nav call to action: gold with a `gold-text` label, `edge-block` in `fill-edge` and `shadow-brick`, in the header and the menu; current takes the bar's current mark, or in light mode loses its throw                                                                                          |
 | `.label`                                | `text-label` 700 uppercase, 0.1em                                                                                                                                                                                                                                                              |
 | `.meta`                                 | `text-label` 700, written case, 0.01em                                                                                                                                                                                                                                                         |
 | `.link`                                 | Running-text underline for a classed standalone link                                                                                                                                                                                                                                           |
@@ -696,14 +700,16 @@ file per area.
   on touch screens, where hover sticks after a tap. Under reduced motion only
   the shadow grows.
 - Under reduced motion `.btn-gold-primary` takes `.btn-gold-secondary`'s
-  empty fill on hover instead, without its inner ring (`tests/states.spec.ts`).
-- Pressed: buttons, `.btn-gold-primary`, linked chips and footer stickers drop
-  their shadow and move 4px into it; the menu's bricks 6px; the logo tile 8px.
+  fill on hover instead, without its inner ring (`tests/states.spec.ts`).
+- Pressed: buttons, `.btn-gold-secondary`, linked chips and footer stickers drop
+  their shadow and move 4px into it; the menu's bricks, and a
+  `.btn-gold-secondary` or linked chip hovered on gold, 6px; the logo tile and
+  `.btn-gold-primary` 8px.
   The header's joined bricks and a chip row's chips share their row's throw
   and hold still. No move under reduced motion. `tests/press.spec.ts` presses
   each.
 - Travel: the press lands at once; the lift and the release slide at an even
-  speed in `--press-travel` (80ms). The shadow is one layer in every state, so
+  speed in `--press-travel` (80ms). The shadow has the same layers in every state, so
   it slides instead of fading (`buttons-nav.css`).
 - Unavailable: `aria-disabled="true"`, never `disabled`. Dashed `border`
   (the dash says unavailable, the gold keeps the shape), `bg-background`,
