@@ -12,11 +12,12 @@ import { LAYOUT_SHIFT, layoutShiftOf } from './layout-shift';
  * so it is checked with Lighthouse on the live site (docs/DEPLOYMENT.md).
  */
 
-/* Decoded script bytes. `/` carries the hero's scene, `/about` the cats; `/brand` is one page with every part's script. */
+/* Decoded script bytes. `/` carries the hero's scene, `/about` the cats, `/contact/sent` the ship; `/brand` is one page with every part's script. */
 const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
   '/': 58_500,
   '/about': 131_400,
   '/404': 21_100,
+  '/contact/sent': 22_200,
   '/brand': 22_800,
 };
 const PAGE_SCRIPT_BUDGET = 18_500;
