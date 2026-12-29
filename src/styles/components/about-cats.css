@@ -126,13 +126,14 @@
   /* Under the sleep control, in the same corner column the cat's track stops short of. */
   .cat-tricks-button {
     @apply pointer-events-auto absolute right-0 grid size-target
-      place-items-center edge-block border-border bg-surface text-gold;
+      place-items-center edge-block border-background bg-block-light
+      text-background;
 
     top: --spacing(12);
   }
 
   .cat-tricks-button:hover {
-    @apply bg-block-gold text-gold-text;
+    @apply border-fill-edge bg-block-gold text-gold-text;
   }
 
   .cat-trick-icon {
