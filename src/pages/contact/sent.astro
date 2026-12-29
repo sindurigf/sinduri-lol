@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CloseRow from '../../components/CloseRow.astro';
 import PageHero from '../../components/PageHero.astro';
+import '../../styles/components/set-sail.css';
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '../../lib/contact';
 import { RETENTION_DAYS } from '../../lib/contact-form';
 import { JOURNEY_POST_HREF } from '../../lib/paths';
-import { RIDDLE } from '../../lib/riddle';
-/* `?worker&url` with an inline module script: kept out of the page bundle, loaded by src under Trusted Types. */
-import pancake from '../../scripts/pancake-run.ts?worker&url';
+/* `?worker&url`: its own file, which src/scripts/on-view.ts imports. */
+import setSail from '../../scripts/set-sail.ts?worker&url';
 
 /*
  * Prerendered, so success is a static asset with public/_headers applied.
@@ -21,41 +21,26 @@ import pancake from '../../scripts/pancake-run.ts?worker&url';
   description="Your message has been received."
   noindex
 >
-  <PageHero title="Message Sent" titleSize="h2" slab="thin">
-    <p class="standfirst">
-      Thank you for writing. A reply will come to the email address you gave,
-      usually within a few days.
-    </p>
-  </PageHero>
-
-  <section class="band py-section">
-    <div class="mx-auto max-w-page">
-      <div class="card card-ground">
-        <p class="max-w-measure text-body text-text text-pretty">
-          Your name, email address and message are stored for {RETENTION_DAYS}{' '}
-          days, and you were not added to any list. The{' '}
-          <a href="/privacy/">privacy page</a> says what else is recorded when
-          you send the form. If you need to add something, write to{' '}
-          <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
-        </p>
-
-        <details class="mt-8 max-w-measure">
-          <summary class="post-contents-summary border-border">
-            <span>{RIDDLE.question}</span>
-            <span class="post-contents-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="mt-6 text-body text-text text-pretty">
-            <p>{RIDDLE.lead}</p>
-            <blockquote class="mt-4">
-              <p>"{RIDDLE.answer}"</p>
-              <footer class="mt-2 text-subtle">{RIDDLE.source}</footer>
-            </blockquote>
-            <p class="mt-4 text-subtle">{RIDDLE.note}</p>
-          </div>
-        </details>
-      </div>
+  <PageHero title="Message Sent" titleSize="h2" slab="thin" roundel={false}>
+    <div class="set-sail-text">
+      <p class="standfirst">
+        Thank you for writing. A reply will come by email, usually within a few
+        days.
+      </p>
+      <p class="mt-8 text-body text-pretty">
+        Your name, email address and message are stored for {RETENTION_DAYS}{' '}
+        days, and you were not added to any list. The{' '}
+        <a href="/privacy/">privacy page</a> says more. To add something, write
+        to <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+      </p>
     </div>
-  </section>
+    <canvas
+      slot="art"
+      class="set-sail print:hidden"
+      aria-hidden="true"
+      data-on-view={setSail}
+    ></canvas>
+  </PageHero>
 
   <CloseRow
     readHref={JOURNEY_POST_HREF}
@@ -63,5 +48,4 @@ import pancake from '../../scripts/pancake-run.ts?worker&url';
     actionHref="/contact/"
     actionLabel="Back to Contact"
   />
-  <script is:inline type="module" src={pancake}></script>
 </BaseLayout>

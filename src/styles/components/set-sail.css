@@ -1,0 +1,35 @@
+@reference '../global.css';
+
+@layer components {
+  /* Behind the text, inside the block's edge; the text keeps clear of the sea and the ship. */
+  .set-sail {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  @media (scripting: enabled) {
+    .set-sail-text {
+      padding-bottom: --spacing(56);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .set-sail-text {
+      max-width: 50%;
+      padding-bottom: --spacing(16);
+    }
+  }
+}
+
+/* Utilities, to beat the hero's column classes: the text goes under the title, as the right half is the ship's. */
+@layer utilities {
+  @media (width >= 64rem) {
+    .page-hero:has(> .set-sail) .hero-aside {
+      grid-area: 3 / 1 / auto / -1;
+    }
+  }
+}
