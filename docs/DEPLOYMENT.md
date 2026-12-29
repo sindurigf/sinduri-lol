@@ -3,12 +3,12 @@
 Workers Builds deploys the `sinduri-lol` Worker on every push to `main`, from
 [`wrangler.jsonc`](../wrangler.jsonc).
 
-| Setting                              | Value                    |
-| ------------------------------------ | ------------------------ |
-| Build command                        | `npm run build`          |
-| Deploy command                       | `npm run deploy`         |
-| Non-production branch deploy command | `npm run deploy:preview` |
-| Root directory                       | `/`                      |
+| Setting         | Value                    |
+| --------------- | ------------------------ |
+| Build command   | `npm run build`          |
+| Deploy command  | `npm run deploy`         |
+| Preview command | `npm run deploy:preview` |
+| Root directory  | `/`                      |
 
 A dashboard command applies to every branch. Naming a script lets each branch
 bring its own command.
@@ -40,8 +40,17 @@ npm run build && npm run deploy -- --dry-run
 - Preview deployments run on workers.dev, outside the zone, so zone features
   (e.g. JavaScript Detections) only show on production.
 - `preview_urls` is set in `wrangler.jsonc`; a dashboard toggle is reset by the
-  next deploy. Previews are public to anyone with the URL and use production
-  bindings: a message sent from one lands in the production D1 and inbox.
+  next deploy.
+
+### Previews
+
+- `npm run deploy:preview` uploads the last build as a
+  [Worker Preview](https://developers.cloudflare.com/workers/previews/) named
+  after the branch. Production does not change.
+- A preview is public to anyone with the URL and gets no database, mail, rate
+  limit or secret, so its contact form cannot store or send a message.
+- Keep it that way: add none of them to a `previews` block in `wrangler.jsonc`,
+  nor in the dashboard under Settings, Previews Base.
 
 ## Bindings
 

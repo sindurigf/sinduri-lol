@@ -12,7 +12,7 @@
     "build": "astro build --force",
     "preview": "astro preview",
     "deploy": "wrangler deploy",
-    "deploy:preview": "wrangler versions upload",
+    "deploy:preview": "wrangler preview",
     "typecheck": "astro check --minimumFailingSeverity hint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
