@@ -382,7 +382,8 @@ The switch and what it scopes: [ARCHITECTURE.md](../ARCHITECTURE.md#light-mode).
 - Words on the blue are `#030E19` (10.56); on a dark block ivory (18.61), quiet
   ones `#A7D4E4` (12.20).
 - The blue is 1.76 on the ground, so a blue control or label has the dark edge.
-  A whole block, blue or dark, has the ground's (`outer-edge`): its red throw
+  A whole block, blue or dark, and a section title brick have the ground's
+  (`outer-edge`): the red throw
   (5.34) and its 7:1 words set it apart, and SC 1.4.11 asks nothing of a
   block that is no control.
 - A throw cast on the blue is the dark (10.56); on the page it is `red`.
@@ -629,7 +630,8 @@ with a comment beside it.
 - Each ground has one edge role. Dark page: `border` (gold), but post table
   lines take `text`. A gold or light control or label: `fill-edge`, 4px. Inside
   gold: `gold-border`. Both are the dark `#030E19`, and the page ground on light
-  mode's dark blocks. A whole block: `outer-edge`, the page ground.
+  mode's dark blocks. A whole block or a section title brick: `outer-edge`,
+  the page ground.
   `tests/edges.spec.ts` asserts that a control's edge or fill, and a card's edge,
   fill or throw, reaches 3:1 in both modes.
 - Shadows are hard offsets, no blur. Gold casts none (gold on gold is 1.00).
@@ -675,7 +677,7 @@ file per area.
 | `.bullet-list`                          | Bulleted list, gold markers                                                                                                                                                                                                                                                                    |
 | `.chip`                                 | Tags, jump links, filters, pager. Always a link. `edge-block`, 44px target; a chip list is `gap-6`, or `gap-3 lg:gap-6` where it opens a page. The blog filter and pager are a `.chip-row`: joined light bricks, one throw, the current one gold with an ink marker (`tests/chip-row.spec.ts`) |
 | `.badge`                                | A non-link fact or state. Flat `bg-text`, `background` label, no border or shadow                                                                                                                                                                                                              |
-| `.nav-cta`                              | Nav call to action: gold with a `gold-text` label, `edge-block` in `fill-edge` and `shadow-brick`, in the header and the menu; current takes the bar's current mark                                                                                                                            |
+| `.nav-cta`                              | Nav call to action: gold with a `gold-text` label, `edge-block` in `fill-edge` and `shadow-brick`, in the header and the menu; current takes the bar's current mark, or in light mode loses its throw                                                                                          |
 | `.label`                                | `text-label` 700 uppercase, 0.1em                                                                                                                                                                                                                                                              |
 | `.meta`                                 | `text-label` 700, written case, 0.01em                                                                                                                                                                                                                                                         |
 | `.link`                                 | Running-text underline for a classed standalone link                                                                                                                                                                                                                                           |

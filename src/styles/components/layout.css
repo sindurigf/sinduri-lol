@@ -121,10 +121,6 @@
     margin-top: calc(var(--spacing-roundel) / 2 + --spacing(8));
   }
 
-  .page-hero-plain .hero-intro:empty {
-    margin-top: calc(var(--spacing-roundel) / 2);
-  }
-
   /*
    * Roundel across the slab's bottom edge, right edge on the page column. Hangs
    * half its box into the next section's top padding (at least 56px).
@@ -178,6 +174,11 @@
     @apply shadow-hard-red-object;
   }
 
+  /* The footer's fill starts where the page ends and would cover the throw. */
+  main > .gold-column:last-child {
+    margin-block-end: --spacing(4);
+  }
+
   /*
    * Space above a page's opening slab so it clears the header. The homepage
    * column sets its own.
@@ -205,6 +206,6 @@
 /* Utilities layer: replaces the heading's `text-text` utility. */
 @layer utilities {
   .section-brick {
-    @apply edge inline-block border-fill-edge bg-block-gold px-6 py-3 text-gold-text shadow-hard-red-object;
+    @apply edge inline-block border-outer-edge bg-block-gold px-6 py-3 text-gold-text shadow-hard-red-object;
   }
 }

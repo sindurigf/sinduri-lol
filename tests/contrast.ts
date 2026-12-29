@@ -54,7 +54,7 @@ export const PAGE_HELPERS = `
   const throwRatio = (element, ground) => {
     const fill = parse(getComputedStyle(element).backgroundColor);
     const isBlock = element.matches(
-      ':is(.card, .gold-column, .post-contents, .hero + .band):not(.card-ground, a, button)',
+      ':is(.card, .gold-column, .post-contents, .section-brick, .hero + .band):not(.card-ground, a, button)',
     );
     if (!isBlock || !fill || fill.a < 1 || ratio(fill, ground) === 1) return 1;
     /* A wall casts the throw from a wrapper of the block's own size. */

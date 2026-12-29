@@ -46,17 +46,11 @@
     .pillar-wall > li,
     .btn-secondary,
     .nav-sticker,
-    .chip-row a.chip
+    .chip-row a.chip,
+    .section-brick
   ),
   :is(:root:not(.light), .mode-dark)
-    :is(
-      .btn-primary,
-      .nav-cta,
-      .theme-switch,
-      .section-brick,
-      .menu-brick,
-      .footer-name
-    ):not(.mode-light *) {
+    :is(.btn-primary, .nav-cta, .theme-switch, .menu-brick):not(.mode-light *) {
     background-clip: padding-box;
   }
 
