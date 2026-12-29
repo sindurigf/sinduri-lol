@@ -355,6 +355,7 @@
     ) {
     box-shadow:
       var(--press-ring, 0 0 transparent),
+      0 0 0 transparent,
       0 0 0 var(--press-throw-color);
     translate: var(--press-throw) var(--press-throw);
   }

@@ -112,6 +112,11 @@
     border-color: transparent;
   }
 
+  /* Its edge is the mark's color here, so a ring inside it doubles the line. */
+  :root.light .nav-cta[aria-current] {
+    box-shadow: none;
+  }
+
   :root.light .header-slab :is(.nav-cta, .theme-switch) {
     --hover-fill: var(--color-light-ink);
     --hover-label: var(--color-light-block-ink);
