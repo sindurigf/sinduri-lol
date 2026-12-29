@@ -1555,7 +1555,7 @@ Enforced by `tests/nav-current.spec.ts`, `tests/mobile-menu.spec.ts`,
 - A paw button under Zz ("Choose a trick for Minerva") opens that cat's tricks:
   Random first, then its own moves, each an icon and a name
   (`src/lib/about-cats-tricks.ts`, fetched from its JSON after load, so
-  `/about` stays within its script budget). A pick plays once, wakes a
+  `/about` stays within the script limit). A pick plays once, wakes a
   sleeping cat first, and trots the cat to room if the move needs it; the cat
   then plays on at random. The list leaves out moves that cannot fit the
   band's width.

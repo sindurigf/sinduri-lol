@@ -44,7 +44,7 @@ const POLICY_LINKS = [
 
 const current = (href: string) => ariaCurrent(Astro.url.pathname, href);
 
-/* A slide deck keeps its script budget for the deck, and gets no footer controls. */
+/* A slide deck keeps its script bytes for the deck, and gets no footer controls. */
 const onDemand = !isDeckPath(Astro.url.pathname);
 
 /* The year of first publication, not the build year: a build date goes stale. */

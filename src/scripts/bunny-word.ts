@@ -1,7 +1,7 @@
 /*
  * Keyboard Surprises: typing "bunny" loads src/scripts/bunny-word-run.ts and
  * sends its rabbits. The switch in each theme menu turns it off (SC 2.1.4).
- * Kept small: every page's script budget carries it (tests/performance.spec.ts).
+ * Kept small: every page's script limit carries it (tests/page-weight.spec.ts).
  */
 import {
   BUNNY_WORD,
