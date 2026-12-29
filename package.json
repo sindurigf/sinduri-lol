@@ -11,6 +11,8 @@
     "prebuild": "node scripts/seed-image-cache.mjs",
     "build": "astro build --force",
     "preview": "astro preview",
+    "deploy": "wrangler deploy",
+    "deploy:preview": "wrangler versions upload",
     "typecheck": "astro check --minimumFailingSeverity hint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -3,16 +3,20 @@
 Workers Builds deploys the `sinduri-lol` Worker on every push to `main`, from
 [`wrangler.jsonc`](../wrangler.jsonc).
 
-| Setting        | Value                 |
-| -------------- | --------------------- |
-| Build command  | `npm run build`       |
-| Deploy command | `npx wrangler deploy` |
-| Root directory | `/`                   |
+| Setting                              | Value                    |
+| ------------------------------------ | ------------------------ |
+| Build command                        | `npm run build`          |
+| Deploy command                       | `npm run deploy`         |
+| Non-production branch deploy command | `npm run deploy:preview` |
+| Root directory                       | `/`                      |
+
+A dashboard command applies to every branch. Naming a script lets each branch
+bring its own command.
 
 To check the configuration without deploying:
 
 ```sh
-npm run build && npx wrangler deploy --dry-run
+npm run build && npm run deploy -- --dry-run
 ```
 
 - Run `npm run check:live` and `npm run check:live:console` after any deploy or
