@@ -1336,7 +1336,8 @@ Enforced by `tests/footer.spec.ts`.
   they stand still. Hidden without JavaScript and not on talk decks
   (`tests/let-it-fall.spec.ts`).
 - the name "Lepus Ridet" (`div lang="la"`, not a heading) as display type on a
-  gold band, the rabbit (`alt=""`) leaping over its last letter,
+  gold band that fills the window's width and ends the page, the name on the
+  page column, the rabbit (`alt=""`) leaping over its last letter,
   until it hops in and sits there ([Shows](#shows))
 
 ### Text size
