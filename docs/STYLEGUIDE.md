@@ -99,6 +99,9 @@ blur, uppercase headings, tilted marks.
 | -------------- | ------------ | --------------------------------------------- |
 | `background`   | `#030E19`    | Page ground; header, footer, bands            |
 | `surface`      | `#051927`    | Inputs and controls off a block               |
+| `block-gold`   | `#FFCB1F`    | Hero slabs, gold cards, closing blocks        |
+| `block-light`  | `#FDFAF0`    | Light cards, post contents, header bricks     |
+| `block-ink`    | `#030E19`    | Words on a gold block                         |
 | `border`       | `#FFCB1F`    | Every boundary but table lines: the gold edge |
 | `card-edge`    | none         | Card and plain slab edge                      |
 | `fill-edge`    | `#030E19`    | Edge of a gold or light fill: buttons         |
@@ -147,10 +150,8 @@ The gold-ground set is in [Gold surface](#gold-surface), light values in
   of three or more). The wall's room above always equals its rise. Stacked rows bring their right
   edge in by `--step-x`, at
   most twice. A drop would end the throw against a brick face. The
-  post contents juts right and the contact submit and talk slides jut left
-  by `--step-x` (24px).
-  Both are 0 below 640px. Juts are translates or margins that never widen
-  the page.
+  post contents juts right by `--step-x` (24px). Both are 0 below 640px. The
+  jut is a margin that never widens the page.
 - `text` for words, `subtle` for captions and meta. Links are `text`, cyan on
   hover; in running text underlined at 2px, 4px on hover.
 - `cyan` never at rest: a cyan label, fill or shadow reads as a control under
@@ -641,7 +642,8 @@ with a comment beside it.
 | Utility                   | Casts it                                                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `shadow-hard-red-object`  | Cards, post contents, gold areas, popovers, slide cards; `--hard-throw` (8px)                                                                                                   |
-| `shadow-hard-red-4`       | The PageHero photo, `.btn-primary`, `.btn-secondary`, link chips, footer stickers, slide cards; `--control-throw` (4px)                                                         |
+| `shadow-hard-red-4`       | `.btn-primary`, `.btn-secondary`, link chips, footer stickers, slide cards; `--control-throw` (4px)                                                                             |
+| `shadow-hard-outer-4`     | Hero photos, in the page's color; `--control-throw` (4px)                                                                                                                       |
 | `shadow-brick`            | The header's brick rows, the menu's links, call to action and Close; `--brick-throw` (6px) in the mode's `red`                                                                  |
 | `shadow-hard-cyan-object` | A hovered linked card, in place of red; a contact link brick fills with `--brick-hover` instead, cyan in dark mode and blue in light mode, its ring inside in the label's color |
 | `shadow-hard-bunny-4`     | `.sticker`                                                                                                                                                                      |
@@ -730,7 +732,8 @@ file per area.
 - ARIA, alt text and text over photographs:
   [ACCESSIBILITY.md §9](../ACCESSIBILITY.md#9-contributor-checklist).
 - Photos: a 4px `border` frame, no shadow or tilt, except the PageHero photo
-  (4px `fill-edge` shadow) and the homepage portrait (tilted -2deg from `lg`,
+  (border and 4px shadow in `outer-edge`), photos in a strip or a
+  `.photo-pair` (no border) and the homepage portrait (tilted -2deg from `lg`,
   [The homepage below the hero](#the-homepage-below-the-hero)).
 - A block's focus ring is its remapped `cyan`, `gold-link` (11.46 on gold,
   13.52 on light); the block's own ring and hover throw keep the page's cyan.
@@ -768,16 +771,19 @@ Kept by review: no spec compares instances across pages.
 - **Text section** (heading and short paragraphs): a panel, heading inside at
   `text-h2`, including "Summary" on `/career`. The message on `/contact/sent` is a
   ground card without a heading.
-- **The Career summary:** its lead and body stack in the panel at every width.
+- **Career's In Short and Summary:** the heading stands on the left, 3/9, from
+  `lg` (`split` on `Section` and `InShort`), and stacks below it.
+- **Career's Open Source:** one wall of five bricks under the lead, three over
+  two from `lg`, two a row from `sm`.
 - **Panel heading:** `text-h2` on every page. A page with panels opens on the
   full slab.
 - **Cross-links between two sections:** a chip.
 - **The kindness sentence:** `text-h2` at 700, on `/about` and on `/contact`'s
   closing band. On `/about` it sits on a gold card under a decorative
   `text-quote-mark`, joined to the photo and kindness list.
-- **A name with a line saying what it did** (`/credits`): each entry on an
-  inset `bg-background` tile inside the card. No rule between entries. On a
-  full-width card (Guides), each tile is a row from `lg`: name in 3 of 12
+- **A name with a line saying what it did** (`/credits`): entries sit
+  straight on the card, `--spacing(12)` apart. No rule between entries. On a
+  full-width card (Guides), each entry is a row from `lg`: name in 3 of 12
   columns, text in 9 at `max-w-measure`; stacked below.
 - **Photo captions:** none on People and Places; the alt text names who is in
   each photo. Where a photo carries a caption, it starts at the photo's left edge.
@@ -812,7 +818,8 @@ Kept by review: no spec compares instances across pages.
 
 - First: the hero, owning the page's h1. A post opens on its article header.
 - Last: `CloseRow` on pages that end on links (`/`, `/about`, `/career`,
-  `/blog`, `/credits`, `/contact/sent`, `/brand`); otherwise the last section's bottom
+  `/blog`, `/credits`, `/contact/sent`, `/brand`, `/talks`, a talk and a post,
+  which leads to the next older post); otherwise the last section's bottom
   padding. The footer follows with no separator.
 
 ### Grid
@@ -846,12 +853,13 @@ Kept by review: no spec compares instances across pages.
 | About                            | Hero, Open, Open, Open, Open, Open, Close                                   |
 | Career                           | Hero, In Short box, Panel, Open, Open (with the gold block), Surface, Close |
 | Contact                          | Hero, Open, Surface                                                         |
+| Talks                            | Hero, Listing, Close                                                        |
 | Contact sent                     | Hero, ground card, Close                                                    |
 | Credits                          | Hero, Open (panels) x4, Close                                               |
 | Privacy, Accessibility, Site Map | Hero (reading measure), Reading                                             |
 | Blog index                       | Hero, Listing, Close                                                        |
 | Blog category, tag               | Hero, Listing                                                               |
-| Post                             | Article header, Reading (contents box from 1280px), Tags nav                |
+| Post                             | Article header, Reading (contents box from 1280px), Tags nav, Close         |
 | 404                              | Hero, then the White Rabbit and Cheshire Cat cards                          |
 | Brand                            | Hero (full), Facts, Brand (sections list), Close                            |
 
@@ -893,12 +901,12 @@ Four openings, no fifth: Home's canvas hero, a talk's cover slide, a post's
 Set by `PageHero`'s `slab` prop. The tier follows what is under the title, not
 how important the page is.
 
-| Tier    | `slab`      | Routes                                                                                                                                      | Ground     | Title                                                                                                   | Aside             | Padding              |
-| ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------- | ----------------- | -------------------- |
-| Full    | `"full"`    | `/about`, `/career`, `/contact`, `/credits`, `/brand`, `/accessibility`, `/privacy`, `/site-map`, `/404`; `/contact/send`, `/blog/page/<n>` | gold       | `text-h1`; `text-reading-h1` on `/accessibility`, `/privacy` and `/site-map`; `text-h2` on the last two | `.standfirst`     | `pt-head pb-section` |
-| Compact | `"compact"` | `/blog`, `/talks`                                                                                                                           | gold       | `text-h1`                                                                                               | none              | `py-6 lg:py-8`       |
-| Thin    | `"thin"`    | `/contact/sent` and a post's own `.post-slab`                                                                                               | gold       | `text-post-title`                                                                                       | `text-standfirst` | `pt-head pb-section` |
-| Plain   | `"none"`    | category and tag listings                                                                                                                   | gold block | `text-h2`                                                                                               | `text-standfirst` | `pt-head pb-section` |
+| Tier    | `slab`      | Routes                                                                                                                                      | Ground     | Title                                                                                                   | Aside             | Padding                                                     |
+| ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------- |
+| Full    | `"full"`    | `/about`, `/career`, `/contact`, `/credits`, `/brand`, `/accessibility`, `/privacy`, `/site-map`, `/404`; `/contact/send`, `/blog/page/<n>` | gold       | `text-h1`; `text-reading-h1` on `/accessibility`, `/privacy` and `/site-map`; `text-h2` on the last two | `.standfirst`     | `pt-head pb-section`                                        |
+| Compact | `"compact"` | `/blog`, `/talks`                                                                                                                           | gold       | `text-h1`                                                                                               | none              | `py-6 lg:py-8`                                              |
+| Thin    | `"thin"`    | `/contact/sent` and a post's own `.post-slab`                                                                                               | gold       | `text-post-title`                                                                                       | `text-standfirst` | `pt-head pb-section`                                        |
+| Plain   | `"none"`    | category and tag listings                                                                                                                   | gold block | `text-h2`, `text-h1` from 40rem                                                                         | `text-standfirst` | `pt-head`, then half the roundel and 24px; `py-8` from `lg` |
 
 - **Full:** the opening is a statement and the other half of the composition
   has content.
@@ -916,14 +924,15 @@ how important the page is.
 
 ### Variants
 
-| Variant  | Where                                                        | Title                            | Column                             |
-| -------- | ------------------------------------------------------------ | -------------------------------- | ---------------------------------- |
-| Home     | `/` only                                                     | `--hero-name`, `.hero-plate`     | its own composition                |
-| Standard | About, Career, Contact, Credits, Brand, `/404`               | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
-| Reading  | Privacy, Accessibility, Site Map (`measure="reading"`)       | `text-reading-h1`                | `max-w-measure`, the prose column  |
-| Compact  | Blog, Talks (`slab="compact"`)                               | `text-h1`                        | `max-w-page`                       |
-| Small    | category and tag listings, `/contact/send`, `/blog/page/<n>` | `text-h2`, still the page's `h1` | `max-w-page`                       |
-| Thin     | `/contact/sent`                                              | `text-post-title`                | `max-w-page`                       |
+| Variant  | Where                                                  | Title                            | Column                             |
+| -------- | ------------------------------------------------------ | -------------------------------- | ---------------------------------- |
+| Home     | `/` only                                               | `--hero-name`, `.hero-plate`     | its own composition                |
+| Standard | About, Career, Contact, Credits, Brand, `/404`         | `text-h1`                        | `max-w-page`; 6 of 12 with a photo |
+| Reading  | Privacy, Accessibility, Site Map (`measure="reading"`) | `text-reading-h1`                | `max-w-measure`, the prose column  |
+| Compact  | Blog, Talks (`slab="compact"`)                         | `text-h1`                        | `max-w-page`                       |
+| Listing  | category and tag listings                              | `text-h2`, `text-h1` from 40rem  | `max-w-page`                       |
+| Small    | `/contact/send`, `/blog/page/<n>`                      | `text-h2`, still the page's `h1` | `max-w-page`                       |
+| Thin     | `/contact/sent`                                        | `text-post-title`                | `max-w-page`                       |
 
 A post opens on its article header, not PageHero, but its slab is the thin
 tier and takes its padding.
@@ -978,8 +987,8 @@ roundel.**
 - Its center sits `--spacing(1)` above the slab's bottom edge; its right side
   on the column's text edge (`.hero-roundel`).
 - On a plain tier it straddles the gold block's bottom edge too, and is never
-  left off. The slab's bottom padding is half the box plus 24px; the text
-  under it starts 32px past the box's lower half.
+  left off. The slab's bottom padding is half the box plus 24px, and 32px from
+  `lg`, where the title ends short of the roundel; the text under it starts 32px past the box's lower half.
 - The roundel sets a slab's minimum bottom padding: half its box plus its lift
   plus 24px, 92px at 1280. Only `--spacing-section` clears it, so a thin slab
   is thin at the top only.
@@ -998,10 +1007,10 @@ roundel.**
 | Chip fill against the slab  | `surface` on gold               | 11.76 | 3          |
 | Chip label                  | `text` on `surface`             | 17.12 | 7          |
 | Focus ring                  | `gold-text` on gold             | 12.78 | 3          |
-| Photo border                | `gold-text` on gold             | 12.78 | decoration |
+| Photo border and shadow     | `outer-edge`, the page's color  | none  | decoration |
 | Roundel rabbit edge         | `block-ink` on gold             | 12.78 | decoration |
 | Roundel rabbit off the slab | white fill on `background`      | 19.43 | decoration |
-| Photo and chip shadows      | `block-ink` on gold             | 12.78 | decoration |
+| Chip shadows                | `block-ink` on gold             | 12.78 | decoration |
 
 - No red on the slab; shadows on it are ink. Nothing delimits anything on the slab by shadow: every control has its fill or a
   `gold-text` border.
@@ -1020,8 +1029,9 @@ text-gold-muted` under the standfirst. Color
 
 ### Media
 
-- Portrait photo: `aspect-portrait` (4:5), `object-cover`, 4px `gold-text`
-  border, 4px `fill-edge` shadow.
+- Portrait photo: `aspect-portrait` (4:5), `object-cover`, 4px border and 4px
+  shadow in `outer-edge`, so where it hangs off the slab both blend into the
+  page.
 - Eager, `fetchpriority="high"`: it is the largest paint.
 - A failed load keeps the 4:5 frame and shows its alt text; see
   [Photo frames and the failed-photo state](#photo-frames-and-the-failed-photo-state).
@@ -1337,8 +1347,8 @@ Enforced by `tests/footer.spec.ts`.
   (`tests/let-it-fall.spec.ts`).
 - the name "Lepus Ridet" (`div lang="la"`, not a heading) as display type on a
   gold band that fills the window's width and ends the page, the name on the
-  page column, the rabbit (`alt=""`) leaping over its last letter,
-  until it hops in and sits there ([Shows](#shows))
+  page column, the rabbit (`alt=""`) leaping over its last letter, or beside
+  its first line below 48rem, until it hops in and sits there ([Shows](#shows))
 
 ### Text size
 
@@ -1368,21 +1378,21 @@ by `tests/reading-tab.spec.ts`.
 
 ### Footer layout
 
-| Width       | Layout                                                                                                                                                                     |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| below 48rem | one centered column in source order; the stickers a 4-column grid, the last three offset by `--spacing(8)`; the name on two lines                                          |
-| from 48rem  | three columns, stickers, Site, About This Site, `column-gap` `--spacing(4)`; Let It Fall and the copyright under the stickers, beside the link lists; the name on one line |
-| from 64rem  | inset `--spacing(8)` either side; stickers `--size-sticker-lg`                                                                                                             |
+| Width       | Layout                                                                                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| below 48rem | one column in source order; the stickers a 4-column grid on the links' left edge; Let It Fall, the copyright and the name centered; the name on two lines, the rabbit right of LEPUS, level with the S |
+| from 48rem  | three columns, stickers, Site, About This Site, `column-gap` `--spacing(4)`; Let It Fall and the copyright under the stickers, beside the link lists; the name on one line                             |
+| from 64rem  | inset `--spacing(8)` either side; stickers `--size-sticker-lg`                                                                                                                                         |
 
 ### Footer spacing
 
-| Relationship                                    | Value                                                                                                                           |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Last section to footer                          | that section's `--spacing-section`, then the footer's `--spacing(16)` top                                                       |
-| Between the nav groups (phone)                  | `--spacing(8)`                                                                                                                  |
-| Above Let It Fall, and from it to the copyright | `--spacing(8)` at every width                                                                                                   |
-| Between stickers                                | `--spacing(6)`; `--spacing(4)` at 48rem; `--spacing(6)` at 64rem                                                                |
-| Copyright to the name band                      | `--size-footer-rabbit`, room for the rabbit above the band; from 48rem it is the grid's bottom padding, under the taller column |
+| Relationship                                    | Value                                                                                                                                     |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Last section to footer                          | that section's `--spacing-section`, then the footer's `--spacing(16)` top                                                                 |
+| Between the nav groups (phone)                  | `--spacing(8)`                                                                                                                            |
+| Above Let It Fall, and from it to the copyright | `--spacing(8)` at every width                                                                                                             |
+| Between stickers                                | `--spacing(6)`; `--spacing(4)` at 48rem; `--spacing(6)` at 64rem                                                                          |
+| Copyright to the name band                      | `--spacing(8)`; from 48rem `--size-footer-rabbit`, room for the rabbit above the band, the grid's bottom padding, under the taller column |
 
 No rule or divider joins the footer to the page.
 
@@ -1405,7 +1415,7 @@ No rule or divider joins the footer to the page.
   (18.61). Not cycled by `nth-child`.
 - Sizes are `@theme` tokens: `--size-sticker`, `--size-sticker-lg`,
   `--size-sticker-icon` (22px), `--size-footer-rabbit`
-  (96px to 160px).
+  (96px to 160px), `--size-footer-rabbit-phone` (sized by the name).
 
 ## Navigation
 
@@ -1705,7 +1715,8 @@ size-full object-cover`). Never put `aspect-ratio` on the image: WebKit
   metadata; post photos get it at build time in `src/plugins/post-figure.mjs`.
   An inline style is refused by the CSP.
 - The frame carries the border and shadow: `border` 4px on the page (12.78 on
-  `background`, 11.76 on `surface`), `gold-text` on the hero slab (12.78).
+  `background`, 11.76 on `surface`), `outer-edge` on the hero slab. Photos in a
+  strip or a `.photo-pair` have no border.
 - `min-w-0`: WebKit gives a grid item with an aspect ratio a minimum width
   wider than its track.
 

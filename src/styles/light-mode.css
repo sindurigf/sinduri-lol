@@ -59,6 +59,7 @@
       .surface-gold .card-block > *,
       .card-solid,
       .post-contents,
+      .brand-menu-narrow > summary,
       .card-block:not(.card-block-paper-first) > :nth-child(even),
       .card-block-paper-first > :nth-child(odd)
     ):not(.mode-dark *, .surface-gold, .card-ground) {
