@@ -5,11 +5,7 @@
  */
 import { MAX_PIXEL_RATIO } from '../lib/image-densities';
 import { clamp, lerp } from '../lib/small-world/math';
-import {
-  createRabbit,
-  type DrawRabbit,
-  type Key,
-} from '../lib/small-world/rabbit';
+import { createRabbit, type Key, type Rabbit } from '../lib/small-world/rabbit';
 import { readColors, showPoses } from './show';
 
 export type Foot = { x: number; y: number };
@@ -56,6 +52,8 @@ const GET_DOWN: readonly Key[] = [
 ];
 
 const MS_PER_S = 1000;
+/** ms of work before the page gets a turn, so a slow phone never stalls on it. */
+export const SLICE_MS = 8;
 
 /* A new fall, Put It Back or a stop cancels a running move on purpose; anything else is a real error. */
 export const ignoreCancel = (error: unknown): void => {
@@ -83,6 +81,9 @@ const hopKeys = (crouch: number, hop: number): readonly Key[] => [
   [crouch + hop + BREATH, 'land'],
 ];
 
+/* Every change of drawing in a climb and the leap home, in no particular place or time. */
+const EVERY_MOVE = [hopKeys(CROUCH, HOP_BASE), SIT_UP, GET_DOWN] as const;
+
 export const createHopper = (sticker: HTMLImageElement) => {
   const host = sticker.offsetParent;
   if (!(host instanceof HTMLElement)) {
@@ -101,7 +102,7 @@ export const createHopper = (sticker: HTMLImageElement) => {
 
   let run = 0;
   let scale = 1;
-  let draw: DrawRabbit | null = null;
+  let draw: Rabbit | null = null;
   /* Where it is drawn now, mid-flight included. */
   let at: Foot = { x: 0, y: 0 };
   let pose: Pose = 'paws';
@@ -214,8 +215,17 @@ export const createHopper = (sticker: HTMLImageElement) => {
       const mine = ++run;
       const poses = await showPoses();
       if (mine !== run) return;
-      draw = createRabbit(poses, readColors(), CURVE_PIECE);
-      /* Building the rabbit, its first drawing and showing it are each slow on a phone, so they take a frame each. */
+      const rabbit = createRabbit(poses, readColors(), CURVE_PIECE);
+      let slice = performance.now();
+      for (const keys of EVERY_MOVE)
+        for (const _ of rabbit.learnAhead(keys)) {
+          if (performance.now() - slice < SLICE_MS) continue;
+          await new Promise((resolve) => setTimeout(resolve));
+          if (mine !== run) return;
+          slice = performance.now();
+        }
+      draw = rabbit;
+      /* Its first drawing and showing it are each slow on a phone, so they take a frame each. */
       await nextFrame();
       if (mine !== run) return;
       scale = (sticker.getBoundingClientRect().height / SITTING.h) * size;
