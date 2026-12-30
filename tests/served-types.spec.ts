@@ -1,4 +1,5 @@
 import { readdirSync } from 'node:fs';
+import { CLIENT_DIR } from '../scripts/build-output.mjs';
 import { test, expect } from './test';
 
 /* Run by playwright.worker.config.ts: only the Worker applies _headers and _redirects. HTTP only, no browser. */
@@ -7,7 +8,6 @@ const RULES = '/speculationrules.json';
 const RULES_TYPE = 'application/speculationrules+json';
 
 const PUBLIC_DIR = 'public';
-const CLIENT_DIR = 'dist/client';
 const PAGE = 'index.html';
 const MOVED_PERMANENTLY = 301;
 

@@ -111,8 +111,9 @@ jobs:
       - name: Drop images this build did not use
         if: ${{ steps.images.outputs.cache-hit != 'true' }}
         run: |
+          client=$(node --input-type=module -e "import { CLIENT_DIR } from './scripts/build-output.mjs'; console.log(CLIENT_DIR)")
           find node_modules/.astro/assets -type f ! -name '*.json' | while read -r file; do
-            [ -e "dist/client/_astro/$(basename "$file")" ] || rm -f "$file" "$file.json"
+            [ -e "$client/_astro/$(basename "$file")" ] || rm -f "$file" "$file.json"
           done
 
       - name: Save optimized images
@@ -123,7 +124,7 @@ jobs:
           key: ${{ steps.images.outputs.cache-primary-key }}
 
       # One script, so CI and a local run cannot list different checks. After
-      # the build: check:classes, check:untransformed and check:title-case read dist/.
+      # the build: check:classes, check:untransformed and check:title-case read it.
       - name: Conventions and formatting
         run: npm run check
         env:

@@ -11,8 +11,9 @@
     "prebuild": "node scripts/seed-image-cache.mjs",
     "build": "astro build --force",
     "preview": "astro preview",
-    "deploy": "wrangler deploy",
-    "deploy:preview": "wrangler preview",
+    "deploy": "cf deploy --prebuilt",
+    "deploy:preview": "CLOUDFLARE_PREVIEW_BUILD=true npm run build && cf previews deploy --prebuilt",
+    "migrate:local": "cf d1 migrations apply 00000000-0000-4000-8000-000000000000 --local",
     "typecheck": "astro check --minimumFailingSeverity hint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -50,7 +51,7 @@
     "check": "npm run check:tokens && npm run check:css && npm run check:wording && npm run check:links && npm run check:pins && npm run check:classes && npm run check:csp && npm run check:untransformed && npm run check:title-case && npm run check:exif && npm run check:images-of-text && npm run format:check && npm run check:commits"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
@@ -69,18 +70,19 @@
     "@accesslint/core": "^0.21.0",
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/test-server": "0.3.2",
     "@fontsource/lexend": "^5.3.1",
     "@pa11y/html_codesniffer": "^2.6.0",
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
+    "cf": "1.4.0",
     "css-tree": "^3.2.1",
     "lighthouse": "^13.9.1",
     "monocart-reporter": "^2.15.2",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3",
-    "wrangler": "4.177.0"
+    "typescript": "^6.0.3"
   },
   "overrides": {
     "ws": "^8.23.0",
