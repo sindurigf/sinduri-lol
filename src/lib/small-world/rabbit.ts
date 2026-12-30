@@ -211,12 +211,17 @@ export type DrawRabbit = (
   hold: Hold,
 ) => void;
 
+export type Rabbit = DrawRabbit & {
+  /** Learns the drawings of `keys` before they are drawn, in small steps, so a slow phone can rest between them. */
+  readonly learnAhead: (keys: readonly Key[]) => Generator<undefined>;
+};
+
 export const createRabbit = (
   { poses, ties }: RabbitPoses,
   colors: WorldColors,
   /** Drawing units: a small rabbit can take longer pieces, which draw faster. */
   short = SHORT,
-): DrawRabbit => {
+): Rabbit => {
   const pose = (name: string): Pose => {
     const found = poses[name];
     if (!found) throw new Error(`The hero rabbit has no pose "${name}".`);
@@ -228,15 +233,18 @@ export const createRabbit = (
     rose: colors.ear,
   };
   const memory: Memory = new Map();
-  const outlines = new Map(
-    Object.entries(poses).map(([name, drawn]) => [
-      name,
-      INKS.map((color) => ({
-        fill: fills[color],
-        lines: drawn[color].map((line) => splitLine(line, short)),
-      })),
-    ]),
-  );
+  type Outline = { fill: string; lines: number[][] };
+  const outlines = new Map<string, Outline[]>();
+  const outlineOf = (name: string): Outline[] => {
+    const known = outlines.get(name);
+    if (known) return known;
+    const split = INKS.map((color) => ({
+      fill: fills[color],
+      lines: pose(name)[color].map((line) => splitLine(line, short)),
+    }));
+    outlines.set(name, split);
+    return split;
+  };
 
   /** Where the marks are at time `t`. */
   const momentAt = (keys: readonly Key[], t: number): Moment => {
@@ -292,24 +300,33 @@ export const createRabbit = (
     return { from, to, share, at };
   };
 
+  /** The matched points of a pair, each with its place in the first drawing and in the second. */
+  const tied = function* ({
+    from,
+    to,
+    at,
+  }: Moment): Generator<readonly [Pair, Pair]> {
+    const forward = ties[`${from} ${to}`];
+    const pairs = forward ?? ties[`${to} ${from}`];
+    if (!pairs) return;
+    const bendFrom = bender(pose(from).at, at, memory, `${from} to ${to}`);
+    const bendTo = bender(pose(to).at, at, memory, `${to} from ${from}`);
+    for (const [x0, y0, x1, y1] of pairs)
+      yield forward
+        ? [bendFrom(x0, y0), bendTo(x1, y1)]
+        : [bendFrom(x1, y1), bendTo(x0, y0)];
+  };
+
   /*
    * Both drawings of a pair are pulled onto one shared outline that travels
    * from the first to the second, so the change of drawing cannot be seen.
    */
-  const shared = (
-    { from, to, share, at }: Moment,
-    late: boolean,
-  ): Bend | undefined => {
-    const forward = ties[`${from} ${to}`];
-    const pairs = forward ?? ties[`${to} ${from}`];
-    if (!pairs) return undefined;
-    const bendFrom = bender(pose(from).at, at, memory, `${from} to ${to}`);
-    const bendTo = bender(pose(to).at, at, memory, `${to} from ${from}`);
-    const u = ease(share);
+  const shared = (moment: Moment, late: boolean): Bend | undefined => {
+    const pairs = [...tied(moment)];
+    if (!pairs.length) return undefined;
+    const u = ease(moment.share);
     return pull(
-      pairs.flatMap(([x0, y0, x1, y1]) => {
-        const p = forward ? bendFrom(x0, y0) : bendFrom(x1, y1);
-        const q = forward ? bendTo(x1, y1) : bendTo(x0, y0);
+      pairs.flatMap(([p, q]) => {
         const own = late ? q : p;
         return [
           own[0],
@@ -329,7 +346,7 @@ export const createRabbit = (
   ): void => {
     const first = bender(pose(name).at, at, memory, name);
     const bend: Bend = tug ? (x, y) => tug(...first(x, y)) : first;
-    for (const { fill, lines } of outlines.get(name) ?? []) {
+    for (const { fill, lines } of outlineOf(name)) {
       g.beginPath();
       for (const l of lines) {
         g.moveTo(...bend(l[0]!, l[1]!));
@@ -346,7 +363,32 @@ export const createRabbit = (
     }
   };
 
-  return (g, keys, t, x, y, tall, { face, squash, ear, ha }) => {
+  const learnAhead = function* (keys: readonly Key[]): Generator<undefined> {
+    for (const [t] of keys.slice(0, -1)) {
+      const moment = momentAt(keys, t);
+      const { from, to, at } = moment;
+      if (from !== to) for (const _ of tied(moment)) yield;
+      for (const name of new Set([from, to])) {
+        const bend = bender(pose(name).at, at, memory, name);
+        for (const { lines } of outlineOf(name))
+          for (const line of lines) {
+            for (let i = 0; i < line.length; i += 2)
+              bend(line[i]!, line[i + 1]!);
+            yield;
+          }
+      }
+    }
+  };
+
+  const draw: DrawRabbit = (
+    g,
+    keys,
+    t,
+    x,
+    y,
+    tall,
+    { face, squash, ear, ha },
+  ) => {
     const moment = momentAt(keys, t);
     const { from, to, share, at } = moment;
     const late = share >= (SWAP[`${from} ${to}`] ?? HALFWAY);
@@ -361,4 +403,5 @@ export const createRabbit = (
     drawPose(g, shown, at, tug);
     g.restore();
   };
+  return Object.assign(draw, { learnAhead });
 };

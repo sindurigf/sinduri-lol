@@ -5,6 +5,7 @@
 import {
   CLIMB_HEIGHT,
   SITTING,
+  SLICE_MS,
   createHopper,
   ignoreCancel,
   type Foot,
@@ -398,10 +399,9 @@ const painted = (el: Element, known?: Grounds): boolean => {
 type Edge = { el: Element; a: DOMPoint; b: DOMPoint };
 
 /*
- * ms of planning before the page gets a turn, so a slow phone never stalls on it.
- * Planning reads screen coordinates: a scroll or resize between turns starts it over once scrolling rests.
+ * Planning rests every SLICE_MS and reads screen coordinates:
+ * a scroll or resize between turns starts it over once scrolling rests.
  */
-const SLICE_MS = 8;
 const SCROLL_REST_MS = 150;
 const SCROLLED = new Error(
   'let-it-fall: the page scrolled while the climb was planned.',
