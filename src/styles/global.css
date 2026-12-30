@@ -394,10 +394,10 @@
   --text-footer-name--line-height: 0.82;
   /*
    * Fills the band: its width less padding over the name's width in em, plus
-   * room for SC 1.4.12 letter spacing. Two lines (RIDET, 3.49em), one from md
+   * room for SC 1.4.12 letter spacing. Two lines (RIDET, 3.49em) and the rabbit's room beside them, one from md
    * (7.22em), which wraps to two under that spacing.
    */
-  --text-footer-name-fluid: calc((100cqi - 3rem) / 4.2);
+  --text-footer-name-fluid: calc((100cqi - 3rem) / 5.4);
   --text-footer-name-fluid-md: calc((100cqi - 3rem) / 7.6);
   /* The glyph in a homepage category tile; colors in src/lib/categories.ts. */
   --text-section-number: clamp(1.3125rem, 2.4vw, 1.75rem);
@@ -443,6 +443,8 @@
   --hairline: 1px;
   --shadow-hard-red-4: var(--control-throw) var(--control-throw) 0
     var(--color-red);
+  --shadow-hard-outer-4: var(--control-throw) var(--control-throw) 0
+    var(--color-outer-edge);
   --shadow-brick: var(--brick-throw) var(--brick-throw) 0 var(--color-red);
   --shadow-hard-bunny-8: 8px 8px 0 var(--color-red);
   --shadow-hard-bunny-12: 12px 12px 0 var(--color-red);
@@ -593,6 +595,10 @@
   /* The post code frame, and light mode's edge on post modules and code labels: the full edge reads too heavy on white. */
   --border-width-thin: 2px;
   --size-footer-rabbit: clamp(96px, 12vw, 160px);
+  /* Below md: as tall as fits between the centered name and the window's edge, under SC 1.4.12 letter spacing too. */
+  --size-footer-rabbit-phone: min(1.1em, 0.55em + 2rem);
+  /* The middle of the name's first line of capitals, from the top of its line box. */
+  --footer-name-cap-middle: 0.435em;
   /* The footer name's descent past its short line box, which would scroll the page past the band. */
   --footer-name-descent: 0.22em;
   /* How far the rabbit's box drops below the type's top: the cap gap, then the share of the image under its feet. */

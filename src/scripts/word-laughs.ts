@@ -1,5 +1,5 @@
 /*
- * The Word Laughs: once a page view the rabbit hops onto the footer's name and
+ * The Word Laughs: once a page view the rabbit hops to the footer's name and
  * every letter laughs with it. The letters are drawn over the real ones, so
  * the text stays one phrase. Loaded by src/scripts/on-view.ts.
  */
@@ -35,6 +35,8 @@ const TURN = 0.06;
 /** Shares of the room above the letters, and of their height, that a letter may rise. */
 const ROOM_SHARE = 0.7;
 const RISE_SHARE = 0.1;
+/** Share of the rabbit's image under its feet: --footer-rabbit-rim in global.css. */
+const RIM = 0.04;
 
 const play = async (band: HTMLElement): Promise<void> => {
   const name = band.querySelector<HTMLElement>('.footer-name-text');
@@ -57,14 +59,20 @@ const play = async (band: HTMLElement): Promise<void> => {
     const letters = lettersOf(pen, name, { x: box.left, y: box.top - above });
     const top = Math.min(...letters.map(({ baseline }) => baseline));
     const capital = pen.measureText('E').actualBoundingBoxAscent;
-    /* The rabbit sits on the first line's last letter, which holds still. */
+    /* The first line's last letter holds still: the rabbit sits on it, or beside it on a phone. */
     const seat = letters.findLastIndex(({ baseline }) => baseline - top < 1);
     const { left, right } = letters[seat]!;
+    const rabbitBox = sticker.getBoundingClientRect();
+    const beside = rabbitBox.left - box.left >= right;
     return {
       letters,
       seat,
-      x: (left + right) / 2,
-      y: top - capital,
+      x: beside
+        ? (rabbitBox.left + rabbitBox.right) / 2 - box.left
+        : (left + right) / 2,
+      y: beside
+        ? rabbitBox.bottom - tall * RIM - (box.top - above)
+        : top - capital,
       unit: tall / TALL,
       rise: Math.min(
         (top - capital - above) * ROOM_SHARE,
