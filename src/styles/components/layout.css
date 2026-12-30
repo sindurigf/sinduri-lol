@@ -115,6 +115,11 @@
   .plain-slab {
     padding-block: var(--spacing-head)
       calc(var(--spacing-roundel) / 2 + --spacing(6));
+
+    /* As slim as the compact slab where the title ends short of the roundel. */
+    @variant lg {
+      padding-block: --spacing(8);
+    }
   }
 
   .page-hero-plain .hero-intro {
@@ -205,6 +210,23 @@
 
 /* Utilities layer: replaces the heading's `text-text` utility. */
 @layer utilities {
+  /* /brand's samples are half a page wide, so the slab stacks as on a phone and keeps the roundel's room. */
+  .hero-example {
+    & .page-hero > div:not(.hero-roundel, .plain-slab),
+    & .hero-head {
+      display: block;
+    }
+
+    & .hero-aside > :first-child {
+      margin-top: --spacing(6);
+    }
+
+    & .plain-slab,
+    & .page-hero-compact {
+      padding-bottom: calc(var(--spacing-roundel) / 2 + --spacing(6));
+    }
+  }
+
   .section-brick {
     @apply edge inline-block border-outer-edge bg-block-gold px-6 py-3 text-gold-text shadow-hard-red-object;
   }

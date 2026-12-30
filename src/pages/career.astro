@@ -131,14 +131,27 @@ const OPEN_SOURCE = [
       'Volunteered at Drupal Developer Days Vienna 2023, DrupalCon Vienna 2025, Drupal in a Day 2025 and DrupalCon Rotterdam 2026.',
   },
 ] as const;
-/* Joined pairs: each pair is its own wall, its second brick climbing from `sm` (the Step). */
-const PAIR_SIZE = 2;
-const OPEN_SOURCE_PAIRS = Array.from(
-  { length: Math.ceil(OPEN_SOURCE.length / PAIR_SIZE) },
-  (_, index) => OPEN_SOURCE.slice(index * PAIR_SIZE, (index + 1) * PAIR_SIZE),
+/* One wall: two bricks a row from `sm`, the last across both; three over two from `lg`. */
+const OPEN_SOURCE_WALL = wallClasses(
+  {
+    sm: [[0, 1], [2, 3], [4]],
+    lg: [
+      [0, 1, 2],
+      [3, 4],
+    ],
+  },
+  OPEN_SOURCE.length,
 );
-const pairWall = (count: number) =>
-  wallClasses({ sm: [[...Array(count).keys()]] }, count);
+const OPEN_SOURCE_SPANS = [
+  'lg:col-span-4',
+  'lg:col-span-4',
+  'lg:col-span-4',
+  'lg:col-span-6',
+  'sm:col-span-2 lg:col-span-6',
+];
+if (OPEN_SOURCE.length !== OPEN_SOURCE_SPANS.length) {
+  throw new Error('OPEN_SOURCE and OPEN_SOURCE_SPANS differ in length.');
+}
 ---
 
 <BaseLayout
@@ -170,7 +183,7 @@ const pairWall = (count: number) =>
 
   <div class="band pt-section">
     <div class="mx-auto max-w-page">
-      <InShort>
+      <InShort split>
         I started in civil engineering and moved into tech. Since then I have
         worked in web development, product management and developer programs. I
         love open source, and I am active in the Drupal community. When
@@ -179,7 +192,7 @@ const pairWall = (count: number) =>
     </div>
   </div>
 
-  <Section title="Summary" panel>
+  <Section title="Summary" panel split>
     <p class="lead mt-0 mb-paragraph">
       My developer background lets me work on both sides of the table. I know
       what developers deal with every day, because I was one. With stakeholders,
@@ -282,30 +295,34 @@ const pairWall = (count: number) =>
   </Section>
 
   <Section title="Open Source" surface="gold" class="gold-column">
-    <div class="grid gap-grid lg:grid-cols-12 lg:items-start">
-      <p class="lead mt-0 lg:col-span-5">
+    <div class="grid gap-grid">
+      <p class="lead mt-0 max-w-4xl">
         Open source runs almost everything we depend on, and it exists because
         people share their code, ideas, time and resources. Contributing is how
         I give back, and how I learn from some of the most knowledgeable people
         in tech. It also grows the skills I use every day: communication,
         collaboration and problem-solving.
       </p>
-      <div class="grid gap-grid lg:col-span-7">
-        {OPEN_SOURCE_PAIRS.map((pair) => {
-          const wall = pairWall(pair.length);
-          return (
-            <dl class:list={['card-block grid sm:grid-cols-2', wall.wall]}>
-              {pair.map((item, index) => (
-                <div class:list={['card', wall.bricks[index]]}>
-                  {/* `text-gold` and `text-text` fail SC 1.4.3 on this ground. */}
-                  <dt class="label text-gold-muted">{item.award}</dt>
-                  <dd class="mt-4 text-body text-pretty">{item.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          );
-        })}
-      </div>
+      <dl
+        class:list={[
+          'card-block grid sm:grid-cols-2 lg:grid-cols-12',
+          OPEN_SOURCE_WALL.wall,
+        ]}
+      >
+        {OPEN_SOURCE.map((item, index) => (
+          <div
+            class:list={[
+              'card',
+              OPEN_SOURCE_SPANS[index],
+              OPEN_SOURCE_WALL.bricks[index],
+            ]}
+          >
+            {/* `text-gold` and `text-text` fail SC 1.4.3 on this ground. */}
+            <dt class="label text-gold-muted">{item.award}</dt>
+            <dd class="mt-4 text-body text-pretty">{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </Section>
 

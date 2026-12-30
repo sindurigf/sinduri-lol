@@ -203,7 +203,8 @@ for (const width of WIDTHS) {
       expect(m.overlapping, 'text the rabbit is drawn over').toEqual([]);
     });
 
-    test('the footer rabbit sinks no deeper than its rim into the name', async ({
+    /* Accessibility: decoration never rests on text. */
+    test('the footer rabbit stands beside the name or on its rim, never on the letters', async ({
       page,
     }) => {
       const m = await page.evaluate(() => {
@@ -214,12 +215,17 @@ for (const width of WIDTHS) {
         return {
           sink: r.bottom - text.getBoundingClientRect().top,
           maxSink: 0.04 * fontSize + 0.09 * r.height + 1,
+          gapBeside: r.left - text.getBoundingClientRect().right,
+          pastEdge: r.right - document.documentElement.clientWidth,
         };
       });
+      expect(m.pastEdge, 'the rabbit runs past the window').toBeLessThanOrEqual(
+        0,
+      );
       expect(
-        m.sink,
-        'the rabbit sinks into the name deeper than its rim and the cap gap',
-      ).toBeLessThanOrEqual(m.maxSink);
+        m.gapBeside >= 0 || m.sink <= m.maxSink,
+        `the rabbit covers the name: ${m.gapBeside}px beside it, ${m.sink}px into it`,
+      ).toBe(true);
     });
   });
 }

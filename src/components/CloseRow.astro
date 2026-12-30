@@ -13,6 +13,7 @@ interface Props {
   readLabel: string;
   actionHref: string;
   actionLabel: string;
+  class?: string;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   readLabel,
   actionHref,
   actionLabel,
+  class: className,
 } = Astro.props;
 ---
 
@@ -28,7 +30,7 @@ const {
   `py-section`, not `pb-section`: the gap above must come from the one-gap
   rule in base.css, or after a gold band the whole gap turns gold.
 */}
-<div class="band py-section">
+<div class:list={['band py-section', className]}>
   {/* `pt-16` keeps the rabbit clear of the section above. */}
   <div class="mx-auto max-w-page pt-16">
     {/* `pt-card` at every width: the sticker reaches 34px into the row, past a phone's 24px padding. */}

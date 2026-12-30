@@ -14,7 +14,7 @@ import { readColors, showPoses } from './show';
 
 export type Foot = { x: number; y: number };
 
-/** CSS px: the rabbit's height at most while it climbs, the floor of --size-footer-rabbit; the two must agree. */
+/** CSS px: the rabbit's height at most while it climbs, the floor of --size-footer-rabbit, used from 48rem; the two must agree. */
 export const CLIMB_HEIGHT = 96;
 /** The sitting rabbit's box and the room its leaps draw in around its feet, in drawing units. */
 export const SITTING = { w: 210, h: 312 } as const;

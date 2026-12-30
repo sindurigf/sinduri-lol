@@ -179,13 +179,11 @@
    * a share of the card's width (`.deck-stage` is the container), never below
    * the card's own padding.
    */
-  /* Juts left by the Step's `--step-x` on the page; translate, so the track never widens. Full screen fills the screen. */
   /* The page's own ground, not a gold block: gold stays on labels, bold words and edges. */
   .slide {
     @apply relative flex min-w-0 flex-col justify-center border-border bg-background
       shadow-hard-red-object;
     border-width: var(--block-edge);
-    translate: calc(var(--step-x) * -1) 0;
     --deck-chrome: calc(var(--spacing-deck-bar) + --spacing(20));
     --slide-pad-inline: var(--spacing-card-tight);
     --slide-pad-block: var(--spacing-card-tight);

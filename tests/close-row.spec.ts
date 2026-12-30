@@ -1,6 +1,6 @@
 import { test, expect } from './test';
 import { gotoSettled } from './settle';
-import { builtHtml } from './routes';
+import { builtHtml, POST_ROUTES, TALK_ROUTES } from './routes';
 import { NODE } from './tags';
 
 /*
@@ -14,11 +14,14 @@ const CLOSE_ROW_ROUTES = [
   '/',
   '/about',
   '/blog',
+  ...POST_ROUTES,
   '/brand',
   '/career',
   '/contact/sent',
   '/credits',
-] as const;
+  '/talks',
+  ...TALK_ROUTES,
+];
 
 /* Where the row's padding changes, measured on the tilted box. */
 const STICKER_WIDTHS = [305, 390, 1280] as const;
