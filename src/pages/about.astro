@@ -200,8 +200,8 @@ const tableSize = await photoSize(mountainCampTable);
 const mossWallSize = await photoSize(friendsMossWall);
 
 /*
- * A `.photo-pair` row from 40rem: the two photos share `min(100vw - 11.5rem,
- * 71.5rem)` in proportion to their ratios, as flex shrinks them to one height.
+ * A `.photo-pair` row from 40rem: the two photos share `min(100vw - 10rem,
+ * 73rem)` in proportion to their ratios, as flex shrinks them to one height.
  */
 const pairSizes = async ([left, right]: readonly [
   ImageMetadata,
@@ -215,7 +215,7 @@ const pairSizes = async ([left, right]: readonly [
   const total = ratios[0] + ratios[1];
   const sizesFor = (ratio: number) => {
     const share = (ratio / total).toFixed(4);
-    return `(min-width: 40rem) min(calc((100vw - 11.5rem) * ${share}), calc(71.5rem * ${share})), calc(100vw - 6.5rem)`;
+    return `(min-width: 40rem) min(calc((100vw - 10rem) * ${share}), calc(73rem * ${share})), calc(100vw - 5.5rem)`;
   };
   return [sizesFor(ratios[0]), sizesFor(ratios[1])];
 };
