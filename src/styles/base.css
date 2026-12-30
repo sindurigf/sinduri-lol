@@ -169,8 +169,7 @@
  * is inside their own ground.
  */
 .band:is(.py-section, .pb-section):not(.surface-gold)
-  + .band:is(.py-section, .pb-section):not(.surface-gold),
-article:has(> .band.py-section:last-child) + .band.py-section {
+  + .band:is(.py-section, .pb-section):not(.surface-gold) {
   padding-top: 0;
 }
 

@@ -22,6 +22,12 @@ const SHOWS = [
     target: '.set-sail',
     canvas: '.set-sail',
   },
+  {
+    name: 'the beacons at the end of a post',
+    route: '/blog/five-years-in-drupal/',
+    target: '.beacons',
+    canvas: '.beacons-scene',
+  },
 ] as const;
 type Show = (typeof SHOWS)[number];
 

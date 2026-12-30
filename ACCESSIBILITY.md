@@ -195,8 +195,9 @@ view (development server only, never published), and forks.
   `/about` a sleep control (SC 2.2.2). Under `prefers-reduced-motion: reduce`
   the hero field is drawn once and held, the cats sit still on the brick under them, a
   pressed control does not move into its shadow and the footer rabbit
-  stays where it stands, the signpost on the 404 page and the ship on
-  `/contact/sent/` show their last frame, and "bunny", three presses on the logo
+  stays where it stands, the signpost on the 404 page, the ship on
+  `/contact/sent/` and the beacons at the end of a post show their last frame,
+  and "bunny", three presses on the logo
   and a talk's last slide play nothing (SC 2.3.3). An animation that starts by
   itself ends within 5 seconds, and Escape ends it sooner; nothing else animates
   ([STYLEGUIDE Motion](docs/STYLEGUIDE.md#motion)).

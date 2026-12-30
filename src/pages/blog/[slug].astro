@@ -27,6 +27,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 /* After BaseLayout, so global.css declares the layer order first. */
 import '../../styles/components/code-block.css';
 import '../../styles/components/post-folds.css';
+import '../../styles/components/beacons.css';
+/* `?worker&url`: its own file, which src/scripts/on-view.ts imports. */
+import beacons from '../../scripts/beacons.ts?worker&url';
 import { followingPost, getSortedPosts, tagLabel } from '../../lib/blog';
 
 export const getStaticPaths = (async () => {
@@ -200,7 +203,7 @@ const article = placeholder
             <span id="post-tags" class="label block text-subtle">
               Tags
             </span>
-            <ul role="list" class="mt-4 flex flex-wrap gap-6">
+            <ul role="list" class="post-tags mt-4 flex flex-wrap gap-6">
               {tags.map((tag, index) => (
                 <li>
                   <a
@@ -219,6 +222,17 @@ const article = placeholder
           </nav>
         ) : null}
       </div>
+    </div>
+
+    <div
+      class:list={['beacons print:hidden', tags.length > 0 && 'beacons-beside']}
+      aria-hidden="true"
+    >
+      <canvas
+        class="beacons-scene"
+        aria-hidden="true"
+        data-on-view={beacons}
+      ></canvas>
     </div>
   </article>
 
