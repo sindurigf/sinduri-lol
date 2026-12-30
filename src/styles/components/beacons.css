@@ -1,0 +1,42 @@
+@reference '../global.css';
+
+@layer components {
+  /* The end of a post: the scene stands on the footer's top edge. Its shape is STAGE in src/scripts/beacons.ts. */
+  .beacons {
+    @apply -mx-4 sm:-mx-6;
+
+    --beacons-height: min(--spacing(76), 63.2vw);
+
+    display: none;
+    position: relative;
+    height: var(--beacons-height);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .beacons-scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  @media (scripting: enabled) {
+    .beacons {
+      display: block;
+    }
+  }
+
+  /* From xl the scene has the room right of the tags, which stop short of it. */
+  @media (width >= 80rem) and (scripting: enabled) {
+    .beacons-beside {
+      margin-top: calc(-1 * var(--beacons-height));
+    }
+
+    .post-tags {
+      max-width: --spacing(112);
+    }
+  }
+}
