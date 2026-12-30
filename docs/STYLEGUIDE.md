@@ -1619,6 +1619,7 @@ Short scenes drawn on a canvas by `src/scripts/show.ts`
 | The Word Laughs | `word-laughs.ts`    | the footer name is 60% on screen, not on the 404 page or decks    | 5s    | the rabbit sitting on the last letter of line one |
 | The signpost    | `signpost.ts`       | the signpost on the 404 page's Cheshire Cat card is 60% on screen | 5s    | the rabbit sitting by the post                    |
 | Set Sail        | `set-sail.ts`       | the block on `/contact/sent/` is 60% on screen                    | 5s    | the ship far off                                  |
+| The Beacons     | `beacons.ts`        | the mountains at the end of a post are 60% on screen              | 5s    | five fires and the rabbit sitting below the last  |
 | The One Ring    | `bunny-word-run.ts` | "bunny" typed outside a form field, with no modifier key          | 14s   | nothing left                                      |
 | LOL             | `hare-laughs.ts`    | three presses on the logo within a second on `/`, each time       | 4.7s  | the logo as it was                                |
 | Curtain Call    | `curtain-call.ts`   | a deck reaches its last slide, at `lg` or in full screen          | 5s    | nothing left                                      |
@@ -1627,11 +1628,13 @@ Short scenes drawn on a canvas by `src/scripts/show.ts`
   control (SC 2.2.2). Escape ends any show.
 - Every canvas is `aria-hidden` and takes no pointer. The moving rabbit may
   pass in front of text; at rest it covers none.
-- Reduced motion: the signpost and the ship show their last frame, the footer
-  rabbit stands where it always does, and the other three do not start.
+- Reduced motion: the signpost, the ship and the beacons show their last
+  frame, the footer rabbit stands where it always does, and the other three do not start.
   Switched on during a show, it ends it.
 - The rabbit smiles or giggles once. It laughs out loud only in The Word Laughs
   and LOL.
+- The Beacons stand right of a post's tags from `xl` and under them below it.
+  The tags wrap short of the mountains (`beacons.css`).
 - The Word Laughs draws the letters over the real ones, which stay in the page
   as one phrase, and keeps them inside the band. Let It Fall ends it and takes
   the page's own rabbit.

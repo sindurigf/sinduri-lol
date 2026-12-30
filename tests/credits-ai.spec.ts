@@ -37,7 +37,7 @@ test.describe('/credits Made with AI', () => {
       ).toBeVisible();
       await expect(
         section.getByText(
-          'The moving bunny, the signpost, the ship, the ring and the red stone in the animations on other pages',
+          'The moving bunny, the signpost, the ship, the ring, the red stone and the mountains in the animations on other pages',
           { exact: true },
         ),
       ).toBeVisible();
