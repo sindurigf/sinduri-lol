@@ -75,7 +75,7 @@ const PAIRS = [
     'light-bloom',
     'light-ground',
     'decoration',
-    'Hero roots and burrow in light mode',
+    'Hero roots, burrow and story things in light mode',
   ],
   ['surface', 'background', 'decoration', 'A surface; its edge sets it apart'],
   ['surface', 'gold', 'non-text', 'Chip fill on the hero slab'],

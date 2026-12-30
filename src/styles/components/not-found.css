@@ -12,4 +12,34 @@
     font-size: var(--follow-to-size);
     line-height: var(--text-contents--line-height);
   }
+
+  /* The signpost stands on the card's top edge (src/scripts/signpost.ts sets its left edge and size). */
+  .signpost {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: --spacing(48);
+    pointer-events: none;
+    /* Until signpost.ts has placed it, so the move is no layout shift. */
+    visibility: hidden;
+  }
+
+  /* The label is inside the card, clear of the rabbit and post on its edge. */
+  .signpost-card {
+    padding-top: calc(--spacing(16) + 1lh);
+  }
+
+  .cat-label {
+    top: --spacing(4);
+    left: --spacing(4);
+  }
+
+  /* Stacked, the cards leave the signpost no room of its own. */
+  @media (width < 64rem) and (scripting: enabled) {
+    .signpost-card {
+      margin-top: --spacing(52);
+    }
+  }
 }

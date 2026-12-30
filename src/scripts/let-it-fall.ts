@@ -3,12 +3,13 @@
  * The same button, Esc, keyboard focus elsewhere or a new window width puts it back.
  */
 import {
+  CLIMB_HEIGHT,
+  SITTING,
   createHopper,
   ignoreCancel,
   type Foot,
   type Hopper,
 } from './let-it-fall-rabbit';
-import { CLIMB_HEIGHT, RABBIT_FRAMES } from '../lib/rabbit-atlas';
 
 const LABEL_FALL = 'Let It Fall';
 const LABEL_BACK = 'Put It Back';
@@ -61,8 +62,6 @@ const REPEAT_MS = 300;
 const button = document.querySelector<HTMLButtonElement>('[data-let-it-fall]');
 const header = document.querySelector<HTMLElement>('.site-header');
 const rabbit = document.querySelector<HTMLImageElement>('.footer-rabbit');
-const darkAtlas = button?.dataset.rabbitAtlas;
-const lightAtlas = button?.dataset.rabbitAtlasLight ?? darkAtlas;
 let hopper: Hopper | null = null;
 const status = document.querySelector<HTMLElement>('[data-let-it-fall-status]');
 if (!button || !status) {
@@ -679,9 +678,7 @@ const perch = async (
   if (!rabbit) return null;
   const box = rabbit.getBoundingClientRect();
   if (!box.width) return null;
-  const ratio = posed
-    ? RABBIT_FRAMES.sit.w / RABBIT_FRAMES.sit.h
-    : box.width / box.height;
+  const ratio = posed ? SITTING.w / SITTING.h : box.width / box.height;
   const own = button.getBoundingClientRect();
   const hop = ({ x, y }: Foot, wide: number, tall: number): Hop => ({
     x: x - wide / 2 - box.left,
@@ -1124,7 +1121,7 @@ const settle = async (
         if (error instanceof DOMException && error.name === 'AbortError') {
           if (motion.matches || fallen !== pile) return;
         } else {
-          /* The atlas failed to load: the sticker takes the perch instead, and the next press tries again. */
+          /* The rabbit's drawings failed to load: the sticker takes the perch instead, and the next press tries again. */
           reportError(error);
           climber.stop();
           if (hopper === climber) hopper = null;
@@ -1247,13 +1244,7 @@ const fall = (): void => {
     )
     .filter((a): a is Animation => a !== null)
     .map((a) => a.finished);
-  if (motion.matches && rabbit && darkAtlas && lightAtlas) {
-    hopper ??= createHopper(rabbit, () =>
-      document.documentElement.dataset.theme === 'light'
-        ? lightAtlas
-        : darkAtlas,
-    );
-  }
+  if (motion.matches && rabbit) hopper ??= createHopper(rabbit);
   void settle(fallen, moves).catch(ignoreCancel);
   width = innerWidth;
   say(FELL);
@@ -1305,6 +1296,8 @@ button.addEventListener('on-demand', () => {
   const now = performance.now();
   if (now - lastPress < REPEAT_MS) return;
   lastPress = now;
+  /* Ends the wait for word-laughs.ts, which hides the rabbit this measures. */
+  document.querySelector('.footer-name')?.removeAttribute('data-on-view');
   if (fallen.length) restore();
   else fall();
 });

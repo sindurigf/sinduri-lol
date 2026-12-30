@@ -90,7 +90,7 @@ const earAngle = (x: number, y: number): number => {
  */
 const SHORT = 9;
 
-const splitLine = (line: readonly number[]): number[] => {
+const splitLine = (line: readonly number[], short: number): number[] => {
   const out = line.slice(0, 2);
   for (let i = 2; i < line.length; i += 6) {
     const [x0, y0, x1, y1, x2, y2, x3, y3] = line.slice(i - 2, i + 6) as [
@@ -105,7 +105,7 @@ const splitLine = (line: readonly number[]): number[] => {
       Math.hypot(x1 - x0, y1 - y0) +
       Math.hypot(x2 - x1, y2 - y1) +
       Math.hypot(x3 - x2, y3 - y2);
-    for (let n = Math.ceil(reach / SHORT); n > 1; n -= 1) {
+    for (let n = Math.ceil(reach / short); n > 1; n -= 1) {
       const mix = (a: Pair, b: Pair): Pair => [
         a[0] + (b[0] - a[0]) / n,
         a[1] + (b[1] - a[1]) / n,
@@ -214,6 +214,8 @@ export type DrawRabbit = (
 export const createRabbit = (
   { poses, ties }: RabbitPoses,
   colors: WorldColors,
+  /** Drawing units: a small rabbit can take longer pieces, which draw faster. */
+  short = SHORT,
 ): DrawRabbit => {
   const pose = (name: string): Pose => {
     const found = poses[name];
@@ -231,7 +233,7 @@ export const createRabbit = (
       name,
       INKS.map((color) => ({
         fill: fills[color],
-        lines: drawn[color].map(splitLine),
+        lines: drawn[color].map((line) => splitLine(line, short)),
       })),
     ]),
   );

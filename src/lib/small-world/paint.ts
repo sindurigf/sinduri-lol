@@ -28,12 +28,14 @@ export interface WorldColors {
   readonly gold: string;
   /** The sun's rim, the edge of the land, and every stem. */
   readonly rim: string;
-  /** Most buds and leaves, and the first accent of a story thing. */
+  /** Most buds and leaves, and the lanterns. */
   readonly bud: string;
   /** The sun's shadow, and the second accent of a story thing. */
   readonly pink: string;
   /** Other buds and leaves. */
   readonly accent: string;
+  /** The first accent of a story thing. */
+  readonly story: string;
   /** The rabbit's outline, and everything inside the sun. */
   readonly line: string;
   readonly light: string;
@@ -59,7 +61,7 @@ export interface Tones {
 export const stormTones = (c: WorldColors): Tones => ({
   f: c.light,
   k: c.night,
-  a: c.bud,
+  a: c.story,
   b: c.pink,
   calm: false,
 });

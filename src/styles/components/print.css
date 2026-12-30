@@ -10,9 +10,11 @@
       display: none !important;
     }
 
-    /* Printers drop fills by default, which leaves light words on white paper. */
+    /* Printers drop fills by default, which leaves light words and glyphs on white paper. */
     .badge,
-    .btn-gold-primary {
+    .btn-gold-primary,
+    .motion-toggle,
+    .cat-tricks-button {
       print-color-adjust: exact;
     }
   }

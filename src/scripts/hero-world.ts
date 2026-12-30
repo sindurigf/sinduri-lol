@@ -1,10 +1,7 @@
 import posesUrl from '../assets/hero-rabbit-poses.json?url';
 import { MAX_PIXEL_RATIO } from '../lib/image-densities';
-import {
-  createRabbit,
-  type DrawRabbit,
-  type RabbitPoses,
-} from '../lib/small-world/rabbit';
+import { loadPoses } from '../lib/small-world/load-poses';
+import { createRabbit, type DrawRabbit } from '../lib/small-world/rabbit';
 import { createWorld, type World } from '../lib/small-world/world';
 import { readColors, whenIdle, type CreateHeroScene } from './hero-scene';
 import { requiredElementIn } from './required-element';
@@ -36,20 +33,6 @@ const covers = (sticker: HTMLElement, text: DOMRect, host: DOMRect): boolean =>
 
 const required = requiredElementIn('hero-world');
 
-const isRabbitPoses = (value: unknown): value is RabbitPoses =>
-  typeof value === 'object' &&
-  value !== null &&
-  'poses' in value &&
-  'ties' in value;
-
-const loadPoses = async (): Promise<RabbitPoses> => {
-  const response = await fetch(posesUrl);
-  if (!response.ok) throw new Error(`${posesUrl}: ${response.status}`);
-  const poses: unknown = await response.json();
-  if (!isRabbitPoses(poses)) throw new Error(`${posesUrl} has no poses.`);
-  return poses;
-};
-
 export const createScene: CreateHeroScene = ({ host, canvas }) => {
   const colors = readColors(host, {
     night: '--color-background',
@@ -58,6 +41,7 @@ export const createScene: CreateHeroScene = ({ host, canvas }) => {
     bud: '--color-hero-bud',
     pink: '--color-red',
     accent: '--color-hero-accent',
+    story: '--color-hero-story',
     line: '--color-hero-line',
     light: '--color-hero-figure',
     fur: '--color-hero-fur',
@@ -152,7 +136,7 @@ export const createScene: CreateHeroScene = ({ host, canvas }) => {
       nameWatch = new ResizeObserver(relayout);
       nameWatch.observe(name);
       whenIdle(() => {
-        loadPoses()
+        loadPoses(posesUrl)
           .then((poses) => {
             rabbit = createRabbit(poses, colors);
             relayout();

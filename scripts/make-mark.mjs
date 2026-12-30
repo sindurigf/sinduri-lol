@@ -52,8 +52,12 @@ const placed = (from, { x, y, scale, turn = 0 }) => {
   };
 };
 
+const edge = (color, line) =>
+  line
+    ? ` stroke="${color}" stroke-width="${line}" stroke-linejoin="round"`
+    : '';
 const path = (d, color, line = 0) =>
-  `<path d="${d}" fill="${color}" fill-rule="evenodd"${line ? ` stroke="${color}" stroke-width="${line}" stroke-linejoin="round"` : ''}/>`;
+  `<path d="${d}" fill="${color}" fill-rule="evenodd"${edge(color, line)}/>`;
 
 /** The rabbit, its ink outline grown by `line` drawing units. */
 const rabbit = (art, m, line = 0) =>
@@ -121,18 +125,21 @@ writeFileSync(
   sized({ x: -11, y: -8, width: 75, height: 70 }, tilted(leaping)),
 );
 
-/* A tab shows it at 16px: one flat shape in a wide ink edge, with no tile. */
-const oval = ({ x, y, rx, ry, turn = 0 }, color) =>
-  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}"${turn ? ` transform="rotate(${turn} ${x} ${y})"` : ''}/>`;
+/* A tab shows it at 16px: flat shapes in a wide ink edge, with no tile. */
+const oval = ({ x, y, rx, ry, turn = 0 }, color, line = 0) =>
+  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}"${edge(color, line)}${turn ? ` transform="rotate(${turn} ${x} ${y})"` : ''}/>`;
+const runner =
+  oval(RUN.tail, INK, RUN.line) +
+  path(RUN.body, INK, RUN.line) +
+  path(RUN.body, GOLD) +
+  oval(RUN.tail, WHITE) +
+  oval(RUN.ear, RED) +
+  oval(RUN.eye, INK) +
+  path(RUN.sparkle, WHITE) +
+  oval(RUN.glint, WHITE);
 const tab = svg(
   RUN.box,
-  path(RUN.body, INK, RUN.line) +
-    path(RUN.body, GOLD) +
-    oval(RUN.tail, WHITE) +
-    oval(RUN.ear, RED) +
-    oval(RUN.eye, INK) +
-    path(RUN.sparkle, WHITE) +
-    oval(RUN.glint, WHITE),
+  `<g transform="rotate(${RUN.turn.angle} ${RUN.turn.x} ${RUN.turn.y})">${runner}</g>`,
 );
 writeFileSync('public/favicon.svg', tab);
 

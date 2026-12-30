@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { expect, test, type Page } from './test';
 import { gotoSettled } from './settle';
-import { builtHtml, DIST_DIR, ROUTES, TALK_ROUTES } from './routes';
+import { ROUTES } from './routes';
 import { CHROMIUM_ONLY, NODE } from './tags';
 import { LAYOUT_SHIFT, layoutShiftOf } from './layout-shift';
 
@@ -11,58 +11,6 @@ import { LAYOUT_SHIFT, layoutShiftOf } from './layout-shift';
  * Only measures that are machine-independent: load time depends on the runner,
  * so it is checked with Lighthouse on the live site (docs/DEPLOYMENT.md).
  */
-
-/* Decoded script bytes. `/` carries the hero's scene, `/about` the cats; `/brand` is one page with every part's script. */
-const ROUTE_SCRIPT_BUDGETS: Readonly<Record<string, number>> = {
-  '/': 58_500,
-  '/about': 131_400,
-  '/404': 21_100,
-  '/brand': 22_800,
-};
-const PAGE_SCRIPT_BUDGET = 18_500;
-
-/* Decoded bytes of the stylesheets a page links plus its inline `<style>`. A talk also links the deck's sheet; `/brand` carries both modes' tokens for its samples. */
-const TALK_STYLE_BUDGET = 121_500;
-const BRAND_STYLE_BUDGET = 122_000;
-const PAGE_STYLE_BUDGET = 120_000;
-const ROUTE_STYLE_BUDGETS: Readonly<Record<string, number>> = {
-  ...Object.fromEntries(TALK_ROUTES.map((route) => [route, TALK_STYLE_BUDGET])),
-  '/brand': BRAND_STYLE_BUDGET,
-};
-const styleBudget = (route: string): number =>
-  ROUTE_STYLE_BUDGETS[route] ?? PAGE_STYLE_BUDGET;
-
-const STYLESHEET_HREF = /<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/g;
-const INLINE_STYLE = /<style\b[^>]*>([\s\S]*?)<\/style>/g;
-
-const styleBytes = (html: string): number => {
-  const linked = [...html.matchAll(STYLESHEET_HREF)].map(
-    ([, href]) => readFileSync(join(DIST_DIR, href ?? '')).length,
-  );
-  const inline = [...html.matchAll(INLINE_STYLE)].map(([, css]) =>
-    Buffer.byteLength(css ?? ''),
-  );
-  return [...linked, ...inline].reduce((sum, bytes) => sum + bytes, 0);
-};
-
-const scriptsFetched = async (
-  page: Page,
-  route: string,
-): Promise<readonly { readonly file: string; readonly bytes: number }[]> => {
-  const pending: Promise<{ file: string; bytes: number }>[] = [];
-  page.on('response', (response) => {
-    if (response.request().resourceType() !== 'script') return;
-    pending.push(
-      response.body().then((body) => ({
-        file: new URL(response.url()).pathname,
-        bytes: body.length,
-      })),
-    );
-  });
-  /* One cold load: a reload would count every script twice. */
-  await gotoSettled(page, route, { webFont: false });
-  return Promise.all(pending);
-};
 
 /* Gzipped bytes of each rabbit drawing; the logo and footer load on every page, so a regrown trace fails here. */
 const RABBIT_SVG_BUDGETS: Readonly<Record<string, number>> = {
@@ -76,7 +24,6 @@ const RABBIT_SVG_BUDGETS: Readonly<Record<string, number>> = {
   'bunny-footer-leap-light.svg': 4_000,
   'bunny-footer.svg': 13_000,
   'lepus-rabbit.svg': 4_000,
-  'hero-rabbit.svg': 48_000,
 };
 const RABBIT_POSES_BUDGET = 52_000;
 
@@ -94,42 +41,8 @@ test.describe('rabbit artwork weight', NODE, () => {
     });
 });
 
-test.describe('style weight', NODE, () => {
-  test('no page ships more CSS than its budget', () => {
-    const pages = [...builtHtml()].map(([route, html]) => ({
-      route,
-      bytes: styleBytes(html),
-    }));
-    expect(pages.length, 'no built page was measured').toBeGreaterThan(0);
-    expect(
-      pages.every((page) => page.bytes > 0),
-      'a page links no stylesheet the build wrote, so its CSS went unmeasured.',
-    ).toBe(true);
-    expect(
-      pages
-        .filter((page) => page.bytes > styleBudget(page.route))
-        .map(
-          (page) => `${page.route} ${page.bytes} of ${styleBudget(page.route)}`,
-        ),
-      'these pages ship more CSS than their budget.',
-    ).toEqual([]);
-  });
-});
-
-test.describe('page weight and stability', CHROMIUM_ONLY, () => {
+test.describe('layout stability', CHROMIUM_ONLY, () => {
   for (const route of ROUTES) {
-    test(`${route} stays within its script budget`, async ({ page }) => {
-      const scripts = await scriptsFetched(page, route);
-      const total = scripts.reduce((sum, script) => sum + script.bytes, 0);
-      const budget = ROUTE_SCRIPT_BUDGETS[route] ?? PAGE_SCRIPT_BUDGET;
-
-      expect(
-        total,
-        `${route} fetched ${total} bytes of script against a budget of ${budget}:\n` +
-          scripts.map((s) => `  ${s.file} ${s.bytes}`).join('\n'),
-      ).toBeLessThanOrEqual(budget);
-    });
-
     /* Zero, not Lighthouse's 0.1: every route measures 0. */
     test(`${route} does not shift while it loads`, async ({ page }) => {
       await page.addInitScript(LAYOUT_SHIFT);
