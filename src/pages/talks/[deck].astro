@@ -5,6 +5,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TalkSlide from '../../components/TalkSlide.astro';
 import DeckBar from '../../components/DeckBar.astro';
+import CloseRow from '../../components/CloseRow.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import '../../styles/components/slides.css';
 import { talkDecks } from '../../lib/talk-deck';
@@ -87,9 +88,20 @@ const pdfKb = existsSync(pdfFile)
     </p>
   )}
   {/* After the deck: above it, the trail pushes slides past the fold under the header. */}
-  <div class="mx-auto max-w-page pb-section print:hidden">
-    <Breadcrumbs crumbs={trail.crumbs} />
+  <div class="band pb-section print:hidden">
+    <div class="mx-auto max-w-page">
+      <Breadcrumbs crumbs={trail.crumbs} />
+    </div>
   </div>
+
+  <CloseRow
+    eyebrow="Next"
+    readHref="/about/"
+    readLabel="Read About Me"
+    actionHref="/contact/"
+    actionLabel="Get in Touch"
+    class="print:hidden"
+  />
 </BaseLayout>
 
 <script>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CloseRow from '../../components/CloseRow.astro';
 import PageHero from '../../components/PageHero.astro';
 import { coverSubtitle, talkDecks } from '../../lib/talk-deck';
 import { talkEvent } from '../../lib/talk-events';
@@ -64,4 +65,12 @@ const DECK_WALL = wallClasses({}, decks.length);
       ))}
     </ul>
   </div>
+
+  <CloseRow
+    eyebrow="Next"
+    readHref="/about/"
+    readLabel="Read About Me"
+    actionHref="/contact/"
+    actionLabel="Get in Touch"
+  />
 </BaseLayout>
