@@ -1,8 +1,17 @@
 ---
 /* A plain summary above a page's text, for SC 3.1.5 (technique G86). */
+interface Props {
+  /* From `lg` the heading stands left of the text, for a box as wide as the page. */
+  split?: boolean;
+}
+
+const { split = false } = Astro.props;
 ---
 
-<section aria-labelledby="in-short" class="card card-ground">
+<section
+  aria-labelledby="in-short"
+  class:list={['card card-ground', split && 'card-split']}
+>
   <h2 id="in-short" class="card-title">
     In Short
   </h2>
